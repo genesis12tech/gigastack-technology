@@ -1,0 +1,7 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Carried over from the Laravel starter's npm "overrides" (apps/cms uses Vite+).
+overrides:
+  vite: npm:@voidzero-dev/vite-plus-core@8.3.8001

@@ -1,0 +1,10 @@
+type: object
+additionalProperties: false
+required: [status, apiVersion]
+properties:
+  status:
+    type: string
+    enum: [ok]
+  apiVersion:
+    type: string
+    example: v1

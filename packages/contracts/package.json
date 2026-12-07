@@ -1,0 +1,14 @@
+{
+  "name": "@gigastack/contracts",
+  "private": true,
+  "description": "OpenAPI spec and fixtures: the only contract between apps/web and apps/cms.",
+  "scripts": {
+    "lint": "redocly lint openapi/openapi.yaml",
+    "bundle": "redocly bundle openapi/openapi.yaml -o dist/openapi.yaml",
+    "mock": "prism mock openapi/openapi.yaml --port 4010"
+  },
+  "devDependencies": {
+    "@redocly/cli": "^2.87.0",
+    "@stoplight/prism-cli": "^5.16.0"
+  }
+}

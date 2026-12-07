@@ -1,0 +1,9 @@
+
+
+
+{
+  "mcpServers": {
+    "laravel-boost": { "command": "php", "args": ["apps/cms/artisan", "boost:mcp"] },
+    "next-devtools": { "command": "npx", "args": ["-y", "next-devtools-mcp@latest"] }
+  }
+}

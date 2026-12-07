@@ -1,0 +1,27 @@
+openapi: 3.1.0
+info:
+  title: Gigastack Technology API
+  version: 1.0.0
+  description: |
+    Headless API served by apps/cms (Laravel) and consumed by apps/web (Next.js).
+    Change this spec and packages/contracts/fixtures first, then regenerate
+    packages/api-client (pnpm api-client:gen), then change the apps, in one PR.
+  license:
+    name: Proprietary
+    url: https://gigastacktechnology.in
+
+servers:
+  - url: http://localhost:8000/api/v1
+    description: Local Laravel (apps/cms)
+  - url: http://localhost:4010
+    description: Prism mock (pnpm contracts:mock)
+  - url: https://gigastacktechnology.in/api/v1
+    description: Production
+
+tags:
+  - name: System
+    description: Service status
+
+paths:
+  /health:
+    $ref: ./paths/health.yaml

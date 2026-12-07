@@ -1,0 +1,13 @@
+<?php
+
+use App\Http\Controllers\Api\V1\HealthController;
+use Illuminate\Support\Facades\Route;
+
+/*
+| Public headless API. Every route here must be described in
+| packages/contracts/openapi/openapi.yaml before it is implemented.
+*/
+
+Route::prefix('v1')->name('api.v1.')->group(function () {
+    Route::get('health', HealthController::class)->name('health');
+});

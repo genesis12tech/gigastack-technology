@@ -1,0 +1,24 @@
+get:
+  operationId: getHealth
+  summary: API health check
+  tags: [System]
+  security: []
+  responses:
+    "200":
+      description: The API is up.
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/Health.yaml
+          examples:
+            default:
+              summary: Mirrors fixtures/health.json
+              value:
+                status: ok
+                apiVersion: v1
+    "503":
+      description: The API is unavailable.
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/Error.yaml

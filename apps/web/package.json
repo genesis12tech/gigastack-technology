@@ -1,0 +1,15 @@
+{
+  "name": "@gigastack/web",
+  "private": true,
+  "description": "Public website (Next.js). Shell only: scaffolded in phase W1 after ADR-0003. Talks to apps/cms only through @gigastack/api-client.",
+  "scripts": {
+    "dev": "echo \"apps/web is not scaffolded yet (phase W1)\"",
+    "build": "echo \"apps/web is not scaffolded yet (phase W1)\""
+  },
+  "dependencies": {
+    "@gigastack/api-client": "workspace:*"
+  },
+  "devDependencies": {
+    "@gigastack/config": "workspace:*"
+  }
+}

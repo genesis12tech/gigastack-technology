@@ -1,0 +1,11 @@
+{
+  "name": "@gigastack/config",
+  "private": true,
+  "type": "module",
+  "description": "Shared TypeScript and Prettier presets for the JS/TS workspaces.",
+  "exports": {
+    "./tsconfig/base.json": "./tsconfig/base.json",
+    "./tsconfig/nextjs.json": "./tsconfig/nextjs.json",
+    "./prettier": "./prettier.config.js"
+  }
+}
