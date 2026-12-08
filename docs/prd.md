@@ -27,7 +27,7 @@ from `packages/contracts/openapi`. See ADR-0001 and ADR-0002.
 
 | ID     | Requirement                                                   | Phase |
 | ------ | ------------------------------------------------------------- | ----- |
-| FR-A1  | `GET /api/v1/health` reports API status (contract: `getHealth`) | F0    |
+| FR-A1  | `GET /api/v1/health` reports API status (contract: `getHealth`) | F1 (contract), C8 (implementation) |
 
 ## NFR: Non-functional
 
