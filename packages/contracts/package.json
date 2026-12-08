@@ -11,7 +11,8 @@
     "build": "redocly bundle openapi/openapi.yaml -o dist/openapi.yaml && redocly bundle openapi/openapi.yaml -o dist/openapi.json",
     "bundle": "pnpm build",
     "lint": "redocly lint openapi/openapi.yaml",
-    "mock": "prism mock openapi/openapi.yaml --port 4010"
+    "mock:spec": "pnpm build && node ../../scripts/contracts-mock-spec.ts",
+    "mock": "pnpm mock:spec && prism mock dist/openapi.mock.json --port 4010"
   },
   "devDependencies": {
     "@redocly/cli": "^2.87.0",

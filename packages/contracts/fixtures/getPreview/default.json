@@ -1,0 +1,250 @@
+{
+  "key": "home",
+  "title": "Homepage",
+  "hero": {
+    "eyebrow": "Web · Mobile apps · Branding · Digital marketing",
+    "headline": "Turning ideas into digital impact.",
+    "highlight": "digital impact.",
+    "lead": "We design, build and grow websites that explain what you do, prove you can deliver and turn the right visitors into enquiries — for growing B2B teams and startups.",
+    "buttons": [
+      {
+        "label": "Discuss a Project",
+        "href": "/contact"
+      },
+      {
+        "label": "See how we work",
+        "href": "#how-we-work"
+      }
+    ],
+    "notes": [
+      "One team from strategy to launch",
+      "Clear scope before we start"
+    ],
+    "image": {
+      "url": "/images/314eaf1d00099111.jpg",
+      "height": 960,
+      "width": 1200,
+      "alt": "Two people pinning wireframe sketches to a studio wall, with a laptop showing a page layout",
+      "srcset": []
+    }
+  },
+  "sectionHeads": {
+    "services": {
+      "eyebrow": "What we do",
+      "heading": "Five practice areas, one accountable partner",
+      "intro": null,
+      "link": {
+        "label": "All services",
+        "href": "/services"
+      }
+    },
+    "process": {
+      "eyebrow": "How we work",
+      "heading": "A process you can see from day one",
+      "intro": "Every project follows the same six steps, so you always know what happens next and what you approve.",
+      "link": null
+    },
+    "work": {
+      "eyebrow": "Selected work",
+      "heading": "Proof, not promises",
+      "intro": null,
+      "link": {
+        "label": "All case studies",
+        "href": "/case-studies"
+      }
+    },
+    "insights": {
+      "eyebrow": "Insights",
+      "heading": "Practical thinking for growing teams",
+      "intro": null,
+      "link": {
+        "label": "All insights",
+        "href": "/insights"
+      }
+    }
+  },
+  "services": [
+    {
+      "name": "Web Design",
+      "summary": "Websites people understand in seconds — clear structure, credible proof and one obvious next step.",
+      "href": "/services/web-design",
+      "linkLabel": "Explore service"
+    },
+    {
+      "name": "Web Development",
+      "summary": "Fast, secure Next.js and Laravel builds your team can run, update and own after handover.",
+      "href": "/services/web-development",
+      "linkLabel": "Explore service"
+    },
+    {
+      "name": "Digital Marketing",
+      "summary": "Search, content and paid campaigns measured against qualified enquiries, not vanity clicks.",
+      "href": "/services/digital-marketing",
+      "linkLabel": "Explore service"
+    },
+    {
+      "name": "Branding",
+      "summary": "Strategy, identity and a custom logo that make you easy to remember — and easy to choose.",
+      "href": "/services/branding",
+      "linkLabel": "Explore service"
+    },
+    {
+      "name": "Mobile App Development",
+      "summary": "iOS and Android apps, native or cross-platform, built to fit your product, budget and team.",
+      "href": "/services/mobile-app-development",
+      "linkLabel": "Explore service"
+    }
+  ],
+  "processSteps": [
+    {
+      "number": "01",
+      "title": "Discover",
+      "text": "A working session on goals, users and what success means."
+    },
+    {
+      "number": "02",
+      "title": "Plan",
+      "text": "Scope, sitemap and milestones you sign off before we design."
+    },
+    {
+      "number": "03",
+      "title": "Design",
+      "text": "Wireframes, then the visual system and real screens."
+    },
+    {
+      "number": "04",
+      "title": "Build",
+      "text": "Clean code, CMS and tracking, reviewed every two weeks."
+    },
+    {
+      "number": "05",
+      "title": "Test",
+      "text": "Accessibility, speed and every form path, before launch."
+    },
+    {
+      "number": "06",
+      "title": "Grow",
+      "text": "Measure, learn and improve — month by month."
+    }
+  ],
+  "featuredCaseStudies": [
+    {
+      "slug": "accounting-firm",
+      "href": "/case-studies/accounting-firm",
+      "sampleLabel": "Sample case study — replaced by approved work",
+      "eyebrow": "Professional services · Web Design + Development",
+      "title": "A clearer website for a 40-person accounting firm",
+      "summary": "Rebuilt service pages around the questions clients actually ask, added a three-field enquiry form and moved the site to a fast, editable CMS.",
+      "image": {
+        "url": "/images/a10e1287419a17a5.jpg",
+        "height": 751,
+        "width": 1200,
+        "alt": "Laptop and phone showing a calm professional-services website on an office desk",
+        "srcset": []
+      },
+      "stats": [
+        {
+          "value": "2.1×",
+          "label": "enquiries per month, first quarter after launch"
+        },
+        {
+          "value": "1.4 s",
+          "label": "mobile load time, down from 5.8 s"
+        }
+      ],
+      "linkLabel": "Read the case study"
+    },
+    {
+      "slug": "logistics-saas",
+      "href": "/case-studies/logistics-saas",
+      "sampleLabel": "Sample case study — replaced by approved work",
+      "eyebrow": "B2B SaaS · Development + Digital Marketing",
+      "title": "A launch site and demo funnel for a logistics SaaS",
+      "summary": "Shipped a product site in six weeks, connected demo requests to the CRM and ran a 90-day search pilot on high-intent keywords.",
+      "image": {
+        "url": "/images/25713c6149f81304.jpg",
+        "height": 751,
+        "width": 1200,
+        "alt": "Laptop showing a SaaS product site with a pricing layout, warehouse in the background",
+        "srcset": []
+      },
+      "stats": [
+        {
+          "value": "38",
+          "label": "qualified demo requests in the first 90 days"
+        },
+        {
+          "value": "6 wks",
+          "label": "from kickoff to launch"
+        }
+      ],
+      "linkLabel": "Read the case study"
+    }
+  ],
+  "insights": [
+    {
+      "slug": "enquiry-form-fixes",
+      "href": "/insights/enquiry-form-fixes",
+      "title": "Why your enquiry form loses leads — and the five fixes that work",
+      "publishedOn": "2026-10-14",
+      "readTimeMinutes": 6,
+      "image": {
+        "url": "/images/4e2cc0bfd89a5448.jpg",
+        "height": 450,
+        "width": 800,
+        "alt": "Hand holding a phone showing a short three-field form",
+        "srcset": []
+      },
+      "linkLabel": "Read article"
+    },
+    {
+      "slug": "mobile-performance",
+      "href": "/insights/mobile-performance",
+      "title": "What a 90+ mobile performance score really takes on a business site",
+      "publishedOn": "2026-10-02",
+      "readTimeMinutes": 8,
+      "image": {
+        "url": "/images/b1f72f1a15b710a3.jpg",
+        "height": 450,
+        "width": 800,
+        "alt": "Laptop showing a circular performance gauge on screen",
+        "srcset": []
+      },
+      "linkLabel": "Read article"
+    },
+    {
+      "slug": "service-pages",
+      "href": "/insights/service-pages",
+      "title": "Writing service pages that answer buyer questions before they ask",
+      "publishedOn": "2026-09-21",
+      "readTimeMinutes": 5,
+      "image": {
+        "url": "/images/78a28f64f7c68b1d.jpg",
+        "height": 450,
+        "width": 800,
+        "alt": "Printed page layouts with highlighted headings and pen annotations",
+        "srcset": []
+      },
+      "linkLabel": "Read article"
+    }
+  ],
+  "contactDetails": {
+    "email": null,
+    "phone": null,
+    "whatsapp": null
+  },
+  "showCtaBand": true,
+  "ctaBand": {
+    "heading": "Have a project in mind? Let's talk it through.",
+    "highlight": "Let's talk it through.",
+    "text": "Tell us what you want to build or improve. We reply with clear next steps — no sales script.",
+    "buttonLabel": null
+  },
+  "seo": {
+    "metaTitle": null,
+    "metaDescription": null,
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

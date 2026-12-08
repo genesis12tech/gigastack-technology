@@ -1,0 +1,64 @@
+get:
+  operationId: getPreview
+  tags: [preview]
+  summary: Draft preview of a content item
+  description: |
+    Returns the draft (or published) content of one item for the CMS "Preview" button, in the same
+    shape as the matching read endpoint (Page union, LegalPage, Service, SubService, CaseStudy or
+    Insight, chosen by `type`). The URL is signed by apps/cms: `expires` is a unix timestamp in
+    seconds and `signature` an HMAC over the path and `expires`. 403 also covers an invalid or
+    expired signature. Previews are never cached.
+  security:
+    - bearerAuth: []
+  x-abilities: ['content:read']
+  x-cache-tags: []
+  parameters:
+    - name: type
+      in: path
+      required: true
+      schema:
+        type: string
+        enum: [page, legal, service, sub-service, case-study, insight]
+    - name: id
+      in: path
+      required: true
+      description: ULID of the item in the CMS.
+      schema:
+        type: string
+        pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        example: 01J9ZQ3X8K4M2N5P7R9T1V3W5Y
+    - name: expires
+      in: query
+      required: true
+      description: Expiry of the signed URL, unix seconds.
+      schema:
+        type: integer
+        example: 1893456000
+    - name: signature
+      in: query
+      required: true
+      description: Signature produced by apps/cms for this path and `expires`.
+      schema:
+        type: string
+        minLength: 1
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: ../components/schemas/HomePage.yaml
+              - $ref: ../components/schemas/AboutPage.yaml
+              - $ref: ../components/schemas/ContactPage.yaml
+              - $ref: ../components/schemas/LegalPage.yaml
+              - $ref: ../components/schemas/Service.yaml
+              - $ref: ../components/schemas/SubService.yaml
+              - $ref: ../components/schemas/CaseStudy.yaml
+              - $ref: ../components/schemas/Insight.yaml
+    '401':
+      $ref: ../components/responses/Problem401.yaml
+    '403':
+      $ref: ../components/responses/Problem403.yaml
+    '404':
+      $ref: ../components/responses/Problem404.yaml

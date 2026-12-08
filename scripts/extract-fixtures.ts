@@ -48,6 +48,8 @@ export const extractors: Array<{ area: string; run: () => Record<string, unknown
       'getPage/home.json': extractPage('home'),
       'getPage/about.json': extractPage('about'),
       'getPage/contact.json': extractPage('contact'),
+      // Preview reuses the home page payload (same shape as the matching read endpoint).
+      'getPreview/default.json': extractPage('home'),
     }),
   },
   {

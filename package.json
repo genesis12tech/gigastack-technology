@@ -17,6 +17,7 @@
     "contracts:mock": "pnpm --filter @gigastack/contracts mock",
     "contracts:bundle": "pnpm --filter @gigastack/contracts build",
     "contracts:extract": "node scripts/extract-fixtures.ts",
+    "contracts:smoke": "pnpm --filter @gigastack/contracts mock:spec && node scripts/contracts-smoke.ts",
     "contracts:validate": "pnpm contracts:bundle && node scripts/contracts-validate.ts",
     "api-client:gen": "pnpm --filter @gigastack/api-client gen",
     "audit:website": "node scripts/audit-website.ts",
