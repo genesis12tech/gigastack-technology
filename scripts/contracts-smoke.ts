@@ -60,10 +60,19 @@ function queryFor(operationId: string): string {
   return operationId === 'getPreview' ? '?expires=1893456000&signature=test' : '';
 }
 
-type Row = { id: string; status: number | string; ok: boolean; note: string };
+type Row = { op: string; id: string; status: number | string; ok: boolean; note: string };
 
-async function run(): Promise<Row[]> {
-  const spec = loadSpec(join(CONTRACTS, 'dist', 'openapi.json'));
+/** Media type the spec declares for this operation's response (shared $ref responses resolved). */
+function expectedMedia(spec: Spec, op: Spec, status: string): string {
+  let response = op.responses?.[status];
+  const ref = response?.$ref;
+  if (typeof ref === 'string' && ref.startsWith('#/components/responses/')) {
+    response = spec.components?.responses?.[ref.slice('#/components/responses/'.length)];
+  }
+  return Object.keys(response?.content ?? {})[0] ?? 'application/json';
+}
+
+async function run(spec: Spec): Promise<Row[]> {
   const rows: Row[] = [];
   for (const rel of listFixtures(FIXTURES)) {
     const t = fixtureTarget(rel);
@@ -90,7 +99,7 @@ async function run(): Promise<Row[]> {
 
     const id = `${t.operationId}/${t.key}`;
     try {
-      const res = await fetch(url, init);
+      const res = await fetch(url, { ...init, signal: AbortSignal.timeout(10_000) });
       const text = await res.text();
       let got: unknown;
       try {
@@ -99,11 +108,14 @@ async function run(): Promise<Row[]> {
         got = text;
       }
       const want = Number(t.status);
-      if (res.status !== want) rows.push({ id, status: res.status, ok: false, note: `expected ${want}` });
-      else if (!isDeepStrictEqual(got, body)) rows.push({ id, status: res.status, ok: false, note: 'body differs from fixture' });
-      else rows.push({ id, status: res.status, ok: true, note: '' });
+      const wantType = expectedMedia(spec, op, t.status);
+      const gotType = (res.headers.get('content-type') ?? '').split(';')[0].trim();
+      if (res.status !== want) rows.push({ op: t.operationId, id, status: res.status, ok: false, note: `expected ${want}` });
+      else if (gotType !== wantType) rows.push({ op: t.operationId, id, status: res.status, ok: false, note: `content-type ${gotType}, expected ${wantType}` });
+      else if (!isDeepStrictEqual(got, body)) rows.push({ op: t.operationId, id, status: res.status, ok: false, note: 'body differs from fixture' });
+      else rows.push({ op: t.operationId, id, status: res.status, ok: true, note: '' });
     } catch (e) {
-      rows.push({ id, status: 'ERR', ok: false, note: String(e) });
+      rows.push({ op: t.operationId, id, status: 'ERR', ok: false, note: String(e) });
     }
   }
   return rows;
@@ -144,11 +156,23 @@ async function main() {
   };
   process.on('exit', stop);
   process.on('SIGINT', () => process.exit(130));
+  process.on('SIGTERM', () => process.exit(143));
 
   let rows: Row[] = [];
   try {
     await waitForPrism(() => exited);
-    rows = await run();
+    const spec = loadSpec(join(CONTRACTS, 'dist', 'openapi.json'));
+    rows = await run(spec);
+    const expected = listFixtures(FIXTURES).filter((r) => fixtureTarget(r).kind === 'response').length;
+    const covered = new Set(rows.map((r) => r.op));
+    const uncovered = Object.values<Spec>(spec.paths)
+      .flatMap((item) => METHODS.map((m) => item[m]?.operationId))
+      .filter((id): id is string => !!id && !covered.has(id));
+    const problems: string[] = [];
+    if (rows.length === 0) problems.push('no fixtures were smoke-tested');
+    if (rows.length !== expected) problems.push(`${rows.length} rows but ${expected} response fixtures`);
+    if (uncovered.length) problems.push(`operations without a smoke row: ${uncovered.join(', ')}`);
+    if (problems.length) throw new Error(problems.join('; '));
   } catch (e) {
     console.error(String(e));
     console.error(log.slice(-2000));
