@@ -120,8 +120,31 @@ test('findGaps: cms-only rows and screens, aliases, and matching limits are not 
       'Look / Overlay': 'Widget#/properties/look/properties/overlay',
     },
   };
-  assert.deepEqual(findGaps(rows, ok, spec), { unmapped: [], danglingPointers: [], limitMismatches: [] });
+  assert.deepEqual(findGaps(rows, ok, spec), { unmapped: [], danglingPointers: [], limitMismatches: [], orphanKeys: [] });
   assert.deepEqual(findGaps(rows, { 'widget-editor': 'cms-only' }, spec).unmapped, []);
+});
+
+test('findGaps reports a spec-only limit (no limit on the CMS field) and map keys with no audit row', () => {
+  const rows = screenFields(SAMPLE.replace('| Basics | Title | text | yes | 60 |', '| Basics | Title | text | yes |  |'));
+  const map: FieldMap = {
+    'widget-editor': {
+      'Basics / Title': 'Widget#/properties/title',
+      'Basics / Summary': 'cms-only',
+      'Look / Overlay': 'cms-only',
+      'Basics / Ghost': 'Widget#/properties/title',
+    },
+  };
+  const gaps = findGaps(rows, map, spec);
+  assert.deepEqual(
+    gaps.limitMismatches.map((m) => [m.pointer, m.kind, m.screen, m.spec]),
+    [['Widget#/properties/title', 'maxLength', null, 80]],
+  );
+  assert.deepEqual(gaps.orphanKeys, ['widget-editor › Basics / Ghost']);
+  // An orphan key does not count as reaching a field.
+  const s = { components: { schemas: { Widget: { type: 'object', properties: { title: { type: 'string' } } } } } };
+  const only: FieldMap = { 'widget-editor': { 'Basics / Ghost': 'Widget#/properties/title' } };
+  assert.deepEqual(unsetFields(s, only, ['Widget'], [], rows), ['Widget#/properties/title']);
+  assert.deepEqual(unsetFields(s, only, ['Widget']), []);
 });
 
 test('cmsNone lists x-cms: none pointers; unsetFields lists leaves no pointer reaches', () => {
@@ -167,6 +190,18 @@ test('the committed field map resolves in the bundled spec and covers the conten
   const audit = readFileSync(new URL('../../docs/audit-cms.md', import.meta.url), 'utf8');
   const gaps = findGaps(screenFields(audit), map, loadSpec());
   assert.deepEqual(gaps.danglingPointers, []);
+  assert.deepEqual(gaps.orphanKeys, []);
+  // Pinned: any drift in the audit or the map changes this list and fails the test.
+  const pillar = ['Pain points (4) / Pain point 1', 'Pain points (4) / Pain point 2', 'Pain points (4) / Pain point 3', 'Pain points (4) / Pain point 4', 'Results points (3) / Point 1', 'Results points (3) / Point 2', 'Results points (3) / Point 3', 'Handover / Handover text', 'What you get (4–6) / (list)', 'What you get (4–6) / Title', 'What you get (4–6) / Line'];
+  const unmapped = gaps.unmapped.map((r) => `${r.screen} › ${r.key}`).sort();
+  assert.deepEqual(
+    unmapped,
+    [
+      ...['case-study-editor-accounting', 'case-study-editor-validation-error', 'case-study-new', 'media-dialog-empty'].map((s) => `${s} › Basics / Services used`),
+      ...['Page / Template', 'Page / Show in', 'Hero / Headline', 'Hero / Highlighted phrase', 'Hero / Lead', 'Call to action (optional) / Button label', 'Call to action (optional) / Button link', 'Hero image (optional) / Alt text', 'Hero image (optional) / file'].map((k) => `page-new › ${k}`),
+      ...pillar.map((k) => `sub-service-new › ${k}`),
+    ].sort(),
+  );
   for (const s of ['site-settings', 'page-editor-homepage', 'legal-editor-privacy', 'service-editor-web-design', 'service-editor-cms', 'case-study-editor-accounting', 'article-editor', 'seo-panel', 'lead-detail']) {
     assert.ok(map[s] !== undefined || (map._sameAs as Record<string, string> | undefined)?.[s], `${s} is in the field map`);
   }

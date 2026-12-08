@@ -8,11 +8,11 @@ For the product owner and the CMS (C) and web (W) phase engineers. A gap is a fi
 | --- | --- |
 | 1. Decisions needed from the product owner | 6 |
 | 1. Recorded gaps from controller rulings | 8 |
-| 2. CMS screen fields not covered by the spec | 19 |
+| 2. CMS screen fields not covered by the spec | 21 |
 | 3. Website content with no CMS field (`x-cms: none`) | 41 |
-| 3. Untagged website fields no CMS field sets | 62 |
-| 4. Limit mismatches: ruled differences | 2 |
-| 4. Limit mismatches: defects | 2 |
+| 3. Untagged website fields no CMS field sets | 64 |
+| 4. Limit mismatches: ruled differences | 5 |
+| 4. Limit mismatches: defects | 3 |
 | 5. Website text not covered (texts / pages) | 44 / 6 |
 | 5. … of which held nowhere in the contract | 8 |
 
@@ -45,11 +45,13 @@ Raised by this gap analysis:
 
 ## 2. CMS screen fields not covered by the spec
 
-docs/audit-cms.md lists 2399 inputs (field rows, repeaters and repeater fields) on 79 screens. 55 screens hold content: 2295 of their 2327 inputs map to a schema field, 13 are CMS-only and 19 are not covered (below, 19 distinct). State variants that show the same fields as another screen are listed under it (`_sameAs` in field-map.json).
+docs/audit-cms.md lists 2399 inputs (field rows, repeaters and repeater fields) on 79 screens. 55 screens hold content: 2290 of their 2327 inputs map to a schema field, 13 are CMS-only and 24 are not covered (below, 21 distinct). State variants that show the same fields as another screen are listed under it (`_sameAs` in field-map.json).
 
 | Screen | Fields | Also on | Why they are not covered |
 | --- | --- | --- | --- |
+| case-study-editor-accounting | Basics / Services used | case-study-editor-validation-error, case-study-new, media-dialog-empty | Kind mismatch: the editor field is free text ("Web Design, Web Development"); CaseStudy.services is a list of service references {name, slug, href} that the website links and filters by. The CMS needs a multi-select of services (or the contract a string). |
 | page-new | Page / Template | — | Only "Legal page (numbered sections)" maps to a schema (LegalPage). "Standard page" and "Landing page" have none; getPage is limited to home \| about \| contact. |
+| page-new | Page / Show in | — | Not mapped. "Header menu" would add a Navigation header item, but "Footer links" has no target (Navigation footer columns are fixed lists) and no page schema carries its own navigation link or placement. |
 | page-new | Hero / Headline; Hero / Highlighted phrase; Hero / Lead; Call to action (optional) / Button label; Call to action (optional) / Button link; Hero image (optional) / Alt text; Hero image (optional) / file | — | No generic page schema: getPage serves only the fixed keys home \| about \| contact, and the only creatable template with a schema is "Legal page" (LegalPage), which has no hero, call to action or hero image. A Standard or Landing page made on this screen cannot be served by the API (decision 5). |
 | sub-service-new | Pain points (4) / Pain point 1; Pain points (4) / Pain point 2; Pain points (4) / Pain point 3; Pain points (4) / Pain point 4; Results points (3) / Point 1; Results points (3) / Point 2; Results points (3) / Point 3; Handover / Handover text; What you get (4–6) / (list); What you get (4–6) / Title; What you get (4–6) / Line | — | Pillar fields on the New sub-service screen. None of the 27 sub-service editors, the website sub-service pages or SubService has them (SubService is built from sections). One of the two CMS designs is wrong (decision 4). |
 
@@ -76,12 +78,15 @@ Ruling (a) asked for the list-screen filters to map to the list schemas’ filte
 
 ### Notes on mapped fields
 
-- lead-detail › Enquiry / Name: Lead detail shows the stored enquiry read-only (not an audit input row). City and budget are collected by the form (EnquiryRequest) but the lead detail screen does not show them.
-- lead-detail › Enquiry / Received: Server timestamp of the stored lead; not part of the request.
 - page-editor-homepage › Hero / Hero headline: The CMS stores the headline without the highlight; the API serves the whole h1 in hero.headline with hero.highlight as its tail (Task 4 ruling), so the CMS joins them.
 - page-editor-homepage › SEO / Slug: Fixed pages have no slug field: the route key (home | about | contact) is the slug.
-- page-new › Page / Show in: Mapped to Navigation header items: a page shown in a menu is a NavItem served by GET /navigation.
 - page-new › Sections / (list): Mapped to LegalPage sections (the Legal page template); see the limit table.
+
+### Read-only values and map hygiene
+
+- lead-detail shows the stored enquiry read-only (not audit input rows; `_displayOnly`): Name → `EnquiryRequest#/properties/name`; Email → `EnquiryRequest#/properties/email`; Phone → `EnquiryRequest#/properties/phone`; Company → `EnquiryRequest#/properties/company`; Service → `EnquiryRequest#/properties/service`; Message → `EnquiryRequest#/properties/message`; Source page → `EnquiryRequest#/properties/sourcePage`; Received → cms-only.
+- lead-detail does not show `city` and `budget`, which the website form collects (EnquiryRequest). The CMS lead detail should show them.
+- Every field-map key matches an audit row; none counts as coverage without one.
 
 ## 3. Website content with no CMS field
 
@@ -103,7 +108,7 @@ The contract holds this content because the website renders it (reference wins).
 
 ### Untagged website fields no CMS field sets
 
-Fields of the editor-backed schemas that no field-map pointer reaches and that carry no `x-cms: none` tag (62). Each needs an editor field or an `x-cms: none` tag:
+Fields of the editor-backed schemas that no field-map pointer reaches and that carry no `x-cms: none` tag (64). Each needs an editor field or an `x-cms: none` tag:
 
 | Schema | Fields |
 | --- | --- |
@@ -123,15 +128,15 @@ Fields of the editor-backed schemas that no field-map pointer reaches and that c
 | SubServiceSectionFaq | `eyebrow`, `heading`, `intro`, `buttonLabel` |
 | SubServiceSectionRelated | `eyebrow`, `heading`, `intro`, `link` |
 | SubServiceSectionOffer | `eyebrow`, `card.labels.includes`, `card.labels.timeline`, `card.labels.pricing`, `buttonLabel` |
-| CaseStudy | `showCtaBand`, `ctaBand` |
+| CaseStudy | `services[].name`, `services[].slug`, `showCtaBand`, `ctaBand` |
 | Insight | `showCtaBand`, `ctaBand` |
 | EnquiryRequest | `city`, `budget` |
 
-Not listed (93), because they are derived or set by a control the audit does not list:
+Not listed (94), because they are derived or set by a control the audit does not list:
 
 - article "Body" block editor (Heading / Paragraph / Quote buttons; not an audit input row): 1
 - derived from order: 1
-- derived: route or section kind: 39
+- derived: route or section kind: 40
 - editor toggle "Show “Sample case study” tag" (a switch; the audit lists inputs only): 1
 - homepage editor "Buttons" repeater (on screen, not an audit input row; Task 4): 1
 - honeypot, never stored: 1
@@ -144,13 +149,16 @@ Not listed (93), because they are derived or set by a control the audit does not
 
 ## 4. Limit mismatches
 
-The audit’s Limit (maxlength) and Min–Max columns, and each repeater’s min/max, compared with `maxLength`, `minimum`/`maximum` and `minItems`/`maxItems` at the mapped pointer. All other mapped limits match (SEO 60/160, Settings 7/24/60/80/90/160/200, type sizes, overlay, repeater counts).
+The audit’s Limit (maxlength) and Min–Max columns, and each repeater’s min/max, compared with `maxLength`, `minimum`/`maximum` and `minItems`/`maxItems` at the mapped pointer, in both directions: a limit on only one side is a mismatch. Lengths are compared for typed-text inputs only (a color input always yields "#rrggbb"; selects, radios, checkboxes, files and dates pick fixed values), item counts for repeaters only. Every mapped pair not listed below has equal limits on both sides.
 
 ### Ruled differences
 
 | Pointer | Limit | CMS | Spec | Screens | Ruling |
 | --- | --- | --- | --- | --- | --- |
+| `Insight#/properties/readTimeMinutes` | minimum | Basics / Read time = none | 1 | article-editor, article-new | Controller ruling (Task 11 review): read time is computed automatically (PRD FR-C07), so it is always at least 1 minute; the editor text field has no range. |
 | `CaseStudy#/properties/results` | minItems | Results / (list) = 0 | 1 | case-study-editor-accounting, case-study-editor-validation-error, case-study-new, media-dialog-empty | Task 6 ruling (progress.md): results minItems 1 because "Results *" is required on New case study and Publish needs every result verified; the editor repeater itself says min 0. |
+| `LegalPage#/properties/sections` | minItems | Sections / (list) = 0 | 1 | page-new | Controller ruling (Task 11 review): the API serves published pages only, and a legal page cannot publish without approved text, so a served legal page has at least one section; page-new "Sections" (min 0) also serves drafts and other templates. |
+| `SubServiceSectionFaq#/properties/items` | maxItems | FAQs / (list) = none | 8 | sub-service-new | Controller ruling (Task 11 review): all 27 sub-service editors cap FAQs at 8; sub-service-new (unlimited, the pillar FAQ repeater) is the outlier. |
 
 - `CtaBandOverride#/properties/heading` maxLength: Task 5 ruling (progress.md): no maxLength. The editors that set a page’s own band (page "CTA band", sub-service "Closing call to action") have no limit and the reference copy is 61 characters; Settings footer.cta.heading keeps 60. No audit row has a limit here, so this shows no mismatch.
 
@@ -158,8 +166,9 @@ The audit’s Limit (maxlength) and Min–Max columns, and each repeater’s min
 
 | Pointer | Limit | CMS | Spec | Screens | Status |
 | --- | --- | --- | --- | --- | --- |
-| `LegalPage#/properties/sections` | minItems | Sections / (list) = 0 | 1 | page-new | Not fixed. `page-new` "Sections" serves every template (min 0); a published legal page with no numbered section has nothing to render, so the contract keeps 1 (the same reasoning as the `results` ruling). Needs a ruling: rule it, or drop to 0. |
-| `SubServiceSectionFaq#/properties/items` | maxItems | FAQs / (list) = none | 8 | sub-service-new | Not fixed. The 27 sub-service editors cap FAQs at 8 and the contract follows them; only `sub-service-new` (which shows the pillar FAQ repeater, see section 2) is unlimited. Loosening the contract would contradict the editors; the New screen is the outlier. |
+| `SubServiceSectionTools#/properties/items/items/properties/code` | maxLength | Deliverables (8) / Code = none | 3 | 9 screens: service-editor-brand-identity, service-editor-brand-strategy, service-editor-content-marketing, … | Open (CMS). Same as the Technology code: the tile fits 3 characters; add maxlength 3 to the editor Code field. |
+| `SubService#/properties/ctaBand/properties/buttonLabel` | maxLength | Closing call to action / Button = none | 24 | 18 screens: service-editor-cms, service-editor-e-commerce, service-editor-flutter-app-development, … | Open (CMS). The override mirrors Settings footer.cta, whose Button label caps at 24 on site-settings; the sub-service "Closing call to action / Button" field has no maxlength. Add maxlength 24 to the editor field; loosening the contract would break the shared button style. |
+| `SubServiceSectionTechnology#/properties/items/items/properties/code` | maxLength | Technology (4–16) / Code = none | 3 | 18 screens: service-editor-cms, service-editor-e-commerce, service-editor-flutter-app-development, … | Open (CMS). The 3-character code is the tile design (Task 5), not a CMS limit; the editor Code field has no maxlength. Add maxlength 3 to the editor field. |
 
 ## 5. Website text not covered, per page
 

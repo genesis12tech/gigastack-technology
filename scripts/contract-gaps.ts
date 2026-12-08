@@ -324,6 +324,7 @@ const cell = (s: string) => s.replace(/\|/g, '\\|').replace(/\n/g, ' ');
 const code = (s: string) => '`' + s.replace(/`/g, "'") + '`';
 const table = (head: string[], rows: string[][]) =>
   [`| ${head.join(' | ')} |`, `| ${head.map(() => '---').join(' | ')} |`, ...rows.map((r) => `| ${r.map(cell).join(' | ')} |`)].join('\n');
+const screensText = (ss: string[]) => (ss.length > 4 ? `${ss.length} screens: ${ss.slice(0, 3).join(', ')}, …` : ss.join(', '));
 const page = (file: string) => file.replace(/^gigastack-technology-|\.html$/g, '');
 
 export function buildReport(): { md: string; counts: Record<string, number> } {
@@ -390,16 +391,18 @@ export function buildReport(): { md: string; counts: Record<string, number> } {
     m.kind,
     `${m.row.key} = ${fmt(m.screen)}`,
     fmt(m.spec),
-    [...screens].sort().join(', '),
+    screensText([...screens].sort()),
     last,
   ];
   const ruledRows = [...lim.values()].filter((x) => ruling(x.m)).map((x) => limitRow(x, ruling(x.m)!.ruling));
   const ruledRecorded = ruled.filter((r) => ![...lim.values()].some((x) => x.m.pointer === r.pointer && x.m.kind === r.kind));
   const OPEN_NOTES: Record<string, string> = {
-    'LegalPage#/properties/sections minItems':
-      'Not fixed. `page-new` "Sections" serves every template (min 0); a published legal page with no numbered section has nothing to render, so the contract keeps 1 (the same reasoning as the `results` ruling). Needs a ruling: rule it, or drop to 0.',
-    'SubServiceSectionFaq#/properties/items maxItems':
-      'Not fixed. The 27 sub-service editors cap FAQs at 8 and the contract follows them; only `sub-service-new` (which shows the pillar FAQ repeater, see section 2) is unlimited. Loosening the contract would contradict the editors; the New screen is the outlier.',
+    'SubService#/properties/ctaBand/properties/buttonLabel maxLength':
+      'Open (CMS). The override mirrors Settings footer.cta, whose Button label caps at 24 on site-settings; the sub-service "Closing call to action / Button" field has no maxlength. Add maxlength 24 to the editor field; loosening the contract would break the shared button style.',
+    'SubServiceSectionTechnology#/properties/items/items/properties/code maxLength':
+      'Open (CMS). The 3-character code is the tile design (Task 5), not a CMS limit; the editor Code field has no maxlength. Add maxlength 3 to the editor field.',
+    'SubServiceSectionTools#/properties/items/items/properties/code maxLength':
+      'Open (CMS). Same as the Technology code: the tile fits 3 characters; add maxlength 3 to the editor Code field.',
   };
   const openRows = [...lim.values()]
     .filter((x) => !ruling(x.m))
@@ -412,7 +415,7 @@ export function buildReport(): { md: string; counts: Record<string, number> } {
     const [schema, path] = p.split('#');
     noneBySchema.set(schema, [...(noneBySchema.get(schema) ?? []), path.replace(/\/properties\//g, '.').replace(/^\./, '').replace(/\/items/g, '[]') || '(whole schema)']);
   }
-  const unset = unsetFields(spec, map, UNSET_ROOTS, STOP_AT);
+  const unset = unsetFields(spec, map, UNSET_ROOTS, STOP_AT, rows);
   const derived = unset.filter((p) => DERIVED.some((d) => d.re.test(p)));
   const open = unset.filter((p) => !DERIVED.some((d) => d.re.test(p)));
   const derivedBy = new Map<string, number>();
@@ -524,6 +527,24 @@ export function buildReport(): { md: string; counts: Record<string, number> } {
     }
   }
   L.push('');
+  L.push('### Read-only values and map hygiene');
+  L.push('');
+  const display = (map._displayOnly ?? {}) as Record<string, Record<string, string>>;
+  for (const [s, m] of Object.entries(display).sort()) {
+    const shown = Object.entries(m).map(([k, p]) => `${k} → ${p === CMS_ONLY ? 'cms-only' : code(p)}`);
+    const enquiryShown = new Set(Object.values(m));
+    const notShown = Object.keys(spec.components.schemas.EnquiryRequest.properties ?? {})
+      .filter((k) => k !== 'website' && !enquiryShown.has(`EnquiryRequest#/properties/${k}`))
+      .map(code);
+    L.push(`- ${s} shows the stored enquiry read-only (not audit input rows; \`_displayOnly\`): ${shown.join('; ')}.`);
+    if (notShown.length) L.push(`- ${s} does not show ${notShown.join(' and ')}, which the website form collects (EnquiryRequest). The CMS lead detail should show them.`);
+  }
+  L.push(
+    gaps.orphanKeys.length
+      ? `- Map keys that match no audit row (they do not count as coverage): ${gaps.orphanKeys.map(code).join(', ')}.`
+      : '- Every field-map key matches an audit row; none counts as coverage without one.',
+  );
+  L.push('');
 
   L.push('## 3. Website content with no CMS field');
   L.push('');
@@ -554,7 +575,7 @@ export function buildReport(): { md: string; counts: Record<string, number> } {
   L.push('## 4. Limit mismatches');
   L.push('');
   L.push(
-    'The audit’s Limit (maxlength) and Min–Max columns, and each repeater’s min/max, compared with `maxLength`, `minimum`/`maximum` and `minItems`/`maxItems` at the mapped pointer. All other mapped limits match (SEO 60/160, Settings 7/24/60/80/90/160/200, type sizes, overlay, repeater counts).',
+    'The audit’s Limit (maxlength) and Min–Max columns, and each repeater’s min/max, compared with `maxLength`, `minimum`/`maximum` and `minItems`/`maxItems` at the mapped pointer, in both directions: a limit on only one side is a mismatch. Lengths are compared for typed-text inputs only (a color input always yields "#rrggbb"; selects, radios, checkboxes, files and dates pick fixed values), item counts for repeaters only. Every mapped pair not listed below has equal limits on both sides.',
   );
   L.push('');
   L.push('### Ruled differences');

@@ -49,6 +49,16 @@ jobs:
             exit 1
           fi
 
+      - name: Regenerate the contract gap list and fail on drift
+        run: |
+          pnpm contracts:gaps
+          changes="$(git status --porcelain -- docs/contract-gaps.md)"
+          if [ -n "$changes" ]; then
+            echo "docs/contract-gaps.md drifted. Run pnpm contracts:gaps and commit:"
+            echo "$changes"
+            exit 1
+          fi
+
       - name: Generate client
         run: |
           pnpm contracts:bundle

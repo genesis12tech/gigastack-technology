@@ -17,6 +17,7 @@
     "lead-inbox-empty": "lead-inbox",
     "lead-inbox-loading": "lead-inbox",
     "list-empty": "pages-list",
+    "media-dialog-empty": "case-study-editor-accounting",
     "media-library-empty": "media-library",
     "page-editor-saved": "page-editor-homepage",
     "page-editor-saving": "page-editor-homepage",
@@ -67,7 +68,7 @@
       "Call to action (optional) / Button link": "No generic page schema: getPage serves only the fixed keys home | about | contact, and the only creatable template with a schema is \"Legal page\" (LegalPage), which has no hero, call to action or hero image. A Standard or Landing page made on this screen cannot be served by the API (decision 5).",
       "Hero image (optional) / Alt text": "No generic page schema: getPage serves only the fixed keys home | about | contact, and the only creatable template with a schema is \"Legal page\" (LegalPage), which has no hero, call to action or hero image. A Standard or Landing page made on this screen cannot be served by the API (decision 5).",
       "Hero image (optional) / file": "No generic page schema: getPage serves only the fixed keys home | about | contact, and the only creatable template with a schema is \"Legal page\" (LegalPage), which has no hero, call to action or hero image. A Standard or Landing page made on this screen cannot be served by the API (decision 5).",
-      "Page / Show in": "Mapped to Navigation header items: a page shown in a menu is a NavItem served by GET /navigation.",
+      "Page / Show in": "Not mapped. \"Header menu\" would add a Navigation header item, but \"Footer links\" has no target (Navigation footer columns are fixed lists) and no page schema carries its own navigation link or placement.",
       "Sections / (list)": "Mapped to LegalPage sections (the Legal page template); see the limit table."
     },
     "sub-service-new": {
@@ -87,12 +88,26 @@
       "SEO / Slug": "Fixed pages have no slug field: the route key (home | about | contact) is the slug.",
       "Hero / Hero headline": "The CMS stores the headline without the highlight; the API serves the whole h1 in hero.headline with hero.highlight as its tail (Task 4 ruling), so the CMS joins them."
     },
-    "lead-detail": {
-      "Enquiry / Name": "Lead detail shows the stored enquiry read-only (not an audit input row). City and budget are collected by the form (EnquiryRequest) but the lead detail screen does not show them.",
-      "Enquiry / Received": "Server timestamp of the stored lead; not part of the request."
+    "case-study-editor-accounting": {
+      "Basics / Services used": "Kind mismatch: the editor field is free text (\"Web Design, Web Development\"); CaseStudy.services is a list of service references {name, slug, href} that the website links and filters by. The CMS needs a multi-select of services (or the contract a string)."
     }
   },
   "_ruledLimits": [
+    {
+      "pointer": "LegalPage#/properties/sections",
+      "kind": "minItems",
+      "ruling": "Controller ruling (Task 11 review): the API serves published pages only, and a legal page cannot publish without approved text, so a served legal page has at least one section; page-new \"Sections\" (min 0) also serves drafts and other templates."
+    },
+    {
+      "pointer": "SubServiceSectionFaq#/properties/items",
+      "kind": "maxItems",
+      "ruling": "Controller ruling (Task 11 review): all 27 sub-service editors cap FAQs at 8; sub-service-new (unlimited, the pillar FAQ repeater) is the outlier."
+    },
+    {
+      "pointer": "Insight#/properties/readTimeMinutes",
+      "kind": "minimum",
+      "ruling": "Controller ruling (Task 11 review): read time is computed automatically (PRD FR-C07), so it is always at least 1 minute; the editor text field has no range."
+    },
     {
       "pointer": "CaseStudy#/properties/results",
       "kind": "minItems",
@@ -104,6 +119,18 @@
       "ruling": "Task 5 ruling (progress.md): no maxLength. The editors that set a page’s own band (page \"CTA band\", sub-service \"Closing call to action\") have no limit and the reference copy is 61 characters; Settings footer.cta.heading keeps 60. No audit row has a limit here, so this shows no mismatch."
     }
   ],
+  "_displayOnly": {
+    "lead-detail": {
+      "Name": "EnquiryRequest#/properties/name",
+      "Email": "EnquiryRequest#/properties/email",
+      "Phone": "EnquiryRequest#/properties/phone",
+      "Company": "EnquiryRequest#/properties/company",
+      "Service": "EnquiryRequest#/properties/service",
+      "Message": "EnquiryRequest#/properties/message",
+      "Source page": "EnquiryRequest#/properties/sourcePage",
+      "Received": "cms-only"
+    }
+  },
   "access-restricted": "cms-only",
   "article-editor": {
     "Basics / Title": "Insight#/properties/title",
@@ -124,57 +151,6 @@
     "Basics / Title": "CaseStudy#/properties/title",
     "Basics / Slug": "CaseStudy#/properties/slug",
     "Basics / Industry": "CaseStudy#/properties/industry",
-    "Basics / Services used": "CaseStudy#/properties/services",
-    "Basics / Timeline": "CaseStudy#/properties/timeline",
-    "Story / Context": "CaseStudy#/properties/context",
-    "Story / Challenge": "CaseStudy#/properties/challenge/properties/text",
-    "Story / Solution": "CaseStudy#/properties/solution/properties/text",
-    "Gallery (2) / gallery-file": "CaseStudy#/properties/gallery",
-    "Featured image / Alt text": "CaseStudy#/properties/featuredImage/properties/alt",
-    "Featured image / feat-file": "CaseStudy#/properties/featuredImage",
-    "SEO / Meta title": "CaseStudy#/properties/seo/properties/metaTitle",
-    "SEO / Meta description": "CaseStudy#/properties/seo/properties/metaDescription",
-    "SEO / Slug": "CaseStudy#/properties/slug",
-    "SEO / Canonical URL": "CaseStudy#/properties/seo/properties/canonicalUrl",
-    "SEO / Social image": "CaseStudy#/properties/seo/properties/socialImage",
-    "SEO / Social image alt text": "CaseStudy#/properties/seo/properties/socialImage/properties/alt",
-    "Results / (list)": "CaseStudy#/properties/results",
-    "Results / Value": "CaseStudy#/properties/results/items/properties/value",
-    "Results / Label": "CaseStudy#/properties/results/items/properties/label",
-    "Results / Verified by client": "CaseStudy#/properties/results/items/properties/verified"
-  },
-  "dashboard": "cms-only",
-  "dashboard-content-editor": "cms-only",
-  "export-csv": "cms-only",
-  "index": "cms-only",
-  "lead-detail": {
-    "Work on this lead / Status": "cms-only",
-    "Work on this lead / Internal notes": "cms-only",
-    "Enquiry / Name": "EnquiryRequest#/properties/name",
-    "Enquiry / Email": "EnquiryRequest#/properties/email",
-    "Enquiry / Phone": "EnquiryRequest#/properties/phone",
-    "Enquiry / Company": "EnquiryRequest#/properties/company",
-    "Enquiry / Service": "EnquiryRequest#/properties/service",
-    "Enquiry / Message": "EnquiryRequest#/properties/message",
-    "Enquiry / Source page": "EnquiryRequest#/properties/sourcePage",
-    "Enquiry / Received": "cms-only"
-  },
-  "lead-inbox": "cms-only",
-  "legal-editor-privacy": {
-    "Page / Title": "LegalPage#/properties/title",
-    "Page / Effective date": "LegalPage#/properties/effectiveDate",
-    "SEO / Meta title": "LegalPage#/properties/seo/properties/metaTitle",
-    "SEO / Meta description": "LegalPage#/properties/seo/properties/metaDescription",
-    "SEO / Slug": "LegalPage#/properties/slug",
-    "SEO / Canonical URL": "LegalPage#/properties/seo/properties/canonicalUrl",
-    "SEO / Social image": "LegalPage#/properties/seo/properties/socialImage",
-    "SEO / Social image alt text": "LegalPage#/properties/seo/properties/socialImage/properties/alt"
-  },
-  "media-dialog-empty": {
-    "Basics / Title": "CaseStudy#/properties/title",
-    "Basics / Slug": "CaseStudy#/properties/slug",
-    "Basics / Industry": "CaseStudy#/properties/industry",
-    "Basics / Services used": "CaseStudy#/properties/services",
     "Basics / Timeline": "CaseStudy#/properties/timeline",
     "Story / Context": "CaseStudy#/properties/context",
     "Story / Challenge": "CaseStudy#/properties/challenge/properties/text",
@@ -194,6 +170,24 @@
     "Results / Verified by client": "CaseStudy#/properties/results/items/properties/verified",
     "(no section) / md-file": "Media#/properties/url",
     "(no section) / Alt text": "Media#/properties/alt"
+  },
+  "dashboard": "cms-only",
+  "dashboard-content-editor": "cms-only",
+  "export-csv": "cms-only",
+  "index": "cms-only",
+  "lead-detail": {
+    "Work on this lead / Status": "cms-only",
+    "Work on this lead / Internal notes": "cms-only"
+  },
+  "lead-inbox": "cms-only",
+  "legal-editor-privacy": {
+    "Page / Title": "LegalPage#/properties/title",
+    "Page / Effective date": "LegalPage#/properties/effectiveDate",
+    "SEO / Meta title": "LegalPage#/properties/seo/properties/metaTitle",
+    "SEO / Meta description": "LegalPage#/properties/seo/properties/metaDescription",
+    "SEO / Slug": "LegalPage#/properties/slug",
+    "SEO / Canonical URL": "LegalPage#/properties/seo/properties/canonicalUrl",
+    "SEO / Social image alt text": "LegalPage#/properties/seo/properties/socialImage/properties/alt"
   },
   "media-library": "cms-only",
   "page-editor-homepage": {
@@ -216,13 +210,11 @@
     "SEO / Meta description": "HomePage#/properties/seo/properties/metaDescription",
     "SEO / Slug": "HomePage#/properties/key",
     "SEO / Canonical URL": "HomePage#/properties/seo/properties/canonicalUrl",
-    "SEO / Social image": "HomePage#/properties/seo/properties/socialImage",
     "SEO / Social image alt text": "HomePage#/properties/seo/properties/socialImage/properties/alt"
   },
   "page-new": {
     "Page / Title": "LegalPage#/properties/title",
     "Page / Slug": "LegalPage#/properties/slug",
-    "Page / Show in": "Navigation#/properties/header/properties/items",
     "Sections / (list)": "LegalPage#/properties/sections",
     "Sections / Heading": "LegalPage#/properties/sections/items/properties/heading",
     "Sections / Text": "LegalPage#/properties/sections/items/properties/body",
