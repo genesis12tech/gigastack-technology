@@ -1,21 +1,31 @@
 {
-    "name": "gigastack-technology",
-    "private": true,
-    "packageManager": "pnpm@12.26.0",
-    "engines": {
-        "node": ">=22"
-    },
-    "scripts": {
-        "dev": "turbo run dev",
-        "build": "turbo run build",
-        "test": "turbo run test",
-        "lint": "turbo run lint",
-        "typecheck": "turbo run typecheck",
-        "contracts:lint": "pnpm --filter @gigastack/contracts lint",
-        "contracts:mock": "pnpm --filter @gigastack/contracts mock",
-        "api-client:gen": "pnpm --filter @gigastack/api-client gen"
-    },
-    "devDependencies": {
-        "turbo": "^2.11.14"
-    }
+  "name": "gigastack-technology",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "format": "prettier --write .",
+    "contracts:lint": "pnpm --filter @gigastack/contracts lint",
+    "contracts:mock": "pnpm --filter @gigastack/contracts mock",
+    "api-client:gen": "pnpm --filter @gigastack/api-client gen",
+    "audit:website": "node scripts/audit-website.ts",
+    "audit:cms": "php scripts/audit-cms.php",
+    "test:scripts": "node --test \"scripts/**/*.test.ts\""
+  },
+  "devDependencies": {
+    "@gigastack/config": "workspace:*",
+    "@types/node": "^22",
+    "jsdom": "^31.0.1",
+    "prettier": "^3.10.2",
+    "turbo": "^2.11.14",
+    "typescript": "^5"
+  }
 }

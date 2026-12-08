@@ -9,6 +9,17 @@ dist/
 .turbo/
 *.tsbuildinfo
 coverage/
+next-env.d.ts
+
+# Generated code (pnpm api-client:gen)
+packages/api-client/src/generated/*
+!packages/api-client/src/generated/.gitkeep
+
+# Test artefacts
+test-results/
+playwright-report/
+.phpunit.result.cache
+.phpunit.cache/
 
 # Environment (each app keeps its own .env; commit only .env.example)
 .env
