@@ -1,11 +1,31 @@
 {
   "name": "@gigastack/config",
+  "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Shared TypeScript and Prettier presets for the JS/TS workspaces.",
+  "description": "Shared TypeScript, ESLint (flat) and Prettier presets for the JS/TS workspaces.",
   "exports": {
     "./tsconfig/base.json": "./tsconfig/base.json",
     "./tsconfig/nextjs.json": "./tsconfig/nextjs.json",
+    "./eslint": "./eslint/base.js",
+    "./eslint/next": "./eslint/next.js",
     "./prettier": "./prettier.config.js"
+  },
+  "dependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint-config-next": "16.5.1",
+    "globals": "^16.4.0",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "typescript-eslint": "^8.75.0"
+  },
+  "peerDependencies": {
+    "eslint": "^10",
+    "prettier": "^3.10",
+    "typescript": "^5"
+  },
+  "devDependencies": {
+    "eslint": "^10",
+    "prettier": "^3.10.2",
+    "typescript": "^5"
   }
 }

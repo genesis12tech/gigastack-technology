@@ -1,30 +1,45 @@
 {
-    "$schema": "https://turborepo.com/schema.json",
-    "ui": "tui",
-    "tasks": {
-        "build": {
-            "dependsOn": ["^build"],
-            "outputs": [".next/**", "!.next/cache/**", "dist/**", "public/build/**"]
-        },
-        "dev": {
-            "dependsOn": ["^build"],
-            "cache": false,
-            "persistent": true
-        },
-        "test": {
-            "dependsOn": ["^build"],
-            "outputs": []
-        },
-        "lint": {
-            "outputs": []
-        },
-        "typecheck": {
-            "dependsOn": ["^build"],
-            "outputs": []
-        },
-        "gen": {
-            "inputs": ["../contracts/openapi/**"],
-            "outputs": ["src/generated/**"]
-        }
+  "$schema": "https://turborepo.com/schema.json",
+  "ui": "stream",
+  "globalDependencies": [".nvmrc"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": [".next/**", "!.next/cache/**", "dist/**", "public/build/**"]
+    },
+    "@gigastack/api-client#build": {
+      "dependsOn": ["@gigastack/contracts#build"],
+      "outputs": ["src/generated/**"]
+    },
+    "@gigastack/web#build": {
+      "dependsOn": ["^build", "@gigastack/api-client#build"],
+      "env": ["CMS_API_URL"],
+      "outputs": [".next/**", "!.next/cache/**"]
+    },
+    "test": {
+      "dependsOn": ["^build"],
+      "outputs": []
+    },
+    "@gigastack/cms#test": {
+      "dependsOn": ["@gigastack/contracts#build"],
+      "cache": false,
+      "outputs": []
+    },
+    "lint": {
+      "outputs": []
+    },
+    "typecheck": {
+      "dependsOn": ["^build"],
+      "outputs": []
+    },
+    "gen": {
+      "dependsOn": ["@gigastack/contracts#build"],
+      "outputs": ["src/generated/**"]
+    },
+    "dev": {
+      "dependsOn": ["^build"],
+      "cache": false,
+      "persistent": true
     }
+  }
 }

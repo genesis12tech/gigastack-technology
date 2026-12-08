@@ -1,0 +1,14 @@
+# reference/ is the approved, read-only spec
+reference/
+pnpm-lock.yaml
+**/node_modules/
+**/.next/
+**/dist/
+**/.turbo/
+packages/api-client/src/generated/
+apps/cms/vendor/
+apps/cms/public/build/
+apps/cms/storage/
+apps/cms/bootstrap/cache/
+apps/web/public/images/
+docs/audit-*.md

@@ -1,10 +1,14 @@
 {
   "name": "@gigastack/contracts",
+  "version": "0.0.0",
   "private": true,
-  "description": "OpenAPI spec and fixtures: the only contract between apps/web and apps/cms.",
+  "description": "OpenAPI 3.0.3 spec and fixtures: the only contract between apps/web and apps/cms.",
+  "exports": {
+    "./openapi.yaml": "./dist/openapi.yaml"
+  },
   "scripts": {
+    "build": "redocly bundle openapi/openapi.yaml -o dist/openapi.yaml",
     "lint": "redocly lint openapi/openapi.yaml",
-    "bundle": "redocly bundle openapi/openapi.yaml -o dist/openapi.yaml",
     "mock": "prism mock openapi/openapi.yaml --port 4010"
   },
   "devDependencies": {

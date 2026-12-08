@@ -1,4 +1,4 @@
 {
   "extends": "@gigastack/config/tsconfig/base.json",
-  "include": ["src"]
+  "include": ["src", "openapi-ts.config.ts"]
 }

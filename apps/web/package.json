@@ -1,15 +1,49 @@
 {
   "name": "@gigastack/web",
+  "version": "0.0.0",
   "private": true,
-  "description": "Public website (Next.js). Shell only: scaffolded in phase W1 after ADR-0003. Talks to apps/cms only through @gigastack/api-client.",
+  "type": "module",
   "scripts": {
-    "dev": "echo \"apps/web is not scaffolded yet (phase W1)\"",
-    "build": "echo \"apps/web is not scaffolded yet (phase W1)\""
+    "dev": "next dev --port 3000",
+    "build": "next build",
+    "start": "next start --port 3000",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@gigastack/api-client": "workspace:*"
+    "@gigastack/api-client": "workspace:*",
+    "@hookform/resolvers": "^7.0.12",
+    "@marsidev/react-turnstile": "^1.6.4",
+    "@next/third-parties": "16.5.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.88.0",
+    "next": "16.5.1",
+    "next-themes": "^0.4.6",
+    "radix-ui": "^1.8.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-hook-form": "^7.93.0",
+    "server-only": "^0.0.1",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "@gigastack/config": "workspace:*"
+    "@axe-core/playwright": "^4.14.1",
+    "@gigastack/config": "workspace:*",
+    "@lhci/cli": "^0.16.1",
+    "@playwright/test": "^1.65.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "jsdom": "^31.0.1",
+    "schema-dts": "^2.1.0",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   }
 }
