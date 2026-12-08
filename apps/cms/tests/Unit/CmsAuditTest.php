@@ -118,3 +118,47 @@ it('reads a repeater minimum from a "(min–max)" section heading', function () 
 
     expect($screen['repeaters'][0])->toMatchArray(['min' => 3, 'max' => 9, 'initial' => 1]);
 });
+
+it('names a radio group by its aria-labelledby text', function () {
+    $screen = CmsAudit::screen('x.html', cmsPage(
+        '<span class="label" id="style-l">Style</span><div role="radiogroup" aria-labelledby="style-l">'
+        .'<label><input type="radio" name="h-cta-style" value="a"> Solid</label><label><input type="radio" name="h-cta-style" value="b"> Outline</label></div>'
+    ));
+
+    expect($screen['fields'][0])->toMatchArray(['name' => 'Style', 'type' => 'radio', 'options' => ['Solid', 'Outline']]);
+});
+
+it('names a hidden upload by its field label, then by data-up-file', function () {
+    $screen = CmsAudit::screen('x.html', cmsPage(
+        '<div class="field"><span class="label">Main logo <span class="req">*</span></span><input type="file" hidden data-up-file="up-logo"></div>'
+        .'<input type="file" hidden data-up-file="up-og">'
+    ));
+
+    expect(array_column($screen['fields'], 'name'))->toBe(['Main logo', 'up-og']);
+});
+
+it('records toast calls whole, marking the dynamic parts', function () {
+    $screen = CmsAudit::screen('x.html', cmsPage('', implode(';', [
+        'function toast(msg,undo){t.textContent=msg}',
+        'toast("Invite sent to "+emailI.value.trim())',
+        'toast(NAME[g]+" reset to the defaults in the draft.",function(){draft=prev})',
+        'toast(!msgs.length?"User saved":"Saved with warnings")',
+        'toast(msg,undo)',
+        "showToast('Saved')",
+    ])));
+
+    expect($screen['messages'])->toBe([
+        'Invite sent to {emailI.value.trim()}',
+        '{NAME[g]} reset to the defaults in the draft.',
+        '(dynamic) !msgs.length?"User saved":"Saved with warnings"',
+        'Saved',
+    ]);
+});
+
+it('names a radio group by the group aria-label', function () {
+    $screen = CmsAudit::screen('x.html', cmsPage(
+        '<div role="radiogroup" aria-label="Preview theme"><label><input type="radio" name="pv-mode"> Light</label></div>'
+    ));
+
+    expect($screen['fields'][0]['name'])->toBe('Preview theme');
+});

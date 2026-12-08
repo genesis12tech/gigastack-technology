@@ -192,7 +192,9 @@ final class CmsAudit
             }
             if ($type === 'radio') {
                 $group = $el->getAttribute('name') ?? self::nameOf($doc, $el);
-                $field = $fields['radio:'.$group] ?? self::field($group, 'radio', $el, []);
+                $radioGroup = $el->closest('[role=radiogroup]');
+                $groupLabel = self::labelledBy($doc, $radioGroup) ?: self::clean($radioGroup?->getAttribute('aria-label'));
+                $field = $fields['radio:'.$group] ?? self::field($groupLabel !== '' ? $groupLabel : $group, 'radio', $el, []);
                 $field['options'][] = self::optionLabel($doc, $el);
                 $field['required'] = $field['required'] || self::isRequired($el);
                 $fields['radio:'.$group] = $field;
@@ -297,12 +299,7 @@ final class CmsAudit
             }
         }
         foreach ($doc->querySelectorAll('script') as $script) {
-            preg_match_all('/\b\w*toast\w*\s*\(\s*([\'"])((?:(?!\1).){1,200}?)\1/i', (string) $script->textContent, $m);
-            foreach ($m[2] as $text) {
-                if (! str_contains($text, '<')) {
-                    $messages[] = $text;
-                }
-            }
+            array_push($messages, ...self::toastMessages((string) $script->textContent));
         }
 
         return array_values(array_unique($messages));
@@ -331,10 +328,13 @@ final class CmsAudit
             $candidates[] = self::labelText($doc->querySelector('label[for="'.$id.'"]'));
         }
         $candidates[] = self::labelText($el->closest('label'));
+        $candidates[] = self::labelledBy($doc, $el);
+        $candidates[] = self::labelText($el->closest('.field')?->querySelector('.label'));
         $candidates[] = $el->getAttribute('aria-label');
         $candidates[] = $el->getAttribute('placeholder');
         $candidates[] = $id;
         $candidates[] = $el->getAttribute('name');
+        $candidates[] = $el->getAttribute('data-up-file');
         foreach ($candidates as $candidate) {
             $name = self::clean($candidate);
             if ($name !== '') {
@@ -356,6 +356,105 @@ final class CmsAudit
         }
 
         return self::labelText($radio->closest('label')) ?: (string) $radio->getAttribute('value');
+    }
+
+    /** Text of the elements an element's aria-labelledby points at, joined by a space. */
+    private static function labelledBy(HTMLDocument $doc, ?Element $el): string
+    {
+        $ids = preg_split('/\s+/', trim((string) $el?->getAttribute('aria-labelledby')), -1, PREG_SPLIT_NO_EMPTY) ?: [];
+        $texts = array_map(fn (string $id): string => self::labelText($doc->getElementById($id)), $ids);
+
+        return self::clean(implode(' ', $texts));
+    }
+
+    /**
+     * Messages passed to toast-like calls in a script. A plain literal is kept as is; a concatenation of
+     * literals and expressions renders the expressions as {expr}; anything else with a literal in it
+     * (a ternary, say) is kept raw behind "(dynamic)". Calls with no literal at all are skipped.
+     *
+     * @return list<string>
+     */
+    public static function toastMessages(string $js): array
+    {
+        $messages = [];
+        preg_match_all('/(?<![\w$])[\w$]*toast[\w$]*\s*\(/i', $js, $calls, PREG_OFFSET_CAPTURE);
+        foreach ($calls[0] as [$call, $offset]) {
+            [$arg] = self::scan(substr($js, $offset + strlen($call)), [',', ')']);
+            [, $parts, $ternary] = self::scan($arg, ['+']);
+            if (! str_contains($arg, '"') && ! str_contains($arg, "'")) {
+                continue;
+            }
+            if ($ternary) {
+                $message = '(dynamic) '.trim($arg);
+            } else {
+                $message = implode('', array_map(function (string $part): string {
+                    $part = trim($part);
+
+                    return preg_match('/^([\'"])(.*)\1$/s', $part, $m) === 1 ? $m[2] : '{'.$part.'}';
+                }, $parts));
+                if (preg_match('/^\{[^}]*\}$/', $message) === 1) {
+                    $message = '(dynamic) '.trim($arg);
+                }
+            }
+            if (! str_contains($message, '<')) {
+                $messages[] = $message;
+            }
+        }
+
+        return $messages;
+    }
+
+    /**
+     * Scans JS from the start until a top-level stop character, skipping strings and brackets.
+     *
+     * @param  list<string>  $stops  stop characters; '+' splits instead of stopping
+     * @return array{0: string, 1: list<string>, 2: bool} text before the stop, the '+'-separated parts, whether a top-level '?' was seen
+     */
+    private static function scan(string $js, array $stops): array
+    {
+        $depth = 0;
+        $quote = null;
+        $parts = [];
+        $current = '';
+        $ternary = false;
+        $length = strlen($js);
+        for ($i = 0; $i < $length; $i++) {
+            $ch = $js[$i];
+            if ($quote !== null) {
+                $current .= $ch;
+                if ($ch === '\\' && $i + 1 < $length) {
+                    $current .= $js[++$i];
+                } elseif ($ch === $quote) {
+                    $quote = null;
+                }
+
+                continue;
+            }
+            if ($ch === '"' || $ch === "'" || $ch === '`') {
+                $quote = $ch;
+            } elseif (str_contains('([{', $ch)) {
+                $depth++;
+            } elseif ($depth > 0 && str_contains(')]}', $ch)) {
+                $depth--;
+            } elseif ($depth === 0) {
+                if ($ch === '+' && in_array('+', $stops, true)) {
+                    $parts[] = $current;
+                    $current = '';
+
+                    continue;
+                }
+                if (in_array($ch, $stops, true)) {
+                    break;
+                }
+                if ($ch === '?') {
+                    $ternary = true;
+                }
+            }
+            $current .= $ch;
+        }
+        $parts[] = $current;
+
+        return [implode('+', $parts), $parts, $ternary];
     }
 
     private static function labelText(?Element $label): string

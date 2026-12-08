@@ -86,7 +86,7 @@ Switch to dark mode
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -189,7 +189,7 @@ Switch to dark mode · Clear · Previous page · 1 · Next page
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -231,7 +231,7 @@ Switch to dark mode · Save draft · Publish · Add result · Replace gallery im
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -780,7 +780,7 @@ Switch to dark mode · Clear
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 |  | md-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
 |  | Alt text | text |  |  |  |  |  |
@@ -1183,7 +1183,7 @@ Switch to dark mode · Clear · Previous page · 1 · Next page · Cancel · Pub
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -1216,7 +1216,7 @@ Switch to dark mode · Save draft · Publish · Choose image
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -1288,7 +1288,7 @@ Switch to dark mode · Save draft · Publish · Choose image
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -1363,7 +1363,7 @@ Switch to dark mode · Save draft · Publish · + 3 more items · Add item · + 
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -1416,7 +1416,7 @@ Switch to dark mode · Save draft · Publish · + 3 more items · Add item · + 
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -1483,7 +1483,7 @@ Switch to dark mode · Save draft · Publish · + 2 more items · Add item · + 
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -1556,7 +1556,7 @@ Switch to dark mode · Save draft · Publish · + 3 more items · Add item · + 
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -1631,7 +1631,7 @@ Switch to dark mode · Save draft · Publish · + 3 more items · Add item · + 
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -1684,7 +1684,7 @@ Switch to dark mode · Save draft · Publish · + 3 more items · Add item · + 
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -1751,7 +1751,7 @@ Switch to dark mode · Save draft · Publish · + 2 more items · Add item · + 
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -1824,7 +1824,7 @@ Switch to dark mode · Save draft · Publish · + 3 more items · Add item · + 
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -1893,7 +1893,7 @@ Switch to dark mode · Save draft · Publish · + 3 more items · Add item · + 
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -1964,7 +1964,7 @@ Switch to dark mode · Save draft · Publish · + 3 more items · Add item · + 
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -2035,7 +2035,7 @@ Switch to dark mode · Save draft · Publish · + 3 more items · Add item · + 
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -2106,7 +2106,7 @@ Switch to dark mode · Save draft · Publish · + 3 more items · Add item · + 
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -2177,7 +2177,7 @@ Switch to dark mode · Save draft · Publish · + 3 more items · Add item · + 
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -2248,7 +2248,7 @@ Switch to dark mode · Save draft · Publish · + 3 more items · Add item · + 
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -2319,7 +2319,7 @@ Switch to dark mode · Save draft · Publish · + 3 more items · Add item · + 
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -2374,7 +2374,7 @@ Switch to dark mode · Save draft · Publish · + 3 more items · Add item · + 
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -2441,7 +2441,7 @@ Switch to dark mode · Save draft · Publish · + 2 more items · Add item · + 
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -2508,7 +2508,7 @@ Switch to dark mode · Save draft · Publish · + 3 more items · Add item · + 
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -2581,7 +2581,7 @@ Switch to dark mode · Save draft · Publish · + 3 more items · Add item · + 
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -2650,7 +2650,7 @@ Switch to dark mode · Save draft · Publish · + 3 more items · Add item · + 
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -2727,7 +2727,7 @@ Switch to dark mode · Save draft · Publish · + 3 more items · Add item · + 
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -2798,7 +2798,7 @@ Switch to dark mode · Save draft · Publish · + 3 more items · Add item · + 
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -2869,7 +2869,7 @@ Switch to dark mode · Save draft · Publish · + 3 more items · Add item · + 
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -2938,7 +2938,7 @@ Switch to dark mode · Save draft · Publish · + 3 more items · Add item · + 
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -3009,7 +3009,7 @@ Switch to dark mode · Save draft · Publish · + 3 more items · Add item · + 
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -3080,7 +3080,7 @@ Switch to dark mode · Save draft · Publish · + 3 more items · Add item · + 
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -3135,7 +3135,7 @@ Switch to dark mode · Save draft · Publish · + 3 more items · Add item · + 
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -3186,7 +3186,7 @@ Switch to dark mode · Save draft · Publish · + 2 more items · Add item · + 
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -3253,7 +3253,7 @@ Switch to dark mode · Save draft · Publish · + 2 more items · Add item · + 
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -3324,7 +3324,7 @@ Switch to dark mode · Save draft · Publish · + 3 more items · Add item · + 
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -3395,7 +3395,7 @@ Switch to dark mode · Save draft · Publish · + 3 more items · Add item · + 
 | SEO | Meta description | textarea |  | 160 |  |  |  |
 | SEO | Slug | text |  |  |  |  |  |
 | SEO | Canonical URL | text |  |  |  |  |  |
-| SEO | social-file | file |  |  | image/jpeg,image/png,image/webp |  |  |
+| SEO | Social image | file |  |  | image/jpeg,image/png,image/webp |  |  |
 | SEO | Social image alt text | text |  |  |  |  |  |
 
 ### Repeaters
@@ -3583,26 +3583,26 @@ Show password · Sign in securely
 
 | Section | Field | Type | Required | Limit | Options/Accept | Min–Max | Pattern |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Brand colours | Primary picker | color |  |  |  |  |  |
+| Brand colours | Primary | color |  |  |  |  |  |
 | Brand colours | Primary | text |  | 7 |  |  |  |
-| Brand colours | Accent picker | color |  |  |  |  |  |
+| Brand colours | Accent | color |  |  |  |  |  |
 | Brand colours | Accent | text |  | 7 |  |  |  |
-| Brand colours | Secondary picker | color |  |  |  |  |  |
+| Brand colours | Secondary | color |  |  |  |  |  |
 | Brand colours | Secondary | text |  | 7 |  |  |  |
-| Surfaces & text | Page background picker | color |  |  |  |  |  |
+| Surfaces & text | Page background | color |  |  |  |  |  |
 | Surfaces & text | Page background | text |  | 7 |  |  |  |
-| Surfaces & text | Cards & header picker | color |  |  |  |  |  |
+| Surfaces & text | Cards & header | color |  |  |  |  |  |
 | Surfaces & text | Cards & header | text |  | 7 |  |  |  |
-| Surfaces & text | Headings & body text picker | color |  |  |  |  |  |
+| Surfaces & text | Headings & body text | color |  |  |  |  |  |
 | Surfaces & text | Headings & body text | text |  | 7 |  |  |  |
-| Surfaces & text | Secondary text picker | color |  |  |  |  |  |
+| Surfaces & text | Secondary text | color |  |  |  |  |  |
 | Surfaces & text | Secondary text | text |  | 7 |  |  |  |
-| Dark mode | dark-mode | radio |  |  | Follow the visitor’s deviceLight or dark, matching their system setting / Device + toggleAdds a light/dark switch to the header / Light onlyDark mode is turned off |  |  |
-| Logos | (unnamed) | file |  |  | image/png,image/jpeg,image/webp,image/svg+xml,image/x-icon |  |  |
-| Logos | (unnamed) | file |  |  | image/png,image/jpeg,image/webp,image/svg+xml,image/x-icon |  |  |
-| Logos | (unnamed) | file |  |  | image/png,image/jpeg,image/webp,image/svg+xml,image/x-icon |  |  |
-| Icons | (unnamed) | file |  |  | image/png,image/jpeg,image/webp,image/svg+xml,image/x-icon |  |  |
-| Icons | (unnamed) | file |  |  | image/png,image/jpeg,image/webp,image/svg+xml,image/x-icon |  |  |
+| Dark mode | On the website | radio |  |  | Follow the visitor’s deviceLight or dark, matching their system setting / Device + toggleAdds a light/dark switch to the header / Light onlyDark mode is turned off |  |  |
+| Logos | Main logo | file |  |  | image/png,image/jpeg,image/webp,image/svg+xml,image/x-icon |  |  |
+| Logos | Alternate logo (light) | file |  |  | image/png,image/jpeg,image/webp,image/svg+xml,image/x-icon |  |  |
+| Logos | Footer logo | file |  |  | image/png,image/jpeg,image/webp,image/svg+xml,image/x-icon |  |  |
+| Icons | Favicon | file |  |  | image/png,image/jpeg,image/webp,image/svg+xml,image/x-icon |  |  |
+| Icons | Mobile bookmark icon | file |  |  | image/png,image/jpeg,image/webp,image/svg+xml,image/x-icon |  |  |
 | Name | Website name | text | yes |  |  |  |  |
 | Name | Tagline | text |  |  |  |  |  |
 | Fonts | Heading font | select |  |  | Sora / Manrope / Inter / Poppins / DM Sans / Plus Jakarta Sans / Outfit |  |  |
@@ -3616,22 +3616,22 @@ Show password · Sign in securely
 | Size by screen | px | number |  |  |  | 14–22 |  |
 | Size by screen | px | number |  |  |  | 14–22 |  |
 | Size by screen | px | number |  |  |  | 14–20 |  |
-| Shape & spacing | b-radius | radio |  |  | Sharp / Soft / Round |  |  |
-| Shape & spacing | b-shadow | radio |  |  | None / Subtle / Raised |  |  |
-| Shape & spacing | b-density | radio |  |  | Compact / Comfortable / Spacious |  |  |
-| Layout | h-layout | radio |  |  | Menu rightLogo left, menu and button on the right / Menu centredMenu in the middle, button on the right / MinimalLogo and button only; menu opens from an icon |  |  |
+| Shape & spacing | Corner radius | radio |  |  | Sharp / Soft / Round |  |  |
+| Shape & spacing | Shadows | radio |  |  | None / Subtle / Raised |  |  |
+| Shape & spacing | Spacing | radio |  |  | Compact / Comfortable / Spacious |  |  |
+| Layout | Header layout | radio |  |  | Menu rightLogo left, menu and button on the right / Menu centredMenu in the middle, button on the right / MinimalLogo and button only; menu opens from an icon |  |  |
 | Layout | Height | select |  |  | 64 px / 72 px / 88 px |  |  |
 | Header button | Label | text |  | 24 |  |  |  |
 | Header button | Link | text |  |  |  |  |  |
-| Header button | h-cta-style | radio |  |  | Solid / Gradient / Outline |  |  |
-| Mobile menu | h-mobile | radio |  |  | Side panel / Full screen |  |  |
+| Header button | Style | radio |  |  | Solid / Gradient / Outline |  |  |
+| Mobile menu | Opens as | radio |  |  | Side panel / Full screen |  |  |
 | Announcement bar | Message | text | yes | 90 |  |  |  |
 | Announcement bar | Link (optional) | text |  |  |  |  |  |
-| Announcement bar | h-ann-style | radio |  |  | Gradient / Primary / Dark |  |  |
+| Announcement bar | Style | radio |  |  | Gradient / Primary / Dark |  |  |
 | Announcement bar | Show from | date |  |  |  |  |  |
 | Announcement bar | Hide after | date |  |  |  |  |  |
-| Layout | f-layout | radio |  |  | Columns / Simple |  |  |
-| Layout | f-bg | radio |  |  | Dark / Light / Brand |  |  |
+| Layout | Layout | radio |  |  | Columns / Simple |  |  |
+| Layout | Background | radio |  |  | Dark / Light / Brand |  |  |
 | Brand block | Short description | textarea |  | 160 |  |  |  |
 | Bottom bar | Copyright line | text |  |  |  |  |  |
 | Bottom bar | Privacy Policy | checkbox |  |  |  |  |  |
@@ -3640,24 +3640,24 @@ Show password · Sign in securely
 | Before the footer | Heading | text |  | 60 |  |  |  |
 | Before the footer | Button label | text |  | 24 |  |  |  |
 | Newsletter | Heading | text |  | 80 |  |  |  |
-| Homepage hero | hm-bg | radio |  |  | Image / Video / Brand wash / Dark |  |  |
-| Homepage hero | (unnamed) | file |  |  | image/png,image/jpeg,image/webp,image/svg+xml,image/x-icon |  |  |
+| Homepage hero | Background | radio |  |  | Image / Video / Brand wash / Dark |  |  |
+| Homepage hero | Hero image | file |  |  | image/png,image/jpeg,image/webp,image/svg+xml,image/x-icon |  |  |
 | Homepage hero | Video file or link | text |  |  |  |  |  |
 | Homepage hero | Dark overlay | range |  |  |  | 0–70 |  |
 | Page layout | Content width | select |  |  | Narrow · 1140 px / Standard · 1280 px / Wide · 1440 px |  |  |
 | Page layout | Space between sections | select |  |  | Small · 64 px / Medium · 96 px / Large · 128 px |  |  |
-| Page layout | hm-banner | radio |  |  | Brand wash / Plain / Dark |  |  |
-| Buttons | cp-style | radio |  |  | Solid / Gradient |  |  |
-| Buttons | cp-size | radio |  |  | Default · 48 / Large · 56 |  |  |
-| Buttons | cp-hover | radio |  |  | Darken / Lift / Glow |  |  |
-| Buttons | cp-radius | radio |  |  | Match theme / Pill |  |  |
-| Form fields | cp-input | radio |  |  | Outline / Filled |  |  |
-| Form fields | cp-label | radio |  |  | Above the field / Inside, floating |  |  |
+| Page layout | Default page banner | radio |  |  | Brand wash / Plain / Dark |  |  |
+| Buttons | Primary button | radio |  |  | Solid / Gradient |  |  |
+| Buttons | Size | radio |  |  | Default · 48 / Large · 56 |  |  |
+| Buttons | Hover effect | radio |  |  | Darken / Lift / Glow |  |  |
+| Buttons | Corners | radio |  |  | Match theme / Pill |  |  |
+| Form fields | Field style | radio |  |  | Outline / Filled |  |  |
+| Form fields | Labels | radio |  |  | Above the field / Inside, floating |  |  |
 | Default messages | After a form is sent | textarea | yes | 200 |  |  |  |
 | Default messages | If sending fails | textarea | yes | 200 |  |  |  |
 | Default messages | Required field missing | text | yes |  |  |  |  |
 | Pop-ups & small pieces | Pop-up width | select |  |  | Small · 480 px / Medium · 560 px / Large · 720 px |  |  |
-| Pop-ups & small pieces | cp-tip | radio |  |  | Dark / Light |  |  |
+| Pop-ups & small pieces | Tooltips | radio |  |  | Dark / Light |  |  |
 | Company | Registered company name | text | yes |  |  |  |  |
 | Company | Business hours | text |  |  |  |  |  |
 | Company | Address | textarea |  |  |  |  |  |
@@ -3673,7 +3673,7 @@ Show password · Sign in securely
 | Search defaults | Title pattern | text |  |  |  |  |  |
 | Search defaults | Homepage & fallback title | text | yes | 60 |  |  |  |
 | Search defaults | Fallback meta description | textarea | yes | 160 |  |  |  |
-| Link previews | (unnamed) | file |  |  | image/png,image/jpeg,image/webp,image/svg+xml,image/x-icon |  |  |
+| Link previews | Default social image | file |  |  | image/png,image/jpeg,image/webp,image/svg+xml,image/x-icon |  |  |
 | Link previews | X / Twitter card | select |  |  | Large image / Small image |  |  |
 | Business details for search engines | Business type | select |  |  | Organization / Professional service / Local business |  |  |
 | Business details for search engines | Legal name | text | yes |  |  |  |  |
@@ -3689,7 +3689,7 @@ Show password · Sign in securely
 | Maintenance mode | Message | textarea | yes | 200 |  |  |  |
 | Maintenance mode | Expected back (optional) | text |  |  |  |  |  |
 | Cookie consent | Banner text | textarea | yes | 200 |  |  |  |
-| Cookie consent | st-cstyle | radio |  |  | Bar at the bottom / Small box |  |  |
+| Cookie consent | Banner style | radio |  |  | Bar at the bottom / Small box |  |  |
 | Cookie consent | Essential (always on) | checkbox |  |  |  |  |  |
 | Cookie consent | Analytics | checkbox |  |  |  |  |  |
 | Cookie consent | Marketing | checkbox |  |  |  |  |  |
@@ -3702,9 +3702,9 @@ Show password · Sign in securely
 | Component overrides | Links in text override | color |  |  |  |  |  |
 | Component overrides | Card border override | color |  |  |  |  |  |
 | Custom CSS | CSS | textarea |  |  |  |  |  |
-| Backup & move | import-file | file |  |  | application/json,.json |  |  |
-|  | pv-dev | radio |  |  | Desktop / Tablet / Mobile |  |  |
-|  | pv-mode | radio |  |  | light / dark |  |  |
+| Backup & move | Import | file |  |  | application/json,.json |  |  |
+|  | Preview size | radio |  |  | Desktop / Tablet / Mobile |  |  |
+|  | Preview theme | radio |  |  | light / dark |  |  |
 
 ### Repeaters
 
@@ -3721,17 +3721,19 @@ Switch to dark mode · Preview · Discard draft · Save draft · Publish · Rese
 - We took the code out of the meta tag for you.
 - Image removed from the draft.
 - Image added to the draft. It will be optimised when published.
-- “
+- “{label}” removed from the menu.
 - Menu order updated.
-- Column “
-- Palette “
+- Column “{h}” removed.
+- Palette “{p.name}” applied to the draft.
+- Palette “{name}” saved. Everyone with access can use it.
 - Undone.
+- {NAME[g]} reset to the defaults in the draft.
 - Draft saved. Only CMS users can see it in the preview.
 - Draft discarded.
-- Published v
-- v
-- Downloaded 
-- Imported 
+- Published v{n}. The website updates within a minute.
+- v{v.n} restored into the draft. Review it, then publish.
+- Downloaded {name}.
+- Imported {f.name}: {ch.length} section(s) changed in the draft.
 - Cache cleared. Visitors now get the latest published settings.
 
 ## gigastack-technology-sub-service-new.html
@@ -3825,7 +3827,7 @@ Switch to dark mode · Clear · Previous page · 1 · Next page · Cancel · Unp
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | Name | text | yes |  |  |  |  |
 |  | Email | email | yes |  |  |  |  |
-|  | role | radio |  |  | AdministratorEverything, including users / Lead ManagerLeads only: view, update, export / Content EditorPages, services, case studies, insights, media |  |  |
+|  | Role | radio |  |  | AdministratorEverything, including users / Lead ManagerLeads only: view, update, export / Content EditorPages, services, case studies, insights, media |  |  |
 |  | Your password | password |  |  |  |  |  |
 
 ### Repeaters
@@ -3839,7 +3841,8 @@ Switch to dark mode · Save · Cancel · Disable account · Change role · Confi
 ### Messages
 
 - User saved
-- Invite sent to 
+- Invite sent to {emailI.value.trim()}
+- (dynamic) !msgs.length?"User saved":(r==="Administrator"&&en&&msgs.length===1&&msgs[0]==="role changed")?"Saved — Administrator access applies at their next sign-in":en&&msgs[0]==="enabled"&&msgs.length===1?"Saved — they can sign in again":"Saved — removed access applies now; new access at next sign-in"
 
 ## gigastack-technology-user-edit-error.html
 
@@ -3854,7 +3857,7 @@ Switch to dark mode · Save · Cancel · Disable account · Change role · Confi
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | Name | text | yes |  |  |  |  |
 |  | Email | email | yes |  |  |  |  |
-|  | role | radio |  |  | AdministratorEverything, including users / Lead ManagerLeads only: view, update, export / Content EditorPages, services, case studies, insights, media |  |  |
+|  | Role | radio |  |  | AdministratorEverything, including users / Lead ManagerLeads only: view, update, export / Content EditorPages, services, case studies, insights, media |  |  |
 |  | Your password | password |  |  |  |  |  |
 
 ### Repeaters
@@ -3868,7 +3871,8 @@ Switch to dark mode · Save · Cancel · Disable account · Change role · Confi
 ### Messages
 
 - User saved
-- Invite sent to 
+- Invite sent to {emailI.value.trim()}
+- (dynamic) !msgs.length?"User saved":(r==="Administrator"&&en&&msgs.length===1&&msgs[0]==="role changed")?"Saved — Administrator access applies at their next sign-in":en&&msgs[0]==="enabled"&&msgs.length===1?"Saved — they can sign in again":"Saved — removed access applies now; new access at next sign-in"
 
 ## gigastack-technology-user-edit.html
 
@@ -3883,7 +3887,7 @@ Switch to dark mode · Save · Cancel · Disable account · Change role · Confi
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | Name | text | yes |  |  |  |  |
 |  | Email | email | yes |  |  |  |  |
-|  | role | radio |  |  | AdministratorEverything, including users / Lead ManagerLeads only: view, update, export / Content EditorPages, services, case studies, insights, media |  |  |
+|  | Role | radio |  |  | AdministratorEverything, including users / Lead ManagerLeads only: view, update, export / Content EditorPages, services, case studies, insights, media |  |  |
 |  | Your password | password |  |  |  |  |  |
 
 ### Repeaters
@@ -3897,7 +3901,8 @@ Switch to dark mode · Save · Cancel · Disable account · Change role · Confi
 ### Messages
 
 - User saved
-- Invite sent to 
+- Invite sent to {emailI.value.trim()}
+- (dynamic) !msgs.length?"User saved":(r==="Administrator"&&en&&msgs.length===1&&msgs[0]==="role changed")?"Saved — Administrator access applies at their next sign-in":en&&msgs[0]==="enabled"&&msgs.length===1?"Saved — they can sign in again":"Saved — removed access applies now; new access at next sign-in"
 
 ## gigastack-technology-users-list.html
 
@@ -3940,7 +3945,7 @@ Switch to dark mode · Clear · Clear filters · Previous page · 1 · Next page
 |  | All statusesEnabledDisabledInvited | select |  |  | All statuses / Enabled / Disabled / Invited |  |  |
 |  | Name | text | yes |  |  |  |  |
 |  | Email | email | yes |  |  |  |  |
-|  | role | radio |  |  | AdministratorEverything, including users / Lead ManagerLeads only: view, update, export / Content EditorPages, services, case studies, insights, media |  |  |
+|  | Role | radio |  |  | AdministratorEverything, including users / Lead ManagerLeads only: view, update, export / Content EditorPages, services, case studies, insights, media |  |  |
 |  | Your password | password |  |  |  |  |  |
 
 ### Repeaters
@@ -3954,9 +3959,10 @@ Switch to dark mode · Clear · Clear filters · Reset · Previous page · 1 · 
 ### Messages
 
 - User saved
-- Invite re-sent to 
+- Invite re-sent to {u.email}
 - Prototype data reset
-- Invite sent to 
+- Invite sent to {email}
+- (dynamic) !changes.length?"User saved":(changes.length===1&&changes[0]==="role"&&r==="Administrator")?"Saved — Administrator access applies at their next sign-in":(changes.length===1&&changes[0]==="enabled")?"Saved — they can sign in again":"Saved — removed access applies now; new access at next sign-in"
 
 ## index.html
 
