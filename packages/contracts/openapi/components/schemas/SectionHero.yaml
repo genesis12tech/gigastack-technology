@@ -1,0 +1,36 @@
+type: object
+description: Page hero. `headline` is the whole `<h1>` text; `highlight` is the part shown in the gradient.
+additionalProperties: false
+required: [eyebrow, headline, highlight, lead, buttons, notes, image]
+properties:
+  eyebrow:
+    type: string
+    nullable: true
+    x-cms: Hero / Hero eyebrow
+  headline:
+    type: string
+    minLength: 1
+    x-cms: Hero / Hero headline (+ Highlighted phrase)
+  highlight:
+    type: string
+    nullable: true
+    description: A substring at the end of `headline`, or null.
+    x-cms: Hero / Highlighted phrase
+  lead:
+    type: string
+    nullable: true
+    x-cms: Hero / Hero text
+  buttons:
+    type: array
+    description: Hero buttons in order; the first is primary.
+    x-cms: Buttons (Label, Link)
+    items:
+      $ref: ./NavLink.yaml
+  notes:
+    type: array
+    description: Short reassurance lines under the buttons.
+    items:
+      type: string
+      minLength: 1
+  image:
+    $ref: ./MediaNullable.yaml

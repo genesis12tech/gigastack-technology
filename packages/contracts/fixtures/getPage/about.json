@@ -1,0 +1,127 @@
+{
+  "key": "about",
+  "title": "About Us",
+  "hero": {
+    "eyebrow": "About Us",
+    "headline": "Every great business begins with an idea.",
+    "highlight": null,
+    "lead": "We help it become something extraordinary — with thoughtful web design, reliable development and results-driven digital marketing.",
+    "buttons": [],
+    "notes": [],
+    "image": {
+      "url": "/images/761a6c8b0780be6b.jpg",
+      "height": 751,
+      "width": 1200,
+      "alt": "Calm studio desk with a laptop showing a design system, printed wireframes, a notebook and plants",
+      "srcset": []
+    }
+  },
+  "story": {
+    "eyebrow": "Our story",
+    "heading": "Technology that creates opportunities",
+    "paragraphs": [
+      "Founded on the belief that technology should create opportunities, not complications, Gigastack Technology works with growing businesses in Kolkata and beyond to turn good ideas into websites that explain, prove and convert.",
+      "We bring design, development and digital marketing into one team, so strategy, build and growth stay connected — and every decision traces back to what your business needs next."
+    ]
+  },
+  "values": {
+    "head": {
+      "eyebrow": "What we stand for",
+      "heading": "Five principles behind every project",
+      "intro": null,
+      "link": null
+    },
+    "items": [
+      {
+        "title": "Innovation",
+        "text": "We choose tools and ideas that solve the problem in front of us."
+      },
+      {
+        "title": "Integrity",
+        "text": "Clear scope, honest reporting and no hidden work."
+      },
+      {
+        "title": "Excellence",
+        "text": "Every page is checked for speed, accessibility and every form path."
+      },
+      {
+        "title": "Customer success",
+        "text": "We judge our work by the enquiries and results it brings you."
+      },
+      {
+        "title": "Continuous growth",
+        "text": "We measure, learn and improve after launch."
+      }
+    ]
+  },
+  "process": {
+    "head": {
+      "eyebrow": "How we work",
+      "heading": "A process you can see from day one",
+      "intro": null,
+      "link": null
+    },
+    "steps": [
+      {
+        "number": "01",
+        "title": "Discover",
+        "text": "A working session on goals, users and what success means."
+      },
+      {
+        "number": "02",
+        "title": "Plan",
+        "text": "Scope, sitemap and milestones you sign off before we design."
+      },
+      {
+        "number": "03",
+        "title": "Design",
+        "text": "Wireframes, then the visual system and real screens."
+      },
+      {
+        "number": "04",
+        "title": "Build",
+        "text": "Clean code, CMS and tracking, reviewed every two weeks."
+      },
+      {
+        "number": "05",
+        "title": "Test",
+        "text": "Accessibility, speed and every form path, before launch."
+      },
+      {
+        "number": "06",
+        "title": "Grow",
+        "text": "Measure, learn and improve — month by month."
+      }
+    ]
+  },
+  "commitments": {
+    "head": {
+      "eyebrow": "How we work with you",
+      "heading": "Three commitments",
+      "intro": null,
+      "link": null
+    },
+    "items": [
+      {
+        "title": "Listening before creating",
+        "text": "We start with a working session on your goals and users."
+      },
+      {
+        "title": "Understanding before recommending",
+        "text": "Scope and milestones are agreed before any design begins."
+      },
+      {
+        "title": "Relationships beyond launch",
+        "text": "We stay to measure, support and improve what we built."
+      }
+    ]
+  },
+  "ctaBand": null,
+  "seo": {
+    "metaTitle": "About Us — technology that creates opportunities",
+    "metaDescription": "Gigastack Technology brings web design, development and digital marketing into one team for growing businesses in Kolkata and beyond.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

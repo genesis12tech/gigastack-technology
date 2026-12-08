@@ -1,0 +1,26 @@
+type: object
+description: The About page.
+additionalProperties: false
+required: [key, title, hero, story, values, process, commitments, ctaBand, seo]
+properties:
+  key:
+    type: string
+    enum: [about]
+  title:
+    type: string
+    minLength: 1
+    description: Page name in the CMS pages list and the breadcrumb.
+  hero:
+    $ref: ./SectionHero.yaml
+  story:
+    $ref: ./SectionStory.yaml
+  values:
+    $ref: ./SectionCards.yaml
+  process:
+    $ref: ./SectionProcess.yaml
+  commitments:
+    $ref: ./SectionCards.yaml
+  ctaBand:
+    $ref: ./CtaBandNullable.yaml
+  seo:
+    $ref: ./Seo.yaml

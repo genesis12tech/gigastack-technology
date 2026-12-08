@@ -1,0 +1,30 @@
+type: object
+nullable: true
+description: |
+  A page's own "Before the footer" band. Null means the page uses Settings.footer.cta (which is not
+  shown on Contact). Same shape as Settings.footer.cta; OpenAPI 3.0.3 cannot put `nullable` beside a
+  `$ref`, so the shape is repeated here. Keep the two in step.
+additionalProperties: false
+required: [enabled, heading, highlight, text, buttonLabel]
+properties:
+  enabled:
+    type: boolean
+  heading:
+    type: string
+    minLength: 1
+    maxLength: 60
+    description: The whole heading, highlighted part included.
+    x-cms: CTA band / Headline + Highlighted phrase
+  highlight:
+    type: string
+    nullable: true
+    description: The part of the heading shown in the accent colour (a substring of `heading`).
+    x-cms: CTA band / Highlighted phrase
+  text:
+    type: string
+    nullable: true
+    x-cms: CTA band / Text
+  buttonLabel:
+    type: string
+    minLength: 1
+    maxLength: 24

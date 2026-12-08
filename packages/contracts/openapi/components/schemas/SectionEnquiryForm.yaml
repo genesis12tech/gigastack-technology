@@ -1,0 +1,32 @@
+type: object
+description: |
+  Copy around the enquiry form. Field labels, hints, placeholders and options live on the
+  EnquiryRequest schema (`x-label`, `x-hint`, `x-placeholder`, `x-enum-labels`); success and error
+  messages in Settings.components.messages.
+additionalProperties: false
+required: [heading, intro, spamCheckLabel, privacyNotice, privacyLinkLabel, submitLabel, keepOpenText]
+properties:
+  heading:
+    type: string
+    minLength: 1
+  intro:
+    type: string
+    minLength: 1
+    description: '`*` stands for the required-field marker.'
+  spamCheckLabel:
+    type: string
+    nullable: true
+  privacyNotice:
+    type: string
+    minLength: 1
+  privacyLinkLabel:
+    type: string
+    nullable: true
+    description: The part of `privacyNotice` that links to the Privacy Policy.
+  submitLabel:
+    type: string
+    minLength: 1
+  keepOpenText:
+    type: string
+    minLength: 1
+    description: Shown while the enquiry is being sent.

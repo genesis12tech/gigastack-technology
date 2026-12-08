@@ -1,0 +1,21 @@
+type: object
+description: A heading and a grid of cards, each a title and a line (About "values" and "commitments").
+additionalProperties: false
+required: [head, items]
+properties:
+  head:
+    $ref: ./SectionHead.yaml
+  items:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required: [title, text]
+      properties:
+        title:
+          type: string
+          minLength: 1
+        text:
+          type: string
+          minLength: 1

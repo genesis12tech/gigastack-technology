@@ -1,0 +1,67 @@
+{
+  "key": "contact",
+  "title": "Contact Us",
+  "hero": {
+    "eyebrow": "Discuss a project",
+    "headline": "Tell us about your project.",
+    "highlight": "project.",
+    "lead": "A few details are enough to start. We read every enquiry and reply with clear next steps.",
+    "buttons": [],
+    "notes": [],
+    "image": null
+  },
+  "nextSteps": {
+    "heading": "What happens next",
+    "steps": [
+      {
+        "title": "We save your enquiry",
+        "text": "You’ll see a confirmation page with your reference."
+      },
+      {
+        "title": "A senior team member reads it",
+        "text": "Not a bot, not an auto-sequence."
+      },
+      {
+        "title": "We reply with next steps",
+        "text": "Usually questions, or a time for a short call."
+      }
+    ]
+  },
+  "directContact": {
+    "heading": "Prefer to talk directly?",
+    "channels": [
+      {
+        "kind": "email",
+        "label": "Email",
+        "text": null
+      },
+      {
+        "kind": "phone",
+        "label": "Phone",
+        "text": null
+      },
+      {
+        "kind": "whatsapp",
+        "label": "WhatsApp",
+        "text": "Chat with us"
+      }
+    ]
+  },
+  "form": {
+    "heading": "Project enquiry",
+    "intro": "Takes about two minutes. Fields marked * are required.",
+    "spamCheckLabel": "Spam-protection check (provider to be confirmed)",
+    "privacyNotice": "We use your details only to reply to this enquiry. Read our Privacy Policy.",
+    "privacyLinkLabel": "Privacy Policy",
+    "submitLabel": "Send enquiry",
+    "keepOpenText": "Please keep this page open."
+  },
+  "ctaBand": null,
+  "seo": {
+    "metaTitle": "Contact Us — discuss a project",
+    "metaDescription": "Tell us about your project. A few details are enough to start — we read every enquiry and reply with clear next steps.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

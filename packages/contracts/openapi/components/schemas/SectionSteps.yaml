@@ -1,0 +1,22 @@
+type: object
+description: A heading and numbered steps, each a bold title and a line (Contact "What happens next").
+additionalProperties: false
+required: [heading, steps]
+properties:
+  heading:
+    type: string
+    minLength: 1
+  steps:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required: [title, text]
+      properties:
+        title:
+          type: string
+          minLength: 1
+        text:
+          type: string
+          minLength: 1

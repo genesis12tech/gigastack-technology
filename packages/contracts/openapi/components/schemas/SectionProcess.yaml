@@ -1,0 +1,12 @@
+type: object
+description: The six-step "How we work" process.
+additionalProperties: false
+required: [head, steps]
+properties:
+  head:
+    $ref: ./SectionHead.yaml
+  steps:
+    type: array
+    minItems: 1
+    items:
+      $ref: ./ProcessStep.yaml

@@ -1,0 +1,14 @@
+type: object
+additionalProperties: false
+required: [number, title, text]
+properties:
+  number:
+    type: string
+    pattern: ^[0-9]{2}$
+    example: '01'
+  title:
+    type: string
+    minLength: 1
+  text:
+    type: string
+    minLength: 1

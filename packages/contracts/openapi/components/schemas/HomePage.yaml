@@ -1,0 +1,71 @@
+type: object
+description: |
+  The homepage (CMS "Edit Homepage"). Section order, visibility and backgrounds come from
+  Settings.homepage.sections; `sectionHeads` keys match those section keys.
+additionalProperties: false
+required: [key, title, hero, sectionHeads, services, processSteps, featuredCaseStudies, insights, contactDetails, ctaBand, seo]
+properties:
+  key:
+    type: string
+    enum: [home]
+  title:
+    type: string
+    minLength: 1
+    description: Page name in the CMS pages list.
+  hero:
+    $ref: ./SectionHero.yaml
+  sectionHeads:
+    type: object
+    description: CMS card "Section headings".
+    additionalProperties: false
+    required: [services, process, work, insights]
+    properties:
+      services:
+        $ref: ./SectionHead.yaml
+      process:
+        $ref: ./SectionHead.yaml
+      work:
+        $ref: ./SectionHead.yaml
+      insights:
+        $ref: ./SectionHead.yaml
+  services:
+    type: array
+    description: Service pillar cards, in menu order.
+    items:
+      $ref: ./ServiceCard.yaml
+  processSteps:
+    type: array
+    items:
+      $ref: ./ProcessStep.yaml
+  featuredCaseStudies:
+    type: array
+    description: CMS "Featured case studies (up to 2)".
+    maxItems: 2
+    items:
+      $ref: ./CaseStudyCard.yaml
+  insights:
+    type: array
+    description: CMS "Featured insights (pick 3)".
+    minItems: 3
+    maxItems: 3
+    items:
+      $ref: ./InsightCard.yaml
+  contactDetails:
+    type: object
+    description: CMS card "Contact details". Null values use Settings.contact.channels.
+    additionalProperties: false
+    required: [email, phone, whatsapp]
+    properties:
+      email:
+        type: string
+        nullable: true
+      phone:
+        type: string
+        nullable: true
+      whatsapp:
+        type: string
+        nullable: true
+  ctaBand:
+    $ref: ./CtaBandNullable.yaml
+  seo:
+    $ref: ./Seo.yaml

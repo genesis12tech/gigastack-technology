@@ -1,0 +1,11 @@
+description: A fixed page (home, about or contact), told apart by `key`.
+oneOf:
+  - $ref: ./HomePage.yaml
+  - $ref: ./AboutPage.yaml
+  - $ref: ./ContactPage.yaml
+discriminator:
+  propertyName: key
+  mapping:
+    home: ./HomePage.yaml
+    about: ./AboutPage.yaml
+    contact: ./ContactPage.yaml

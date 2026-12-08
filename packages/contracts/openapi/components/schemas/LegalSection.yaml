@@ -1,0 +1,17 @@
+type: object
+description: One numbered section. Numbers run 1, 2, 3 … in order.
+additionalProperties: false
+required: [number, heading, body]
+properties:
+  number:
+    type: integer
+    minimum: 1
+  heading:
+    type: string
+    minLength: 1
+    x-cms: Numbered sections / Heading
+  body:
+    type: string
+    nullable: true
+    description: Approved text; null until it is supplied (the website shows a placeholder line).
+    x-cms: Numbered sections / Text

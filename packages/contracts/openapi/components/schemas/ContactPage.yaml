@@ -1,0 +1,24 @@
+type: object
+description: The Contact page. It shows no "Before the footer" band.
+additionalProperties: false
+required: [key, title, hero, nextSteps, directContact, form, ctaBand, seo]
+properties:
+  key:
+    type: string
+    enum: [contact]
+  title:
+    type: string
+    minLength: 1
+    description: Page name in the CMS pages list and the breadcrumb.
+  hero:
+    $ref: ./SectionHero.yaml
+  nextSteps:
+    $ref: ./SectionSteps.yaml
+  directContact:
+    $ref: ./SectionChannels.yaml
+  form:
+    $ref: ./SectionEnquiryForm.yaml
+  ctaBand:
+    $ref: ./CtaBandNullable.yaml
+  seo:
+    $ref: ./Seo.yaml

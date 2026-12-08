@@ -1,0 +1,17 @@
+type: object
+description: A service pillar card on the homepage (resolved from the published services).
+additionalProperties: false
+required: [name, summary, href, linkLabel]
+properties:
+  name:
+    type: string
+    minLength: 1
+  summary:
+    type: string
+    minLength: 1
+  href:
+    type: string
+    minLength: 1
+  linkLabel:
+    type: string
+    minLength: 1

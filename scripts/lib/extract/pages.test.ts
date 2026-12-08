@@ -1,0 +1,110 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { loadSpec, validateFixture } from '../contracts/spec.ts';
+import { loadPage, txt } from './dom.ts';
+import { extractPage, fixtureFor } from './pages.ts';
+import { extractSettings } from './settings.ts';
+
+const DIST = fileURLToPath(new URL('../../../packages/contracts/dist/openapi.json', import.meta.url));
+const IMAGES = new URL('../../../apps/web/public/images/', import.meta.url);
+const home = extractPage('home');
+const about = extractPage('about');
+const contact = extractPage('contact');
+const h1 = (file: string) => txt(loadPage(file).querySelector('main h1'));
+
+test('home has exactly 3 insights and at most 2 featured case studies', () => {
+  assert.equal(home.insights.length, 3);
+  assert.ok(home.featuredCaseStudies.length <= 2);
+  assert.deepEqual(
+    home.featuredCaseStudies.map((c) => c.slug),
+    ['accounting-firm', 'logistics-saas'],
+  );
+});
+
+test('hero headline equals the page <h1>, character for character', () => {
+  assert.equal(home.hero.headline, h1('gigastack-technology-home.html'));
+  assert.equal(home.hero.headline, 'Turning ideas into digital impact.');
+  assert.equal(home.hero.highlight, 'digital impact.');
+  assert.equal(about.hero.headline, h1('gigastack-technology-about.html'));
+  assert.equal(contact.hero.headline, h1('gigastack-technology-contact.html'));
+});
+
+test('a hand-built home page with 2 insights fails validation', () => {
+  const spec = loadSpec(DIST);
+  assert.deepEqual(validateFixture(spec, 'getPage/home.json', home).errors, []);
+  const bad = { ...home, insights: home.insights.slice(0, 2) };
+  const r = validateFixture(spec, 'getPage/home.json', bad);
+  assert.equal(r.ok, false);
+  assert.ok(r.errors.some((e) => e.startsWith('/insights must NOT have fewer than 3 items')), r.errors.join('; '));
+  const four = { ...home, insights: [...home.insights, home.insights[0]] };
+  assert.equal(validateFixture(spec, 'getPage/home.json', four).ok, false);
+  const three = { ...home, featuredCaseStudies: [...home.featuredCaseStudies, home.featuredCaseStudies[0]] };
+  assert.equal(validateFixture(spec, 'getPage/home.json', three).ok, false);
+});
+
+test('about and contact validate; a page with the wrong key is rejected', () => {
+  const spec = loadSpec(DIST);
+  assert.deepEqual(validateFixture(spec, 'getPage/about.json', about).errors, []);
+  assert.deepEqual(validateFixture(spec, 'getPage/contact.json', contact).errors, []);
+  assert.equal(validateFixture(spec, 'getPage/about.json', { ...about, key: 'home' }).ok, false);
+});
+
+test('CTA band: home keeps its straight apostrophe; about uses the Settings default; contact has none', () => {
+  assert.equal(home.ctaBand?.heading, "Have a project in mind? Let's talk it through.");
+  assert.equal(home.ctaBand?.highlight, "Let's talk it through.");
+  const settingsBand = extractSettings().footer.cta;
+  assert.notDeepEqual(home.ctaBand, settingsBand);
+  assert.equal(about.ctaBand, null);
+  assert.equal(txt(loadPage('gigastack-technology-about.html').querySelector('main .cta-band h2')), settingsBand.heading);
+  assert.equal(contact.ctaBand, null);
+  assert.equal(loadPage('gigastack-technology-contact.html').querySelector('main .cta-band'), null);
+});
+
+test('titles are the breadcrumb labels; curly quotes survive', () => {
+  assert.equal(about.title, 'About Us');
+  assert.equal(contact.title, 'Contact Us');
+  assert.equal(home.title, 'Homepage');
+  assert.equal(contact.nextSteps.steps[0].text, 'You’ll see a confirmation page with your reference.');
+});
+
+test('every image url exists in apps/web/public/images', () => {
+  const urls = [
+    home.hero.image,
+    about.hero.image,
+    ...home.featuredCaseStudies.map((c) => c.image),
+    ...home.insights.map((i) => i.image),
+  ].map((m) => m!.url);
+  for (const u of urls) assert.ok(existsSync(new URL(u.replace('/images/', ''), IMAGES)), u);
+});
+
+test('insight cards carry an ISO date and read time', () => {
+  assert.deepEqual(
+    home.insights.map((i) => [i.slug, i.publishedOn, i.readTimeMinutes]),
+    [
+      ['enquiry-form-fixes', '2026-10-14', 6],
+      ['mobile-performance', '2026-10-02', 8],
+      ['service-pages', '2026-09-21', 5],
+    ],
+  );
+});
+
+test('fixtureFor maps the three page files and nothing else', () => {
+  assert.equal(fixtureFor('gigastack-technology-home.html'), 'getPage/home.json');
+  assert.equal(fixtureFor('gigastack-technology-about.html'), 'getPage/about.json');
+  assert.equal(fixtureFor('gigastack-technology-contact.html'), 'getPage/contact.json');
+  assert.equal(fixtureFor('gigastack-technology-terms.html'), null);
+  assert.equal(fixtureFor('gigastack-technology-services.html'), null);
+});
+
+test('SEO: titles drop the Settings pattern suffix; home head values over 60/160 fall back to Settings', () => {
+  assert.equal(about.seo.metaTitle, 'About Us — technology that creates opportunities');
+  assert.equal(contact.seo.metaTitle, 'Contact Us — discuss a project');
+  assert.equal(home.seo.metaTitle, null);
+  assert.equal(home.seo.metaDescription, null);
+  assert.equal(
+    about.seo.metaDescription,
+    loadPage('gigastack-technology-about.html').querySelector('meta[name=description]')!.getAttribute('content'),
+  );
+});

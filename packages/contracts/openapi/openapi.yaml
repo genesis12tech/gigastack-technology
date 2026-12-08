@@ -32,6 +32,10 @@ tags:
     description: Redirects and sitemap.
   - name: enquiries
     description: Contact form submissions.
+  - name: pages
+    description: Homepage, About and Contact.
+  - name: legal
+    description: Privacy Policy, Terms and other legal pages.
 
 paths:
   /health:
@@ -46,6 +50,10 @@ paths:
     $ref: paths/sitemap.yaml
   /enquiries:
     $ref: paths/enquiries.yaml
+  /pages/{key}:
+    $ref: paths/pages.yaml
+  /legal/{slug}:
+    $ref: paths/legal.yaml
 
 components:
   securitySchemes:
@@ -108,3 +116,41 @@ components:
       $ref: components/schemas/NavItem.yaml
     Navigation:
       $ref: components/schemas/Navigation.yaml
+    CtaBandNullable:
+      $ref: components/schemas/CtaBandNullable.yaml
+    SectionHero:
+      $ref: components/schemas/SectionHero.yaml
+    SectionHead:
+      $ref: components/schemas/SectionHead.yaml
+    SectionStory:
+      $ref: components/schemas/SectionStory.yaml
+    SectionCards:
+      $ref: components/schemas/SectionCards.yaml
+    SectionProcess:
+      $ref: components/schemas/SectionProcess.yaml
+    ProcessStep:
+      $ref: components/schemas/ProcessStep.yaml
+    SectionSteps:
+      $ref: components/schemas/SectionSteps.yaml
+    SectionChannels:
+      $ref: components/schemas/SectionChannels.yaml
+    SectionEnquiryForm:
+      $ref: components/schemas/SectionEnquiryForm.yaml
+    ServiceCard:
+      $ref: components/schemas/ServiceCard.yaml
+    CaseStudyCard:
+      $ref: components/schemas/CaseStudyCard.yaml
+    InsightCard:
+      $ref: components/schemas/InsightCard.yaml
+    HomePage:
+      $ref: components/schemas/HomePage.yaml
+    AboutPage:
+      $ref: components/schemas/AboutPage.yaml
+    ContactPage:
+      $ref: components/schemas/ContactPage.yaml
+    Page:
+      $ref: components/schemas/Page.yaml
+    LegalSection:
+      $ref: components/schemas/LegalSection.yaml
+    LegalPage:
+      $ref: components/schemas/LegalPage.yaml

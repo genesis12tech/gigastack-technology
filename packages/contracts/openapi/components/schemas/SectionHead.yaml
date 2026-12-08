@@ -1,0 +1,26 @@
+type: object
+description: Heading block of a page section (eyebrow, heading, optional intro and "all" link).
+additionalProperties: false
+required: [eyebrow, heading, intro, link]
+properties:
+  eyebrow:
+    type: string
+    nullable: true
+  heading:
+    type: string
+    minLength: 1
+  intro:
+    type: string
+    nullable: true
+  link:
+    type: object
+    nullable: true
+    additionalProperties: false
+    required: [label, href]
+    properties:
+      label:
+        type: string
+        minLength: 1
+      href:
+        type: string
+        minLength: 1

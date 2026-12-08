@@ -1,0 +1,17 @@
+type: object
+description: Eyebrow and heading beside one or more paragraphs (About "Our story").
+additionalProperties: false
+required: [eyebrow, heading, paragraphs]
+properties:
+  eyebrow:
+    type: string
+    nullable: true
+  heading:
+    type: string
+    minLength: 1
+  paragraphs:
+    type: array
+    minItems: 1
+    items:
+      type: string
+      minLength: 1

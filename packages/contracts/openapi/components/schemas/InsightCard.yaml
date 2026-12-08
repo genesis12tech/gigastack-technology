@@ -1,0 +1,25 @@
+type: object
+description: A featured insight on the homepage (resolved from the published insight).
+additionalProperties: false
+required: [slug, href, title, publishedOn, readTimeMinutes, image, linkLabel]
+properties:
+  slug:
+    type: string
+    pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+  href:
+    type: string
+    minLength: 1
+  title:
+    type: string
+    minLength: 1
+  publishedOn:
+    type: string
+    format: date
+  readTimeMinutes:
+    type: integer
+    minimum: 1
+  image:
+    $ref: ./Media.yaml
+  linkLabel:
+    type: string
+    minLength: 1

@@ -1,0 +1,49 @@
+{
+  "slug": "privacy-policy",
+  "title": "Privacy Policy",
+  "effectiveDate": null,
+  "sections": [
+    {
+      "number": 1,
+      "heading": "Who we are",
+      "body": null
+    },
+    {
+      "number": 2,
+      "heading": "What information we collect",
+      "body": null
+    },
+    {
+      "number": 3,
+      "heading": "How we use your information",
+      "body": null
+    },
+    {
+      "number": 4,
+      "heading": "Cookies and analytics",
+      "body": null
+    },
+    {
+      "number": 5,
+      "heading": "How long we keep information",
+      "body": null
+    },
+    {
+      "number": 6,
+      "heading": "Your rights",
+      "body": null
+    },
+    {
+      "number": 7,
+      "heading": "Contact us",
+      "body": null
+    }
+  ],
+  "seo": {
+    "metaTitle": "Privacy Policy",
+    "metaDescription": "How Gigastack Technology Pvt Ltd collects, uses and protects your information.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

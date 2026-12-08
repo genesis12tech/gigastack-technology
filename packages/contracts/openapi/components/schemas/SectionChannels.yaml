@@ -1,0 +1,25 @@
+type: object
+description: Direct contact channels. Addresses and numbers come from Settings.contact.channels.
+additionalProperties: false
+required: [heading, channels]
+properties:
+  heading:
+    type: string
+    minLength: 1
+  channels:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [kind, label, text]
+      properties:
+        kind:
+          type: string
+          enum: [email, phone, whatsapp]
+        label:
+          type: string
+          minLength: 1
+        text:
+          type: string
+          nullable: true
+          description: Shown instead of the address or number; null shows the Settings value.

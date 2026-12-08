@@ -8,6 +8,8 @@ import { WEBSITE_DIR } from './lib/extract/dom.ts';
 import { extractSettings } from './lib/extract/settings.ts';
 import { extractNavigation } from './lib/extract/navigation.ts';
 import { extractMisc } from './lib/extract/misc.ts';
+import { extractPage } from './lib/extract/pages.ts';
+import { extractLegal, notFound as legalNotFound } from './lib/extract/legal.ts';
 
 const FIXTURES = new URL('../packages/contracts/fixtures/', import.meta.url);
 const TOKENS = new URL('../packages/tokens/tokens.json', import.meta.url);
@@ -36,6 +38,22 @@ export const extractors: Array<{ area: string; run: () => Record<string, unknown
         'createEnquiry/429.json': m.enquiry.tooMany,
       };
     },
+  },
+  {
+    area: 'pages',
+    run: () => ({
+      'getPage/home.json': extractPage('home'),
+      'getPage/about.json': extractPage('about'),
+      'getPage/contact.json': extractPage('contact'),
+    }),
+  },
+  {
+    area: 'legal',
+    run: () => ({
+      'getLegalPage/privacy-policy.json': extractLegal('privacy-policy'),
+      'getLegalPage/terms.json': extractLegal('terms'),
+      'getLegalPage/404.json': legalNotFound(),
+    }),
   },
 ];
 

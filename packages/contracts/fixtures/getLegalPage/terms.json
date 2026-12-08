@@ -1,0 +1,49 @@
+{
+  "slug": "terms",
+  "title": "Terms & Conditions",
+  "effectiveDate": null,
+  "sections": [
+    {
+      "number": 1,
+      "heading": "About these terms",
+      "body": null
+    },
+    {
+      "number": 2,
+      "heading": "Using this website",
+      "body": null
+    },
+    {
+      "number": 3,
+      "heading": "Enquiries and proposals",
+      "body": null
+    },
+    {
+      "number": 4,
+      "heading": "Intellectual property",
+      "body": null
+    },
+    {
+      "number": 5,
+      "heading": "Limitation of liability",
+      "body": null
+    },
+    {
+      "number": 6,
+      "heading": "Changes to these terms",
+      "body": null
+    },
+    {
+      "number": 7,
+      "heading": "Contact us",
+      "body": null
+    }
+  ],
+  "seo": {
+    "metaTitle": "Terms & Conditions",
+    "metaDescription": "The terms that apply when you use the Gigastack Technology website.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}
