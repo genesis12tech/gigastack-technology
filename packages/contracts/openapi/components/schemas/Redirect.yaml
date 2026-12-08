@@ -1,0 +1,16 @@
+type: object
+description: One row of the CMS "Redirects" table (SEO & metadata). Applied by the website before routing.
+additionalProperties: false
+required: [from, to, type]
+properties:
+  from:
+    type: string
+    pattern: ^/
+    description: Old address (site-relative path).
+  to:
+    type: string
+    minLength: 1
+    description: New address (site-relative path or absolute URL).
+  type:
+    type: integer
+    enum: [301, 302]

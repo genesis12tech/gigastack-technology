@@ -1,0 +1,20 @@
+get:
+  operationId: getNavigation
+  tags: [navigation]
+  summary: Published menus
+  description: Main menu with the services mega menu, footer columns and the legal links whose pages are published.
+  security:
+    - bearerAuth: []
+  x-abilities: ['content:read']
+  x-cache-tags: [navigation]
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/Navigation.yaml
+    '401':
+      $ref: ../components/responses/Problem401.yaml
+    '404':
+      $ref: ../components/responses/Problem404.yaml

@@ -1,0 +1,22 @@
+type: object
+description: Per-page SEO panel (CMS "SEO metadata panel"). Null values fall back to Settings.seo defaults.
+additionalProperties: false
+required: [metaTitle, metaDescription, canonicalUrl, socialImage, noindex]
+properties:
+  metaTitle:
+    type: string
+    nullable: true
+    maxLength: 60
+    description: Meta title; rendered through Settings.seo.titlePattern.
+  metaDescription:
+    type: string
+    nullable: true
+    maxLength: 160
+  canonicalUrl:
+    type: string
+    nullable: true
+  socialImage:
+    $ref: ./MediaNullable.yaml
+  noindex:
+    type: boolean
+    description: True for pages that carry `<meta name="robots" content="noindex">`.

@@ -1,0 +1,23 @@
+type: object
+description: A top-level item of the main menu (CMS "Header & menu" menu builder).
+additionalProperties: false
+required: [label, href, display, newTab, children]
+properties:
+  label:
+    type: string
+    minLength: 1
+  href:
+    type: string
+    minLength: 1
+  display:
+    type: string
+    enum: [link, mega]
+    description: How sub-items show. link = dropdown list (or a plain link without children); mega = the services mega menu (Navigation.megaMenu).
+  newTab:
+    type: boolean
+  children:
+    type: array
+    description: Dropdown links when display is link. Empty for mega (see Navigation.megaMenu).
+    maxItems: 12
+    items:
+      $ref: ./NavLink.yaml

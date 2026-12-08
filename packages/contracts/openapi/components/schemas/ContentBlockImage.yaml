@@ -1,0 +1,12 @@
+type: object
+additionalProperties: false
+required: [type, media]
+properties:
+  type:
+    type: string
+    enum: [image]
+  media:
+    $ref: ./Media.yaml
+  caption:
+    type: string
+    nullable: true

@@ -1,0 +1,5 @@
+description: Not found, or not published (drafts return 404).
+content:
+  application/problem+json:
+    schema:
+      $ref: ../schemas/Problem.yaml

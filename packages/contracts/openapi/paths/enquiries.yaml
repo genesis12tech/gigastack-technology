@@ -1,0 +1,40 @@
+post:
+  operationId: createEnquiry
+  tags: [enquiries]
+  summary: Submit a project enquiry
+  description: |
+    Saves a contact-form enquiry as a lead and returns its reference. Requires a token with the
+    `enquiries:create` ability (held only by the website server). Send an `Idempotency-Key` so a
+    retried submission never creates a duplicate lead. A filled honeypot (`website`) is answered
+    with 201 and discarded.
+  security:
+    - bearerAuth: []
+  x-abilities: ['enquiries:create']
+  x-cache-tags: []
+  parameters:
+    - name: Idempotency-Key
+      in: header
+      required: false
+      description: Unique per form load; repeats return the first response.
+      schema:
+        type: string
+        maxLength: 255
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/schemas/EnquiryRequest.yaml
+  responses:
+    '201':
+      description: Created
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/EnquiryResponse.yaml
+    '401':
+      $ref: ../components/responses/Problem401.yaml
+    '422':
+      $ref: ../components/responses/Problem422.yaml
+    '429':
+      $ref: ../components/responses/Problem429.yaml

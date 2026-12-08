@@ -56,7 +56,13 @@ export function schemaFor(spec: Spec, t: FixtureTarget): object {
     if (!s) throw new Error(`No request body for ${t.operationId}`);
     return s;
   }
-  const s = jsonSchema(found.op.responses?.[t.status]?.content);
+  let response = found.op.responses?.[t.status];
+  // Shared responses (components.responses) stay as internal $refs in the bundle.
+  const ref = response?.$ref;
+  if (typeof ref === 'string' && ref.startsWith('#/components/responses/')) {
+    response = spec.components?.responses?.[ref.slice('#/components/responses/'.length)];
+  }
+  const s = jsonSchema(response?.content);
   if (!s) throw new Error(`No ${t.status} response for ${t.operationId}`);
   return s;
 }

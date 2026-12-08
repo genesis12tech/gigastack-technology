@@ -1,0 +1,13 @@
+type: object
+description: A published website route. `indexable` is false for noindex routes (404, thank-you), which sitemap.xml omits.
+additionalProperties: false
+required: [path, lastModified, indexable]
+properties:
+  path:
+    type: string
+    pattern: ^/
+  lastModified:
+    type: string
+    format: date
+  indexable:
+    type: boolean

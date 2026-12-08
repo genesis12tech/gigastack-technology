@@ -1,0 +1,13 @@
+type: object
+additionalProperties: false
+required: [type, level, text]
+properties:
+  type:
+    type: string
+    enum: [heading]
+  level:
+    type: integer
+    enum: [2, 3]
+  text:
+    type: string
+    minLength: 1

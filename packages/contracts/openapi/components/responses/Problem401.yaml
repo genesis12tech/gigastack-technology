@@ -1,0 +1,5 @@
+description: Missing or invalid bearer token, or the token lacks the required ability.
+content:
+  application/problem+json:
+    schema:
+      $ref: ../schemas/Problem.yaml

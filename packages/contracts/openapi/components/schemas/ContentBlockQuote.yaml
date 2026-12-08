@@ -1,0 +1,13 @@
+type: object
+additionalProperties: false
+required: [type, text]
+properties:
+  type:
+    type: string
+    enum: [quote]
+  text:
+    type: string
+    minLength: 1
+  attribution:
+    type: string
+    nullable: true

@@ -1,0 +1,15 @@
+description: One block of a case study or insight body.
+oneOf:
+  - $ref: ./ContentBlockHeading.yaml
+  - $ref: ./ContentBlockParagraph.yaml
+  - $ref: ./ContentBlockQuote.yaml
+  - $ref: ./ContentBlockImage.yaml
+  - $ref: ./ContentBlockStat.yaml
+discriminator:
+  propertyName: type
+  mapping:
+    heading: ./ContentBlockHeading.yaml
+    paragraph: ./ContentBlockParagraph.yaml
+    quote: ./ContentBlockQuote.yaml
+    image: ./ContentBlockImage.yaml
+    stat: ./ContentBlockStat.yaml

@@ -1,0 +1,20 @@
+get:
+  operationId: getSettings
+  tags: [settings]
+  summary: Published site settings
+  description: Theme tokens, fonts, header, footer, contact, SEO defaults, integration IDs, status, cookies and region. 404 until settings are first published.
+  security:
+    - bearerAuth: []
+  x-abilities: ['content:read']
+  x-cache-tags: [settings]
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/Settings.yaml
+    '401':
+      $ref: ../components/responses/Problem401.yaml
+    '404':
+      $ref: ../components/responses/Problem404.yaml

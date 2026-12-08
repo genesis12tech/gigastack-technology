@@ -1,0 +1,253 @@
+{
+  "header": {
+    "items": [
+      {
+        "label": "Services",
+        "href": "/services",
+        "display": "mega",
+        "newTab": false,
+        "children": []
+      },
+      {
+        "label": "Case Studies",
+        "href": "/case-studies",
+        "display": "link",
+        "newTab": false,
+        "children": []
+      },
+      {
+        "label": "Insights",
+        "href": "/insights",
+        "display": "link",
+        "newTab": false,
+        "children": []
+      },
+      {
+        "label": "About Us",
+        "href": "/about",
+        "display": "link",
+        "newTab": false,
+        "children": []
+      },
+      {
+        "label": "Contact Us",
+        "href": "/contact",
+        "display": "link",
+        "newTab": false,
+        "children": []
+      }
+    ]
+  },
+  "megaMenu": {
+    "pillars": [
+      {
+        "label": "Web Design",
+        "tagline": "Websites people understand in seconds",
+        "href": "/services/web-design",
+        "children": [
+          {
+            "label": "UX research & site map",
+            "href": "/services/web-design/ux-research-site-map"
+          },
+          {
+            "label": "Wireframes & prototyping",
+            "href": "/services/web-design/wireframes-prototyping"
+          },
+          {
+            "label": "UI & visual design system",
+            "href": "/services/web-design/ui-visual-design-system"
+          },
+          {
+            "label": "Landing page design",
+            "href": "/services/web-design/landing-page-design"
+          },
+          {
+            "label": "Website redesign",
+            "href": "/services/web-design/website-redesign"
+          }
+        ]
+      },
+      {
+        "label": "Web Development",
+        "tagline": "Fast, secure builds your team owns",
+        "href": "/services/web-development",
+        "children": [
+          {
+            "label": "PHP Framework",
+            "href": "/services/web-development/php-framework"
+          },
+          {
+            "label": "MEAN Stack",
+            "href": "/services/web-development/mean-stack"
+          },
+          {
+            "label": "MERN Stack",
+            "href": "/services/web-development/mern-stack"
+          },
+          {
+            "label": "E-Commerce",
+            "href": "/services/web-development/e-commerce"
+          },
+          {
+            "label": "WordPress",
+            "href": "/services/web-development/wordpress"
+          },
+          {
+            "label": "CMS",
+            "href": "/services/web-development/cms"
+          }
+        ]
+      },
+      {
+        "label": "Digital Marketing",
+        "tagline": "Measured in qualified enquiries",
+        "href": "/services/digital-marketing",
+        "children": [
+          {
+            "label": "SEO and AI Optimization",
+            "href": "/services/digital-marketing/seo-ai-optimization"
+          },
+          {
+            "label": "PPC Management",
+            "href": "/services/digital-marketing/ppc-management"
+          },
+          {
+            "label": "Email Marketing",
+            "href": "/services/digital-marketing/email-marketing"
+          },
+          {
+            "label": "Social Media Marketing",
+            "href": "/services/digital-marketing/social-media-marketing"
+          },
+          {
+            "label": "Content Marketing",
+            "href": "/services/digital-marketing/content-marketing"
+          }
+        ]
+      },
+      {
+        "label": "Branding",
+        "tagline": "Strategy, identity and logo design",
+        "href": "/services/branding",
+        "children": [
+          {
+            "label": "Strategy",
+            "href": "/services/branding/brand-strategy"
+          },
+          {
+            "label": "Identity",
+            "href": "/services/branding/brand-identity"
+          },
+          {
+            "label": "Custom Logo Design",
+            "href": "/services/branding/custom-logo-design"
+          },
+          {
+            "label": "Rebrand Solutions",
+            "href": "/services/branding/rebrand-solutions"
+          }
+        ]
+      },
+      {
+        "label": "Mobile App Development",
+        "tagline": "Native and cross-platform apps",
+        "href": "/services/mobile-app-development",
+        "children": [
+          {
+            "label": "Hybrid",
+            "href": "/services/mobile-app-development/hybrid-app-development"
+          },
+          {
+            "label": "Swift",
+            "href": "/services/mobile-app-development/swift-app-development"
+          },
+          {
+            "label": "React Native",
+            "href": "/services/mobile-app-development/react-native-app-development"
+          },
+          {
+            "label": "Kotlin",
+            "href": "/services/mobile-app-development/kotlin-app-development"
+          },
+          {
+            "label": "Flutter",
+            "href": "/services/mobile-app-development/flutter-app-development"
+          },
+          {
+            "label": "Java",
+            "href": "/services/mobile-app-development/java-app-development"
+          },
+          {
+            "label": "Native App Development",
+            "href": "/services/mobile-app-development/native-app-development"
+          }
+        ]
+      }
+    ],
+    "note": "Not sure which service fits? Tell us what you want to achieve and we’ll suggest where to start.",
+    "allServices": {
+      "label": "All services",
+      "href": "/services"
+    }
+  },
+  "footer": {
+    "columns": [
+      {
+        "heading": "Services",
+        "links": [
+          {
+            "label": "Web Design",
+            "href": "/services/web-design"
+          },
+          {
+            "label": "Web Development",
+            "href": "/services/web-development"
+          },
+          {
+            "label": "Digital Marketing",
+            "href": "/services/digital-marketing"
+          },
+          {
+            "label": "Branding",
+            "href": "/services/branding"
+          },
+          {
+            "label": "Mobile App Development",
+            "href": "/services/mobile-app-development"
+          }
+        ]
+      },
+      {
+        "heading": "Company",
+        "links": [
+          {
+            "label": "About Us",
+            "href": "/about"
+          },
+          {
+            "label": "Case Studies",
+            "href": "/case-studies"
+          },
+          {
+            "label": "Insights",
+            "href": "/insights"
+          },
+          {
+            "label": "Contact Us",
+            "href": "/contact"
+          }
+        ]
+      }
+    ]
+  },
+  "legal": [
+    {
+      "label": "Privacy Policy",
+      "href": "/privacy-policy"
+    },
+    {
+      "label": "Terms & Conditions",
+      "href": "/terms"
+    }
+  ]
+}

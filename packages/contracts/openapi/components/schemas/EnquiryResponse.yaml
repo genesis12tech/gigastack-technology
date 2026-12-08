@@ -1,0 +1,8 @@
+type: object
+additionalProperties: false
+required: [reference]
+properties:
+  reference:
+    type: string
+    pattern: ^LD-\d{4,}$
+    example: LD-0149

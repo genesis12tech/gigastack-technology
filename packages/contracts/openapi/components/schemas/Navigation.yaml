@@ -1,0 +1,72 @@
+type: object
+description: Published menus. Header and mega menu from the CMS menu builder; footer columns and legal links from the Footer tab.
+additionalProperties: false
+required: [header, megaMenu, footer, legal]
+properties:
+  header:
+    type: object
+    additionalProperties: false
+    required: [items]
+    properties:
+      items:
+        type: array
+        maxItems: 7
+        items:
+          $ref: ./NavItem.yaml
+  megaMenu:
+    type: object
+    additionalProperties: false
+    required: [pillars, note, allServices]
+    properties:
+      pillars:
+        type: array
+        description: The 5 services in menu order, each with its sub-services.
+        items:
+          type: object
+          additionalProperties: false
+          required: [label, tagline, href, children]
+          properties:
+            label:
+              type: string
+              minLength: 1
+            tagline:
+              type: string
+              description: Short description shown under the service name.
+            href:
+              type: string
+              pattern: ^/services/[a-z0-9-]+$
+            children:
+              type: array
+              maxItems: 12
+              items:
+                $ref: ./NavLink.yaml
+      note:
+        type: string
+        description: Text in the mega menu footer.
+      allServices:
+        $ref: ./NavLink.yaml
+  footer:
+    type: object
+    additionalProperties: false
+    required: [columns]
+    properties:
+      columns:
+        type: array
+        maxItems: 4
+        items:
+          type: object
+          additionalProperties: false
+          required: [heading, links]
+          properties:
+            heading:
+              type: string
+              minLength: 1
+            links:
+              type: array
+              items:
+                $ref: ./NavLink.yaml
+  legal:
+    type: array
+    description: Legal links in the footer bottom bar; only published pages are listed.
+    items:
+      $ref: ./NavLink.yaml

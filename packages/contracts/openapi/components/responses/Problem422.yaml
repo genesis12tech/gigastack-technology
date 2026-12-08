@@ -1,0 +1,5 @@
+description: Validation failed. `errors` holds the messages keyed by field name.
+content:
+  application/problem+json:
+    schema:
+      $ref: ../schemas/Problem.yaml

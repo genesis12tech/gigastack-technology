@@ -1,0 +1,35 @@
+type: object
+description: |
+  An image. `alt` is always present (empty only for decorative images). `url` is site-relative
+  (`/images/<hash>.<ext>`) or absolute on the CMS media host; `srcset` lists resized variants.
+additionalProperties: false
+required: [url, width, height, alt, srcset]
+properties:
+  url:
+    type: string
+    minLength: 1
+    example: /images/e73932906554070b.png
+  width:
+    type: integer
+    minimum: 1
+    description: Intrinsic width in px.
+  height:
+    type: integer
+    minimum: 1
+    description: Intrinsic height in px.
+  alt:
+    type: string
+    description: Alt text. Required by every CMS image field.
+  srcset:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [url, width]
+      properties:
+        url:
+          type: string
+          minLength: 1
+        width:
+          type: integer
+          minimum: 1

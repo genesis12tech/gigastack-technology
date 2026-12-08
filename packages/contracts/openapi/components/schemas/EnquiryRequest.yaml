@@ -1,0 +1,104 @@
+type: object
+description: |
+  The contact form (reference/website/gigastack-technology-contact.html, form#enquiry). Labels, hints,
+  placeholders, options and the city suggestions are copied from that page as `x-` extensions so
+  the website can render the form from the contract. Blank optional fields are sent as null.
+  `website` is the honeypot: real visitors leave it empty; a filled value is accepted with 201 and
+  discarded. `sourcePage` is the page the visitor sent the form from (CMS lead detail "Source page").
+additionalProperties: false
+required: [name, email, service, message]
+properties:
+  name:
+    type: string
+    minLength: 1
+    x-label: Full name
+    x-autocomplete: name
+  email:
+    type: string
+    format: email
+    minLength: 1
+    x-label: Email address
+    x-autocomplete: email
+  company:
+    type: string
+    nullable: true
+    x-label: Company
+    x-optional: true
+    x-autocomplete: organization
+  phone:
+    type: string
+    nullable: true
+    pattern: ^\+?[0-9 ()-]{7,20}$
+    x-label: Phone
+    x-optional: true
+    x-placeholder: '+91'
+    x-autocomplete: tel
+  city:
+    type: string
+    nullable: true
+    maxLength: 60
+    x-label: City
+    x-optional: true
+    x-placeholder: e.g. Kolkata
+    x-autocomplete: address-level2
+    x-suggestions:
+      - Kolkata
+      - Howrah
+      - Salt Lake City
+      - New Town
+      - Siliguri
+      - Durgapur
+      - Asansol
+      - Bhubaneswar
+      - Guwahati
+      - Patna
+      - Ranchi
+      - Delhi
+      - Mumbai
+      - Bengaluru
+      - Hyderabad
+      - Chennai
+      - Pune
+  budget:
+    type: string
+    nullable: true
+    enum: [under-50k, 50k-1.5l, 1.5l-5l, 5l-plus, not-sure, null]
+    x-label: Budget
+    x-optional: true
+    x-placeholder: Choose a range
+    x-hint: A rough range helps us suggest the right scope.
+    x-enum-labels:
+      under-50k: Under ₹50,000
+      50k-1.5l: ₹50,000 – ₹1.5 lakh
+      1.5l-5l: ₹1.5 lakh – ₹5 lakh
+      5l-plus: Above ₹5 lakh
+      not-sure: Not sure yet
+  service:
+    type: string
+    enum: [web-design, web-development, digital-marketing, branding, mobile-app-development, not-sure]
+    x-label: Service interest
+    x-placeholder: Choose a service
+    x-enum-labels:
+      web-design: Web Design
+      web-development: Web Development
+      digital-marketing: Digital Marketing
+      branding: Branding
+      mobile-app-development: Mobile App Development
+      not-sure: Not sure yet
+  message:
+    type: string
+    minLength: 10
+    maxLength: 2000
+    x-label: Project message
+    x-placeholder: What do you want to build or improve?
+    x-hint: Two or three sentences is plenty.
+  sourcePage:
+    type: string
+    nullable: true
+    pattern: ^/
+    description: Website path the enquiry was sent from.
+  website:
+    type: string
+    nullable: true
+    description: Honeypot. Hidden from people (tabindex -1, aria-hidden); must stay empty.
+    x-honeypot: true

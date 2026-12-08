@@ -1,0 +1,833 @@
+type: object
+description: |
+  Published site settings (CMS "Site settings", reference/cms/gigastack-technology-site-settings.html).
+  One top-level key per group of tabs. Field limits follow docs/audit-cms.md; `x-cms` names the
+  CMS "Section / Field" each property is edited in. Every key is always present; unset optional
+  values are null. Navigation (main menu, footer columns) and redirects have their own endpoints.
+additionalProperties: false
+required: [brand, theme, header, footer, homepage, layout, components, contact, seo, integrations, status, cookies, region]
+properties:
+  brand:
+    type: object
+    description: Tabs "Theme & colours" (colours, dark mode) and "Branding & type" (logos, icons, name).
+    additionalProperties: false
+    required: [name, tagline, taglineHighlight, colors, darkMode, logos, icons]
+    properties:
+      name:
+        type: string
+        minLength: 1
+        x-cms: Name / Website name
+      tagline:
+        type: string
+        nullable: true
+        x-cms: Name / Tagline
+      taglineHighlight:
+        type: string
+        nullable: true
+        description: The part of the tagline shown in the accent colour (website footer).
+      colors:
+        type: object
+        additionalProperties: false
+        required: [primary, accent, secondary, pageBackground, surface, text, mutedText]
+        properties:
+          primary:
+            type: string
+            pattern: ^#[0-9A-Fa-f]{6}$
+            maxLength: 7
+            x-cms: Brand colours / Primary
+          accent:
+            type: string
+            pattern: ^#[0-9A-Fa-f]{6}$
+            maxLength: 7
+            x-cms: Brand colours / Accent
+          secondary:
+            type: string
+            pattern: ^#[0-9A-Fa-f]{6}$
+            maxLength: 7
+            x-cms: Brand colours / Secondary
+          pageBackground:
+            type: string
+            pattern: ^#[0-9A-Fa-f]{6}$
+            maxLength: 7
+            x-cms: Surfaces & text / Page background
+          surface:
+            type: string
+            pattern: ^#[0-9A-Fa-f]{6}$
+            maxLength: 7
+            x-cms: Surfaces & text / Cards & header
+          text:
+            type: string
+            pattern: ^#[0-9A-Fa-f]{6}$
+            maxLength: 7
+            x-cms: Surfaces & text / Headings & body text
+          mutedText:
+            type: string
+            pattern: ^#[0-9A-Fa-f]{6}$
+            maxLength: 7
+            x-cms: Surfaces & text / Secondary text
+      darkMode:
+        type: string
+        enum: [device, toggle, light]
+        description: device = follow the visitor's device; toggle = device + header switch; light = light only.
+        x-cms: Dark mode / On the website
+      logos:
+        type: object
+        additionalProperties: false
+        required: [main, alternate, footer]
+        properties:
+          main:
+            $ref: ./Media.yaml
+          alternate:
+            $ref: ./MediaNullable.yaml
+          footer:
+            $ref: ./MediaNullable.yaml
+      icons:
+        type: object
+        additionalProperties: false
+        required: [favicon, touchIcon]
+        properties:
+          favicon:
+            $ref: ./MediaNullable.yaml
+          touchIcon:
+            $ref: ./MediaNullable.yaml
+  theme:
+    type: object
+    description: Tabs "Theme & colours", "Branding & type" (type, sizes, shape) and "Advanced".
+    additionalProperties: false
+    required: [tokens, fonts, sizes, radius, shadows, spacing, overrides, customCss]
+    properties:
+      tokens:
+        type: object
+        description: CSS custom properties keyed with their leading `--` (same shape as packages/tokens/tokens.json).
+        additionalProperties: false
+        required: [light, dark, scale]
+        properties:
+          light:
+            type: object
+            additionalProperties:
+              type: string
+          dark:
+            type: object
+            additionalProperties:
+              type: string
+          scale:
+            type: object
+            additionalProperties:
+              type: string
+      fonts:
+        type: object
+        additionalProperties: false
+        required: [heading, body, headingWeight, baseSize, headingScale]
+        properties:
+          heading:
+            type: string
+            enum: [Sora, Manrope, Inter, Poppins, DM Sans, Plus Jakarta Sans, Outfit]
+            x-cms: Fonts / Heading font
+          body:
+            type: string
+            enum: [Sora, Manrope, Inter, Poppins, DM Sans, Plus Jakarta Sans, Outfit]
+            x-cms: Fonts / Body font
+          headingWeight:
+            type: integer
+            enum: [600, 700, 800]
+            x-cms: Fonts / Heading weight
+          baseSize:
+            type: integer
+            enum: [15, 16, 17, 18]
+            x-cms: Fonts / Base text size
+          headingScale:
+            type: number
+            enum: [1.2, 1.25, 1.333]
+            x-cms: Fonts / Heading scale
+      sizes:
+        type: object
+        description: Size by screen, in px.
+        additionalProperties: false
+        required: [h1, body]
+        properties:
+          h1:
+            type: object
+            additionalProperties: false
+            required: [desktop, tablet, mobile]
+            properties:
+              desktop:
+                type: integer
+                minimum: 24
+                maximum: 96
+                x-cms: Size by screen / Display / H1 desktop
+              tablet:
+                type: integer
+                minimum: 20
+                maximum: 80
+                x-cms: Size by screen / Display / H1 tablet
+              mobile:
+                type: integer
+                minimum: 20
+                maximum: 64
+                x-cms: Size by screen / Display / H1 mobile
+          body:
+            type: object
+            additionalProperties: false
+            required: [desktop, tablet, mobile]
+            properties:
+              desktop:
+                type: integer
+                minimum: 14
+                maximum: 22
+                x-cms: Size by screen / Body desktop
+              tablet:
+                type: integer
+                minimum: 14
+                maximum: 22
+                x-cms: Size by screen / Body tablet
+              mobile:
+                type: integer
+                minimum: 14
+                maximum: 20
+                description: The CMS blocks publishing below 15 px.
+                x-cms: Size by screen / Body mobile
+      radius:
+        type: string
+        enum: [sharp, soft, round]
+        x-cms: Shape & spacing / Corner radius
+      shadows:
+        type: string
+        enum: [none, subtle, raised]
+        x-cms: Shape & spacing / Shadows
+      spacing:
+        type: string
+        enum: [compact, comfortable, spacious]
+        x-cms: Shape & spacing / Spacing
+      overrides:
+        type: object
+        description: Advanced / Component overrides. Null = theme default.
+        additionalProperties: false
+        required: [headerBackground, footerBackground, linkText, cardBorder]
+        properties:
+          headerBackground:
+            type: string
+            nullable: true
+            pattern: ^#[0-9A-Fa-f]{6}$
+            x-cms: Component overrides / Header background override
+          footerBackground:
+            type: string
+            nullable: true
+            pattern: ^#[0-9A-Fa-f]{6}$
+            x-cms: Component overrides / Footer background override
+          linkText:
+            type: string
+            nullable: true
+            pattern: ^#[0-9A-Fa-f]{6}$
+            x-cms: Component overrides / Links in text override
+          cardBorder:
+            type: string
+            nullable: true
+            pattern: ^#[0-9A-Fa-f]{6}$
+            x-cms: Component overrides / Card border override
+      customCss:
+        type: string
+        nullable: true
+        description: Added to every page after the theme styles.
+        x-cms: Custom CSS / CSS
+  header:
+    type: object
+    description: Tab "Header & menu". The main menu itself is GET /navigation.
+    additionalProperties: false
+    required: [layout, height, sticky, transparentOverHero, button, mobileMenu, announcement]
+    properties:
+      layout:
+        type: string
+        enum: [left, center, minimal]
+        description: left = menu right; center = menu centred; minimal = logo and button only.
+        x-cms: Layout / Header layout
+      height:
+        type: integer
+        enum: [64, 72, 88]
+        x-cms: Layout / Height
+      sticky:
+        type: boolean
+        description: Stick to the top when scrolling.
+      transparentOverHero:
+        type: boolean
+        description: Transparent over the homepage hero.
+      button:
+        type: object
+        additionalProperties: false
+        required: [label, href, style]
+        properties:
+          label:
+            type: string
+            nullable: true
+            maxLength: 24
+            description: Null hides the button.
+            x-cms: Header button / Label
+          href:
+            type: string
+            nullable: true
+            x-cms: Header button / Link
+          style:
+            type: string
+            enum: [solid, gradient, outline]
+            x-cms: Header button / Style
+      mobileMenu:
+        type: object
+        additionalProperties: false
+        required: [opensAs, showContacts]
+        properties:
+          opensAs:
+            type: string
+            enum: [drawer, full]
+            description: drawer = side panel; full = full screen.
+            x-cms: Mobile menu / Opens as
+          showContacts:
+            type: boolean
+            description: Show email, phone and WhatsApp at the bottom.
+      announcement:
+        type: object
+        additionalProperties: false
+        required: [enabled, message, href, style, startsOn, endsOn, dismissible]
+        properties:
+          enabled:
+            type: boolean
+          message:
+            type: string
+            minLength: 1
+            maxLength: 90
+            x-cms: Announcement bar / Message
+          href:
+            type: string
+            nullable: true
+            x-cms: Announcement bar / Link (optional)
+          style:
+            type: string
+            enum: [gradient, brand, dark]
+            description: brand = "Primary".
+            x-cms: Announcement bar / Style
+          startsOn:
+            type: string
+            format: date
+            nullable: true
+            x-cms: Announcement bar / Show from
+          endsOn:
+            type: string
+            format: date
+            nullable: true
+            x-cms: Announcement bar / Hide after
+          dismissible:
+            type: boolean
+            description: Visitors can close it (remembered for 7 days).
+  footer:
+    type: object
+    description: Tab "Footer". Link columns and legal links are GET /navigation.
+    additionalProperties: false
+    required: [layout, background, description, showSocial, contactColumn, copyright, legalLinks, backToTop, cta, newsletter]
+    properties:
+      layout:
+        type: string
+        enum: [columns, simple]
+        x-cms: Layout / Layout
+      background:
+        type: string
+        enum: [dark, light, brand]
+        x-cms: Layout / Background
+      description:
+        type: string
+        nullable: true
+        maxLength: 160
+        x-cms: Brand block / Short description
+      showSocial:
+        type: boolean
+        description: Show social media icons (links from contact.social).
+      contactColumn:
+        type: boolean
+        description: Add a "Talk to us" column with email, phone and WhatsApp.
+      copyright:
+        type: string
+        description: '`{year}` is replaced with the current year.'
+        x-cms: Bottom bar / Copyright line
+      legalLinks:
+        type: object
+        description: A link only shows once its page is Published.
+        additionalProperties: false
+        required: [privacy, terms, cookies]
+        properties:
+          privacy:
+            type: boolean
+            x-cms: Bottom bar / Privacy Policy
+          terms:
+            type: boolean
+            x-cms: Bottom bar / Terms & Conditions
+          cookies:
+            type: boolean
+            x-cms: Bottom bar / Cookie Policy
+      backToTop:
+        type: boolean
+        description: Show "Back to top" link.
+      cta:
+        type: object
+        description: The "Before the footer" band, on every page except Contact unless a page has its own.
+        additionalProperties: false
+        required: [enabled, heading, highlight, text, buttonLabel]
+        properties:
+          enabled:
+            type: boolean
+          heading:
+            type: string
+            minLength: 1
+            maxLength: 60
+            x-cms: Before the footer / Heading
+          highlight:
+            type: string
+            nullable: true
+            description: The part of the heading shown in the accent colour.
+          text:
+            type: string
+            nullable: true
+          buttonLabel:
+            type: string
+            minLength: 1
+            maxLength: 24
+            x-cms: Before the footer / Button label
+      newsletter:
+        type: object
+        additionalProperties: false
+        required: [enabled, heading]
+        properties:
+          enabled:
+            type: boolean
+          heading:
+            type: string
+            maxLength: 80
+            x-cms: Newsletter / Heading
+  homepage:
+    type: object
+    description: Tab "Homepage & layout" (look of the homepage; its content is GET /pages/home).
+    additionalProperties: false
+    required: [hero, sections]
+    properties:
+      hero:
+        type: object
+        additionalProperties: false
+        required: [background, image, video, overlay]
+        properties:
+          background:
+            type: string
+            enum: [image, video, wash, dark]
+            description: wash = brand wash.
+            x-cms: Homepage hero / Background
+          image:
+            $ref: ./MediaNullable.yaml
+          video:
+            type: string
+            nullable: true
+            x-cms: Homepage hero / Video file or link
+          overlay:
+            type: integer
+            minimum: 0
+            maximum: 70
+            description: Dark overlay, percent.
+            x-cms: Homepage hero / Dark overlay
+      sections:
+        type: array
+        description: Homepage sections in order (the hero is always first and the footer last).
+        items:
+          type: object
+          additionalProperties: false
+          required: [key, label, visible, background]
+          properties:
+            key:
+              type: string
+              minLength: 1
+            label:
+              type: string
+              minLength: 1
+            visible:
+              type: boolean
+            background:
+              type: string
+              enum: [default, sunken, brand, dark]
+  layout:
+    type: object
+    description: Tab "Homepage & layout", Page layout.
+    additionalProperties: false
+    required: [contentWidth, sectionSpacing, pageBanner]
+    properties:
+      contentWidth:
+        type: integer
+        enum: [1140, 1280, 1440]
+        x-cms: Page layout / Content width
+      sectionSpacing:
+        type: string
+        enum: [small, medium, large]
+        description: small 64 px, medium 96 px, large 128 px (mobile about two-thirds).
+        x-cms: Page layout / Space between sections
+      pageBanner:
+        type: string
+        enum: [wash, plain, dark]
+        x-cms: Page layout / Default page banner
+  components:
+    type: object
+    description: Tab "Buttons & forms".
+    additionalProperties: false
+    required: [buttons, formFields, messages, floating, popups]
+    properties:
+      buttons:
+        type: object
+        additionalProperties: false
+        required: [primaryStyle, size, hover, corners]
+        properties:
+          primaryStyle:
+            type: string
+            enum: [solid, gradient]
+            x-cms: Buttons / Primary button
+          size:
+            type: string
+            enum: [default, large]
+            description: default 48 px, large 56 px.
+            x-cms: Buttons / Size
+          hover:
+            type: string
+            enum: [darken, lift, glow]
+            x-cms: Buttons / Hover effect
+          corners:
+            type: string
+            enum: [theme, pill]
+            x-cms: Buttons / Corners
+      formFields:
+        type: object
+        additionalProperties: false
+        required: [style, labels]
+        properties:
+          style:
+            type: string
+            enum: [outline, filled]
+            x-cms: Form fields / Field style
+          labels:
+            type: string
+            enum: [above, floating]
+            x-cms: Form fields / Labels
+      messages:
+        type: object
+        description: Default form messages, used unless a form has its own text.
+        additionalProperties: false
+        required: [success, error, required]
+        properties:
+          success:
+            type: string
+            minLength: 1
+            maxLength: 200
+            x-cms: Default messages / After a form is sent
+          error:
+            type: string
+            minLength: 1
+            maxLength: 200
+            x-cms: Default messages / If sending fails
+          required:
+            type: string
+            minLength: 1
+            x-cms: Default messages / Required field missing
+      floating:
+        type: object
+        additionalProperties: false
+        required: [whatsapp, backToTop]
+        properties:
+          whatsapp:
+            type: boolean
+            description: WhatsApp button (bottom right), using contact.channels.whatsapp.
+          backToTop:
+            type: boolean
+            description: Back-to-top button on long pages.
+      popups:
+        type: object
+        additionalProperties: false
+        required: [width, tooltips]
+        properties:
+          width:
+            type: integer
+            enum: [480, 560, 720]
+            x-cms: Pop-ups & small pieces / Pop-up width
+          tooltips:
+            type: string
+            enum: [dark, light]
+            x-cms: Pop-ups & small pieces / Tooltips
+  contact:
+    type: object
+    description: Tab "Contact & social". Header, footer, Contact page, WhatsApp button and JSON-LD read from here.
+    additionalProperties: false
+    required: [company, channels, social]
+    properties:
+      company:
+        type: object
+        additionalProperties: false
+        required: [name, hours, address, mapUrl]
+        properties:
+          name:
+            type: string
+            minLength: 1
+            x-cms: Company / Registered company name
+          hours:
+            type: string
+            nullable: true
+            x-cms: Company / Business hours
+          address:
+            type: string
+            nullable: true
+            x-cms: Company / Address
+          mapUrl:
+            type: string
+            nullable: true
+            x-cms: Company / Map link
+      channels:
+        type: object
+        additionalProperties: false
+        required: [email, phone, whatsapp]
+        properties:
+          email:
+            type: string
+            format: email
+            x-cms: Channels / Email
+          phone:
+            type: string
+            nullable: true
+            description: Display form with the country code, e.g. "+91 98300 00000".
+            x-cms: Channels / Phone
+          whatsapp:
+            type: string
+            nullable: true
+            x-cms: Channels / WhatsApp number
+      social:
+        type: object
+        description: Profile URLs; only filled-in profiles appear.
+        additionalProperties: false
+        required: [linkedin, instagram, facebook, x, youtube]
+        properties:
+          linkedin:
+            type: string
+            nullable: true
+            x-cms: Social profiles / LinkedIn
+          instagram:
+            type: string
+            nullable: true
+            x-cms: Social profiles / Instagram
+          facebook:
+            type: string
+            nullable: true
+            x-cms: Social profiles / Facebook
+          x:
+            type: string
+            nullable: true
+            x-cms: Social profiles / X
+          youtube:
+            type: string
+            nullable: true
+            x-cms: Social profiles / YouTube
+  seo:
+    type: object
+    description: Tab "SEO & metadata". Each page's own Seo overrides these. Redirects are GET /redirects.
+    additionalProperties: false
+    required: [titlePattern, defaultTitle, defaultDescription, socialImage, twitterCard, openGraph, indexing, sitemap, business, notFound]
+    properties:
+      titlePattern:
+        type: string
+        description: '`{page}` is the page''s own title.'
+        x-cms: Search defaults / Title pattern
+      defaultTitle:
+        type: string
+        minLength: 1
+        maxLength: 60
+        x-cms: Search defaults / Homepage & fallback title
+      defaultDescription:
+        type: string
+        minLength: 1
+        maxLength: 160
+        x-cms: Search defaults / Fallback meta description
+      socialImage:
+        $ref: ./MediaNullable.yaml
+      twitterCard:
+        type: string
+        enum: [summary_large_image, summary]
+        x-cms: Link previews / X / Twitter card
+      openGraph:
+        type: boolean
+        description: Add Open Graph tags to every page.
+      indexing:
+        type: boolean
+        description: Let search engines index this website (staging is always hidden).
+      sitemap:
+        type: boolean
+        description: Generate a sitemap at /sitemap.xml.
+      business:
+        type: object
+        description: Business details for search engines (JSON-LD).
+        additionalProperties: false
+        required: [type, legalName]
+        properties:
+          type:
+            type: string
+            enum: [Organization, ProfessionalService, LocalBusiness]
+            x-cms: Business details for search engines / Business type
+          legalName:
+            type: string
+            minLength: 1
+            x-cms: Business details for search engines / Legal name
+      notFound:
+        type: object
+        additionalProperties: false
+        required: [heading, text]
+        properties:
+          heading:
+            type: string
+            minLength: 1
+            x-cms: “Page not found” (404) / Heading
+          text:
+            type: string
+            nullable: true
+            x-cms: “Page not found” (404) / Text
+  integrations:
+    type: object
+    description: Tab "Integrations".
+    additionalProperties: false
+    required: [analytics, verification, scripts]
+    properties:
+      analytics:
+        type: object
+        additionalProperties: false
+        required: [ga4, gtm, metaPixel, consentGate]
+        properties:
+          ga4:
+            type: string
+            nullable: true
+            pattern: ^G-[A-Z0-9]+$
+            x-cms: Analytics / Google Analytics 4 measurement ID
+          gtm:
+            type: string
+            nullable: true
+            pattern: ^GTM-[A-Z0-9]+$
+            x-cms: Analytics / Google Tag Manager container ID
+          metaPixel:
+            type: string
+            nullable: true
+            pattern: ^[0-9]{15,16}$
+            x-cms: Analytics / Meta Pixel ID
+          consentGate:
+            type: boolean
+            description: Load analytics and marketing tags only after cookie consent.
+      verification:
+        type: object
+        additionalProperties: false
+        required: [google, bing]
+        properties:
+          google:
+            type: string
+            nullable: true
+            description: Content of the google-site-verification meta tag.
+            x-cms: Search engine verification / Google Search Console
+          bing:
+            type: string
+            nullable: true
+            description: Content of the msvalidate.01 meta tag.
+            x-cms: Search engine verification / Bing Webmaster Tools
+      scripts:
+        type: object
+        additionalProperties: false
+        required: [head, body]
+        properties:
+          head:
+            type: string
+            nullable: true
+            x-cms: Custom scripts / Before </head>
+          body:
+            type: string
+            nullable: true
+            x-cms: Custom scripts / Before </body>
+  status:
+    type: object
+    description: Tab "Status & privacy" (maintenance and accessibility).
+    additionalProperties: false
+    required: [maintenance, accessibility]
+    properties:
+      maintenance:
+        type: object
+        additionalProperties: false
+        required: [enabled, message, expectedBack]
+        properties:
+          enabled:
+            type: boolean
+            description: Show a maintenance page (503) to visitors.
+          message:
+            type: string
+            minLength: 1
+            maxLength: 200
+            x-cms: Maintenance mode / Message
+          expectedBack:
+            type: string
+            nullable: true
+            x-cms: Maintenance mode / Expected back (optional)
+      accessibility:
+        type: object
+        additionalProperties: false
+        required: [reduceMotion, underlineLinks]
+        properties:
+          reduceMotion:
+            type: boolean
+            description: Respect "reduce motion".
+          underlineLinks:
+            type: boolean
+            description: Underline links inside paragraphs.
+  cookies:
+    type: object
+    description: Tab "Status & privacy", Cookie consent.
+    additionalProperties: false
+    required: [enabled, bannerText, style, categories]
+    properties:
+      enabled:
+        type: boolean
+        description: Ask visitors before using non-essential cookies.
+      bannerText:
+        type: string
+        minLength: 1
+        maxLength: 200
+        description: Followed on the website by a link to the Privacy Policy.
+        x-cms: Cookie consent / Banner text
+      style:
+        type: string
+        enum: [bar, box]
+        x-cms: Cookie consent / Banner style
+      categories:
+        type: object
+        additionalProperties: false
+        required: [essential, analytics, marketing]
+        properties:
+          essential:
+            type: boolean
+            enum: [true]
+            x-cms: Cookie consent / Essential (always on)
+          analytics:
+            type: boolean
+            x-cms: Cookie consent / Analytics
+          marketing:
+            type: boolean
+            x-cms: Cookie consent / Marketing
+  region:
+    type: object
+    description: Tab "Status & privacy", Language & region.
+    additionalProperties: false
+    required: [language, timeZone, dateFormat, timeFormat]
+    properties:
+      language:
+        type: string
+        enum: [en-IN, en-GB, en-US]
+        x-cms: Language & region / Website language
+      timeZone:
+        type: string
+        enum: [Asia/Kolkata, UTC]
+        x-cms: Language & region / Time zone
+      dateFormat:
+        type: string
+        enum: [d M Y, d/m/Y, Y-m-d]
+        description: PHP date format; d M Y = 10 Nov 2026.
+        x-cms: Language & region / Date format
+      timeFormat:
+        type: string
+        enum: ['24', '12']
+        x-cms: Language & region / Time format

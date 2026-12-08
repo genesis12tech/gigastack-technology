@@ -1,0 +1,20 @@
+get:
+  operationId: getHealth
+  tags: [system]
+  summary: API status
+  description: Reports that the API is up (FR-A1). Not cached by the website.
+  security:
+    - bearerAuth: []
+  x-abilities: ['content:read']
+  x-cache-tags: []
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/Health.yaml
+    '401':
+      $ref: ../components/responses/Problem401.yaml
+    '404':
+      $ref: ../components/responses/Problem404.yaml

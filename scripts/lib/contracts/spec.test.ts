@@ -133,3 +133,33 @@ test('internal $ref (nested, nullable) resolves against components', () => {
   assert.equal(validateFixture(refSpec, 'getFoo/default.json', { data: { name: 'x', bar: { n: 'no' } } }).ok, false);
   assert.equal(validateFixture(refSpec, 'getFoo/default.json', { data: { name: 3, bar: {} } }).ok, false);
 });
+
+test('a response that is a $ref to components.responses resolves (shared Problem responses)', () => {
+  const refSpec = {
+    openapi: '3.0.3',
+    paths: {
+      '/x': {
+        post: {
+          operationId: 'createX',
+          responses: {
+            '201': json({ type: 'object' }),
+            '422': { $ref: '#/components/responses/Problem422' },
+          },
+        },
+      },
+    },
+    components: {
+      responses: {
+        Problem422: {
+          description: 'Invalid',
+          content: { 'application/problem+json': { schema: { $ref: '#/components/schemas/Problem' } } },
+        },
+      },
+      schemas: {
+        Problem: { type: 'object', required: ['status'], properties: { status: { type: 'integer' } } },
+      },
+    },
+  };
+  assert.equal(validateFixture(refSpec, 'createX/422.json', { status: 422 }).ok, true);
+  assert.equal(validateFixture(refSpec, 'createX/422.json', { status: 'no' }).ok, false);
+});

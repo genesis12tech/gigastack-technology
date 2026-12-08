@@ -1,0 +1,242 @@
+[
+  {
+    "path": "/",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/404",
+    "lastModified": "2026-12-08",
+    "indexable": false
+  },
+  {
+    "path": "/about",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/case-studies",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/case-studies/accounting-firm",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/case-studies/d2c-skincare",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/case-studies/logistics-saas",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/contact",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/contact/thank-you",
+    "lastModified": "2026-12-08",
+    "indexable": false
+  },
+  {
+    "path": "/insights",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/insights/enquiry-form-fixes",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/insights/mobile-performance",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/insights/service-pages",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/privacy-policy",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/services",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/services/branding",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/services/branding/brand-identity",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/services/branding/brand-strategy",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/services/branding/custom-logo-design",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/services/branding/rebrand-solutions",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/services/digital-marketing",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/services/digital-marketing/content-marketing",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/services/digital-marketing/email-marketing",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/services/digital-marketing/ppc-management",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/services/digital-marketing/seo-ai-optimization",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/services/digital-marketing/social-media-marketing",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/services/mobile-app-development",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/services/mobile-app-development/flutter-app-development",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/services/mobile-app-development/hybrid-app-development",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/services/mobile-app-development/java-app-development",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/services/mobile-app-development/kotlin-app-development",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/services/mobile-app-development/native-app-development",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/services/mobile-app-development/react-native-app-development",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/services/mobile-app-development/swift-app-development",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/services/web-design",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/services/web-design/landing-page-design",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/services/web-design/ui-visual-design-system",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/services/web-design/ux-research-site-map",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/services/web-design/website-redesign",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/services/web-design/wireframes-prototyping",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/services/web-development",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/services/web-development/cms",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/services/web-development/e-commerce",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/services/web-development/mean-stack",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/services/web-development/mern-stack",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/services/web-development/php-framework",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/services/web-development/wordpress",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  },
+  {
+    "path": "/terms",
+    "lastModified": "2026-12-08",
+    "indexable": true
+  }
+]

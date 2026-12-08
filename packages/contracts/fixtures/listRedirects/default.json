@@ -1,0 +1,12 @@
+[
+  {
+    "from": "/our-services",
+    "to": "/services",
+    "type": 301
+  },
+  {
+    "from": "/blog",
+    "to": "/insights",
+    "type": 301
+  }
+]

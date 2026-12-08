@@ -18,4 +18,90 @@ servers:
   - url: http://localhost:4010
     description: Prism mock (pnpm contracts:mock)
 
-paths: {}
+security:
+  - bearerAuth: []
+
+tags:
+  - name: system
+    description: Health.
+  - name: settings
+    description: Site settings.
+  - name: navigation
+    description: Menus.
+  - name: seo
+    description: Redirects and sitemap.
+  - name: enquiries
+    description: Contact form submissions.
+
+paths:
+  /health:
+    $ref: paths/health.yaml
+  /settings:
+    $ref: paths/settings.yaml
+  /navigation:
+    $ref: paths/navigation.yaml
+  /redirects:
+    $ref: paths/redirects.yaml
+  /sitemap:
+    $ref: paths/sitemap.yaml
+  /enquiries:
+    $ref: paths/enquiries.yaml
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: |
+        Laravel Sanctum personal access token, held only by the Next.js server. Two tokens, one per
+        ability: `content:read` for every GET, `enquiries:create` for POST /enquiries. Each
+        operation names its ability in `x-abilities` and its cache tags in `x-cache-tags`.
+        A token without the ability gets 401.
+  responses:
+    Problem401:
+      $ref: components/responses/Problem401.yaml
+    Problem404:
+      $ref: components/responses/Problem404.yaml
+    Problem422:
+      $ref: components/responses/Problem422.yaml
+    Problem429:
+      $ref: components/responses/Problem429.yaml
+  schemas:
+    Media:
+      $ref: components/schemas/Media.yaml
+    MediaNullable:
+      $ref: components/schemas/MediaNullable.yaml
+    Seo:
+      $ref: components/schemas/Seo.yaml
+    Problem:
+      $ref: components/schemas/Problem.yaml
+    ContentBlock:
+      $ref: components/schemas/ContentBlock.yaml
+    ContentBlockHeading:
+      $ref: components/schemas/ContentBlockHeading.yaml
+    ContentBlockParagraph:
+      $ref: components/schemas/ContentBlockParagraph.yaml
+    ContentBlockQuote:
+      $ref: components/schemas/ContentBlockQuote.yaml
+    ContentBlockImage:
+      $ref: components/schemas/ContentBlockImage.yaml
+    ContentBlockStat:
+      $ref: components/schemas/ContentBlockStat.yaml
+    Redirect:
+      $ref: components/schemas/Redirect.yaml
+    SitemapEntry:
+      $ref: components/schemas/SitemapEntry.yaml
+    EnquiryRequest:
+      $ref: components/schemas/EnquiryRequest.yaml
+    EnquiryResponse:
+      $ref: components/schemas/EnquiryResponse.yaml
+    Health:
+      $ref: components/schemas/Health.yaml
+    Settings:
+      $ref: components/schemas/Settings.yaml
+    NavLink:
+      $ref: components/schemas/NavLink.yaml
+    NavItem:
+      $ref: components/schemas/NavItem.yaml
+    Navigation:
+      $ref: components/schemas/Navigation.yaml
