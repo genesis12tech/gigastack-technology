@@ -52,6 +52,7 @@ function defaultBand(): Element {
   return best.band;
 }
 const digits = (s: string) => s.replace(/\D/g, '');
+const navLink = (a: Element): { label: string; href: string } => ({ label: txt(a), href: hrefFor(a.getAttribute('href') ?? '') });
 
 export function extractSettings() {
   const D = cmsDefaults();
@@ -248,6 +249,8 @@ export function extractSettings() {
       notFound: {
         heading: txt(site.querySelector('main h1')),
         text: txtOrNull(site.querySelector('main h1 ~ p')),
+        buttons: [...site.querySelectorAll('main .hero-actions a')].map(navLink),
+        link: navLink(site.querySelector('main .notfound > a.link')!),
       },
     },
     integrations: {

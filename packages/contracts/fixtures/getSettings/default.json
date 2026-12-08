@@ -432,7 +432,21 @@
     },
     "notFound": {
       "heading": "This page isn’t available",
-      "text": "The address may be wrong, or the page is no longer published."
+      "text": "The address may be wrong, or the page is no longer published.",
+      "buttons": [
+        {
+          "label": "Back to Homepage",
+          "href": "/"
+        },
+        {
+          "label": "Explore Services",
+          "href": "/services"
+        }
+      ],
+      "link": {
+        "label": "Contact Us",
+        "href": "/contact"
+      }
     }
   },
   "integrations": {

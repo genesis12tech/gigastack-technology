@@ -11,6 +11,14 @@ test('404 heading and text come from the 404 page, curly quote intact', () => {
   assert.equal(settings.seo.notFound.text, 'The address may be wrong, or the page is no longer published.');
 });
 
+test('404 buttons and text link come from the 404 page (contract gap list, T11)', () => {
+  assert.deepEqual(settings.seo.notFound.buttons, [
+    { label: 'Back to Homepage', href: '/' },
+    { label: 'Explore Services', href: '/services' },
+  ]);
+  assert.deepEqual(settings.seo.notFound.link, { label: 'Contact Us', href: '/contact' });
+});
+
 test('theme.tokens deep-equals packages/tokens/tokens.json', () => {
   assert.deepEqual(settings.theme.tokens, tokens);
 });

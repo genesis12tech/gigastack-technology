@@ -673,7 +673,7 @@ properties:
       notFound:
         type: object
         additionalProperties: false
-        required: [heading, text]
+        required: [heading, text, buttons, link]
         properties:
           heading:
             type: string
@@ -683,6 +683,17 @@ properties:
             type: string
             nullable: true
             x-cms: “Page not found” (404) / Text
+          buttons:
+            type: array
+            description: The 404 page's buttons, in order; the first is primary.
+            x-cms: none
+            items:
+              $ref: ./NavLink.yaml
+          link:
+            description: The text link under the buttons.
+            x-cms: none
+            allOf:
+              - $ref: ./NavLink.yaml
   integrations:
     type: object
     description: Tab "Integrations".
