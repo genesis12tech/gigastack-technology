@@ -26,11 +26,11 @@ export function fixtureTarget(rel: string): FixtureTarget {
   const parts = rel.split(/[\\/]/);
   if (parts.length !== 2) throw new Error(`Invalid fixture path: ${rel}`);
   const [operationId, file] = parts;
-  const m = /^(default|request|\d{3})\.json$/.exec(file);
+  const m = /^(?:(request)|(\d{3})(?:-[a-z0-9-]+)?|[a-z0-9][a-z0-9-]*)\.json$/.exec(file);
   if (!m) throw new Error(`Invalid fixture name: ${rel}`);
-  const key = m[1];
-  if (key === 'request') return { operationId, status: '', kind: 'request', key };
-  return { operationId, status: key === 'default' ? '200' : key, kind: 'response', key };
+  const key = file.slice(0, -'.json'.length);
+  if (m[1]) return { operationId, status: '', kind: 'request', key };
+  return { operationId, status: m[2] ?? '200', kind: 'response', key };
 }
 
 function operations(spec: Spec): Array<{ operationId: string; op: Spec }> {
@@ -65,11 +65,12 @@ const ajv = new Ajv({ strict: false, allErrors: true });
 (addFormats as unknown as (a: Ajv) => void)(ajv);
 const cache = new WeakMap<object, ReturnType<Ajv['compile']>>();
 
-function compiled(schema: object) {
+function compiled(spec: Spec, schema: object) {
   let v = cache.get(schema);
   if (!v) {
-    // Ajv 8 supports OpenAPI 3.0 `nullable` natively.
-    v = ajv.compile(schema);
+    // Ajv 8 supports OpenAPI 3.0 `nullable` natively. Components are inlined so internal
+    // `#/components/...` refs left by the bundle resolve against the compiled root.
+    v = ajv.compile({ ...schema, components: spec.components });
     cache.set(schema, v);
   }
   return v;
@@ -91,7 +92,7 @@ export function validateFixture(
   rel: string,
   data: unknown,
 ): { ok: boolean; errors: string[] } {
-  const validate = compiled(schemaFor(spec, fixtureTarget(rel)));
+  const validate = compiled(spec, schemaFor(spec, fixtureTarget(rel)));
   const errors: string[] = [];
   if (!validate(data)) {
     for (const e of validate.errors ?? []) {
@@ -121,12 +122,8 @@ export function listFixtures(dir: string = DEFAULT_FIXTURES): string[] {
 export function missingOperations(spec: Spec, rels: string[]): string[] {
   const covered = new Set<string>();
   for (const rel of rels) {
-    try {
-      const t = fixtureTarget(rel);
-      if (t.kind === 'response' && (t.status === '200' || t.status === '201')) covered.add(t.operationId);
-    } catch {
-      /* invalid names are reported by the validator script */
-    }
+    const t = fixtureTarget(rel);
+    if (t.kind === 'response' && (t.status === '200' || t.status === '201')) covered.add(t.operationId);
   }
   return operations(spec)
     .map((o) => o.operationId)

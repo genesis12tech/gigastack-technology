@@ -55,7 +55,15 @@ test('fixtureTarget maps response and request fixtures', () => {
   });
   assert.equal(fixtureTarget('createEnquiry/request.json').kind, 'request');
   assert.equal(fixtureTarget('getSettings/default.json').status, '200');
-  assert.throws(() => fixtureTarget('getSubService/201-x.json'));
+  const slug = fixtureTarget('getSubService/web-design.json');
+  assert.equal(slug.status, '200');
+  assert.equal(slug.kind, 'response');
+  assert.equal(slug.key, 'web-design');
+  const prefixed = fixtureTarget('getService/404-foo.json');
+  assert.equal(prefixed.status, '404');
+  assert.equal(prefixed.key, '404-foo');
+  assert.throws(() => fixtureTarget('getService/Bad_Name.json'), /Invalid fixture name/);
+  assert.throws(() => fixtureTarget('getService/x.txt'), /Invalid fixture name/);
 });
 
 test('schemaFor resolves schemas and throws on unknowns', () => {
@@ -84,4 +92,44 @@ test('data:image strings are rejected with a pointer', () => {
 test('missingOperations lists operations lacking a 200/201 fixture', () => {
   const missing = missingOperations(spec, ['getSettings/404.json', 'getHealth/default.json']);
   assert.deepEqual(missing.sort(), ['createEnquiry', 'getSettings']);
+});
+
+test('missingOperations surfaces a bad fixture name', () => {
+  assert.throws(() => missingOperations(spec, ['getHealth/Bad_Name.json']), /Invalid fixture name/);
+});
+
+test('internal $ref (nested, nullable) resolves against components', () => {
+  const refSpec = {
+    openapi: '3.0.3',
+    paths: {
+      '/foo': {
+        get: {
+          operationId: 'getFoo',
+          responses: {
+            '200': json({
+              type: 'object',
+              required: ['data'],
+              properties: { data: { $ref: '#/components/schemas/Foo' } },
+            }),
+          },
+        },
+      },
+    },
+    components: {
+      schemas: {
+        Foo: {
+          type: 'object',
+          required: ['name', 'bar'],
+          properties: {
+            name: { type: 'string', nullable: true },
+            bar: { $ref: '#/components/schemas/Bar' },
+          },
+        },
+        Bar: { type: 'object', properties: { n: { type: 'integer' } } },
+      },
+    },
+  };
+  assert.equal(validateFixture(refSpec, 'getFoo/default.json', { data: { name: null, bar: { n: 1 } } }).ok, true);
+  assert.equal(validateFixture(refSpec, 'getFoo/default.json', { data: { name: 'x', bar: { n: 'no' } } }).ok, false);
+  assert.equal(validateFixture(refSpec, 'getFoo/default.json', { data: { name: 3, bar: {} } }).ok, false);
 });

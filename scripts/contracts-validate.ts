@@ -24,7 +24,13 @@ for (const rel of fixtures) {
   }
 }
 
-const missing = missingOperations(spec, fixtures);
+let missing: string[] = [];
+try {
+  missing = missingOperations(spec, fixtures);
+} catch (e) {
+  failed = true;
+  console.log(`FAIL ${(e as Error).message}`);
+}
 for (const id of missing) console.log(`MISSING fixture for operation ${id}`);
 if (missing.length) failed = true;
 
