@@ -22,7 +22,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: '22'
+          node-version-file: .nvmrc
 
       - name: Enable pnpm
         run: corepack enable
@@ -33,13 +33,27 @@ jobs:
       - name: Lint OpenAPI spec
         run: pnpm contracts:lint
 
-      - name: Regenerate client and fail on drift
+      - name: Validate fixtures against the spec
+        run: pnpm contracts:validate
+
+      - name: Smoke test the Prism mock
+        run: pnpm contracts:smoke
+
+      - name: Regenerate fixtures and fail on drift
         run: |
+          pnpm contracts:extract
+          git diff --exit-code -- packages/contracts/fixtures packages/tokens/tokens.json
+
+      - name: Generate client
+        run: |
+          pnpm contracts:bundle
           pnpm api-client:gen
-          git diff --exit-code -- packages/api-client/src/generated
 
       - name: Typecheck client
         run: pnpm --filter @gigastack/api-client typecheck
+
+      - name: Test client
+        run: pnpm --filter @gigastack/api-client test
 
       - name: Audit script tests
         run: pnpm test:scripts
@@ -101,7 +115,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: '22'
+          node-version-file: .nvmrc
 
       - name: Enable pnpm
         run: corepack enable
