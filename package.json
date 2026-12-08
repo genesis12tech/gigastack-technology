@@ -17,7 +17,8 @@
     "contracts:mock": "pnpm --filter @gigastack/contracts mock",
     "api-client:gen": "pnpm --filter @gigastack/api-client gen",
     "audit:website": "node scripts/audit-website.ts",
-    "audit:cms": "php scripts/audit-cms.php"
+    "audit:cms": "php scripts/audit-cms.php",
+    "test:scripts": "node --test \"scripts/**/*.test.ts\""
   },
   "devDependencies": {
     "@gigastack/config": "workspace:*",
