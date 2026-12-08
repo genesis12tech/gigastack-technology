@@ -1,0 +1,259 @@
+{
+  "name": "Brand Identity",
+  "slug": "brand-identity",
+  "pillar": "branding",
+  "href": "/services/branding/brand-identity",
+  "layout": "sections-form",
+  "hero": {
+    "eyebrow": "Branding · Brand Identity",
+    "headline": "A visual identity that looks like you everywhere.",
+    "highlight": "looks like you",
+    "lead": "Logo, colour, typography and imagery designed as one system — with brand guidelines so your website, documents and social posts stay consistent whoever makes them.",
+    "buttons": [
+      {
+        "label": "Plan my brand identity",
+        "href": "#enquiry-section"
+      },
+      {
+        "label": "See how it works",
+        "href": "#approach"
+      }
+    ],
+    "notes": [
+      "Fixed scope before we start",
+      "All files and rights are yours"
+    ]
+  },
+  "featuredImage": {
+    "url": "/images/761a6c8b0780be6b.jpg",
+    "height": 751,
+    "width": 1200,
+    "alt": "Calm studio desk with a laptop showing a design system, printed wireframes, a notebook and plants",
+    "srcset": []
+  },
+  "sections": [
+    {
+      "type": "capabilities",
+      "anchor": "included",
+      "eyebrow": "What’s included",
+      "heading": "Our Brand Identity services",
+      "intro": "Everything that makes your brand recognisable, designed to work together.",
+      "items": [
+        {
+          "title": "Logo suite",
+          "icon": "pentool",
+          "line": "Primary logo, symbol and versions for every size and background."
+        },
+        {
+          "title": "Colour system",
+          "icon": "palette",
+          "line": "Brand colours with accessible combinations for screen and print."
+        },
+        {
+          "title": "Typography",
+          "icon": "type",
+          "line": "Typefaces and a type scale that read well everywhere."
+        },
+        {
+          "title": "Imagery & graphics",
+          "icon": "image",
+          "line": "Photography direction, icons and graphic elements in one style."
+        },
+        {
+          "title": "Brand guidelines",
+          "icon": "file",
+          "line": "A clear guide your team and suppliers can follow."
+        },
+        {
+          "title": "Templates",
+          "icon": "grid",
+          "line": "Social, presentation and document templates ready to use."
+        }
+      ],
+      "band": null
+    },
+    {
+      "type": "outcomes",
+      "anchor": "outcomes",
+      "eyebrow": "Why it matters",
+      "heading": "What a consistent identity changes",
+      "intro": "Buyers judge credibility in seconds. A consistent identity makes a business look established — and easier to remember.",
+      "items": [
+        "A brand that looks the same on every screen and printout",
+        "Faster design work, because the decisions are already made",
+        "Guidelines that keep suppliers and new staff on brand",
+        "Colours and type that stay readable and accessible"
+      ]
+    },
+    {
+      "type": "process",
+      "anchor": "approach",
+      "eyebrow": "Our approach",
+      "heading": "How we build your identity",
+      "intro": "Four stages, each agreed with you before the next one starts.",
+      "steps": [
+        {
+          "title": "Brief",
+          "line": "Strategy, audiences and what the identity must say."
+        },
+        {
+          "title": "Explore",
+          "line": "Two or three visual directions to compare."
+        },
+        {
+          "title": "Refine",
+          "line": "One direction developed into a full system."
+        },
+        {
+          "title": "Deliver",
+          "line": "Files, guidelines and templates handed over."
+        }
+      ]
+    },
+    {
+      "type": "offer",
+      "anchor": "offer",
+      "eyebrow": "How it’s delivered",
+      "heading": "One fixed scope, agreed up front",
+      "intro": "Brand Identity is delivered as a fixed scope with milestone payments, so you know the cost, the timeline and what you get before we begin.",
+      "points": [
+        "Logo and identity tested at every size",
+        "Brand guidelines ready for any designer",
+        "Every file and right handed over to you"
+      ],
+      "linkedOffer": null,
+      "card": {
+        "tag": "Identity",
+        "heading": "Brief to brand guidelines",
+        "bestFor": "For new brands or businesses outgrowing their look.",
+        "includes": "Strategy workshop, identity, logo suite, brand guidelines",
+        "timeline": "4–6 weeks",
+        "pricing": "Fixed scope with milestone payments"
+      },
+      "buttonLabel": "Ask about Brand Identity"
+    },
+    {
+      "type": "tools",
+      "anchor": "tools",
+      "eyebrow": "Deliverables",
+      "heading": "What you receive",
+      "intro": "Every file in your name, ready for screen and print.",
+      "items": [
+        {
+          "code": "SVG",
+          "name": "Master logo files",
+          "role": "Vector"
+        },
+        {
+          "code": "PNG",
+          "name": "Screen logo files",
+          "role": "Transparent"
+        },
+        {
+          "code": "PDF",
+          "name": "Print logo files",
+          "role": "CMYK"
+        },
+        {
+          "code": "Cl",
+          "name": "Colour palette",
+          "role": "HEX · RGB · CMYK"
+        },
+        {
+          "code": "Ty",
+          "name": "Type system",
+          "role": "Fonts & scale"
+        },
+        {
+          "code": "Gd",
+          "name": "Brand guidelines",
+          "role": "PDF guide"
+        },
+        {
+          "code": "Ic",
+          "name": "Icons & graphics",
+          "role": "Brand style"
+        },
+        {
+          "code": "Tp",
+          "name": "Templates",
+          "role": "Social & documents"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "anchor": "faq",
+      "eyebrow": "FAQs",
+      "heading": "Brand Identity questions",
+      "intro": "Something else on your mind? Ask in the form below — we reply within one working day.",
+      "buttonLabel": "Ask a question",
+      "items": [
+        {
+          "question": "What is the difference between a logo and an identity?",
+          "answer": "A logo is one mark. An identity is the whole system around it — colours, type, imagery and rules — that makes everything you publish look like it comes from the same business."
+        },
+        {
+          "question": "How many design directions will we see?",
+          "answer": "Usually two or three distinct directions first. You pick one, and we refine it into the full system with you."
+        },
+        {
+          "question": "Will the identity work on our website?",
+          "answer": "Yes. Colours are checked for accessible contrast and type is chosen to read well on screen — our Web Design team can apply it directly."
+        },
+        {
+          "question": "Do we own the identity?",
+          "answer": "Yes. On final payment, all files and rights are yours, including the editable source files."
+        }
+      ]
+    },
+    {
+      "type": "enquiry",
+      "anchor": "enquiry-section",
+      "eyebrow": "Start your branding project",
+      "heading": "Tell us about your brand.",
+      "intro": "Share where your brand is today and what needs to change. We reply with clear next steps and a suggested scope.",
+      "service": "branding"
+    },
+    {
+      "type": "related",
+      "anchor": "related",
+      "eyebrow": "More Branding services",
+      "heading": "Works well alongside Brand Identity",
+      "intro": null,
+      "link": {
+        "label": "Branding overview",
+        "href": "/services/branding"
+      },
+      "items": [
+        {
+          "name": "Brand Strategy",
+          "line": "Know what you stand for — and who it’s for.",
+          "href": "/services/branding/brand-strategy",
+          "linkLabel": "Learn more"
+        },
+        {
+          "name": "Custom Logo Design",
+          "line": "An original logo, made for your business.",
+          "href": "/services/branding/custom-logo-design",
+          "linkLabel": "Learn more"
+        },
+        {
+          "name": "Rebrand Solutions",
+          "line": "Rebrand without losing what works.",
+          "href": "/services/branding/rebrand-solutions",
+          "linkLabel": "Learn more"
+        }
+      ]
+    }
+  ],
+  "showCtaBand": false,
+  "ctaBand": null,
+  "seo": {
+    "metaTitle": "Brand Identity Design — visual identity & guidelines",
+    "metaDescription": "Visual identity systems — logo suite, colour, typography, imagery and brand guidelines — designed to stay consistent on screen and in print.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

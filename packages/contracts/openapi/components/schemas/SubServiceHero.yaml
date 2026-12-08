@@ -1,0 +1,38 @@
+type: object
+description: |
+  Sub-service hero. `headline` is the whole `<h1>` text; `highlight` is the part shown in the
+  gradient, anywhere in the headline (CMS "Text after highlight" is what follows it).
+additionalProperties: false
+required: [eyebrow, headline, highlight, lead, buttons, notes]
+properties:
+  eyebrow:
+    type: string
+    nullable: true
+    x-cms: Hero / Eyebrow
+  headline:
+    type: string
+    minLength: 1
+    x-cms: Hero / Hero headline + Highlighted phrase + Text after highlight
+  highlight:
+    type: string
+    nullable: true
+    x-cms: Hero / Highlighted phrase
+  lead:
+    type: string
+    minLength: 1
+    x-cms: Hero / Lead
+  buttons:
+    type: array
+    minItems: 1
+    maxItems: 2
+    description: Primary, then secondary. The primary one is also the mobile sticky button.
+    x-cms: Hero / Primary button, Secondary button
+    items:
+      $ref: ./NavLink.yaml
+  notes:
+    type: array
+    maxItems: 2
+    items:
+      type: string
+      minLength: 1
+    x-cms: Hero / Hero note 1, Hero note 2

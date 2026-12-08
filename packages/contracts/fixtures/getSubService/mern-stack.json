@@ -1,0 +1,397 @@
+{
+  "name": "MERN Stack",
+  "slug": "mern-stack",
+  "pillar": "web-development",
+  "href": "/services/web-development/mern-stack",
+  "layout": "sections",
+  "hero": {
+    "eyebrow": "Web Development · MERN Stack",
+    "headline": "Fast, interactive web apps built with React.",
+    "highlight": "built with React.",
+    "lead": "MongoDB, Express, React and Node.js for products, dashboards and customer portals that need to feel quick — built in sprints, tested and handed over with code you own.",
+    "buttons": [
+      {
+        "label": "Discuss your MERN project",
+        "href": "/contact"
+      },
+      {
+        "label": "See how we work",
+        "href": "#process"
+      }
+    ],
+    "notes": [
+      "Fixed scope before we start",
+      "Code and accounts in your name"
+    ]
+  },
+  "featuredImage": {
+    "url": "/images/5d9c58fe5d92d12b.jpg",
+    "height": 751,
+    "width": 1200,
+    "alt": "Two monitors showing a code editor and a web application preview on a desk",
+    "srcset": []
+  },
+  "sections": [
+    {
+      "type": "capabilities",
+      "anchor": "what-we-build",
+      "eyebrow": "What we build",
+      "heading": "MERN stack development services",
+      "intro": "Six kinds of work we take on most — each scoped, built and tested the same careful way.",
+      "items": [
+        {
+          "title": "SaaS products & MVPs",
+          "icon": "zap",
+          "line": "A first version you can put in front of users, built to grow."
+        },
+        {
+          "title": "Dashboards & portals",
+          "icon": "chart",
+          "line": "Customer and partner portals with live data and self-service."
+        },
+        {
+          "title": "React front ends",
+          "icon": "code",
+          "line": "Interactive interfaces, server-rendered with Next.js where search matters."
+        },
+        {
+          "title": "Node.js APIs",
+          "icon": "plug",
+          "line": "REST and GraphQL APIs that power web and mobile apps alike."
+        },
+        {
+          "title": "Real-time features",
+          "icon": "message",
+          "line": "Chat, notifications and live updates with WebSockets."
+        },
+        {
+          "title": "Maintenance & scaling",
+          "icon": "shield",
+          "line": "Updates, monitoring and performance work as usage grows."
+        }
+      ],
+      "band": {
+        "heading": "Have a MERN Stack project in mind?",
+        "text": "Share your requirement — we reply with a suggested approach and the questions we need answered.",
+        "button": {
+          "label": "Share your requirement",
+          "href": "/contact"
+        }
+      }
+    },
+    {
+      "type": "technology",
+      "anchor": "stack",
+      "eyebrow": "Technology",
+      "heading": "The MERN stack and the tools around it",
+      "intro": "React shares skills and code with mobile apps built in React Native — useful if an app is on your roadmap.",
+      "items": [
+        {
+          "code": "Mg",
+          "name": "MongoDB",
+          "role": "Database"
+        },
+        {
+          "code": "Ex",
+          "name": "Express",
+          "role": "API framework"
+        },
+        {
+          "code": "Re",
+          "name": "React",
+          "role": "Front end"
+        },
+        {
+          "code": "No",
+          "name": "Node.js",
+          "role": "Runtime"
+        },
+        {
+          "code": "Nx",
+          "name": "Next.js",
+          "role": "Server rendering"
+        },
+        {
+          "code": "Ts",
+          "name": "TypeScript",
+          "role": "Typed code"
+        },
+        {
+          "code": "Tw",
+          "name": "Tailwind CSS",
+          "role": "Styling"
+        },
+        {
+          "code": "Gq",
+          "name": "GraphQL",
+          "role": "APIs"
+        },
+        {
+          "code": "Si",
+          "name": "Socket.IO",
+          "role": "Real time"
+        },
+        {
+          "code": "Rd",
+          "name": "Redis",
+          "role": "Cache & queues"
+        },
+        {
+          "code": "Je",
+          "name": "Jest & Playwright",
+          "role": "Testing"
+        },
+        {
+          "code": "Dk",
+          "name": "Docker",
+          "role": "Deployment"
+        }
+      ]
+    },
+    {
+      "type": "process",
+      "anchor": "process",
+      "eyebrow": "How we work",
+      "heading": "From first call to a stable release",
+      "intro": "The same six steps on every project, so you always know what happens next and what you approve.",
+      "steps": [
+        {
+          "title": "Discover",
+          "line": "Users, goals and the smallest version worth launching."
+        },
+        {
+          "title": "Architect",
+          "line": "Data model, API design and hosting plan you sign off."
+        },
+        {
+          "title": "Design",
+          "line": "Clickable screens tested before we code."
+        },
+        {
+          "title": "Build",
+          "line": "Two-week sprints with a working demo at the end of each."
+        },
+        {
+          "title": "Test & secure",
+          "line": "Automated tests, security checks and load tests."
+        },
+        {
+          "title": "Launch & support",
+          "line": "Monitored release and a 30-day warranty."
+        }
+      ]
+    },
+    {
+      "type": "features",
+      "anchor": "core",
+      "eyebrow": "What every build includes",
+      "heading": "What every MERN build includes",
+      "intro": null,
+      "items": [
+        {
+          "title": "Reusable components",
+          "icon": "blocks",
+          "line": "A React component library that keeps screens consistent."
+        },
+        {
+          "title": "TypeScript throughout",
+          "icon": "code",
+          "line": "Typed code on front end and API."
+        },
+        {
+          "title": "Secure sign-in",
+          "icon": "key",
+          "line": "Token-based sign-in, roles and session handling."
+        },
+        {
+          "title": "Designed data model",
+          "icon": "db",
+          "line": "MongoDB schemas validated and indexed."
+        },
+        {
+          "title": "Automated tests",
+          "icon": "flask",
+          "line": "Unit and end-to-end tests on key journeys."
+        },
+        {
+          "title": "Search-friendly pages",
+          "icon": "search",
+          "line": "Server rendering where pages need to rank."
+        },
+        {
+          "title": "Performance",
+          "icon": "gauge",
+          "line": "Code splitting, caching and image optimisation."
+        },
+        {
+          "title": "Documented handover",
+          "icon": "file",
+          "line": "Setup notes, API docs and a team walkthrough."
+        }
+      ]
+    },
+    {
+      "type": "standards",
+      "anchor": null,
+      "eyebrow": "Our build standards",
+      "heading": "Commitments you can hold us to",
+      "intro": null,
+      "items": [
+        {
+          "figure": "1",
+          "label": "language — JavaScript/TypeScript from database to browser"
+        },
+        {
+          "figure": "14",
+          "label": "days between working demos you can click through"
+        },
+        {
+          "figure": "90+",
+          "label": "mobile performance score targeted at launch"
+        },
+        {
+          "figure": "100%",
+          "label": "of the code, repo and accounts in your name"
+        }
+      ]
+    },
+    {
+      "type": "engagement",
+      "anchor": "engagement",
+      "eyebrow": "Ways to work with us",
+      "heading": "Choose the engagement that fits",
+      "intro": "Start with one model and switch later — many clients begin with a fixed-scope build, then move to support.",
+      "items": [
+        {
+          "title": "Fixed-scope project",
+          "bestFor": "Best when requirements are clear.",
+          "points": [
+            "Agreed scope and milestones",
+            "Fixed price per milestone",
+            "Demo every two weeks"
+          ],
+          "buttonLabel": "Discuss this model"
+        },
+        {
+          "title": "Dedicated developer",
+          "bestFor": "Best for ongoing product work.",
+          "points": [
+            "Full-time or part-time developer",
+            "Works in your tools and sprints",
+            "Scale up or down monthly"
+          ],
+          "buttonLabel": "Discuss this model"
+        },
+        {
+          "title": "Support & maintenance",
+          "bestFor": "Best for live sites and applications.",
+          "points": [
+            "Security and dependency updates",
+            "Fixes with agreed response times",
+            "Monthly health report"
+          ],
+          "buttonLabel": "Discuss this model"
+        }
+      ]
+    },
+    {
+      "type": "work",
+      "anchor": "work",
+      "eyebrow": "Selected work",
+      "heading": "Proof, not promises",
+      "intro": null,
+      "link": {
+        "label": "All case studies",
+        "href": "/case-studies"
+      },
+      "caseStudy": "logistics-saas"
+    },
+    {
+      "type": "faq",
+      "anchor": "faq",
+      "eyebrow": "FAQs",
+      "heading": "MERN Stack questions",
+      "intro": "Something else on your mind? Ask us directly — we reply within one working day.",
+      "buttonLabel": "Ask a question",
+      "items": [
+        {
+          "question": "Is MERN good for an MVP?",
+          "answer": "Yes. One language across the stack keeps a small team fast, and the same React skills carry over to a mobile app later."
+        },
+        {
+          "question": "Will a React app rank in search?",
+          "answer": "It can. Pages that need to rank are server-rendered with Next.js, so search engines see full content. Logged-in areas do not need this."
+        },
+        {
+          "question": "Can it scale as we grow?",
+          "answer": "Yes, with planning: indexed data, caching, background jobs and hosting that scales out. We design for the next stage, not just launch day."
+        },
+        {
+          "question": "Who owns the code?",
+          "answer": "You do. Repository, hosting and accounts are in your name from day one."
+        },
+        {
+          "question": "Do you offer support after launch?",
+          "answer": "Every launch includes 30 days of monitoring and fixes, then an optional monthly support plan."
+        }
+      ]
+    },
+    {
+      "type": "related",
+      "anchor": "related",
+      "eyebrow": "More Web Development services",
+      "heading": "Other ways we build",
+      "intro": null,
+      "link": {
+        "label": "Web Development overview",
+        "href": "/services/web-development"
+      },
+      "items": [
+        {
+          "name": "PHP Framework",
+          "line": "Laravel and other proven PHP frameworks.",
+          "href": "/services/web-development/php-framework",
+          "linkLabel": null
+        },
+        {
+          "name": "MEAN Stack",
+          "line": "Business applications on one JavaScript stack.",
+          "href": "/services/web-development/mean-stack",
+          "linkLabel": null
+        },
+        {
+          "name": "E-Commerce",
+          "line": "Online stores that sell, not just list.",
+          "href": "/services/web-development/e-commerce",
+          "linkLabel": null
+        },
+        {
+          "name": "WordPress",
+          "line": "WordPress sites your team can update — without breaking them.",
+          "href": "/services/web-development/wordpress",
+          "linkLabel": null
+        },
+        {
+          "name": "CMS",
+          "line": "A CMS built around how your team publishes.",
+          "href": "/services/web-development/cms",
+          "linkLabel": null
+        }
+      ]
+    }
+  ],
+  "showCtaBand": true,
+  "ctaBand": {
+    "heading": "Planning a MERN Stack project? Let’s scope it.",
+    "highlight": "Let’s scope it.",
+    "text": "Tell us what it needs to do. We reply with next steps, a recommended approach and a clear way forward.",
+    "buttonLabel": null
+  },
+  "seo": {
+    "metaTitle": "MERN Stack Development — MongoDB, Express, React, Node.js",
+    "metaDescription": "MERN stack development — React front ends on Node.js and MongoDB — for SaaS products, dashboards and portals, built in sprints with code you own.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

@@ -1,0 +1,282 @@
+type: object
+description: |
+  A pillar service page (CMS "Edit <service>" for Web Design, Web Development, Digital Marketing,
+  Branding and Mobile App Development). Fields tagged `x-cms: none` have no field on the CMS
+  service editor yet; they carry the website copy so the page can be rendered from the contract.
+additionalProperties: false
+required: [name, breadcrumb, slug, href, eyebrow, headline, highlight, lead, buttons, notes, sectionHeads, subServiceCards, servicesHelp, offerCard, stats, handoverQuote, work, process, engagement, stack, core, related, painPoints, offer, timeline, includes, pricing, resultsPoints, handover, relatedCaseStudy, featuredImage, whatYouGet, faqs, subServices, showCtaBand, ctaBand, seo]
+properties:
+  name:
+    type: string
+    minLength: 1
+    x-cms: Basics / Name
+  breadcrumb:
+    type: array
+    description: Breadcrumb ancestors (Home, Services); the current page is the name.
+    x-cms: none
+    items:
+      $ref: ./NavLink.yaml
+  slug:
+    type: string
+    pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+    x-cms: Basics / Slug
+  href:
+    type: string
+    minLength: 1
+    example: /services/web-design
+  headline:
+    type: string
+    minLength: 1
+    description: The whole `<h1>` text, highlighted phrase included.
+    x-cms: Basics / Hero headline (+ Highlighted phrase)
+  highlight:
+    type: string
+    nullable: true
+    description: The part of `headline` shown in the gradient; null when the CMS field is blank.
+    x-cms: Basics / Highlighted phrase
+  lead:
+    type: string
+    minLength: 1
+    x-cms: Basics / Lead
+  eyebrow:
+    type: string
+    nullable: true
+    x-cms: none
+  buttons:
+    type: array
+    description: Hero buttons, primary first. The primary one is also the mobile sticky button.
+    x-cms: none
+    items:
+      $ref: ./NavLink.yaml
+  notes:
+    type: array
+    description: Hero notes under the buttons.
+    x-cms: none
+    items:
+      type: string
+      minLength: 1
+  sectionHeads:
+    type: object
+    description: Heading block (eyebrow, heading, intro, link or button) of each section.
+    x-cms: none
+    additionalProperties: false
+    required: [whatYouGet, services, soundFamiliar, offer, results, handover, faq]
+    properties:
+      whatYouGet:
+        $ref: ./SectionHead.yaml
+      services:
+        $ref: ./SectionHead.yaml
+      soundFamiliar:
+        $ref: ./SectionHead.yaml
+      offer:
+        $ref: ./SectionHead.yaml
+      results:
+        $ref: ./SectionHead.yaml
+      handover:
+        $ref: ./SectionHead.yaml
+      faq:
+        $ref: ./SectionHead.yaml
+  subServiceCards:
+    type: array
+    description: The sub-service grid cards, in menu order.
+    x-cms: none
+    items:
+      type: object
+      additionalProperties: false
+      required: [name, line, href, linkLabel]
+      properties:
+        name:
+          type: string
+          minLength: 1
+        line:
+          type: string
+          minLength: 1
+        href:
+          type: string
+          minLength: 1
+        linkLabel:
+          type: string
+          minLength: 1
+  servicesHelp:
+    type: object
+    nullable: true
+    description: The "Not sure…" prompt under the sub-service grid, as a strip or as a last card.
+    x-cms: none
+    additionalProperties: false
+    required: [style, heading, text, button]
+    properties:
+      style:
+        type: string
+        enum: [strip, card]
+      heading:
+        type: string
+        minLength: 1
+      text:
+        type: string
+        nullable: true
+      button:
+        $ref: ./NavLink.yaml
+  offerCard:
+    type: object
+    description: The matching-offer card head and button (its key facts are timeline, includes and pricing).
+    x-cms: none
+    additionalProperties: false
+    required: [tag, heading, bestFor, buttonLabel, labels]
+    properties:
+      tag:
+        type: string
+        minLength: 1
+      heading:
+        type: string
+        minLength: 1
+      bestFor:
+        type: string
+        nullable: true
+      buttonLabel:
+        type: string
+        minLength: 1
+      labels:
+        type: object
+        description: Labels of the key facts as written on the page; null when the fact is not shown.
+        additionalProperties: false
+        required: [includes, timeline, pricing]
+        properties:
+          includes:
+            type: string
+            nullable: true
+          timeline:
+            type: string
+            nullable: true
+          pricing:
+            type: string
+            nullable: true
+  stats:
+    type: array
+    description: The results figures as the website shows them (resultsPoints holds the CMS lines).
+    x-cms: none
+    items:
+      type: object
+      additionalProperties: false
+      required: [value, label]
+      properties:
+        value:
+          type: string
+          minLength: 1
+        label:
+          type: string
+          minLength: 1
+  handoverQuote:
+    type: string
+    nullable: true
+    x-cms: none
+  work:
+    type: object
+    nullable: true
+    description: The related work section (shown when relatedCaseStudy is set), with the resolved card.
+    x-cms: none
+    additionalProperties: false
+    required: [head, caseStudy]
+    properties:
+      head:
+        $ref: ./SectionHead.yaml
+      caseStudy:
+        $ref: ./CaseStudyCard.yaml
+  process:
+    allOf:
+      - $ref: ./SubServiceSectionProcess.yaml
+    x-cms: none
+  engagement:
+    allOf:
+      - $ref: ./SubServiceSectionEngagement.yaml
+    x-cms: none
+  stack:
+    allOf:
+      - $ref: ./SubServiceSectionTechnology.yaml
+    x-cms: none
+  core:
+    allOf:
+      - $ref: ./SubServiceSectionFeatures.yaml
+    x-cms: none
+  related:
+    allOf:
+      - $ref: ./SubServiceSectionRelated.yaml
+    description: Other pillar services.
+    x-cms: none
+  painPoints:
+    type: array
+    minItems: 4
+    maxItems: 4
+    items:
+      type: string
+      minLength: 1
+    x-cms: Pain points (4)
+  offer:
+    type: string
+    enum: [Launch, Optimize, Grow, Evolve]
+    x-cms: Offer / Offer
+  timeline:
+    type: string
+    nullable: true
+    x-cms: Offer / Typical timeline
+  includes:
+    type: string
+    nullable: true
+    x-cms: Offer / Includes
+  pricing:
+    type: string
+    nullable: true
+    x-cms: Offer / How it's priced
+  resultsPoints:
+    type: array
+    minItems: 3
+    maxItems: 3
+    items:
+      type: string
+      minLength: 1
+    x-cms: Results points (3)
+  handover:
+    type: string
+    nullable: true
+    description: Paragraphs separated by a blank line.
+    x-cms: Handover / Handover text
+  relatedCaseStudy:
+    type: string
+    nullable: true
+    pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+    description: Case study slug; null hides the section ("None — section hidden").
+    x-cms: Related case study / Case study
+  featuredImage:
+    $ref: ./Media.yaml
+  whatYouGet:
+    type: array
+    minItems: 4
+    maxItems: 6
+    x-cms: What you get (4–6)
+    items:
+      type: object
+      additionalProperties: false
+      required: [title, line]
+      properties:
+        title:
+          type: string
+          minLength: 1
+        line:
+          type: string
+          minLength: 1
+  faqs:
+    type: array
+    x-cms: FAQs
+    items:
+      $ref: ./FaqItem.yaml
+  subServices:
+    type: array
+    description: Published sub-services in menu order (CMS "Sub-service pages").
+    items:
+      $ref: ./SubServiceSummary.yaml
+  showCtaBand:
+    type: boolean
+    description: Whether the "Before the footer" band shows on this page.
+  ctaBand:
+    $ref: ./CtaBandOverride.yaml
+  seo:
+    $ref: ./Seo.yaml

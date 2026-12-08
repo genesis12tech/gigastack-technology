@@ -1,0 +1,42 @@
+type: object
+description: |
+  "Build standards (4)": four figures with labels.
+additionalProperties: false
+required: [type, anchor, eyebrow, heading, intro, items]
+properties:
+  type:
+    type: string
+    enum: [standards]
+  anchor:
+    type: string
+    nullable: true
+    pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+    description: The section id on the page (target of in-page links such as the hero secondary button).
+  eyebrow:
+    type: string
+    nullable: true
+  heading:
+    type: string
+    minLength: 1
+    x-cms: Section heading
+  intro:
+    type: string
+    nullable: true
+    x-cms: Intro
+  items:
+    type: array
+    minItems: 4
+    maxItems: 4
+    items:
+      type: object
+      additionalProperties: false
+      required: [figure, label]
+      properties:
+        figure:
+          type: string
+          minLength: 1
+          x-cms: Figure 1–4
+        label:
+          type: string
+          minLength: 1
+          x-cms: Label 1–4

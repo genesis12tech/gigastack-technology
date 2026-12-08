@@ -1,0 +1,30 @@
+get:
+  operationId: getService
+  tags: [services]
+  summary: Published pillar service
+  description: A pillar service page. Unknown or unpublished services answer 404 with a Problem.
+  security:
+    - bearerAuth: []
+  x-abilities: ['content:read']
+  x-cache-tags: ['service:{pillar}']
+  parameters:
+    - name: pillar
+      in: path
+      required: true
+      schema:
+        type: string
+        pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+        example: web-design
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/Service.yaml
+    '401':
+      $ref: ../components/responses/Problem401.yaml
+    '403':
+      $ref: ../components/responses/Problem403.yaml
+    '404':
+      $ref: ../components/responses/Problem404.yaml

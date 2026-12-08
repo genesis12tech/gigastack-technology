@@ -1,0 +1,37 @@
+get:
+  operationId: getSubService
+  tags: [services]
+  summary: Published sub-service page
+  description: A sub-service page under its pillar. A slug that is unknown, unpublished or under another pillar answers 404 with a Problem.
+  security:
+    - bearerAuth: []
+  x-abilities: ['content:read']
+  x-cache-tags: ['sub-service:{slug}']
+  parameters:
+    - name: pillar
+      in: path
+      required: true
+      schema:
+        type: string
+        pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+        example: web-design
+    - name: slug
+      in: path
+      required: true
+      schema:
+        type: string
+        pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+        example: ux-research-site-map
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/SubService.yaml
+    '401':
+      $ref: ../components/responses/Problem401.yaml
+    '403':
+      $ref: ../components/responses/Problem403.yaml
+    '404':
+      $ref: ../components/responses/Problem404.yaml

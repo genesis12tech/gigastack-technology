@@ -166,7 +166,7 @@ export function showCtaBand(doc: Document): boolean {
  * The page's own band copy, or null when it has no band or its copy equals Settings.footer.cta.
  * A button label equal to the Settings label is stored as null (use the Settings label).
  */
-function ctaBand(doc: Document): CtaBand | null {
+export function ctaBand(doc: Document): CtaBand | null {
   const band = doc.querySelector('main .cta-band');
   if (!band) return null;
   const { enabled: _, ...def } = extractSettings().footer.cta;

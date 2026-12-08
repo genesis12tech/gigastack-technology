@@ -1,0 +1,16 @@
+type: object
+description: A sub-service in a pillar's list (menu order).
+additionalProperties: false
+required: [name, slug, href]
+properties:
+  name:
+    type: string
+    minLength: 1
+    description: The sub-service page name (CMS Name; the menu may show a shorter label).
+  slug:
+    type: string
+    pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+  href:
+    type: string
+    minLength: 1
+    example: /services/web-design/ux-research-site-map

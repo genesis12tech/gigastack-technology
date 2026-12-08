@@ -1,0 +1,259 @@
+{
+  "name": "Custom Logo Design",
+  "slug": "custom-logo-design",
+  "pillar": "branding",
+  "href": "/services/branding/custom-logo-design",
+  "layout": "sections-form",
+  "hero": {
+    "eyebrow": "Branding · Custom Logo Design",
+    "headline": "An original logo, made for your business.",
+    "highlight": "made for your business.",
+    "lead": "Concepts drawn from your story and market — not templates — refined with you into a logo that works at every size, with every file and right handed over.",
+    "buttons": [
+      {
+        "label": "Start my logo",
+        "href": "#enquiry-section"
+      },
+      {
+        "label": "See how it works",
+        "href": "#approach"
+      }
+    ],
+    "notes": [
+      "Fixed scope before we start",
+      "All files and rights are yours"
+    ]
+  },
+  "featuredImage": {
+    "url": "/images/c55551939349253c.jpg",
+    "height": 751,
+    "width": 1200,
+    "alt": "Designer’s hands arranging wireframe cards next to a tablet showing a clean page layout",
+    "srcset": []
+  },
+  "sections": [
+    {
+      "type": "capabilities",
+      "anchor": "included",
+      "eyebrow": "What’s included",
+      "heading": "Our Custom Logo Design services",
+      "intro": "From first sketch to final files, nothing taken from a template.",
+      "items": [
+        {
+          "title": "Research & brief",
+          "icon": "search",
+          "line": "Your story, audience and competitors — so the logo stands apart."
+        },
+        {
+          "title": "Original concepts",
+          "icon": "pentool",
+          "line": "Several hand-developed concepts, each with the thinking behind it."
+        },
+        {
+          "title": "Refinement",
+          "icon": "sliders",
+          "line": "Your chosen concept refined in rounds of feedback."
+        },
+        {
+          "title": "Variations",
+          "icon": "grid",
+          "line": "Horizontal, stacked, icon-only and single-colour versions."
+        },
+        {
+          "title": "Size & context tests",
+          "icon": "eye",
+          "line": "Checked as a favicon, on signage, in print and on dark backgrounds."
+        },
+        {
+          "title": "Final files",
+          "icon": "file",
+          "line": "Vector, screen and print files, with simple usage notes."
+        }
+      ],
+      "band": null
+    },
+    {
+      "type": "outcomes",
+      "anchor": "outcomes",
+      "eyebrow": "Why it matters",
+      "heading": "What a well-made logo does",
+      "intro": "A logo is used thousands of times. It should be distinctive, simple and practical everywhere it appears.",
+      "items": [
+        "Recognisable at a glance — even at favicon size",
+        "Distinct from competitors in your market",
+        "Works in one colour, on dark and light backgrounds",
+        "Yours outright, with no licensing surprises"
+      ]
+    },
+    {
+      "type": "process",
+      "anchor": "approach",
+      "eyebrow": "Our approach",
+      "heading": "How we design your logo",
+      "intro": "Four stages, each agreed with you before the next one starts.",
+      "steps": [
+        {
+          "title": "Brief",
+          "line": "What the logo must say, and where it will be used."
+        },
+        {
+          "title": "Concepts",
+          "line": "Original concepts presented with their reasoning."
+        },
+        {
+          "title": "Refine",
+          "line": "Rounds of feedback on the chosen concept."
+        },
+        {
+          "title": "Finalise",
+          "line": "Variations, tests and every file you need."
+        }
+      ]
+    },
+    {
+      "type": "offer",
+      "anchor": "offer",
+      "eyebrow": "How it’s delivered",
+      "heading": "One fixed scope, agreed up front",
+      "intro": "Custom Logo Design is delivered as a fixed scope with milestone payments, so you know the cost, the timeline and what you get before we begin.",
+      "points": [
+        "Original concepts, never templates",
+        "Tested at every size before handover",
+        "All files and rights transferred to you"
+      ],
+      "linkedOffer": null,
+      "card": {
+        "tag": "Logo",
+        "heading": "Concepts to final files",
+        "bestFor": "For new businesses or a logo that no longer fits.",
+        "includes": "Research, concepts, refinement, variations, file set",
+        "timeline": "2–4 weeks",
+        "pricing": "Fixed scope with milestone payments"
+      },
+      "buttonLabel": "Ask about Custom Logo Design"
+    },
+    {
+      "type": "tools",
+      "anchor": "tools",
+      "eyebrow": "Deliverables",
+      "heading": "What you receive",
+      "intro": "Every file in your name, ready for screen and print.",
+      "items": [
+        {
+          "code": "SVG",
+          "name": "Vector logo",
+          "role": "Scales to any size"
+        },
+        {
+          "code": "PNG",
+          "name": "Screen versions",
+          "role": "Transparent"
+        },
+        {
+          "code": "PDF",
+          "name": "Print versions",
+          "role": "CMYK"
+        },
+        {
+          "code": "Ic",
+          "name": "Icon mark",
+          "role": "Favicon & app"
+        },
+        {
+          "code": "Hz",
+          "name": "Horizontal lock-up",
+          "role": "Headers"
+        },
+        {
+          "code": "St",
+          "name": "Stacked lock-up",
+          "role": "Square spaces"
+        },
+        {
+          "code": "1C",
+          "name": "One-colour versions",
+          "role": "Dark & light"
+        },
+        {
+          "code": "Un",
+          "name": "Usage notes",
+          "role": "Do’s and don’ts"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "anchor": "faq",
+      "eyebrow": "FAQs",
+      "heading": "Custom Logo Design questions",
+      "intro": "Something else on your mind? Ask in the form below — we reply within one working day.",
+      "buttonLabel": "Ask a question",
+      "items": [
+        {
+          "question": "How many logo concepts will we see?",
+          "answer": "Usually three original concepts, each explained. You choose one to refine, and we develop it in rounds of feedback."
+        },
+        {
+          "question": "Do you use templates or AI-generated logos?",
+          "answer": "No. Every concept is developed from your brief. We may use AI tools for research, but not to generate the logo itself."
+        },
+        {
+          "question": "What files will we receive?",
+          "answer": "Vector (SVG), screen (PNG) and print (PDF) files of every version, plus simple notes on using them."
+        },
+        {
+          "question": "Do we own the logo and its copyright?",
+          "answer": "Yes. On final payment, all rights and the editable source files are transferred to you."
+        }
+      ]
+    },
+    {
+      "type": "enquiry",
+      "anchor": "enquiry-section",
+      "eyebrow": "Start your branding project",
+      "heading": "Tell us about your brand.",
+      "intro": "Share where your brand is today and what needs to change. We reply with clear next steps and a suggested scope.",
+      "service": "branding"
+    },
+    {
+      "type": "related",
+      "anchor": "related",
+      "eyebrow": "More Branding services",
+      "heading": "Works well alongside Custom Logo Design",
+      "intro": null,
+      "link": {
+        "label": "Branding overview",
+        "href": "/services/branding"
+      },
+      "items": [
+        {
+          "name": "Brand Strategy",
+          "line": "Know what you stand for — and who it’s for.",
+          "href": "/services/branding/brand-strategy",
+          "linkLabel": "Learn more"
+        },
+        {
+          "name": "Brand Identity",
+          "line": "A visual identity that looks like you everywhere.",
+          "href": "/services/branding/brand-identity",
+          "linkLabel": "Learn more"
+        },
+        {
+          "name": "Rebrand Solutions",
+          "line": "Rebrand without losing what works.",
+          "href": "/services/branding/rebrand-solutions",
+          "linkLabel": "Learn more"
+        }
+      ]
+    }
+  ],
+  "showCtaBand": false,
+  "ctaBand": null,
+  "seo": {
+    "metaTitle": "Custom Logo Design",
+    "metaDescription": "Original logo design: research-led concepts, refinement, variations for every use and a full set of files, with all rights handed over.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

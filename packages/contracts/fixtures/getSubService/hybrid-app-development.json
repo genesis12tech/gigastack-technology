@@ -1,0 +1,391 @@
+{
+  "name": "Hybrid App Development",
+  "slug": "hybrid-app-development",
+  "pillar": "mobile-app-development",
+  "href": "/services/mobile-app-development/hybrid-app-development",
+  "layout": "sections",
+  "hero": {
+    "eyebrow": "Mobile App Development · Hybrid App Development",
+    "headline": "One app for iOS and Android, built from your web skills.",
+    "highlight": "built from your web skills.",
+    "lead": "Hybrid apps built with Ionic and Capacitor reuse web code and skills to reach both app stores quickly — ideal for content, booking and customer-portal apps.",
+    "buttons": [
+      {
+        "label": "Plan my hybrid app",
+        "href": "/contact"
+      },
+      {
+        "label": "See how we work",
+        "href": "#process"
+      }
+    ],
+    "notes": [
+      "Fixed scope before we start",
+      "Code and store accounts in your name"
+    ]
+  },
+  "featuredImage": {
+    "url": "/images/a10e1287419a17a5.jpg",
+    "height": 751,
+    "width": 1200,
+    "alt": "Laptop and phone showing a calm professional-services website on an office desk",
+    "srcset": []
+  },
+  "sections": [
+    {
+      "type": "capabilities",
+      "anchor": "what-we-build",
+      "eyebrow": "What we build",
+      "heading": "Hybrid app development services",
+      "intro": "Six kinds of work we take on most — each scoped, built and tested the same careful way.",
+      "items": [
+        {
+          "title": "Ionic & Capacitor apps",
+          "icon": "layers",
+          "line": "One codebase packaged as real iOS and Android apps."
+        },
+        {
+          "title": "Website to app",
+          "icon": "globe",
+          "line": "Your existing web app turned into a store-ready mobile app."
+        },
+        {
+          "title": "Customer portals",
+          "icon": "users2",
+          "line": "Accounts, bookings, documents and messages in one app."
+        },
+        {
+          "title": "Native device plugins",
+          "icon": "plug",
+          "line": "Camera, files, location and push through Capacitor plugins."
+        },
+        {
+          "title": "Offline-ready screens",
+          "icon": "wifioff",
+          "line": "Key content cached so the app still works on poor signal."
+        },
+        {
+          "title": "Store release",
+          "icon": "store",
+          "line": "Listings, review and launch on the App Store and Google Play."
+        }
+      ],
+      "band": {
+        "heading": "Have a Hybrid App Development project in mind?",
+        "text": "Share your requirement — we reply with a suggested approach and the questions we need answered.",
+        "button": {
+          "label": "Share your requirement",
+          "href": "/contact"
+        }
+      }
+    },
+    {
+      "type": "technology",
+      "anchor": "stack",
+      "eyebrow": "Technology",
+      "heading": "Hybrid tools and platforms we use",
+      "intro": "Chosen for long-term support and a large developer community, so your app is never tied to one team.",
+      "items": [
+        {
+          "code": "Io",
+          "name": "Ionic",
+          "role": "UI components"
+        },
+        {
+          "code": "Cp",
+          "name": "Capacitor",
+          "role": "Native runtime"
+        },
+        {
+          "code": "Ng",
+          "name": "Angular",
+          "role": "App framework"
+        },
+        {
+          "code": "Re",
+          "name": "React",
+          "role": "App framework"
+        },
+        {
+          "code": "Vu",
+          "name": "Vue",
+          "role": "App framework"
+        },
+        {
+          "code": "TS",
+          "name": "TypeScript",
+          "role": "Typed code"
+        },
+        {
+          "code": "Fb",
+          "name": "Firebase",
+          "role": "Push & analytics"
+        },
+        {
+          "code": "Sx",
+          "name": "SQLite",
+          "role": "Offline data"
+        },
+        {
+          "code": "Ap",
+          "name": "Appflow",
+          "role": "Cloud builds"
+        },
+        {
+          "code": "Cr",
+          "name": "Crashlytics",
+          "role": "Crash reports"
+        },
+        {
+          "code": "Xc",
+          "name": "Xcode",
+          "role": "iOS builds"
+        },
+        {
+          "code": "As",
+          "name": "Android Studio",
+          "role": "Android builds"
+        }
+      ]
+    },
+    {
+      "type": "process",
+      "anchor": "process",
+      "eyebrow": "How we work",
+      "heading": "From first call to a live app",
+      "intro": "The same six steps on every project, so you always know what happens next and what you approve.",
+      "steps": [
+        {
+          "title": "Discover",
+          "line": "Goals, users and the features that matter most."
+        },
+        {
+          "title": "Design",
+          "line": "Screens designed for both platforms’ conventions."
+        },
+        {
+          "title": "Build",
+          "line": "One codebase, with plugins for device features."
+        },
+        {
+          "title": "Test",
+          "line": "Real iPhones and Android phones, old and new."
+        },
+        {
+          "title": "Release",
+          "line": "Store listings, review and launch."
+        },
+        {
+          "title": "Support",
+          "line": "OS updates, fixes and usage reviews."
+        }
+      ]
+    },
+    {
+      "type": "features",
+      "anchor": "core",
+      "eyebrow": "What every build includes",
+      "heading": "What every hybrid app includes",
+      "intro": null,
+      "items": [
+        {
+          "title": "One shared codebase",
+          "icon": "layers",
+          "line": "Fixes and features ship to both platforms."
+        },
+        {
+          "title": "Platform-aware UI",
+          "icon": "devices",
+          "line": "iOS and Android patterns respected."
+        },
+        {
+          "title": "Push notifications",
+          "icon": "bell",
+          "line": "Set up and tested on both stores."
+        },
+        {
+          "title": "Offline handling",
+          "icon": "wifioff",
+          "line": "Clear states when the signal drops."
+        },
+        {
+          "title": "Performance checks",
+          "icon": "gauge",
+          "line": "Start-up time and scrolling measured."
+        },
+        {
+          "title": "Accessible screens",
+          "icon": "access",
+          "line": "Screen readers and large text supported."
+        },
+        {
+          "title": "Secure storage",
+          "icon": "shield",
+          "line": "Tokens kept in the device’s secure store."
+        },
+        {
+          "title": "Handover notes",
+          "icon": "file",
+          "line": "Build and release steps documented."
+        }
+      ]
+    },
+    {
+      "type": "standards",
+      "anchor": null,
+      "eyebrow": "Our build standards",
+      "heading": "Commitments you can hold us to",
+      "intro": null,
+      "items": [
+        {
+          "figure": "1",
+          "label": "codebase shipped to both the App Store and Google Play"
+        },
+        {
+          "figure": "99.5%",
+          "label": "crash-free sessions targeted and tracked from day one"
+        },
+        {
+          "figure": "AA",
+          "label": "accessibility checked for screen readers and text sizes"
+        },
+        {
+          "figure": "100%",
+          "label": "of source code, store accounts and pipelines in your name"
+        }
+      ]
+    },
+    {
+      "type": "engagement",
+      "anchor": "engagement",
+      "eyebrow": "Ways to work with us",
+      "heading": "Choose the engagement that fits",
+      "intro": "Start with one model and switch later — many clients begin with a fixed-scope build, then move to support.",
+      "items": [
+        {
+          "title": "Fixed-scope release",
+          "bestFor": "Best for a new app or a defined first version.",
+          "points": [
+            "Agreed scope and milestones",
+            "Fixed price per milestone",
+            "Test build every two weeks"
+          ],
+          "buttonLabel": "Discuss this model"
+        },
+        {
+          "title": "Dedicated app team",
+          "bestFor": "Best for products that ship every few weeks.",
+          "points": [
+            "Developers, QA and design as needed",
+            "Works in your sprints and tools",
+            "Scale up or down monthly"
+          ],
+          "buttonLabel": "Discuss this model"
+        },
+        {
+          "title": "App care plan",
+          "bestFor": "Best for a live app that must keep working.",
+          "points": [
+            "Updates for each new iOS and Android",
+            "Crash monitoring and fixes",
+            "Store listing and review checks"
+          ],
+          "buttonLabel": "Discuss this model"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "anchor": "faq",
+      "eyebrow": "FAQs",
+      "heading": "Hybrid App Development questions",
+      "intro": "Something else on your mind? Ask us directly — we reply within one working day.",
+      "buttonLabel": "Ask a question",
+      "items": [
+        {
+          "question": "Is a hybrid app as good as a native one?",
+          "answer": "For most content, booking and portal apps, yes — users will not notice a difference. If the app relies on heavy graphics or advanced device features, we will recommend native or Flutter instead."
+        },
+        {
+          "question": "Can you reuse our existing website code?",
+          "answer": "Often, yes. If your web app is built in Angular, React or Vue, much of its logic and many components can move into the hybrid app."
+        },
+        {
+          "question": "Do you publish to the App Store and Google Play?",
+          "answer": "Yes. We prepare the store listings, screenshots and privacy details, submit the builds and handle reviewer questions — using developer accounts in your company’s name."
+        },
+        {
+          "question": "How long does a hybrid app take?",
+          "answer": "A focused first version usually takes eight to twelve weeks, depending on features and integrations."
+        },
+        {
+          "question": "Who owns the code and the store listing?",
+          "answer": "You do. Source code, signing keys, store accounts and the build pipeline are set up in your name from the start, with notes so any developer can continue."
+        }
+      ]
+    },
+    {
+      "type": "related",
+      "anchor": "related",
+      "eyebrow": "More Mobile App Development services",
+      "heading": "Other ways we build apps",
+      "intro": null,
+      "link": {
+        "label": "Mobile App Development overview",
+        "href": "/services/mobile-app-development"
+      },
+      "items": [
+        {
+          "name": "Swift",
+          "line": "iPhone and iPad apps built the way Apple intends.",
+          "href": "/services/mobile-app-development/swift-app-development",
+          "linkLabel": null
+        },
+        {
+          "name": "React Native",
+          "line": "Native apps for iOS and Android from one React codebase.",
+          "href": "/services/mobile-app-development/react-native-app-development",
+          "linkLabel": null
+        },
+        {
+          "name": "Kotlin",
+          "line": "Android apps that feel at home on every Android phone.",
+          "href": "/services/mobile-app-development/kotlin-app-development",
+          "linkLabel": null
+        },
+        {
+          "name": "Flutter",
+          "line": "One codebase, pixel-perfect on every screen.",
+          "href": "/services/mobile-app-development/flutter-app-development",
+          "linkLabel": null
+        },
+        {
+          "name": "Java",
+          "line": "Keep your Java Android app stable, secure and up to date.",
+          "href": "/services/mobile-app-development/java-app-development",
+          "linkLabel": null
+        },
+        {
+          "name": "Native App Development",
+          "line": "Separate iOS and Android apps for the best possible experience.",
+          "href": "/services/mobile-app-development/native-app-development",
+          "linkLabel": null
+        }
+      ]
+    }
+  ],
+  "showCtaBand": true,
+  "ctaBand": {
+    "heading": "Planning a Hybrid App Development project? Let’s scope it.",
+    "highlight": "Let’s scope it.",
+    "text": "Tell us what it needs to do. We reply with next steps, a recommended approach and a clear way forward.",
+    "buttonLabel": null
+  },
+  "seo": {
+    "metaTitle": "Hybrid App Development",
+    "metaDescription": "Hybrid mobile apps with Ionic and Capacitor — one codebase for iOS and Android, reusing your web code and skills, published to both stores.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

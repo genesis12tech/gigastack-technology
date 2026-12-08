@@ -1,0 +1,513 @@
+{
+  "name": "Web Design",
+  "breadcrumb": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Services",
+      "href": "/services"
+    }
+  ],
+  "slug": "web-design",
+  "href": "/services/web-design",
+  "eyebrow": "Service · Web Design",
+  "headline": "Websites people understand in seconds.",
+  "highlight": "understand in seconds.",
+  "lead": "Clear structure, credible proof and one obvious next step — designed around the questions your buyers ask. We plan every page before we design it, so visitors understand what you do within seconds and know exactly what to do next.",
+  "buttons": [
+    {
+      "label": "Discuss Web Design",
+      "href": "/contact"
+    },
+    {
+      "label": "See the offer",
+      "href": "#matching-offer"
+    }
+  ],
+  "notes": [
+    "Part of the Launch offer",
+    "Fixed scope with milestone payments"
+  ],
+  "sectionHeads": {
+    "whatYouGet": {
+      "eyebrow": "What you get",
+      "heading": "Four things every design includes",
+      "intro": "Every engagement covers the four things a clear website depends on. You see and approve each one before the next starts.",
+      "link": null
+    },
+    "services": {
+      "eyebrow": "Design services",
+      "heading": "What we design",
+      "intro": "Five ways we deliver web design. Each is planned, tested and handed over the same careful way.",
+      "link": {
+        "label": "All services",
+        "href": "/services"
+      }
+    },
+    "soundFamiliar": {
+      "eyebrow": "Sound familiar?",
+      "heading": "Where most redesigns start",
+      "intro": "Most redesigns start because the current site isn’t pulling its weight. These are the four problems we hear most often.",
+      "link": null
+    },
+    "offer": {
+      "eyebrow": "The matching offer",
+      "heading": "One fixed scope, discovery to live site",
+      "intro": "Web Design is part of our Launch offer: one fixed scope, from discovery to a live site.",
+      "link": {
+        "label": "Ask about Launch",
+        "href": "/contact"
+      }
+    },
+    "results": {
+      "eyebrow": "How we measure results",
+      "heading": "Numbers agreed before we design",
+      "intro": "A design is only finished when it works for the people using it. We check it against three measures.",
+      "link": null
+    },
+    "handover": {
+      "eyebrow": "Handover",
+      "heading": "How it’s designed and handed over",
+      "intro": null,
+      "link": null
+    },
+    "faq": {
+      "eyebrow": "FAQs",
+      "heading": "Frequently asked",
+      "intro": "Something else on your mind? Ask us directly — we reply within one working day.",
+      "link": {
+        "label": "Ask a question",
+        "href": "/contact"
+      }
+    }
+  },
+  "subServiceCards": [
+    {
+      "name": "UX research & site map",
+      "line": "Buyer questions, analytics and interviews turned into a page plan.",
+      "href": "/services/web-design/ux-research-site-map",
+      "linkLabel": "Explore UX research"
+    },
+    {
+      "name": "Wireframes & prototyping",
+      "line": "Clickable wireframes that settle structure and content before visual design.",
+      "href": "/services/web-design/wireframes-prototyping",
+      "linkLabel": "Explore wireframes"
+    },
+    {
+      "name": "UI & visual design system",
+      "line": "Colours, type and components your team can reuse on every page.",
+      "href": "/services/web-design/ui-visual-design-system",
+      "linkLabel": "Explore design systems"
+    },
+    {
+      "name": "Landing page design",
+      "line": "Single-goal pages for campaigns and launches, built to convert.",
+      "href": "/services/web-design/landing-page-design",
+      "linkLabel": "Explore landing pages"
+    },
+    {
+      "name": "Website redesign",
+      "line": "A clearer site that keeps what works — rankings, content and recognition.",
+      "href": "/services/web-design/website-redesign",
+      "linkLabel": "Explore redesigns"
+    }
+  ],
+  "servicesHelp": {
+    "style": "strip",
+    "heading": "Not sure where to start?",
+    "text": "Share your requirement — we reply with the design work we would start with and why.",
+    "button": {
+      "label": "Share your requirement",
+      "href": "/contact"
+    }
+  },
+  "offerCard": {
+    "tag": "Launch",
+    "heading": "Discovery to live site",
+    "bestFor": "For a new site or a full rebuild.",
+    "buttonLabel": "Ask about Launch",
+    "labels": {
+      "includes": "Includes",
+      "timeline": "Typical timeline",
+      "pricing": "How it's priced"
+    }
+  },
+  "stats": [
+    {
+      "value": "5 s",
+      "label": "test passed on every key page"
+    },
+    {
+      "value": "1",
+      "label": "primary action per page"
+    },
+    {
+      "value": "3",
+      "label": "enquiry-rate reviews — at 30, 60 and 90 days"
+    },
+    {
+      "value": "AA",
+      "label": "WCAG 2.2 accessibility checked in the designs"
+    }
+  ],
+  "handoverQuote": "Every page has one job and one clear next step.",
+  "work": {
+    "head": {
+      "eyebrow": "Related work",
+      "heading": "Proof, not promises",
+      "intro": null,
+      "link": {
+        "label": "All case studies",
+        "href": "/case-studies"
+      }
+    },
+    "caseStudy": {
+      "slug": "accounting-firm",
+      "href": "/case-studies/accounting-firm",
+      "sampleLabel": "Sample case study — replaced by approved work",
+      "eyebrow": "Professional services · Web Design + Development",
+      "title": "A clearer website for a 40-person accounting firm",
+      "summary": "Rebuilt service pages around the questions clients actually ask, added a three-field enquiry form and moved the site to a fast, editable CMS.",
+      "image": {
+        "url": "/images/a10e1287419a17a5.jpg",
+        "height": 751,
+        "width": 1200,
+        "alt": "Laptop and phone showing a calm professional-services website on an office desk",
+        "srcset": []
+      },
+      "stats": [
+        {
+          "value": "2.1×",
+          "label": "enquiries per month, first quarter after launch"
+        },
+        {
+          "value": "1.4 s",
+          "label": "mobile load time, down from 5.8 s"
+        }
+      ],
+      "linkLabel": "Read the case study"
+    }
+  },
+  "process": {
+    "type": "process",
+    "anchor": "process",
+    "eyebrow": "Our approach",
+    "heading": "From first call to signed-off designs",
+    "intro": "Six steps on every design project, so you always know what happens next and what you approve.",
+    "steps": [
+      {
+        "title": "Discover",
+        "line": "Goals, audiences, analytics and the questions buyers ask."
+      },
+      {
+        "title": "Plan",
+        "line": "Site map and a one-job brief for every page."
+      },
+      {
+        "title": "Wireframe",
+        "line": "Clickable wireframes you review before any visual design."
+      },
+      {
+        "title": "Design",
+        "line": "Visual design system and full page designs."
+      },
+      {
+        "title": "Test",
+        "line": "Five-second tests and real-user checks on key pages."
+      },
+      {
+        "title": "Hand over",
+        "line": "Design files, components and notes for any developer."
+      }
+    ]
+  },
+  "engagement": {
+    "type": "engagement",
+    "anchor": "engagement",
+    "eyebrow": "Ways to work with us",
+    "heading": "Choose the engagement that fits",
+    "intro": "Most clients start with a fixed-scope project, then keep a designer on call as the site grows.",
+    "items": [
+      {
+        "title": "Fixed-scope project",
+        "bestFor": "Best for a new site or a full redesign.",
+        "points": [
+          "Delivered as the Launch offer",
+          "Fixed price per milestone",
+          "Design review every two weeks"
+        ],
+        "buttonLabel": "Discuss this model"
+      },
+      {
+        "title": "Dedicated designer",
+        "bestFor": "Best for ongoing product or marketing work.",
+        "points": [
+          "Full-time or part-time designer",
+          "Works in your tools and sprints",
+          "Scale up or down monthly"
+        ],
+        "buttonLabel": "Discuss this model"
+      },
+      {
+        "title": "Design support plan",
+        "bestFor": "Best for a live site that keeps growing.",
+        "points": [
+          "New pages and landing pages each month",
+          "Design system kept up to date",
+          "Quarterly UX review"
+        ],
+        "buttonLabel": "Discuss this model"
+      }
+    ]
+  },
+  "stack": {
+    "type": "technology",
+    "anchor": "stack",
+    "eyebrow": "Tools",
+    "heading": "Tools we design and test with",
+    "intro": "Your files and research stay in your accounts, so any designer or developer can pick them up.",
+    "items": [
+      {
+        "code": "Fg",
+        "name": "Figma",
+        "role": "Design & prototypes"
+      },
+      {
+        "code": "Fj",
+        "name": "FigJam",
+        "role": "Workshops & site maps"
+      },
+      {
+        "code": "Mz",
+        "name": "Maze",
+        "role": "Usability tests"
+      },
+      {
+        "code": "Hj",
+        "name": "Hotjar",
+        "role": "Heatmaps & recordings"
+      },
+      {
+        "code": "G4",
+        "name": "Google Analytics 4",
+        "role": "Behaviour data"
+      },
+      {
+        "code": "Sc",
+        "name": "Search Console",
+        "role": "Search data"
+      },
+      {
+        "code": "Ls",
+        "name": "Looker Studio",
+        "role": "Reporting"
+      },
+      {
+        "code": "Lh",
+        "name": "Lighthouse",
+        "role": "Speed checks"
+      },
+      {
+        "code": "Ax",
+        "name": "axe DevTools",
+        "role": "Accessibility"
+      },
+      {
+        "code": "Sb",
+        "name": "Storybook",
+        "role": "Component library"
+      },
+      {
+        "code": "Tk",
+        "name": "Design tokens",
+        "role": "Colours & type"
+      },
+      {
+        "code": "Gf",
+        "name": "Google Fonts",
+        "role": "Typography"
+      }
+    ]
+  },
+  "core": {
+    "type": "features",
+    "anchor": "core",
+    "eyebrow": "Core elements",
+    "heading": "What goes into every design",
+    "intro": null,
+    "items": [
+      {
+        "title": "Information architecture",
+        "icon": null,
+        "line": "Pages grouped the way buyers look for them."
+      },
+      {
+        "title": "Clear messaging",
+        "icon": null,
+        "line": "Headings that say what you do in seconds."
+      },
+      {
+        "title": "One next step",
+        "icon": null,
+        "line": "One primary action on every page."
+      },
+      {
+        "title": "Proof placement",
+        "icon": null,
+        "line": "Case studies and numbers beside each claim."
+      },
+      {
+        "title": "Responsive layouts",
+        "icon": null,
+        "line": "Designed for phone, tablet and desktop."
+      },
+      {
+        "title": "Accessible design",
+        "icon": null,
+        "line": "WCAG 2.2 AA colour, type and focus states."
+      },
+      {
+        "title": "Reusable components",
+        "icon": null,
+        "line": "A component library, not one-off pages."
+      },
+      {
+        "title": "Developer-ready handover",
+        "icon": null,
+        "line": "Specs, tokens and notes for any developer."
+      }
+    ]
+  },
+  "related": {
+    "type": "related",
+    "anchor": "related",
+    "eyebrow": "Related services",
+    "heading": "Pairs well with Web Design",
+    "intro": null,
+    "link": null,
+    "items": [
+      {
+        "name": "Web Development",
+        "line": "Fast, secure sites and applications built from your designs — and yours to own.",
+        "href": "/services/web-development",
+        "linkLabel": "Explore service"
+      },
+      {
+        "name": "Branding",
+        "line": "Strategy, identity and a custom logo that make you easy to remember.",
+        "href": "/services/branding",
+        "linkLabel": "Explore service"
+      },
+      {
+        "name": "Digital Marketing",
+        "line": "Search, content and paid campaigns measured in qualified enquiries.",
+        "href": "/services/digital-marketing",
+        "linkLabel": "Explore service"
+      }
+    ]
+  },
+  "painPoints": [
+    "Visitors can’t tell what you do",
+    "Service pages written in jargon",
+    "No proof next to the claims",
+    "Too many buttons, no clear next step"
+  ],
+  "offer": "Launch",
+  "timeline": "8–12 weeks",
+  "includes": "Discovery, UX, design, build, analytics, launch QA",
+  "pricing": "Fixed scope with milestone payments",
+  "resultsPoints": [
+    "Five-second test passed on every key page",
+    "One primary action per page",
+    "Enquiry rate reviewed at 30, 60, 90 days"
+  ],
+  "handover": "Editable design files, a component library and page templates — handed over with notes so any developer, ours or yours, can build from them.\n\nYou review progress every two weeks, and every decision is written down, so nothing depends on one person’s memory.",
+  "relatedCaseStudy": "accounting-firm",
+  "featuredImage": {
+    "url": "/images/c55551939349253c.jpg",
+    "height": 751,
+    "width": 1200,
+    "alt": "Designer’s hands arranging wireframe cards next to a tablet showing a clean page layout",
+    "srcset": []
+  },
+  "whatYouGet": [
+    {
+      "title": "Site map & page plan",
+      "line": "Every page has one job and one clear next step."
+    },
+    {
+      "title": "Wireframes you can click",
+      "line": "Agree structure and content before any visual design."
+    },
+    {
+      "title": "Visual design system",
+      "line": "Colours, type and components your team can reuse."
+    },
+    {
+      "title": "Proof built in",
+      "line": "Case studies, numbers and logos placed where doubts appear."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Do you write the content too?",
+      "answer": "We structure every page and write the headings and key messages. Longer copy can come from us or from your team, using our page briefs."
+    },
+    {
+      "question": "Can you redesign without changing our platform?",
+      "answer": "Yes. We can design for your current CMS, as long as it can support the page templates. If it can’t, we tell you before design starts."
+    },
+    {
+      "question": "How many design rounds are included?",
+      "answer": "Two rounds on wireframes and two on visual design, with feedback collected in one place so nothing gets lost."
+    },
+    {
+      "question": "Will the design work on mobile?",
+      "answer": "Every page is designed for mobile and desktop together, from 320 px up, and checked against WCAG 2.2 AA."
+    }
+  ],
+  "subServices": [
+    {
+      "name": "UX research & site map",
+      "slug": "ux-research-site-map",
+      "href": "/services/web-design/ux-research-site-map"
+    },
+    {
+      "name": "Wireframes & prototyping",
+      "slug": "wireframes-prototyping",
+      "href": "/services/web-design/wireframes-prototyping"
+    },
+    {
+      "name": "UI & visual design system",
+      "slug": "ui-visual-design-system",
+      "href": "/services/web-design/ui-visual-design-system"
+    },
+    {
+      "name": "Landing page design",
+      "slug": "landing-page-design",
+      "href": "/services/web-design/landing-page-design"
+    },
+    {
+      "name": "Website redesign",
+      "slug": "website-redesign",
+      "href": "/services/web-design/website-redesign"
+    }
+  ],
+  "showCtaBand": true,
+  "ctaBand": {
+    "heading": "Want a clearer website? Let’s map it out.",
+    "highlight": "Let’s map it out.",
+    "text": "Share what you have today. We reply with next steps and a clear way forward.",
+    "buttonLabel": null
+  },
+  "seo": {
+    "metaTitle": "Web Design — websites people understand in seconds",
+    "metaDescription": "Clear structure, credible proof and one obvious next step — website design for growing B2B teams and startups.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

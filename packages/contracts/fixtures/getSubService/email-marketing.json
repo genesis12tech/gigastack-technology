@@ -1,0 +1,265 @@
+{
+  "name": "Email Marketing",
+  "slug": "email-marketing",
+  "pillar": "digital-marketing",
+  "href": "/services/digital-marketing/email-marketing",
+  "layout": "sections-form",
+  "hero": {
+    "eyebrow": "Digital Marketing · Email Marketing",
+    "headline": "Emails people open, read and act on.",
+    "highlight": "open, read and act on.",
+    "lead": "Lists you have permission to use, automated sequences that follow up for you and campaigns written for one clear next step — measured in replies and enquiries, not opens alone.",
+    "buttons": [
+      {
+        "label": "Plan my email programme",
+        "href": "#enquiry-section"
+      },
+      {
+        "label": "See how it works",
+        "href": "#approach"
+      }
+    ],
+    "notes": [
+      "90-day pilot first",
+      "Accounts stay in your name"
+    ]
+  },
+  "featuredImage": {
+    "url": "/images/3543b3b97d853a7f.jpg",
+    "height": 675,
+    "width": 1200,
+    "alt": "Hand holding a phone showing a short three-field form",
+    "srcset": []
+  },
+  "sections": [
+    {
+      "type": "capabilities",
+      "anchor": "included",
+      "eyebrow": "What’s included",
+      "heading": "Our Email Marketing services",
+      "intro": "From the sign-up form to the monthly newsletter, built so each email has a job.",
+      "items": [
+        {
+          "title": "Strategy & segmentation",
+          "icon": "list",
+          "line": "Who gets what and when — by interest, stage and behaviour."
+        },
+        {
+          "title": "List growth",
+          "icon": "inboxcheck",
+          "line": "Sign-up forms and offers that grow a permission-based list."
+        },
+        {
+          "title": "Automated sequences",
+          "icon": "workflow",
+          "line": "Welcome, nurture and follow-up emails that run on their own."
+        },
+        {
+          "title": "Campaign design & copy",
+          "icon": "pen",
+          "line": "Mobile-friendly templates and copy with one clear call to action."
+        },
+        {
+          "title": "Testing",
+          "icon": "split",
+          "line": "Subject lines, timing and content tested one change at a time."
+        },
+        {
+          "title": "Deliverability",
+          "icon": "shield",
+          "line": "Domain authentication, list hygiene and consent records kept in order."
+        }
+      ],
+      "band": null
+    },
+    {
+      "type": "outcomes",
+      "anchor": "outcomes",
+      "eyebrow": "Business outcomes",
+      "heading": "What email does well",
+      "intro": "Email is the channel you own outright. Done well, it turns one-time visitors into returning enquiries.",
+      "items": [
+        "Faster follow-up on every new enquiry, without extra admin",
+        "Past enquiries and customers re-engaged with something useful",
+        "Replies and enquiries traced back to each campaign",
+        "A clean, consent-based list that stays yours"
+      ]
+    },
+    {
+      "type": "process",
+      "anchor": "approach",
+      "eyebrow": "Our approach",
+      "heading": "How we run email for you",
+      "intro": "Four steps, reviewed with you at each stage — and a clear decision at day 90.",
+      "steps": [
+        {
+          "title": "Audit",
+          "line": "List, consent, tracking and current emails reviewed."
+        },
+        {
+          "title": "Set up",
+          "line": "Authentication, segments, templates and sign-up forms."
+        },
+        {
+          "title": "Automate",
+          "line": "Welcome and follow-up sequences written and switched on."
+        },
+        {
+          "title": "Send & improve",
+          "line": "Regular campaigns, tested and reported monthly."
+        }
+      ]
+    },
+    {
+      "type": "offer",
+      "anchor": "offer",
+      "eyebrow": "How we start",
+      "heading": "A 90-day pilot, then monthly",
+      "intro": "Email Marketing is delivered through our Grow offer: a 90-day pilot first, then monthly work only if the numbers justify it.",
+      "points": [
+        "Qualified enquiries tracked by source",
+        "Cost per qualified lead reported monthly",
+        "Channels cut or scaled at the 90-day review"
+      ],
+      "linkedOffer": "Grow",
+      "card": {
+        "tag": "Grow",
+        "heading": "Search, content and paid tests",
+        "bestFor": "For teams ready to grow qualified enquiries.",
+        "includes": null,
+        "timeline": "90-day pilot, then monthly",
+        "pricing": "Pilot fee, then retainer"
+      },
+      "buttonLabel": "Ask about Grow"
+    },
+    {
+      "type": "tools",
+      "anchor": "tools",
+      "eyebrow": "Tools",
+      "heading": "Platforms and tools we work with",
+      "intro": "Set up in your accounts, so the data and history stay with you.",
+      "items": [
+        {
+          "code": "Mc",
+          "name": "Mailchimp",
+          "role": "Campaigns"
+        },
+        {
+          "code": "Br",
+          "name": "Brevo",
+          "role": "Email & SMS"
+        },
+        {
+          "code": "Hs",
+          "name": "HubSpot",
+          "role": "CRM & email"
+        },
+        {
+          "code": "Zc",
+          "name": "Zoho Campaigns",
+          "role": "Campaigns"
+        },
+        {
+          "code": "Dk",
+          "name": "SPF · DKIM · DMARC",
+          "role": "Deliverability"
+        },
+        {
+          "code": "G4",
+          "name": "Google Analytics 4",
+          "role": "Analytics"
+        },
+        {
+          "code": "Ut",
+          "name": "UTM tagging",
+          "role": "Tracking"
+        },
+        {
+          "code": "Ls",
+          "name": "Looker Studio",
+          "role": "Reporting"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "anchor": "faq",
+      "eyebrow": "FAQs",
+      "heading": "Email Marketing questions",
+      "intro": "Something else on your mind? Ask in the form below — we reply within one working day.",
+      "buttonLabel": "Ask a question",
+      "items": [
+        {
+          "question": "Can we email people who already enquired?",
+          "answer": "Usually, yes — with care. We check how and when their details were collected, and give everyone an easy way to opt out. We do not buy or rent lists."
+        },
+        {
+          "question": "Which email platform should we use?",
+          "answer": "The one that fits your size and CRM. We often work with Mailchimp, Brevo, HubSpot or Zoho, and can set up a new account in your name if you have none."
+        },
+        {
+          "question": "How often should we send?",
+          "answer": "Often enough to stay useful, rarely enough that people stay subscribed — typically one or two campaigns a month, plus automated emails that send when someone acts."
+        },
+        {
+          "question": "Do you write the emails?",
+          "answer": "Yes. We plan, write and design each email, and you approve it before it goes out."
+        }
+      ]
+    },
+    {
+      "type": "enquiry",
+      "anchor": "enquiry-section",
+      "eyebrow": "Start with a 90-day pilot",
+      "heading": "Tell us about your goals.",
+      "intro": "Share where your enquiries come from today. We reply with clear next steps and a pilot plan.",
+      "service": "digital-marketing"
+    },
+    {
+      "type": "related",
+      "anchor": "related",
+      "eyebrow": "More Digital Marketing services",
+      "heading": "Works well alongside Email Marketing",
+      "intro": null,
+      "link": {
+        "label": "Digital Marketing overview",
+        "href": "/services/digital-marketing"
+      },
+      "items": [
+        {
+          "name": "SEO and AI Optimization",
+          "line": "Be found in search — and in AI answers.",
+          "href": "/services/digital-marketing/seo-ai-optimization",
+          "linkLabel": "Learn more"
+        },
+        {
+          "name": "PPC Management",
+          "line": "Paid campaigns with a clear stop rule.",
+          "href": "/services/digital-marketing/ppc-management",
+          "linkLabel": "Learn more"
+        },
+        {
+          "name": "Social Media Marketing",
+          "line": "Social media that brings enquiries, not just likes.",
+          "href": "/services/digital-marketing/social-media-marketing",
+          "linkLabel": "Learn more"
+        },
+        {
+          "name": "Content Marketing",
+          "line": "Content that answers the questions buyers ask.",
+          "href": "/services/digital-marketing/content-marketing",
+          "linkLabel": "Learn more"
+        }
+      ]
+    }
+  ],
+  "showCtaBand": false,
+  "ctaBand": null,
+  "seo": {
+    "metaTitle": "Email Marketing — campaigns & automation",
+    "metaDescription": "Permission-based email: list building, automated follow-up sequences and campaigns measured in replies and enquiries. Start with a 90-day pilot.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

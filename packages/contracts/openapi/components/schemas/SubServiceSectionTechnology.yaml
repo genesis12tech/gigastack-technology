@@ -1,0 +1,30 @@
+type: object
+description: |
+  "Technology" / "Frameworks & tools" tiles. CMS repeater `tech`: 4–16 items.
+additionalProperties: false
+required: [type, anchor, eyebrow, heading, intro, items]
+properties:
+  type:
+    type: string
+    enum: [technology]
+  anchor:
+    type: string
+    pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+    description: The section id on the page (target of in-page links such as the hero secondary button).
+  eyebrow:
+    type: string
+    nullable: true
+  heading:
+    type: string
+    minLength: 1
+    x-cms: Section heading
+  intro:
+    type: string
+    nullable: true
+    x-cms: Intro
+  items:
+    type: array
+    minItems: 4
+    maxItems: 16
+    items:
+      $ref: ./ServiceToolItem.yaml

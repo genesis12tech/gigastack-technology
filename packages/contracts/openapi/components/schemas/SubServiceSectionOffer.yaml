@@ -1,0 +1,68 @@
+type: object
+description: |
+  "Offer": how the sub-service is delivered, with the offer card.
+additionalProperties: false
+required: [type, anchor, eyebrow, heading, intro, points, linkedOffer, card, buttonLabel]
+properties:
+  type:
+    type: string
+    enum: [offer]
+  anchor:
+    type: string
+    pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+    description: The section id on the page (target of in-page links such as the hero secondary button).
+  eyebrow:
+    type: string
+    nullable: true
+  heading:
+    type: string
+    minLength: 1
+    x-cms: Section heading
+  intro:
+    type: string
+    nullable: true
+    x-cms: Intro
+  points:
+    type: array
+    maxItems: 3
+    items:
+      type: string
+      minLength: 1
+    x-cms: Offer / Point 1–3
+  linkedOffer:
+    type: string
+    nullable: true
+    enum: [Launch, Optimize, Grow, Evolve, null]
+    x-cms: Offer / Linked offer (Digital Marketing pages); null when the card is written on the page (Branding pages)
+  card:
+    type: object
+    additionalProperties: false
+    required: [tag, heading, bestFor, includes, timeline, pricing]
+    properties:
+      tag:
+        type: string
+        minLength: 1
+        x-cms: Offer tag
+      heading:
+        type: string
+        minLength: 1
+        x-cms: Offer heading
+      bestFor:
+        type: string
+        nullable: true
+        x-cms: Best for
+      includes:
+        type: string
+        nullable: true
+        x-cms: Includes
+      timeline:
+        type: string
+        nullable: true
+        x-cms: Typical timeline
+      pricing:
+        type: string
+        nullable: true
+  buttonLabel:
+    type: string
+    minLength: 1
+    description: The card button; it links to the enquiry form.

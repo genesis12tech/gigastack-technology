@@ -1,0 +1,259 @@
+{
+  "name": "Rebrand Solutions",
+  "slug": "rebrand-solutions",
+  "pillar": "branding",
+  "href": "/services/branding/rebrand-solutions",
+  "layout": "sections-form",
+  "hero": {
+    "eyebrow": "Branding · Rebrand Solutions",
+    "headline": "Rebrand without losing what works.",
+    "highlight": "losing what works.",
+    "lead": "An honest review of your current brand, a clear decision on refresh or full rebrand, and a staged rollout across website, documents and channels — so customers follow you through the change.",
+    "buttons": [
+      {
+        "label": "Discuss my rebrand",
+        "href": "#enquiry-section"
+      },
+      {
+        "label": "See how it works",
+        "href": "#approach"
+      }
+    ],
+    "notes": [
+      "Fixed scope before we start",
+      "All files and rights are yours"
+    ]
+  },
+  "featuredImage": {
+    "url": "/images/9af580ee80cfe5d5.jpg",
+    "height": 675,
+    "width": 1200,
+    "alt": "Printed page layouts with highlighted headings and pen annotations",
+    "srcset": []
+  },
+  "sections": [
+    {
+      "type": "capabilities",
+      "anchor": "included",
+      "eyebrow": "What’s included",
+      "heading": "Our Rebrand Solutions services",
+      "intro": "A rebrand is a project, not just a new logo. Every part of it, planned.",
+      "items": [
+        {
+          "title": "Brand evaluation",
+          "icon": "search",
+          "line": "What still works, what holds you back, and what customers recognise."
+        },
+        {
+          "title": "Repositioning",
+          "icon": "compass",
+          "line": "An updated position and message if your business has moved on."
+        },
+        {
+          "title": "Refresh or rebuild",
+          "icon": "refresh",
+          "line": "A clear recommendation — evolve the current brand or start again."
+        },
+        {
+          "title": "New identity",
+          "icon": "palette",
+          "line": "Logo, colours, type and guidelines designed as one system."
+        },
+        {
+          "title": "Rollout plan",
+          "icon": "clipboard",
+          "line": "Every touchpoint listed, prioritised and scheduled."
+        },
+        {
+          "title": "Launch & announcement",
+          "icon": "megaphone",
+          "line": "How and when to tell customers, staff and partners."
+        }
+      ],
+      "band": null
+    },
+    {
+      "type": "outcomes",
+      "anchor": "outcomes",
+      "eyebrow": "Why it matters",
+      "heading": "What a well-run rebrand protects",
+      "intro": "The risk in a rebrand is not the design — it is losing recognition and trust along the way. We plan for both.",
+      "items": [
+        "Recognition kept where it matters to customers",
+        "A brand that matches what the business does today",
+        "Every touchpoint switched over in a planned order",
+        "Staff and customers told before they notice"
+      ]
+    },
+    {
+      "type": "process",
+      "anchor": "approach",
+      "eyebrow": "Our approach",
+      "heading": "How we manage your rebrand",
+      "intro": "Four stages, each agreed with you before the next one starts.",
+      "steps": [
+        {
+          "title": "Evaluate",
+          "line": "Brand audit, stakeholder interviews and customer view."
+        },
+        {
+          "title": "Decide",
+          "line": "Refresh or full rebrand — agreed with you, with reasons."
+        },
+        {
+          "title": "Redesign",
+          "line": "Strategy and identity updated, then tested."
+        },
+        {
+          "title": "Roll out",
+          "line": "Staged switchover across every touchpoint."
+        }
+      ]
+    },
+    {
+      "type": "offer",
+      "anchor": "offer",
+      "eyebrow": "How it’s delivered",
+      "heading": "One fixed scope, agreed up front",
+      "intro": "Rebrand Solutions is delivered as a fixed scope with milestone payments, so you know the cost, the timeline and what you get before we begin.",
+      "points": [
+        "A refresh-or-rebuild recommendation first",
+        "Staged rollout, not an overnight switch",
+        "Website and templates updated in the plan"
+      ],
+      "linkedOffer": null,
+      "card": {
+        "tag": "Rebrand",
+        "heading": "Evaluation to rollout",
+        "bestFor": "For established businesses whose brand no longer fits.",
+        "includes": "Brand audit, strategy, identity, guidelines, rollout plan",
+        "timeline": "6–10 weeks",
+        "pricing": "Fixed scope with milestone payments"
+      },
+      "buttonLabel": "Ask about Rebrand Solutions"
+    },
+    {
+      "type": "tools",
+      "anchor": "tools",
+      "eyebrow": "Deliverables",
+      "heading": "What you receive",
+      "intro": "Every file in your name, ready for screen and print.",
+      "items": [
+        {
+          "code": "Au",
+          "name": "Brand audit",
+          "role": "What works now"
+        },
+        {
+          "code": "Rs",
+          "name": "Updated strategy",
+          "role": "Position & message"
+        },
+        {
+          "code": "Id",
+          "name": "New identity",
+          "role": "Logo, colour, type"
+        },
+        {
+          "code": "Gd",
+          "name": "Brand guidelines",
+          "role": "PDF guide"
+        },
+        {
+          "code": "Tl",
+          "name": "Touchpoint list",
+          "role": "Everything to update"
+        },
+        {
+          "code": "Ro",
+          "name": "Rollout schedule",
+          "role": "Staged plan"
+        },
+        {
+          "code": "An",
+          "name": "Announcement kit",
+          "role": "Customers & staff"
+        },
+        {
+          "code": "Tp",
+          "name": "Templates",
+          "role": "Ready to use"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "anchor": "faq",
+      "eyebrow": "FAQs",
+      "heading": "Rebrand Solutions questions",
+      "intro": "Something else on your mind? Ask in the form below — we reply within one working day.",
+      "buttonLabel": "Ask a question",
+      "items": [
+        {
+          "question": "How do we know if we need a refresh or a full rebrand?",
+          "answer": "The evaluation tells us. If customers recognise and trust parts of the current brand, a refresh usually keeps them. A full rebrand makes sense when the business has changed direction or the brand actively holds it back."
+        },
+        {
+          "question": "Will we lose search rankings if we rebrand?",
+          "answer": "Not if it is planned. Domain, redirects and key pages are handled in the rollout plan — our Web Development and SEO teams can manage that part."
+        },
+        {
+          "question": "How long does a rebrand take?",
+          "answer": "Typically six to ten weeks to design, then a staged rollout that depends on how many touchpoints you have."
+        },
+        {
+          "question": "Can we keep our current name?",
+          "answer": "Yes. Most rebrands keep the name. If a name change is on the table, we discuss it early, because it affects legal, domain and search work."
+        }
+      ]
+    },
+    {
+      "type": "enquiry",
+      "anchor": "enquiry-section",
+      "eyebrow": "Start your branding project",
+      "heading": "Tell us about your brand.",
+      "intro": "Share where your brand is today and what needs to change. We reply with clear next steps and a suggested scope.",
+      "service": "branding"
+    },
+    {
+      "type": "related",
+      "anchor": "related",
+      "eyebrow": "More Branding services",
+      "heading": "Works well alongside Rebrand Solutions",
+      "intro": null,
+      "link": {
+        "label": "Branding overview",
+        "href": "/services/branding"
+      },
+      "items": [
+        {
+          "name": "Brand Strategy",
+          "line": "Know what you stand for — and who it’s for.",
+          "href": "/services/branding/brand-strategy",
+          "linkLabel": "Learn more"
+        },
+        {
+          "name": "Brand Identity",
+          "line": "A visual identity that looks like you everywhere.",
+          "href": "/services/branding/brand-identity",
+          "linkLabel": "Learn more"
+        },
+        {
+          "name": "Custom Logo Design",
+          "line": "An original logo, made for your business.",
+          "href": "/services/branding/custom-logo-design",
+          "linkLabel": "Learn more"
+        }
+      ]
+    }
+  ],
+  "showCtaBand": false,
+  "ctaBand": null,
+  "seo": {
+    "metaTitle": "Rebrand Solutions — refresh, reposition & roll out",
+    "metaDescription": "Brand evaluation, refresh or full rebrand, repositioning and a staged rollout plan across website, documents and channels.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

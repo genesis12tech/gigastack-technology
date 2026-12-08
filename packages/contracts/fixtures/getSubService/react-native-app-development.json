@@ -1,0 +1,391 @@
+{
+  "name": "React Native",
+  "slug": "react-native-app-development",
+  "pillar": "mobile-app-development",
+  "href": "/services/mobile-app-development/react-native-app-development",
+  "layout": "sections",
+  "hero": {
+    "eyebrow": "Mobile App Development · React Native",
+    "headline": "Native apps for iOS and Android from one React codebase.",
+    "highlight": "from one React codebase.",
+    "lead": "React Native apps with real native screens on both platforms — and if your website already runs on React, your team shares the skills and much of the code.",
+    "buttons": [
+      {
+        "label": "Plan my React Native app",
+        "href": "/contact"
+      },
+      {
+        "label": "See how we work",
+        "href": "#process"
+      }
+    ],
+    "notes": [
+      "Fixed scope before we start",
+      "Code and store accounts in your name"
+    ]
+  },
+  "featuredImage": {
+    "url": "/images/6b405a353ef2a4b7.jpg",
+    "height": 751,
+    "width": 1200,
+    "alt": "Phone showing a skincare product page beside bottles on a stone surface",
+    "srcset": []
+  },
+  "sections": [
+    {
+      "type": "capabilities",
+      "anchor": "what-we-build",
+      "eyebrow": "What we build",
+      "heading": "React Native development services",
+      "intro": "Six kinds of work we take on most — each scoped, built and tested the same careful way.",
+      "items": [
+        {
+          "title": "Cross-platform apps",
+          "icon": "atom",
+          "line": "One codebase rendering native iOS and Android screens."
+        },
+        {
+          "title": "Shopping & loyalty apps",
+          "icon": "cart",
+          "line": "Catalogues, carts, payments and rewards in one app."
+        },
+        {
+          "title": "Shared code with web",
+          "icon": "share",
+          "line": "Business logic and types shared with your React site."
+        },
+        {
+          "title": "Native modules",
+          "icon": "plug",
+          "line": "Swift and Kotlin code where a feature needs it."
+        },
+        {
+          "title": "Over-the-air updates",
+          "icon": "rocket",
+          "line": "Small fixes shipped without waiting for store review."
+        },
+        {
+          "title": "App migration",
+          "icon": "refresh",
+          "line": "Older apps moved to React Native, feature by feature."
+        }
+      ],
+      "band": {
+        "heading": "Have a React Native project in mind?",
+        "text": "Share your requirement — we reply with a suggested approach and the questions we need answered.",
+        "button": {
+          "label": "Share your requirement",
+          "href": "/contact"
+        }
+      }
+    },
+    {
+      "type": "technology",
+      "anchor": "stack",
+      "eyebrow": "Technology",
+      "heading": "React Native tools we use",
+      "intro": "A mainstream, well-supported stack — easy to hire for and easy to hand over.",
+      "items": [
+        {
+          "code": "RN",
+          "name": "React Native",
+          "role": "App framework"
+        },
+        {
+          "code": "Ex",
+          "name": "Expo",
+          "role": "Tooling & builds"
+        },
+        {
+          "code": "TS",
+          "name": "TypeScript",
+          "role": "Typed code"
+        },
+        {
+          "code": "RQ",
+          "name": "TanStack Query",
+          "role": "Server data"
+        },
+        {
+          "code": "Zs",
+          "name": "Zustand",
+          "role": "App state"
+        },
+        {
+          "code": "Nv",
+          "name": "React Navigation",
+          "role": "Navigation"
+        },
+        {
+          "code": "EAS",
+          "name": "EAS Build",
+          "role": "Cloud builds"
+        },
+        {
+          "code": "OTA",
+          "name": "EAS Update",
+          "role": "Live updates"
+        },
+        {
+          "code": "Fb",
+          "name": "Firebase",
+          "role": "Push & analytics"
+        },
+        {
+          "code": "Se",
+          "name": "Sentry",
+          "role": "Crash reports"
+        },
+        {
+          "code": "Dx",
+          "name": "Detox",
+          "role": "End-to-end tests"
+        },
+        {
+          "code": "Jt",
+          "name": "Jest",
+          "role": "Unit tests"
+        }
+      ]
+    },
+    {
+      "type": "process",
+      "anchor": "process",
+      "eyebrow": "How we work",
+      "heading": "From first call to a live app",
+      "intro": "The same six steps on every project, so you always know what happens next and what you approve.",
+      "steps": [
+        {
+          "title": "Discover",
+          "line": "Goals, users and what to share with web."
+        },
+        {
+          "title": "Design",
+          "line": "Screens that feel right on both platforms."
+        },
+        {
+          "title": "Build",
+          "line": "TypeScript screens, data and native modules."
+        },
+        {
+          "title": "Test",
+          "line": "Automated tests plus real-device checks."
+        },
+        {
+          "title": "Release",
+          "line": "Both stores, with listings and review."
+        },
+        {
+          "title": "Support",
+          "line": "Live updates, OS updates and fixes."
+        }
+      ]
+    },
+    {
+      "type": "features",
+      "anchor": "core",
+      "eyebrow": "What every build includes",
+      "heading": "What every React Native app includes",
+      "intro": null,
+      "items": [
+        {
+          "title": "Typed codebase",
+          "icon": "code",
+          "line": "TypeScript from screens to API calls."
+        },
+        {
+          "title": "Native screens",
+          "icon": "devices",
+          "line": "Real native components, not a web view."
+        },
+        {
+          "title": "Live updates",
+          "icon": "rocket",
+          "line": "Urgent fixes shipped in hours."
+        },
+        {
+          "title": "Push notifications",
+          "icon": "bell",
+          "line": "Set up and tested on both stores."
+        },
+        {
+          "title": "Automated tests",
+          "icon": "flask",
+          "line": "Key journeys tested on every build."
+        },
+        {
+          "title": "Accessible screens",
+          "icon": "access",
+          "line": "Screen readers and large text supported."
+        },
+        {
+          "title": "Crash monitoring",
+          "icon": "bug",
+          "line": "Errors reported with the exact cause."
+        },
+        {
+          "title": "Handover notes",
+          "icon": "file",
+          "line": "Builds, releases and updates documented."
+        }
+      ]
+    },
+    {
+      "type": "standards",
+      "anchor": null,
+      "eyebrow": "Our build standards",
+      "heading": "Commitments you can hold us to",
+      "intro": null,
+      "items": [
+        {
+          "figure": "TS",
+          "label": "TypeScript across the whole app"
+        },
+        {
+          "figure": "99.5%",
+          "label": "crash-free sessions targeted and tracked from day one"
+        },
+        {
+          "figure": "AA",
+          "label": "accessibility checked for screen readers and text sizes"
+        },
+        {
+          "figure": "100%",
+          "label": "of source code, store accounts and pipelines in your name"
+        }
+      ]
+    },
+    {
+      "type": "engagement",
+      "anchor": "engagement",
+      "eyebrow": "Ways to work with us",
+      "heading": "Choose the engagement that fits",
+      "intro": "Start with one model and switch later — many clients begin with a fixed-scope build, then move to support.",
+      "items": [
+        {
+          "title": "Fixed-scope release",
+          "bestFor": "Best for a new app or a defined first version.",
+          "points": [
+            "Agreed scope and milestones",
+            "Fixed price per milestone",
+            "Test build every two weeks"
+          ],
+          "buttonLabel": "Discuss this model"
+        },
+        {
+          "title": "Dedicated app team",
+          "bestFor": "Best for products that ship every few weeks.",
+          "points": [
+            "Developers, QA and design as needed",
+            "Works in your sprints and tools",
+            "Scale up or down monthly"
+          ],
+          "buttonLabel": "Discuss this model"
+        },
+        {
+          "title": "App care plan",
+          "bestFor": "Best for a live app that must keep working.",
+          "points": [
+            "Updates for each new iOS and Android",
+            "Crash monitoring and fixes",
+            "Store listing and review checks"
+          ],
+          "buttonLabel": "Discuss this model"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "anchor": "faq",
+      "eyebrow": "FAQs",
+      "heading": "React Native questions",
+      "intro": "Something else on your mind? Ask us directly — we reply within one working day.",
+      "buttonLabel": "Ask a question",
+      "items": [
+        {
+          "question": "React Native or Flutter?",
+          "answer": "Both are excellent. React Native makes most sense if your team or website already uses React; Flutter suits apps with highly custom visuals. We recommend one after discovery."
+        },
+        {
+          "question": "Can we share code with our website?",
+          "answer": "Yes — business logic, API calls and types are commonly shared. Screens are built separately so each feels right on its platform."
+        },
+        {
+          "question": "Do you publish to the App Store and Google Play?",
+          "answer": "Yes. We prepare the store listings, screenshots and privacy details, submit the builds and handle reviewer questions — using developer accounts in your company’s name."
+        },
+        {
+          "question": "What are over-the-air updates?",
+          "answer": "Small JavaScript fixes can be pushed straight to users’ phones without a new store release. Bigger changes still go through store review."
+        },
+        {
+          "question": "Who owns the code and the store listing?",
+          "answer": "You do. Source code, signing keys, store accounts and the build pipeline are set up in your name from the start, with notes so any developer can continue."
+        }
+      ]
+    },
+    {
+      "type": "related",
+      "anchor": "related",
+      "eyebrow": "More Mobile App Development services",
+      "heading": "Other ways we build apps",
+      "intro": null,
+      "link": {
+        "label": "Mobile App Development overview",
+        "href": "/services/mobile-app-development"
+      },
+      "items": [
+        {
+          "name": "Hybrid App Development",
+          "line": "One app for iOS and Android, built from your web skills.",
+          "href": "/services/mobile-app-development/hybrid-app-development",
+          "linkLabel": null
+        },
+        {
+          "name": "Swift",
+          "line": "iPhone and iPad apps built the way Apple intends.",
+          "href": "/services/mobile-app-development/swift-app-development",
+          "linkLabel": null
+        },
+        {
+          "name": "Kotlin",
+          "line": "Android apps that feel at home on every Android phone.",
+          "href": "/services/mobile-app-development/kotlin-app-development",
+          "linkLabel": null
+        },
+        {
+          "name": "Flutter",
+          "line": "One codebase, pixel-perfect on every screen.",
+          "href": "/services/mobile-app-development/flutter-app-development",
+          "linkLabel": null
+        },
+        {
+          "name": "Java",
+          "line": "Keep your Java Android app stable, secure and up to date.",
+          "href": "/services/mobile-app-development/java-app-development",
+          "linkLabel": null
+        },
+        {
+          "name": "Native App Development",
+          "line": "Separate iOS and Android apps for the best possible experience.",
+          "href": "/services/mobile-app-development/native-app-development",
+          "linkLabel": null
+        }
+      ]
+    }
+  ],
+  "showCtaBand": true,
+  "ctaBand": {
+    "heading": "Planning a React Native project? Let’s scope it.",
+    "highlight": "Let’s scope it.",
+    "text": "Tell us what it needs to do. We reply with next steps, a recommended approach and a clear way forward.",
+    "buttonLabel": null
+  },
+  "seo": {
+    "metaTitle": "React Native App Development",
+    "metaDescription": "React Native apps for iOS and Android — one TypeScript codebase with native screens, sharing skills and code with your React website.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

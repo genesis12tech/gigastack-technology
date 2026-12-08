@@ -1,0 +1,19 @@
+type: object
+description: A card or tile with an icon, a title and one line (CMS repeater fields Title, Icon, Line).
+additionalProperties: false
+required: [title, icon, line]
+properties:
+  title:
+    type: string
+    minLength: 1
+    x-cms: Title
+  icon:
+    type: string
+    nullable: true
+    pattern: ^[a-z0-9]+$
+    description: Icon key from the CMS Icon select (e.g. `sitemap`, `pentool`); null shows no icon.
+    x-cms: Icon
+  line:
+    type: string
+    minLength: 1
+    x-cms: Line

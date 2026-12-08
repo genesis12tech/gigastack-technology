@@ -1,0 +1,397 @@
+{
+  "name": "CMS",
+  "slug": "cms",
+  "pillar": "web-development",
+  "href": "/services/web-development/cms",
+  "layout": "sections",
+  "hero": {
+    "eyebrow": "Web Development · CMS",
+    "headline": "A CMS built around how your team publishes.",
+    "highlight": "how your team publishes.",
+    "lead": "Structured content on Laravel or a headless CMS — clear fields, roles and previews — so your team can update every page without a developer, and the website stays fast.",
+    "buttons": [
+      {
+        "label": "Discuss your CMS",
+        "href": "/contact"
+      },
+      {
+        "label": "See how we work",
+        "href": "#process"
+      }
+    ],
+    "notes": [
+      "Fixed scope before we start",
+      "Code and accounts in your name"
+    ]
+  },
+  "featuredImage": {
+    "url": "/images/761a6c8b0780be6b.jpg",
+    "height": 751,
+    "width": 1200,
+    "alt": "Calm studio desk with a laptop showing a design system, printed wireframes, a notebook and plants",
+    "srcset": []
+  },
+  "sections": [
+    {
+      "type": "capabilities",
+      "anchor": "what-we-build",
+      "eyebrow": "What we build",
+      "heading": "CMS development services",
+      "intro": "Six kinds of work we take on most — each scoped, built and tested the same careful way.",
+      "items": [
+        {
+          "title": "Content modelling",
+          "icon": "sitemap",
+          "line": "Your content broken into clear, reusable types and fields."
+        },
+        {
+          "title": "Custom CMS",
+          "icon": "layout",
+          "line": "An admin built on Laravel around your workflow and approvals."
+        },
+        {
+          "title": "Headless CMS",
+          "icon": "globe",
+          "line": "Content served by API to your website, app and other channels."
+        },
+        {
+          "title": "Roles & workflows",
+          "icon": "users2",
+          "line": "Draft, review and publish steps with the right permissions."
+        },
+        {
+          "title": "CMS migration",
+          "icon": "refresh",
+          "line": "Content moved from an old CMS with redirects and checks."
+        },
+        {
+          "title": "Integrations",
+          "icon": "plug",
+          "line": "Forms, CRM, search and media connected to your content."
+        }
+      ],
+      "band": {
+        "heading": "Have a CMS project in mind?",
+        "text": "Share your requirement — we reply with a suggested approach and the questions we need answered.",
+        "button": {
+          "label": "Share your requirement",
+          "href": "/contact"
+        }
+      }
+    },
+    {
+      "type": "technology",
+      "anchor": "stack",
+      "eyebrow": "Technology",
+      "heading": "The CMS platforms and tools we use",
+      "intro": "We recommend the CMS after looking at who edits, how often and where content needs to go.",
+      "items": [
+        {
+          "code": "Lv",
+          "name": "Laravel",
+          "role": "Custom CMS"
+        },
+        {
+          "code": "Fi",
+          "name": "Filament",
+          "role": "Admin panels"
+        },
+        {
+          "code": "St",
+          "name": "Strapi",
+          "role": "Headless CMS"
+        },
+        {
+          "code": "Sn",
+          "name": "Sanity",
+          "role": "Headless CMS"
+        },
+        {
+          "code": "Wp",
+          "name": "WordPress",
+          "role": "Classic or headless"
+        },
+        {
+          "code": "Nx",
+          "name": "Next.js",
+          "role": "Front end"
+        },
+        {
+          "code": "Rs",
+          "name": "REST & GraphQL",
+          "role": "Content APIs"
+        },
+        {
+          "code": "Pg",
+          "name": "PostgreSQL / MySQL",
+          "role": "Database"
+        },
+        {
+          "code": "Me",
+          "name": "Meilisearch",
+          "role": "Site search"
+        },
+        {
+          "code": "S3",
+          "name": "Object storage",
+          "role": "Media"
+        },
+        {
+          "code": "Cd",
+          "name": "CDN",
+          "role": "Fast delivery"
+        },
+        {
+          "code": "Gt",
+          "name": "Git",
+          "role": "Version control"
+        }
+      ]
+    },
+    {
+      "type": "process",
+      "anchor": "process",
+      "eyebrow": "How we work",
+      "heading": "From first call to a stable release",
+      "intro": "The same six steps on every project, so you always know what happens next and what you approve.",
+      "steps": [
+        {
+          "title": "Discover",
+          "line": "Who edits what, how often, and who approves it."
+        },
+        {
+          "title": "Model",
+          "line": "Content types, fields and relationships agreed."
+        },
+        {
+          "title": "Design",
+          "line": "Editor screens and page templates designed together."
+        },
+        {
+          "title": "Build",
+          "line": "CMS and front end built in two-week sprints."
+        },
+        {
+          "title": "Migrate & test",
+          "line": "Content moved, redirects set, editors test it."
+        },
+        {
+          "title": "Launch & train",
+          "line": "Team trained; 30 days of monitoring."
+        }
+      ]
+    },
+    {
+      "type": "features",
+      "anchor": "core",
+      "eyebrow": "What every build includes",
+      "heading": "What every CMS we build includes",
+      "intro": null,
+      "items": [
+        {
+          "title": "Structured content",
+          "icon": "sitemap",
+          "line": "Fields, not free-for-all pages."
+        },
+        {
+          "title": "Roles & approvals",
+          "icon": "users2",
+          "line": "Draft, review and publish permissions."
+        },
+        {
+          "title": "Live preview",
+          "icon": "eye",
+          "line": "See changes before they are published."
+        },
+        {
+          "title": "Version history",
+          "icon": "clock",
+          "line": "Every change saved and restorable."
+        },
+        {
+          "title": "Media library",
+          "icon": "image",
+          "line": "Images resized and optimised automatically."
+        },
+        {
+          "title": "SEO fields",
+          "icon": "search",
+          "line": "Titles, descriptions and sharing images per page."
+        },
+        {
+          "title": "Secure admin",
+          "icon": "shield",
+          "line": "Strong sign-in, roles and audit logs."
+        },
+        {
+          "title": "Editor guide",
+          "icon": "file",
+          "line": "Training and a short guide for your team."
+        }
+      ]
+    },
+    {
+      "type": "standards",
+      "anchor": null,
+      "eyebrow": "Our build standards",
+      "heading": "Commitments you can hold us to",
+      "intro": null,
+      "items": [
+        {
+          "figure": "1",
+          "label": "source of truth — content entered once, published everywhere"
+        },
+        {
+          "figure": "14",
+          "label": "days between working demos you can click through"
+        },
+        {
+          "figure": "90+",
+          "label": "mobile performance score targeted at launch"
+        },
+        {
+          "figure": "100%",
+          "label": "of the code, repo and accounts in your name"
+        }
+      ]
+    },
+    {
+      "type": "engagement",
+      "anchor": "engagement",
+      "eyebrow": "Ways to work with us",
+      "heading": "Choose the engagement that fits",
+      "intro": "Start with one model and switch later — many clients begin with a fixed-scope build, then move to support.",
+      "items": [
+        {
+          "title": "Fixed-scope project",
+          "bestFor": "Best when requirements are clear.",
+          "points": [
+            "Agreed scope and milestones",
+            "Fixed price per milestone",
+            "Demo every two weeks"
+          ],
+          "buttonLabel": "Discuss this model"
+        },
+        {
+          "title": "Dedicated developer",
+          "bestFor": "Best for ongoing product work.",
+          "points": [
+            "Full-time or part-time developer",
+            "Works in your tools and sprints",
+            "Scale up or down monthly"
+          ],
+          "buttonLabel": "Discuss this model"
+        },
+        {
+          "title": "Support & maintenance",
+          "bestFor": "Best for live sites and applications.",
+          "points": [
+            "Security and dependency updates",
+            "Fixes with agreed response times",
+            "Monthly health report"
+          ],
+          "buttonLabel": "Discuss this model"
+        }
+      ]
+    },
+    {
+      "type": "work",
+      "anchor": "work",
+      "eyebrow": "Selected work",
+      "heading": "Proof, not promises",
+      "intro": null,
+      "link": {
+        "label": "All case studies",
+        "href": "/case-studies"
+      },
+      "caseStudy": "accounting-firm"
+    },
+    {
+      "type": "faq",
+      "anchor": "faq",
+      "eyebrow": "FAQs",
+      "heading": "CMS questions",
+      "intro": "Something else on your mind? Ask us directly — we reply within one working day.",
+      "buttonLabel": "Ask a question",
+      "items": [
+        {
+          "question": "Custom CMS or an off-the-shelf one?",
+          "answer": "Off-the-shelf suits standard websites. A custom CMS makes sense when your content, approvals or integrations are specific to your business — or when you want an admin that only shows what your team needs."
+        },
+        {
+          "question": "What is a headless CMS?",
+          "answer": "A CMS that stores content and serves it by API, so the same content can feed your website, mobile app and other channels. The website itself is built separately."
+        },
+        {
+          "question": "Can you move content from our current CMS?",
+          "answer": "Yes. We map old content to the new model, migrate it with scripts and redirect every old URL."
+        },
+        {
+          "question": "Will our team need training?",
+          "answer": "A short session is usually enough — editors see only the fields they need. We provide a written guide too."
+        },
+        {
+          "question": "Who owns the CMS?",
+          "answer": "You do. Code, hosting, accounts and content are all in your name."
+        }
+      ]
+    },
+    {
+      "type": "related",
+      "anchor": "related",
+      "eyebrow": "More Web Development services",
+      "heading": "Other ways we build",
+      "intro": null,
+      "link": {
+        "label": "Web Development overview",
+        "href": "/services/web-development"
+      },
+      "items": [
+        {
+          "name": "PHP Framework",
+          "line": "Laravel and other proven PHP frameworks.",
+          "href": "/services/web-development/php-framework",
+          "linkLabel": null
+        },
+        {
+          "name": "MEAN Stack",
+          "line": "Business applications on one JavaScript stack.",
+          "href": "/services/web-development/mean-stack",
+          "linkLabel": null
+        },
+        {
+          "name": "MERN Stack",
+          "line": "Fast, interactive web apps built with React.",
+          "href": "/services/web-development/mern-stack",
+          "linkLabel": null
+        },
+        {
+          "name": "E-Commerce",
+          "line": "Online stores that sell, not just list.",
+          "href": "/services/web-development/e-commerce",
+          "linkLabel": null
+        },
+        {
+          "name": "WordPress",
+          "line": "WordPress sites your team can update — without breaking them.",
+          "href": "/services/web-development/wordpress",
+          "linkLabel": null
+        }
+      ]
+    }
+  ],
+  "showCtaBand": true,
+  "ctaBand": {
+    "heading": "Planning a CMS project? Let’s scope it.",
+    "highlight": "Let’s scope it.",
+    "text": "Tell us what it needs to do. We reply with next steps, a recommended approach and a clear way forward.",
+    "buttonLabel": null
+  },
+  "seo": {
+    "metaTitle": "CMS Development — custom & headless CMS",
+    "metaDescription": "Custom and headless CMS development: content models, editor roles, previews and APIs, so your team can update every page without a developer.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

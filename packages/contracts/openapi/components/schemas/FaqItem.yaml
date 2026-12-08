@@ -1,0 +1,12 @@
+type: object
+additionalProperties: false
+required: [question, answer]
+properties:
+  question:
+    type: string
+    minLength: 1
+    x-cms: Question
+  answer:
+    type: string
+    minLength: 1
+    x-cms: Answer

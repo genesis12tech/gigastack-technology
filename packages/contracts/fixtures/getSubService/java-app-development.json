@@ -1,0 +1,391 @@
+{
+  "name": "Java",
+  "slug": "java-app-development",
+  "pillar": "mobile-app-development",
+  "href": "/services/mobile-app-development/java-app-development",
+  "layout": "sections",
+  "hero": {
+    "eyebrow": "Mobile App Development · Java",
+    "headline": "Keep your Java Android app stable, secure and up to date.",
+    "highlight": "stable, secure and up to date.",
+    "lead": "Maintenance, new features and gradual modernisation for Android apps built in Java — plus the Java and Spring Boot back ends that power mobile apps.",
+    "buttons": [
+      {
+        "label": "Plan my Java project",
+        "href": "/contact"
+      },
+      {
+        "label": "See how we work",
+        "href": "#process"
+      }
+    ],
+    "notes": [
+      "Fixed scope before we start",
+      "Code and store accounts in your name"
+    ]
+  },
+  "featuredImage": {
+    "url": "/images/5d9c58fe5d92d12b.jpg",
+    "height": 751,
+    "width": 1200,
+    "alt": "Two monitors showing a code editor and a web application preview on a desk",
+    "srcset": []
+  },
+  "sections": [
+    {
+      "type": "capabilities",
+      "anchor": "what-we-build",
+      "eyebrow": "What we build",
+      "heading": "Java development services",
+      "intro": "Six kinds of work we take on most — each scoped, built and tested the same careful way.",
+      "items": [
+        {
+          "title": "Java Android apps",
+          "icon": "smartphone",
+          "line": "New features and fixes for existing Java apps."
+        },
+        {
+          "title": "App health check",
+          "icon": "search",
+          "line": "Code, security and Play Store policy issues reviewed."
+        },
+        {
+          "title": "Gradual modernisation",
+          "icon": "refresh",
+          "line": "New modules in Kotlin alongside your Java code."
+        },
+        {
+          "title": "Spring Boot back ends",
+          "icon": "db",
+          "line": "APIs, admin and data for your mobile apps."
+        },
+        {
+          "title": "Security updates",
+          "icon": "shield",
+          "line": "Libraries, SDK levels and permissions brought up to date."
+        },
+        {
+          "title": "Team takeover",
+          "icon": "users",
+          "line": "We pick up an app your previous team built."
+        }
+      ],
+      "band": {
+        "heading": "Have a Java project in mind?",
+        "text": "Share your requirement — we reply with a suggested approach and the questions we need answered.",
+        "button": {
+          "label": "Share your requirement",
+          "href": "/contact"
+        }
+      }
+    },
+    {
+      "type": "technology",
+      "anchor": "stack",
+      "eyebrow": "Technology",
+      "heading": "Java tools and frameworks we use",
+      "intro": "Mature, well-documented tools — so the app and its back end are easy for any Java developer to support.",
+      "items": [
+        {
+          "code": "Jv",
+          "name": "Java",
+          "role": "Language"
+        },
+        {
+          "code": "As",
+          "name": "Android Studio",
+          "role": "Development"
+        },
+        {
+          "code": "AX",
+          "name": "AndroidX",
+          "role": "Android libraries"
+        },
+        {
+          "code": "Rm",
+          "name": "Room",
+          "role": "On-device data"
+        },
+        {
+          "code": "Rt",
+          "name": "Retrofit",
+          "role": "API calls"
+        },
+        {
+          "code": "Gr",
+          "name": "Gradle",
+          "role": "Builds"
+        },
+        {
+          "code": "SB",
+          "name": "Spring Boot",
+          "role": "Back end"
+        },
+        {
+          "code": "Pg",
+          "name": "PostgreSQL",
+          "role": "Database"
+        },
+        {
+          "code": "JU",
+          "name": "JUnit",
+          "role": "Unit tests"
+        },
+        {
+          "code": "Es",
+          "name": "Espresso",
+          "role": "UI tests"
+        },
+        {
+          "code": "Cr",
+          "name": "Crashlytics",
+          "role": "Crash reports"
+        },
+        {
+          "code": "GP",
+          "name": "Play Console",
+          "role": "Releases"
+        }
+      ]
+    },
+    {
+      "type": "process",
+      "anchor": "process",
+      "eyebrow": "How we work",
+      "heading": "From first call to a live app",
+      "intro": "The same six steps on every project, so you always know what happens next and what you approve.",
+      "steps": [
+        {
+          "title": "Review",
+          "line": "Code, crashes and store warnings checked."
+        },
+        {
+          "title": "Plan",
+          "line": "Fixes, features and upgrades prioritised."
+        },
+        {
+          "title": "Stabilise",
+          "line": "Crashes fixed and SDK levels updated."
+        },
+        {
+          "title": "Build",
+          "line": "New features in Java or Kotlin modules."
+        },
+        {
+          "title": "Release",
+          "line": "Staged roll-out on Google Play."
+        },
+        {
+          "title": "Support",
+          "line": "Monthly updates and monitoring."
+        }
+      ]
+    },
+    {
+      "type": "features",
+      "anchor": "core",
+      "eyebrow": "What every build includes",
+      "heading": "What every Java project includes",
+      "intro": null,
+      "items": [
+        {
+          "title": "Honest audit",
+          "icon": "search",
+          "line": "What to keep, fix and replace."
+        },
+        {
+          "title": "Crash fixes first",
+          "icon": "bug",
+          "line": "The issues users feel, fixed early."
+        },
+        {
+          "title": "Current SDK levels",
+          "icon": "shield",
+          "line": "Meets Google Play’s target requirements."
+        },
+        {
+          "title": "Tests added",
+          "icon": "flask",
+          "line": "Key journeys covered as we go."
+        },
+        {
+          "title": "Safe modernisation",
+          "icon": "refresh",
+          "line": "No big-bang rewrite."
+        },
+        {
+          "title": "Reliable APIs",
+          "icon": "db",
+          "line": "Back ends that scale with the app."
+        },
+        {
+          "title": "Performance checks",
+          "icon": "gauge",
+          "line": "Slow screens found and fixed."
+        },
+        {
+          "title": "Documentation",
+          "icon": "file",
+          "line": "Notes your next developer can follow."
+        }
+      ]
+    },
+    {
+      "type": "standards",
+      "anchor": null,
+      "eyebrow": "Our build standards",
+      "heading": "Commitments you can hold us to",
+      "intro": null,
+      "items": [
+        {
+          "figure": "0",
+          "label": "big-bang rewrites — the app stays live while it improves"
+        },
+        {
+          "figure": "99.5%",
+          "label": "crash-free sessions targeted and tracked from day one"
+        },
+        {
+          "figure": "AA",
+          "label": "accessibility checked for screen readers and text sizes"
+        },
+        {
+          "figure": "100%",
+          "label": "of source code, store accounts and pipelines in your name"
+        }
+      ]
+    },
+    {
+      "type": "engagement",
+      "anchor": "engagement",
+      "eyebrow": "Ways to work with us",
+      "heading": "Choose the engagement that fits",
+      "intro": "Start with one model and switch later — many clients begin with a fixed-scope build, then move to support.",
+      "items": [
+        {
+          "title": "Fixed-scope release",
+          "bestFor": "Best for a new app or a defined first version.",
+          "points": [
+            "Agreed scope and milestones",
+            "Fixed price per milestone",
+            "Test build every two weeks"
+          ],
+          "buttonLabel": "Discuss this model"
+        },
+        {
+          "title": "Dedicated app team",
+          "bestFor": "Best for products that ship every few weeks.",
+          "points": [
+            "Developers, QA and design as needed",
+            "Works in your sprints and tools",
+            "Scale up or down monthly"
+          ],
+          "buttonLabel": "Discuss this model"
+        },
+        {
+          "title": "App care plan",
+          "bestFor": "Best for a live app that must keep working.",
+          "points": [
+            "Updates for each new iOS and Android",
+            "Crash monitoring and fixes",
+            "Store listing and review checks"
+          ],
+          "buttonLabel": "Discuss this model"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "anchor": "faq",
+      "eyebrow": "FAQs",
+      "heading": "Java questions",
+      "intro": "Something else on your mind? Ask us directly — we reply within one working day.",
+      "buttonLabel": "Ask a question",
+      "items": [
+        {
+          "question": "Is Java still OK for Android?",
+          "answer": "Existing Java apps run fine and can be maintained for years. For new features we often suggest Kotlin modules alongside the Java code — Google’s recommended direction — without rewriting what works."
+        },
+        {
+          "question": "Can you take over an app another team built?",
+          "answer": "Yes. We start with a health check of the code, crashes and store warnings, then agree a plan before changing anything."
+        },
+        {
+          "question": "Our app has a Google Play warning — can you help?",
+          "answer": "Yes. Target SDK, permission and data-safety warnings are a common reason clients come to us, and we fix them before the deadline."
+        },
+        {
+          "question": "Do you build back ends too?",
+          "answer": "Yes. We build and maintain Java and Spring Boot APIs, admin panels and databases for mobile apps."
+        },
+        {
+          "question": "Who owns the code and the store listing?",
+          "answer": "You do. Source code, signing keys, store accounts and the build pipeline are set up in your name from the start, with notes so any developer can continue."
+        }
+      ]
+    },
+    {
+      "type": "related",
+      "anchor": "related",
+      "eyebrow": "More Mobile App Development services",
+      "heading": "Other ways we build apps",
+      "intro": null,
+      "link": {
+        "label": "Mobile App Development overview",
+        "href": "/services/mobile-app-development"
+      },
+      "items": [
+        {
+          "name": "Hybrid App Development",
+          "line": "One app for iOS and Android, built from your web skills.",
+          "href": "/services/mobile-app-development/hybrid-app-development",
+          "linkLabel": null
+        },
+        {
+          "name": "Swift",
+          "line": "iPhone and iPad apps built the way Apple intends.",
+          "href": "/services/mobile-app-development/swift-app-development",
+          "linkLabel": null
+        },
+        {
+          "name": "React Native",
+          "line": "Native apps for iOS and Android from one React codebase.",
+          "href": "/services/mobile-app-development/react-native-app-development",
+          "linkLabel": null
+        },
+        {
+          "name": "Kotlin",
+          "line": "Android apps that feel at home on every Android phone.",
+          "href": "/services/mobile-app-development/kotlin-app-development",
+          "linkLabel": null
+        },
+        {
+          "name": "Flutter",
+          "line": "One codebase, pixel-perfect on every screen.",
+          "href": "/services/mobile-app-development/flutter-app-development",
+          "linkLabel": null
+        },
+        {
+          "name": "Native App Development",
+          "line": "Separate iOS and Android apps for the best possible experience.",
+          "href": "/services/mobile-app-development/native-app-development",
+          "linkLabel": null
+        }
+      ]
+    }
+  ],
+  "showCtaBand": true,
+  "ctaBand": {
+    "heading": "Planning a Java project? Let’s scope it.",
+    "highlight": "Let’s scope it.",
+    "text": "Tell us what it needs to do. We reply with next steps, a recommended approach and a clear way forward.",
+    "buttonLabel": null
+  },
+  "seo": {
+    "metaTitle": "Java App Development",
+    "metaDescription": "Java Android app maintenance, new features and modernisation, plus Java and Spring Boot back ends and APIs for mobile apps.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

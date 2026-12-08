@@ -1,0 +1,397 @@
+{
+  "name": "Website redesign",
+  "slug": "website-redesign",
+  "pillar": "web-design",
+  "href": "/services/web-design/website-redesign",
+  "layout": "sections",
+  "hero": {
+    "eyebrow": "Web Design · Website redesign",
+    "headline": "A clearer website — without losing what works.",
+    "highlight": "without losing what works.",
+    "lead": "An honest review of your current site, a plan that keeps your rankings and best content, and a redesign built around the questions buyers ask today.",
+    "buttons": [
+      {
+        "label": "Plan my redesign",
+        "href": "/contact"
+      },
+      {
+        "label": "See how we work",
+        "href": "#process"
+      }
+    ],
+    "notes": [
+      "Fixed scope before we start",
+      "Design files in your name"
+    ]
+  },
+  "featuredImage": {
+    "url": "/images/a10e1287419a17a5.jpg",
+    "height": 751,
+    "width": 1200,
+    "alt": "Laptop and phone showing a calm professional-services website on an office desk",
+    "srcset": []
+  },
+  "sections": [
+    {
+      "type": "capabilities",
+      "anchor": "what-we-build",
+      "eyebrow": "What we build",
+      "heading": "Website redesign services",
+      "intro": "Six parts of the work — each planned, reviewed with you and handed over the same careful way.",
+      "items": [
+        {
+          "title": "Site audit",
+          "icon": "search",
+          "line": "What works, what does not, and what buyers struggle with today."
+        },
+        {
+          "title": "New structure",
+          "icon": "sitemap",
+          "line": "A clearer site map built from the audit and buyer research."
+        },
+        {
+          "title": "Fresh design",
+          "icon": "palette",
+          "line": "A modern design system that fits your brand."
+        },
+        {
+          "title": "Content plan",
+          "icon": "file",
+          "line": "What to keep, rewrite, merge or retire — page by page."
+        },
+        {
+          "title": "SEO-safe migration",
+          "icon": "link",
+          "line": "Every old URL redirected so rankings carry over."
+        },
+        {
+          "title": "Before & after tracking",
+          "icon": "chart",
+          "line": "Enquiries and speed measured against the old site."
+        }
+      ],
+      "band": {
+        "heading": "Have a Website redesign project in mind?",
+        "text": "Share your requirement — we reply with a suggested approach and the questions we need answered.",
+        "button": {
+          "label": "Share your requirement",
+          "href": "/contact"
+        }
+      }
+    },
+    {
+      "type": "technology",
+      "anchor": "stack",
+      "eyebrow": "Technology",
+      "heading": "Tools we audit and redesign with",
+      "intro": "We measure the current site first, so the redesign can be judged against real numbers.",
+      "items": [
+        {
+          "code": "G4",
+          "name": "Google Analytics 4",
+          "role": "Behaviour data"
+        },
+        {
+          "code": "Sc",
+          "name": "Search Console",
+          "role": "Rankings"
+        },
+        {
+          "code": "Sf",
+          "name": "Screaming Frog",
+          "role": "Site crawl"
+        },
+        {
+          "code": "Hj",
+          "name": "Hotjar",
+          "role": "Heatmaps"
+        },
+        {
+          "code": "Lh",
+          "name": "Lighthouse",
+          "role": "Speed"
+        },
+        {
+          "code": "Ax",
+          "name": "axe DevTools",
+          "role": "Accessibility"
+        },
+        {
+          "code": "Fg",
+          "name": "Figma",
+          "role": "Design"
+        },
+        {
+          "code": "Fj",
+          "name": "FigJam",
+          "role": "Site maps"
+        },
+        {
+          "code": "Rd",
+          "name": "Redirect map",
+          "role": "URL mapping"
+        },
+        {
+          "code": "Mz",
+          "name": "Maze",
+          "role": "Usability tests"
+        },
+        {
+          "code": "Ls",
+          "name": "Looker Studio",
+          "role": "Before & after"
+        },
+        {
+          "code": "Gs",
+          "name": "Google Sheets",
+          "role": "Content inventory"
+        }
+      ]
+    },
+    {
+      "type": "process",
+      "anchor": "process",
+      "eyebrow": "How we work",
+      "heading": "From first call to signed-off work",
+      "intro": "The same six steps on every project, so you always know what happens next and what you approve.",
+      "steps": [
+        {
+          "title": "Audit",
+          "line": "Analytics, rankings, content and speed reviewed."
+        },
+        {
+          "title": "Research",
+          "line": "Buyer interviews and usability checks."
+        },
+        {
+          "title": "Plan",
+          "line": "New site map, content plan and redirect map."
+        },
+        {
+          "title": "Design",
+          "line": "Wireframes, then the new design system and pages."
+        },
+        {
+          "title": "Migrate",
+          "line": "Content moved, redirects set and tested."
+        },
+        {
+          "title": "Relaunch",
+          "line": "Monitored launch and 30/60/90-day reviews."
+        }
+      ]
+    },
+    {
+      "type": "features",
+      "anchor": "core",
+      "eyebrow": "What every build includes",
+      "heading": "What every redesign includes",
+      "intro": null,
+      "items": [
+        {
+          "title": "Honest audit",
+          "icon": "search",
+          "line": "What to keep, fix and retire."
+        },
+        {
+          "title": "Redirect map",
+          "icon": "link",
+          "line": "Every old URL pointed to its new home."
+        },
+        {
+          "title": "Clearer structure",
+          "icon": "sitemap",
+          "line": "Fewer, better pages with one job each."
+        },
+        {
+          "title": "Updated design",
+          "icon": "palette",
+          "line": "A consistent, modern design system."
+        },
+        {
+          "title": "Faster pages",
+          "icon": "gauge",
+          "line": "Speed measured before and after."
+        },
+        {
+          "title": "Accessibility",
+          "icon": "access",
+          "line": "WCAG 2.2 AA checks in the new design."
+        },
+        {
+          "title": "Measured relaunch",
+          "icon": "chart",
+          "line": "Enquiries compared with the old site."
+        },
+        {
+          "title": "Content inventory",
+          "icon": "file",
+          "line": "Every page tracked through the move."
+        }
+      ]
+    },
+    {
+      "type": "standards",
+      "anchor": null,
+      "eyebrow": "Our build standards",
+      "heading": "Commitments you can hold us to",
+      "intro": null,
+      "items": [
+        {
+          "figure": "100%",
+          "label": "of old URLs mapped to a new page or redirect"
+        },
+        {
+          "figure": "14",
+          "label": "days between design reviews you can click through"
+        },
+        {
+          "figure": "AA",
+          "label": "WCAG 2.2 accessibility checked in the designs"
+        },
+        {
+          "figure": "100%",
+          "label": "of design files and research in your name"
+        }
+      ]
+    },
+    {
+      "type": "engagement",
+      "anchor": "engagement",
+      "eyebrow": "Ways to work with us",
+      "heading": "Choose the engagement that fits",
+      "intro": "Start with one model and switch later — many clients begin with a fixed-scope build, then move to support.",
+      "items": [
+        {
+          "title": "Fixed-scope project",
+          "bestFor": "Best for a defined piece of design work.",
+          "points": [
+            "Agreed scope and milestones",
+            "Fixed price per milestone",
+            "Design review every two weeks"
+          ],
+          "buttonLabel": "Discuss this model"
+        },
+        {
+          "title": "Dedicated designer",
+          "bestFor": "Best for ongoing product or marketing work.",
+          "points": [
+            "Full-time or part-time designer",
+            "Works in your tools and sprints",
+            "Scale up or down monthly"
+          ],
+          "buttonLabel": "Discuss this model"
+        },
+        {
+          "title": "Design support plan",
+          "bestFor": "Best for a live site that keeps growing.",
+          "points": [
+            "New pages and landing pages each month",
+            "Design system kept up to date",
+            "Quarterly UX review"
+          ],
+          "buttonLabel": "Discuss this model"
+        }
+      ]
+    },
+    {
+      "type": "work",
+      "anchor": "work",
+      "eyebrow": "Selected work",
+      "heading": "Proof, not promises",
+      "intro": null,
+      "link": {
+        "label": "All case studies",
+        "href": "/case-studies"
+      },
+      "caseStudy": "accounting-firm"
+    },
+    {
+      "type": "faq",
+      "anchor": "faq",
+      "eyebrow": "FAQs",
+      "heading": "Website redesign questions",
+      "intro": "Something else on your mind? Ask us directly — we reply within one working day.",
+      "buttonLabel": "Ask a question",
+      "items": [
+        {
+          "question": "Will we lose our search rankings?",
+          "answer": "Not if the redesign is planned properly. We map every old URL to its new one, keep strong content and monitor rankings after launch."
+        },
+        {
+          "question": "Do we have to change our CMS?",
+          "answer": "No. We can redesign within your current platform if it supports what the new site needs — or recommend a move if it does not."
+        },
+        {
+          "question": "Can we keep some of our current content?",
+          "answer": "Yes. The content plan marks each page as keep, rewrite, merge or retire."
+        },
+        {
+          "question": "How long does a redesign take?",
+          "answer": "Design usually takes four to eight weeks; the full project including build fits our Launch offer of eight to twelve weeks."
+        },
+        {
+          "question": "How will we know the redesign worked?",
+          "answer": "We record enquiries, speed and rankings before launch and review them at 30, 60 and 90 days after."
+        }
+      ]
+    },
+    {
+      "type": "related",
+      "anchor": "related",
+      "eyebrow": "More Web Design services",
+      "heading": "Other ways we design",
+      "intro": null,
+      "link": {
+        "label": "Web Design overview",
+        "href": "/services/web-design"
+      },
+      "items": [
+        {
+          "name": "Web Development",
+          "line": "We build what we design.",
+          "href": "/services/web-development",
+          "linkLabel": null
+        },
+        {
+          "name": "UX research & site map",
+          "line": "Know what buyers need before you design a page.",
+          "href": "/services/web-design/ux-research-site-map",
+          "linkLabel": null
+        },
+        {
+          "name": "Wireframes & prototyping",
+          "line": "Agree the structure before anything is designed.",
+          "href": "/services/web-design/wireframes-prototyping",
+          "linkLabel": null
+        },
+        {
+          "name": "UI & visual design system",
+          "line": "A design system that keeps every page consistent.",
+          "href": "/services/web-design/ui-visual-design-system",
+          "linkLabel": null
+        },
+        {
+          "name": "Landing page design",
+          "line": "Landing pages with one goal and one next step.",
+          "href": "/services/web-design/landing-page-design",
+          "linkLabel": null
+        }
+      ]
+    }
+  ],
+  "showCtaBand": true,
+  "ctaBand": {
+    "heading": "Planning a Website redesign project? Let’s scope it.",
+    "highlight": "Let’s scope it.",
+    "text": "Tell us what it needs to do. We reply with next steps, a recommended approach and a clear way forward.",
+    "buttonLabel": null
+  },
+  "seo": {
+    "metaTitle": "Website Redesign",
+    "metaDescription": "Website redesign that keeps rankings and recognition: site audit, new structure and design, content migration with redirects, and a measured relaunch.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

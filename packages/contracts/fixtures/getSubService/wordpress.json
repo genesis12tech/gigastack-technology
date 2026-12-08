@@ -1,0 +1,397 @@
+{
+  "name": "WordPress",
+  "slug": "wordpress",
+  "pillar": "web-development",
+  "href": "/services/web-development/wordpress",
+  "layout": "sections",
+  "hero": {
+    "eyebrow": "Web Development · WordPress",
+    "headline": "WordPress sites your team can update — without breaking them.",
+    "highlight": "can update",
+    "lead": "Custom themes and blocks built for your content, not a heavy page builder — fast, secure and easy for your team to edit, with updates tested before they go live.",
+    "buttons": [
+      {
+        "label": "Discuss your WordPress site",
+        "href": "/contact"
+      },
+      {
+        "label": "See how we work",
+        "href": "#process"
+      }
+    ],
+    "notes": [
+      "Fixed scope before we start",
+      "Code and accounts in your name"
+    ]
+  },
+  "featuredImage": {
+    "url": "/images/c55551939349253c.jpg",
+    "height": 751,
+    "width": 1200,
+    "alt": "Designer’s hands arranging wireframe cards next to a tablet showing a clean page layout",
+    "srcset": []
+  },
+  "sections": [
+    {
+      "type": "capabilities",
+      "anchor": "what-we-build",
+      "eyebrow": "What we build",
+      "heading": "WordPress development services",
+      "intro": "Six kinds of work we take on most — each scoped, built and tested the same careful way.",
+      "items": [
+        {
+          "title": "Custom themes",
+          "icon": "layout",
+          "line": "A theme built from your design, with nothing you do not need."
+        },
+        {
+          "title": "Custom blocks",
+          "icon": "blocks",
+          "line": "Editor blocks for your page sections, so pages stay on brand."
+        },
+        {
+          "title": "Plugins & integrations",
+          "icon": "plug",
+          "line": "Custom plugins and CRM, form and payment integrations."
+        },
+        {
+          "title": "WooCommerce",
+          "icon": "cart",
+          "line": "Online selling on the same site your team already edits."
+        },
+        {
+          "title": "Speed & rescue",
+          "icon": "refresh",
+          "line": "Slow, broken or hacked sites cleaned up and brought up to date."
+        },
+        {
+          "title": "Care plans",
+          "icon": "shield",
+          "line": "Updates tested on staging, backups, monitoring and fixes."
+        }
+      ],
+      "band": {
+        "heading": "Have a WordPress project in mind?",
+        "text": "Share your requirement — we reply with a suggested approach and the questions we need answered.",
+        "button": {
+          "label": "Share your requirement",
+          "href": "/contact"
+        }
+      }
+    },
+    {
+      "type": "technology",
+      "anchor": "stack",
+      "eyebrow": "Technology",
+      "heading": "The WordPress tools we build with",
+      "intro": "No heavy page builders: custom blocks keep pages fast and editing simple.",
+      "items": [
+        {
+          "code": "Wp",
+          "name": "WordPress",
+          "role": "CMS"
+        },
+        {
+          "code": "Gb",
+          "name": "Gutenberg blocks",
+          "role": "Editing"
+        },
+        {
+          "code": "Ac",
+          "name": "ACF",
+          "role": "Custom fields"
+        },
+        {
+          "code": "Wc",
+          "name": "WooCommerce",
+          "role": "Selling"
+        },
+        {
+          "code": "Ph",
+          "name": "PHP",
+          "role": "Theme & plugins"
+        },
+        {
+          "code": "Tw",
+          "name": "Tailwind CSS",
+          "role": "Styling"
+        },
+        {
+          "code": "Ys",
+          "name": "Yoast / Rank Math",
+          "role": "SEO"
+        },
+        {
+          "code": "Wf",
+          "name": "Wordfence",
+          "role": "Security"
+        },
+        {
+          "code": "Wr",
+          "name": "WP Rocket",
+          "role": "Caching"
+        },
+        {
+          "code": "Cl",
+          "name": "WP-CLI",
+          "role": "Automation"
+        },
+        {
+          "code": "Gt",
+          "name": "Git",
+          "role": "Version control"
+        },
+        {
+          "code": "Sg",
+          "name": "Staging site",
+          "role": "Safe updates"
+        }
+      ]
+    },
+    {
+      "type": "process",
+      "anchor": "process",
+      "eyebrow": "How we work",
+      "heading": "From first call to a stable release",
+      "intro": "The same six steps on every project, so you always know what happens next and what you approve.",
+      "steps": [
+        {
+          "title": "Discover",
+          "line": "Content, editors and what the site needs to do."
+        },
+        {
+          "title": "Plan",
+          "line": "Site map, content types and block list agreed."
+        },
+        {
+          "title": "Design",
+          "line": "Pages designed, then broken into reusable blocks."
+        },
+        {
+          "title": "Build",
+          "line": "Theme and blocks on a staging site you can review."
+        },
+        {
+          "title": "Test & train",
+          "line": "Speed, accessibility and devices tested; your team trained."
+        },
+        {
+          "title": "Launch & care",
+          "line": "30 days of monitoring, then an optional care plan."
+        }
+      ]
+    },
+    {
+      "type": "features",
+      "anchor": "core",
+      "eyebrow": "What every build includes",
+      "heading": "What every WordPress build includes",
+      "intro": null,
+      "items": [
+        {
+          "title": "Custom blocks",
+          "icon": "blocks",
+          "line": "Your page sections, ready to drag in."
+        },
+        {
+          "title": "No page-builder bloat",
+          "icon": "gauge",
+          "line": "Lean code for fast pages."
+        },
+        {
+          "title": "Easy editing",
+          "icon": "pen",
+          "line": "Clear fields and previews for your team."
+        },
+        {
+          "title": "Hardened security",
+          "icon": "shield",
+          "line": "Limited logins, updates and firewall."
+        },
+        {
+          "title": "Tested updates",
+          "icon": "refresh",
+          "line": "Core and plugins updated on staging first."
+        },
+        {
+          "title": "SEO foundations",
+          "icon": "search",
+          "line": "Metadata, sitemaps and structured data."
+        },
+        {
+          "title": "Accessibility",
+          "icon": "access",
+          "line": "WCAG 2.2 AA checks before launch."
+        },
+        {
+          "title": "Editor guide",
+          "icon": "file",
+          "line": "A short guide and training for your team."
+        }
+      ]
+    },
+    {
+      "type": "standards",
+      "anchor": null,
+      "eyebrow": "Our build standards",
+      "heading": "Commitments you can hold us to",
+      "intro": null,
+      "items": [
+        {
+          "figure": "0",
+          "label": "page builders — custom blocks keep pages fast and editable"
+        },
+        {
+          "figure": "14",
+          "label": "days between working demos you can click through"
+        },
+        {
+          "figure": "90+",
+          "label": "mobile performance score targeted at launch"
+        },
+        {
+          "figure": "100%",
+          "label": "of the code, repo and accounts in your name"
+        }
+      ]
+    },
+    {
+      "type": "engagement",
+      "anchor": "engagement",
+      "eyebrow": "Ways to work with us",
+      "heading": "Choose the engagement that fits",
+      "intro": "Start with one model and switch later — many clients begin with a fixed-scope build, then move to support.",
+      "items": [
+        {
+          "title": "Fixed-scope project",
+          "bestFor": "Best when requirements are clear.",
+          "points": [
+            "Agreed scope and milestones",
+            "Fixed price per milestone",
+            "Demo every two weeks"
+          ],
+          "buttonLabel": "Discuss this model"
+        },
+        {
+          "title": "Dedicated developer",
+          "bestFor": "Best for ongoing product work.",
+          "points": [
+            "Full-time or part-time developer",
+            "Works in your tools and sprints",
+            "Scale up or down monthly"
+          ],
+          "buttonLabel": "Discuss this model"
+        },
+        {
+          "title": "Support & maintenance",
+          "bestFor": "Best for live sites and applications.",
+          "points": [
+            "Security and dependency updates",
+            "Fixes with agreed response times",
+            "Monthly health report"
+          ],
+          "buttonLabel": "Discuss this model"
+        }
+      ]
+    },
+    {
+      "type": "work",
+      "anchor": "work",
+      "eyebrow": "Selected work",
+      "heading": "Proof, not promises",
+      "intro": null,
+      "link": {
+        "label": "All case studies",
+        "href": "/case-studies"
+      },
+      "caseStudy": "accounting-firm"
+    },
+    {
+      "type": "faq",
+      "anchor": "faq",
+      "eyebrow": "FAQs",
+      "heading": "WordPress questions",
+      "intro": "Something else on your mind? Ask us directly — we reply within one working day.",
+      "buttonLabel": "Ask a question",
+      "items": [
+        {
+          "question": "Why not use a page builder like Elementor?",
+          "answer": "Page builders are quick to start but add weight and make sites slower and harder to keep consistent. Custom blocks give editors the same flexibility with far less code."
+        },
+        {
+          "question": "Will our team be able to edit the site?",
+          "answer": "Yes. Every page section is a block with clear fields, and we train your team before launch."
+        },
+        {
+          "question": "Can you fix our slow or hacked WordPress site?",
+          "answer": "Usually. We clean up, update, remove what is not needed and put monitoring in place — or recommend a rebuild if that is cheaper long term."
+        },
+        {
+          "question": "Who owns the site?",
+          "answer": "You do. Hosting, domain and admin accounts are in your name, and the theme code is yours."
+        },
+        {
+          "question": "What does a care plan cover?",
+          "answer": "Tested core and plugin updates, daily backups, uptime and security monitoring, and small fixes each month."
+        }
+      ]
+    },
+    {
+      "type": "related",
+      "anchor": "related",
+      "eyebrow": "More Web Development services",
+      "heading": "Other ways we build",
+      "intro": null,
+      "link": {
+        "label": "Web Development overview",
+        "href": "/services/web-development"
+      },
+      "items": [
+        {
+          "name": "PHP Framework",
+          "line": "Laravel and other proven PHP frameworks.",
+          "href": "/services/web-development/php-framework",
+          "linkLabel": null
+        },
+        {
+          "name": "MEAN Stack",
+          "line": "Business applications on one JavaScript stack.",
+          "href": "/services/web-development/mean-stack",
+          "linkLabel": null
+        },
+        {
+          "name": "MERN Stack",
+          "line": "Fast, interactive web apps built with React.",
+          "href": "/services/web-development/mern-stack",
+          "linkLabel": null
+        },
+        {
+          "name": "E-Commerce",
+          "line": "Online stores that sell, not just list.",
+          "href": "/services/web-development/e-commerce",
+          "linkLabel": null
+        },
+        {
+          "name": "CMS",
+          "line": "A CMS built around how your team publishes.",
+          "href": "/services/web-development/cms",
+          "linkLabel": null
+        }
+      ]
+    }
+  ],
+  "showCtaBand": true,
+  "ctaBand": {
+    "heading": "Planning a WordPress project? Let’s scope it.",
+    "highlight": "Let’s scope it.",
+    "text": "Tell us what it needs to do. We reply with next steps, a recommended approach and a clear way forward.",
+    "buttonLabel": null
+  },
+  "seo": {
+    "metaTitle": "WordPress Development — custom themes, blocks & care",
+    "metaDescription": "Custom WordPress themes, blocks and plugins built for speed and easy editing — with tested updates, security and care plans after launch.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

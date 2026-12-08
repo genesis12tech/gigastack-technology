@@ -1,0 +1,46 @@
+type: object
+description: |
+  A sub-service page under a pillar (CMS "Edit <sub-service>" / "New sub-service page"). `layout`
+  is the CMS "Page layout"; `sections` are the page's sections in order.
+additionalProperties: false
+required: [name, slug, pillar, href, layout, hero, featuredImage, sections, showCtaBand, ctaBand, seo]
+properties:
+  name:
+    type: string
+    minLength: 1
+    x-cms: Basics / Name
+  slug:
+    type: string
+    pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+    x-cms: Basics / Slug
+  pillar:
+    type: string
+    pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+    description: Slug of the parent pillar service.
+    x-cms: Basics / Parent service
+  href:
+    type: string
+    minLength: 1
+    example: /services/web-design/ux-research-site-map
+  layout:
+    type: string
+    enum: [sections, sections-form, article]
+    description: |
+      `sections` = Full-width sections; `sections-form` = Full-width sections + enquiry form;
+      `article` = Article with "On this page" rail.
+    x-cms: Basics / Page layout
+  hero:
+    $ref: ./SubServiceHero.yaml
+  featuredImage:
+    $ref: ./Media.yaml
+  sections:
+    type: array
+    items:
+      $ref: ./SubServiceSection.yaml
+  showCtaBand:
+    type: boolean
+    description: Whether the "Before the footer" band shows on this page.
+  ctaBand:
+    $ref: ./CtaBandOverride.yaml
+  seo:
+    $ref: ./Seo.yaml

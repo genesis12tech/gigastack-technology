@@ -1,0 +1,45 @@
+type: object
+description: |
+  "What we build" (sections layout) or "What’s included" (sections + enquiry form) cards. CMS repeater `cap` / `inc`: 3–9 items.
+additionalProperties: false
+required: [type, anchor, eyebrow, heading, intro, items, band]
+properties:
+  type:
+    type: string
+    enum: [capabilities]
+  anchor:
+    type: string
+    pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+    description: The section id on the page (target of in-page links such as the hero secondary button).
+  eyebrow:
+    type: string
+    nullable: true
+  heading:
+    type: string
+    minLength: 1
+    x-cms: Section heading
+  intro:
+    type: string
+    nullable: true
+    x-cms: Intro
+  items:
+    type: array
+    minItems: 3
+    maxItems: 9
+    items:
+      $ref: ./ServiceIconItem.yaml
+  band:
+    type: object
+    nullable: true
+    description: CMS "Requirement band" (the strip under the cards); null when the page has none.
+    additionalProperties: false
+    required: [heading, text, button]
+    properties:
+      heading:
+        type: string
+        minLength: 1
+      text:
+        type: string
+        nullable: true
+      button:
+        $ref: ./NavLink.yaml

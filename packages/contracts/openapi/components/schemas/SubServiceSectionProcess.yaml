@@ -1,0 +1,41 @@
+type: object
+description: |
+  "How we work" / "Our approach" steps. CMS repeater `step`: 0–6 items; numbers (01, 02…) come from the order.
+additionalProperties: false
+required: [type, anchor, eyebrow, heading, intro, steps]
+properties:
+  type:
+    type: string
+    enum: [process]
+  anchor:
+    type: string
+    pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+    description: The section id on the page (target of in-page links such as the hero secondary button).
+  eyebrow:
+    type: string
+    nullable: true
+  heading:
+    type: string
+    minLength: 1
+    x-cms: Section heading
+  intro:
+    type: string
+    nullable: true
+    x-cms: Intro
+  steps:
+    type: array
+    minItems: 0
+    maxItems: 6
+    items:
+      type: object
+      additionalProperties: false
+      required: [title, line]
+      properties:
+        title:
+          type: string
+          minLength: 1
+          x-cms: Step
+        line:
+          type: string
+          minLength: 1
+          x-cms: Line

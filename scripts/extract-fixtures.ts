@@ -10,6 +10,7 @@ import { extractNavigation } from './lib/extract/navigation.ts';
 import { extractMisc } from './lib/extract/misc.ts';
 import { extractPage } from './lib/extract/pages.ts';
 import { extractLegal, notFound as legalNotFound } from './lib/extract/legal.ts';
+import { extractServices, notFound as serviceNotFound } from './lib/extract/services.ts';
 
 const FIXTURES = new URL('../packages/contracts/fixtures/', import.meta.url);
 const TOKENS = new URL('../packages/tokens/tokens.json', import.meta.url);
@@ -54,6 +55,18 @@ export const extractors: Array<{ area: string; run: () => Record<string, unknown
       'getLegalPage/terms.json': extractLegal('terms'),
       'getLegalPage/404.json': legalNotFound(),
     }),
+  },
+  {
+    area: 'services',
+    run: () => {
+      const { list, services, subServices } = extractServices();
+      const out: Record<string, unknown> = { 'listServices/default.json': list };
+      for (const [slug, s] of Object.entries(services)) out[`getService/${slug}.json`] = s;
+      for (const [slug, s] of Object.entries(subServices)) out[`getSubService/${slug}.json`] = s;
+      out['getService/404.json'] = serviceNotFound('service');
+      out['getSubService/404.json'] = serviceNotFound('sub-service');
+      return out;
+    },
   },
 ];
 

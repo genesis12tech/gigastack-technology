@@ -1,0 +1,397 @@
+{
+  "name": "Landing page design",
+  "slug": "landing-page-design",
+  "pillar": "web-design",
+  "href": "/services/web-design/landing-page-design",
+  "layout": "sections",
+  "hero": {
+    "eyebrow": "Web Design · Landing page design",
+    "headline": "Landing pages with one goal and one next step.",
+    "highlight": "one goal and one next step.",
+    "lead": "Single-purpose pages for campaigns, launches and offers — written and designed around one audience and one action, then tested until they convert.",
+    "buttons": [
+      {
+        "label": "Plan my landing page",
+        "href": "/contact"
+      },
+      {
+        "label": "See how we work",
+        "href": "#process"
+      }
+    ],
+    "notes": [
+      "Fixed scope before we start",
+      "Design files in your name"
+    ]
+  },
+  "featuredImage": {
+    "url": "/images/3543b3b97d853a7f.jpg",
+    "height": 675,
+    "width": 1200,
+    "alt": "Hand holding a phone showing a short three-field form",
+    "srcset": []
+  },
+  "sections": [
+    {
+      "type": "capabilities",
+      "anchor": "what-we-build",
+      "eyebrow": "What we build",
+      "heading": "Landing page design services",
+      "intro": "Six parts of the work — each planned, reviewed with you and handed over the same careful way.",
+      "items": [
+        {
+          "title": "Campaign landing pages",
+          "icon": "target",
+          "line": "Pages matched to one ad, email or search intent."
+        },
+        {
+          "title": "Launch pages",
+          "icon": "zap",
+          "line": "Product or service launches with a clear story and sign-up."
+        },
+        {
+          "title": "Conversion copy",
+          "icon": "message",
+          "line": "Headlines and copy written for one audience and one action."
+        },
+        {
+          "title": "Short forms",
+          "icon": "inboxcheck",
+          "line": "Forms with only the fields you really need."
+        },
+        {
+          "title": "A/B testing",
+          "icon": "split",
+          "line": "Headlines, layouts and offers tested one change at a time."
+        },
+        {
+          "title": "Tracking set-up",
+          "icon": "chart",
+          "line": "Every visit and enquiry tracked back to its campaign."
+        }
+      ],
+      "band": {
+        "heading": "Have a Landing page design project in mind?",
+        "text": "Share your requirement — we reply with a suggested approach and the questions we need answered.",
+        "button": {
+          "label": "Share your requirement",
+          "href": "/contact"
+        }
+      }
+    },
+    {
+      "type": "technology",
+      "anchor": "stack",
+      "eyebrow": "Technology",
+      "heading": "Tools we design, build and test with",
+      "intro": "Pages can be built on your current site, or on a fast standalone page if campaigns need it.",
+      "items": [
+        {
+          "code": "Fg",
+          "name": "Figma",
+          "role": "Design"
+        },
+        {
+          "code": "Wf",
+          "name": "Webflow",
+          "role": "Standalone pages"
+        },
+        {
+          "code": "Wp",
+          "name": "WordPress",
+          "role": "On your site"
+        },
+        {
+          "code": "Nx",
+          "name": "Next.js",
+          "role": "Custom pages"
+        },
+        {
+          "code": "Ab",
+          "name": "A/B testing tool",
+          "role": "Experiments"
+        },
+        {
+          "code": "G4",
+          "name": "Google Analytics 4",
+          "role": "Conversions"
+        },
+        {
+          "code": "Tm",
+          "name": "Tag Manager",
+          "role": "Tracking"
+        },
+        {
+          "code": "Hj",
+          "name": "Hotjar",
+          "role": "Heatmaps"
+        },
+        {
+          "code": "Ut",
+          "name": "UTM tagging",
+          "role": "Campaign source"
+        },
+        {
+          "code": "Ga",
+          "name": "Google Ads",
+          "role": "Paid traffic"
+        },
+        {
+          "code": "Ma",
+          "name": "Meta Ads",
+          "role": "Social traffic"
+        },
+        {
+          "code": "Lh",
+          "name": "Lighthouse",
+          "role": "Speed"
+        }
+      ]
+    },
+    {
+      "type": "process",
+      "anchor": "process",
+      "eyebrow": "How we work",
+      "heading": "From first call to signed-off work",
+      "intro": "The same six steps on every project, so you always know what happens next and what you approve.",
+      "steps": [
+        {
+          "title": "Brief",
+          "line": "Audience, offer, traffic source and goal agreed."
+        },
+        {
+          "title": "Message",
+          "line": "Headline and key points written first."
+        },
+        {
+          "title": "Wireframe",
+          "line": "Layout planned around one action."
+        },
+        {
+          "title": "Design",
+          "line": "Visual design in your design system."
+        },
+        {
+          "title": "Build & track",
+          "line": "Page built with tracking and fast loading."
+        },
+        {
+          "title": "Test & improve",
+          "line": "A/B tests run; winners kept."
+        }
+      ]
+    },
+    {
+      "type": "features",
+      "anchor": "core",
+      "eyebrow": "What every build includes",
+      "heading": "What every landing page includes",
+      "intro": null,
+      "items": [
+        {
+          "title": "One clear goal",
+          "icon": "target",
+          "line": "One action, no distractions."
+        },
+        {
+          "title": "Message match",
+          "icon": "message",
+          "line": "Headline matches the ad or email that sent them."
+        },
+        {
+          "title": "Proof near the ask",
+          "icon": "clip",
+          "line": "Results and reviews next to the form."
+        },
+        {
+          "title": "Short form",
+          "icon": "inboxcheck",
+          "line": "Only the fields you need."
+        },
+        {
+          "title": "Fast loading",
+          "icon": "gauge",
+          "line": "Built to load quickly on mobile data."
+        },
+        {
+          "title": "Mobile first",
+          "icon": "devices",
+          "line": "Designed for thumbs before desktops."
+        },
+        {
+          "title": "Conversion tracking",
+          "icon": "chart",
+          "line": "Every enquiry tied to its campaign."
+        },
+        {
+          "title": "Built to test",
+          "icon": "split",
+          "line": "Sections ready for A/B variations."
+        }
+      ]
+    },
+    {
+      "type": "standards",
+      "anchor": null,
+      "eyebrow": "Our build standards",
+      "heading": "Commitments you can hold us to",
+      "intro": null,
+      "items": [
+        {
+          "figure": "1",
+          "label": "primary action on every landing page"
+        },
+        {
+          "figure": "14",
+          "label": "days between design reviews you can click through"
+        },
+        {
+          "figure": "AA",
+          "label": "WCAG 2.2 accessibility checked in the designs"
+        },
+        {
+          "figure": "100%",
+          "label": "of design files and research in your name"
+        }
+      ]
+    },
+    {
+      "type": "engagement",
+      "anchor": "engagement",
+      "eyebrow": "Ways to work with us",
+      "heading": "Choose the engagement that fits",
+      "intro": "Start with one model and switch later — many clients begin with a fixed-scope build, then move to support.",
+      "items": [
+        {
+          "title": "Fixed-scope project",
+          "bestFor": "Best for a defined piece of design work.",
+          "points": [
+            "Agreed scope and milestones",
+            "Fixed price per milestone",
+            "Design review every two weeks"
+          ],
+          "buttonLabel": "Discuss this model"
+        },
+        {
+          "title": "Dedicated designer",
+          "bestFor": "Best for ongoing product or marketing work.",
+          "points": [
+            "Full-time or part-time designer",
+            "Works in your tools and sprints",
+            "Scale up or down monthly"
+          ],
+          "buttonLabel": "Discuss this model"
+        },
+        {
+          "title": "Design support plan",
+          "bestFor": "Best for a live site that keeps growing.",
+          "points": [
+            "New pages and landing pages each month",
+            "Design system kept up to date",
+            "Quarterly UX review"
+          ],
+          "buttonLabel": "Discuss this model"
+        }
+      ]
+    },
+    {
+      "type": "work",
+      "anchor": "work",
+      "eyebrow": "Selected work",
+      "heading": "Proof, not promises",
+      "intro": null,
+      "link": {
+        "label": "All case studies",
+        "href": "/case-studies"
+      },
+      "caseStudy": "d2c-skincare"
+    },
+    {
+      "type": "faq",
+      "anchor": "faq",
+      "eyebrow": "FAQs",
+      "heading": "Landing page design questions",
+      "intro": "Something else on your mind? Ask us directly — we reply within one working day.",
+      "buttonLabel": "Ask a question",
+      "items": [
+        {
+          "question": "Why not send ad traffic to our homepage?",
+          "answer": "A homepage serves many audiences. A landing page speaks to one audience and asks for one action, so more visitors take it."
+        },
+        {
+          "question": "Can you build the page on our current website?",
+          "answer": "Usually, yes. If your CMS makes that slow or limiting, we can build a fast standalone page on a subdomain instead."
+        },
+        {
+          "question": "Do you write the copy?",
+          "answer": "Yes. We write the headline and copy first, then design around it, and you approve both."
+        },
+        {
+          "question": "How do you know if it works?",
+          "answer": "We set up conversion tracking before launch and compare versions with A/B tests once there is enough traffic."
+        },
+        {
+          "question": "How quickly can a landing page go live?",
+          "answer": "A single page usually takes one to two weeks, depending on how fast copy and approvals move."
+        }
+      ]
+    },
+    {
+      "type": "related",
+      "anchor": "related",
+      "eyebrow": "More Web Design services",
+      "heading": "Other ways we design",
+      "intro": null,
+      "link": {
+        "label": "Web Design overview",
+        "href": "/services/web-design"
+      },
+      "items": [
+        {
+          "name": "Web Development",
+          "line": "We build what we design.",
+          "href": "/services/web-development",
+          "linkLabel": null
+        },
+        {
+          "name": "UX research & site map",
+          "line": "Know what buyers need before you design a page.",
+          "href": "/services/web-design/ux-research-site-map",
+          "linkLabel": null
+        },
+        {
+          "name": "Wireframes & prototyping",
+          "line": "Agree the structure before anything is designed.",
+          "href": "/services/web-design/wireframes-prototyping",
+          "linkLabel": null
+        },
+        {
+          "name": "UI & visual design system",
+          "line": "A design system that keeps every page consistent.",
+          "href": "/services/web-design/ui-visual-design-system",
+          "linkLabel": null
+        },
+        {
+          "name": "Website redesign",
+          "line": "A clearer website — without losing what works.",
+          "href": "/services/web-design/website-redesign",
+          "linkLabel": null
+        }
+      ]
+    }
+  ],
+  "showCtaBand": true,
+  "ctaBand": {
+    "heading": "Planning a Landing page design project? Let’s scope it.",
+    "highlight": "Let’s scope it.",
+    "text": "Tell us what it needs to do. We reply with next steps, a recommended approach and a clear way forward.",
+    "buttonLabel": null
+  },
+  "seo": {
+    "metaTitle": "Landing Page Design",
+    "metaDescription": "Landing page design for campaigns and launches: one audience, one message and one action, with A/B testing and tracking built in.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

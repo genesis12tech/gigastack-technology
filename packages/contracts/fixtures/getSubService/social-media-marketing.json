@@ -1,0 +1,265 @@
+{
+  "name": "Social Media Marketing",
+  "slug": "social-media-marketing",
+  "pillar": "digital-marketing",
+  "href": "/services/digital-marketing/social-media-marketing",
+  "layout": "sections-form",
+  "hero": {
+    "eyebrow": "Digital Marketing · Social Media Marketing",
+    "headline": "Social media that brings enquiries, not just likes.",
+    "highlight": "brings enquiries,",
+    "lead": "A focused presence on the platforms your buyers use, content planned around their questions and paid promotion where it earns its place — reported against enquiries, not followers alone.",
+    "buttons": [
+      {
+        "label": "Plan my social presence",
+        "href": "#enquiry-section"
+      },
+      {
+        "label": "See how it works",
+        "href": "#approach"
+      }
+    ],
+    "notes": [
+      "90-day pilot first",
+      "Accounts stay in your name"
+    ]
+  },
+  "featuredImage": {
+    "url": "/images/6b405a353ef2a4b7.jpg",
+    "height": 751,
+    "width": 1200,
+    "alt": "Phone showing a skincare product page beside bottles on a stone surface",
+    "srcset": []
+  },
+  "sections": [
+    {
+      "type": "capabilities",
+      "anchor": "included",
+      "eyebrow": "What’s included",
+      "heading": "Our Social Media Marketing services",
+      "intro": "The parts of social media that move a business forward, in one plan.",
+      "items": [
+        {
+          "title": "Platform strategy",
+          "icon": "target",
+          "line": "Pick the two or three platforms your buyers use — and do them properly."
+        },
+        {
+          "title": "Content calendar",
+          "icon": "calendar",
+          "line": "A monthly plan of posts tied to your services and seasons."
+        },
+        {
+          "title": "Creative & copy",
+          "icon": "image",
+          "line": "Posts, carousels and short videos made in your brand style."
+        },
+        {
+          "title": "Community management",
+          "icon": "message",
+          "line": "Comments and messages answered, so no enquiry waits."
+        },
+        {
+          "title": "Paid social",
+          "icon": "megaphone",
+          "line": "Promoted posts and lead campaigns with a clear stop rule."
+        },
+        {
+          "title": "Reporting",
+          "icon": "chart",
+          "line": "Reach and engagement, and the enquiries they led to."
+        }
+      ],
+      "band": null
+    },
+    {
+      "type": "outcomes",
+      "anchor": "outcomes",
+      "eyebrow": "Business outcomes",
+      "heading": "What a good social presence does",
+      "intro": "Most buyers check your social profiles before they enquire. These are the outcomes we plan for.",
+      "items": [
+        "A consistent, credible profile buyers see before they get in touch",
+        "Messages and comments answered quickly",
+        "Posts planned around the questions buyers ask",
+        "Enquiries from social tracked and reported"
+      ]
+    },
+    {
+      "type": "process",
+      "anchor": "approach",
+      "eyebrow": "Our approach",
+      "heading": "How we run social media for you",
+      "intro": "Four steps, reviewed with you at each stage — and a clear decision at day 90.",
+      "steps": [
+        {
+          "title": "Audit",
+          "line": "Profiles, past content and competitors reviewed."
+        },
+        {
+          "title": "Plan",
+          "line": "Platforms, content pillars and a monthly calendar agreed."
+        },
+        {
+          "title": "Create & publish",
+          "line": "Content made, approved by you and scheduled."
+        },
+        {
+          "title": "Engage & report",
+          "line": "Replies handled; results reviewed monthly."
+        }
+      ]
+    },
+    {
+      "type": "offer",
+      "anchor": "offer",
+      "eyebrow": "How we start",
+      "heading": "A 90-day pilot, then monthly",
+      "intro": "Social Media Marketing is delivered through our Grow offer: a 90-day pilot first, then monthly work only if the numbers justify it.",
+      "points": [
+        "Qualified enquiries tracked by source",
+        "Cost per qualified lead reported monthly",
+        "Channels cut or scaled at the 90-day review"
+      ],
+      "linkedOffer": "Grow",
+      "card": {
+        "tag": "Grow",
+        "heading": "Search, content and paid tests",
+        "bestFor": "For teams ready to grow qualified enquiries.",
+        "includes": null,
+        "timeline": "90-day pilot, then monthly",
+        "pricing": "Pilot fee, then retainer"
+      },
+      "buttonLabel": "Ask about Grow"
+    },
+    {
+      "type": "tools",
+      "anchor": "tools",
+      "eyebrow": "Tools",
+      "heading": "Platforms and tools we work with",
+      "intro": "Set up in your accounts, so the data and history stay with you.",
+      "items": [
+        {
+          "code": "Mb",
+          "name": "Meta Business Suite",
+          "role": "Facebook & Instagram"
+        },
+        {
+          "code": "Li",
+          "name": "LinkedIn",
+          "role": "B2B"
+        },
+        {
+          "code": "Yt",
+          "name": "YouTube",
+          "role": "Video"
+        },
+        {
+          "code": "Wa",
+          "name": "WhatsApp Business",
+          "role": "Messaging"
+        },
+        {
+          "code": "Cv",
+          "name": "Canva",
+          "role": "Design"
+        },
+        {
+          "code": "Bf",
+          "name": "Buffer",
+          "role": "Scheduling"
+        },
+        {
+          "code": "Ma",
+          "name": "Meta Ads",
+          "role": "Paid social"
+        },
+        {
+          "code": "Ls",
+          "name": "Looker Studio",
+          "role": "Reporting"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "anchor": "faq",
+      "eyebrow": "FAQs",
+      "heading": "Social Media Marketing questions",
+      "intro": "Something else on your mind? Ask in the form below — we reply within one working day.",
+      "buttonLabel": "Ask a question",
+      "items": [
+        {
+          "question": "Which platforms should we be on?",
+          "answer": "Only the ones your buyers use. For most B2B firms that is LinkedIn plus one other; for consumer brands, Instagram and Facebook. We recommend after the audit."
+        },
+        {
+          "question": "Do you create the content?",
+          "answer": "Yes — posts, carousels and short videos, written and designed in your brand style. You approve everything before it is published."
+        },
+        {
+          "question": "Do you reply to comments and messages?",
+          "answer": "Yes, during agreed hours, using answers you approve. Anything that needs you is passed on straight away."
+        },
+        {
+          "question": "How do you measure social media?",
+          "answer": "Reach and engagement show whether content is seen; we also track the clicks, messages and enquiries it leads to, and report both monthly."
+        }
+      ]
+    },
+    {
+      "type": "enquiry",
+      "anchor": "enquiry-section",
+      "eyebrow": "Start with a 90-day pilot",
+      "heading": "Tell us about your goals.",
+      "intro": "Share where your enquiries come from today. We reply with clear next steps and a pilot plan.",
+      "service": "digital-marketing"
+    },
+    {
+      "type": "related",
+      "anchor": "related",
+      "eyebrow": "More Digital Marketing services",
+      "heading": "Works well alongside Social Media Marketing",
+      "intro": null,
+      "link": {
+        "label": "Digital Marketing overview",
+        "href": "/services/digital-marketing"
+      },
+      "items": [
+        {
+          "name": "SEO and AI Optimization",
+          "line": "Be found in search — and in AI answers.",
+          "href": "/services/digital-marketing/seo-ai-optimization",
+          "linkLabel": "Learn more"
+        },
+        {
+          "name": "PPC Management",
+          "line": "Paid campaigns with a clear stop rule.",
+          "href": "/services/digital-marketing/ppc-management",
+          "linkLabel": "Learn more"
+        },
+        {
+          "name": "Email Marketing",
+          "line": "Emails people open, read and act on.",
+          "href": "/services/digital-marketing/email-marketing",
+          "linkLabel": "Learn more"
+        },
+        {
+          "name": "Content Marketing",
+          "line": "Content that answers the questions buyers ask.",
+          "href": "/services/digital-marketing/content-marketing",
+          "linkLabel": "Learn more"
+        }
+      ]
+    }
+  ],
+  "showCtaBand": false,
+  "ctaBand": null,
+  "seo": {
+    "metaTitle": "Social Media Marketing",
+    "metaDescription": "Social media strategy, content, community management and paid social, reported against enquiries. Start with a 90-day pilot under our Grow offer.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

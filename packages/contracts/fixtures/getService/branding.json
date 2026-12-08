@@ -1,0 +1,466 @@
+{
+  "name": "Branding",
+  "breadcrumb": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Services",
+      "href": "/services"
+    }
+  ],
+  "slug": "branding",
+  "href": "/services/branding",
+  "eyebrow": "Service · Branding",
+  "headline": "Brands people remember and trust.",
+  "highlight": "remember and trust.",
+  "lead": "Strategy, identity and a custom logo built around how your buyers choose — or a rebrand that keeps what already works. Every decision is written down, and every file and right is yours.",
+  "buttons": [
+    {
+      "label": "Discuss Branding",
+      "href": "/contact"
+    },
+    {
+      "label": "See the offer",
+      "href": "#matching-offer"
+    }
+  ],
+  "notes": [
+    "Fixed scope before we start",
+    "All files and rights are yours"
+  ],
+  "sectionHeads": {
+    "whatYouGet": {
+      "eyebrow": "What you get",
+      "heading": "Four things every project includes",
+      "intro": "Every branding project leaves you with four things, whichever service you start with.",
+      "link": null
+    },
+    "services": {
+      "eyebrow": "Branding services",
+      "heading": "How we build your brand",
+      "intro": "Four services that can be taken on their own or as one project, from strategy to rollout.",
+      "link": {
+        "label": "All services",
+        "href": "/services"
+      }
+    },
+    "soundFamiliar": {
+      "eyebrow": "Sound familiar?",
+      "heading": "Where most branding projects start",
+      "intro": "Most branding projects start because the brand no longer matches the business. These are the four problems we hear most often.",
+      "link": null
+    },
+    "offer": {
+      "eyebrow": "How it’s delivered",
+      "heading": "One fixed scope, agreed up front",
+      "intro": "Branding is delivered as a fixed scope with milestone payments, so you know the cost, the timeline and what you get before we begin.",
+      "link": {
+        "label": "Ask about Branding",
+        "href": "/contact"
+      }
+    },
+    "results": {
+      "eyebrow": "Our standards",
+      "heading": "Commitments you can hold us to",
+      "intro": "A brand is only finished when people use it consistently. We check every project against these.",
+      "link": null
+    },
+    "handover": {
+      "eyebrow": "Handover",
+      "heading": "How it’s designed and handed over",
+      "intro": null,
+      "link": null
+    },
+    "faq": {
+      "eyebrow": "FAQs",
+      "heading": "Frequently asked",
+      "intro": "Something else on your mind? Ask us directly — we reply within one working day.",
+      "link": {
+        "label": "Ask a question",
+        "href": "/contact"
+      }
+    }
+  },
+  "subServiceCards": [
+    {
+      "name": "Brand Strategy",
+      "line": "Positioning, research, audiences and messaging — the thinking before design.",
+      "href": "/services/branding/brand-strategy",
+      "linkLabel": "Explore Brand Strategy"
+    },
+    {
+      "name": "Brand Identity",
+      "line": "Logo suite, colour, type, imagery and brand guidelines as one system.",
+      "href": "/services/branding/brand-identity",
+      "linkLabel": "Explore Brand Identity"
+    },
+    {
+      "name": "Custom Logo Design",
+      "line": "Original concepts, refined with you, with every version and file.",
+      "href": "/services/branding/custom-logo-design",
+      "linkLabel": "Explore Custom Logo Design"
+    },
+    {
+      "name": "Rebrand Solutions",
+      "line": "Evaluate, refresh or rebuild — and roll out without losing recognition.",
+      "href": "/services/branding/rebrand-solutions",
+      "linkLabel": "Explore Rebrand Solutions"
+    }
+  ],
+  "servicesHelp": {
+    "style": "strip",
+    "heading": "Not sure where to start?",
+    "text": "Share your requirement — we reply with where we would start and why.",
+    "button": {
+      "label": "Share your requirement",
+      "href": "/contact"
+    }
+  },
+  "offerCard": {
+    "tag": "Brand",
+    "heading": "Strategy to brand guidelines",
+    "bestFor": "For new brands or businesses outgrowing their look.",
+    "buttonLabel": "Ask about Branding",
+    "labels": {
+      "includes": "Includes",
+      "timeline": "Typical timeline",
+      "pricing": "How it’s priced"
+    }
+  },
+  "stats": [
+    {
+      "value": "1",
+      "label": "positioning statement the whole team uses"
+    },
+    {
+      "value": "4",
+      "label": "logo versions — full, stacked, icon and one-colour"
+    },
+    {
+      "value": "AA",
+      "label": "colour contrast checked for screen use"
+    },
+    {
+      "value": "100%",
+      "label": "of files and rights handed over to you"
+    }
+  ],
+  "handoverQuote": "One clear position, used the same way everywhere.",
+  "work": null,
+  "process": {
+    "type": "process",
+    "anchor": "process",
+    "eyebrow": "Our approach",
+    "heading": "From first conversation to a brand in use",
+    "intro": "Six stages on every branding project, so you always know what happens next and what you approve.",
+    "steps": [
+      {
+        "title": "Discover",
+        "line": "Interviews with your team and a review of what exists."
+      },
+      {
+        "title": "Research",
+        "line": "Competitors, customers and the gaps you can own."
+      },
+      {
+        "title": "Position",
+        "line": "Positioning and messages agreed in a workshop."
+      },
+      {
+        "title": "Design",
+        "line": "Two or three visual directions, then one refined."
+      },
+      {
+        "title": "Test",
+        "line": "Logo and identity checked at every size and use."
+      },
+      {
+        "title": "Hand over",
+        "line": "Files, guidelines and a rollout plan."
+      }
+    ]
+  },
+  "engagement": {
+    "type": "engagement",
+    "anchor": "engagement",
+    "eyebrow": "Ways to work with us",
+    "heading": "Choose the engagement that fits",
+    "intro": "Most clients start with a fixed-scope project, then keep a designer on call as the brand is rolled out.",
+    "items": [
+      {
+        "title": "Fixed-scope project",
+        "bestFor": "Best for a new brand or a full rebrand.",
+        "points": [
+          "Agreed scope and milestones",
+          "Fixed price per milestone",
+          "Review at every stage"
+        ],
+        "buttonLabel": "Discuss this model"
+      },
+      {
+        "title": "Brand refresh",
+        "bestFor": "Best when the brand needs updating, not replacing.",
+        "points": [
+          "Evaluation of what to keep",
+          "Logo and identity refined",
+          "Guidelines updated"
+        ],
+        "buttonLabel": "Discuss this model"
+      },
+      {
+        "title": "Ongoing brand support",
+        "bestFor": "Best for growing teams that create a lot.",
+        "points": [
+          "New templates and assets monthly",
+          "Guidelines kept up to date",
+          "Brand checks on new work"
+        ],
+        "buttonLabel": "Discuss this model"
+      }
+    ]
+  },
+  "stack": {
+    "type": "technology",
+    "anchor": "stack",
+    "eyebrow": "Tools",
+    "heading": "Tools we design with",
+    "intro": "Source files are handed over, so any designer can keep working with them.",
+    "items": [
+      {
+        "code": "Fg",
+        "name": "Figma",
+        "role": "Identity design"
+      },
+      {
+        "code": "Ai",
+        "name": "Illustrator",
+        "role": "Logo artwork"
+      },
+      {
+        "code": "Id",
+        "name": "InDesign",
+        "role": "Guidelines"
+      },
+      {
+        "code": "Ps",
+        "name": "Photoshop",
+        "role": "Imagery"
+      },
+      {
+        "code": "Fj",
+        "name": "FigJam",
+        "role": "Workshops"
+      },
+      {
+        "code": "Gf",
+        "name": "Google Fonts",
+        "role": "Typography"
+      },
+      {
+        "code": "Af",
+        "name": "Adobe Fonts",
+        "role": "Typography"
+      },
+      {
+        "code": "Cc",
+        "name": "Contrast checker",
+        "role": "Accessible colour"
+      },
+      {
+        "code": "Cv",
+        "name": "Canva templates",
+        "role": "Team templates"
+      },
+      {
+        "code": "Mk",
+        "name": "Mock-ups",
+        "role": "Real-world previews"
+      },
+      {
+        "code": "PDF",
+        "name": "Brand guidelines",
+        "role": "Shareable guide"
+      },
+      {
+        "code": "SVG",
+        "name": "Master files",
+        "role": "Vector artwork"
+      }
+    ]
+  },
+  "core": {
+    "type": "features",
+    "anchor": "core",
+    "eyebrow": "Core elements",
+    "heading": "What goes into every brand we build",
+    "intro": null,
+    "items": [
+      {
+        "title": "Clear positioning",
+        "icon": null,
+        "line": "One statement of who you serve and why."
+      },
+      {
+        "title": "Messaging",
+        "icon": null,
+        "line": "Key messages and tone of voice with examples."
+      },
+      {
+        "title": "Original logo",
+        "icon": null,
+        "line": "Never a template, never AI-generated."
+      },
+      {
+        "title": "Accessible colour",
+        "icon": null,
+        "line": "Pairings checked for contrast on screen."
+      },
+      {
+        "title": "Typography",
+        "icon": null,
+        "line": "Typefaces that read well everywhere."
+      },
+      {
+        "title": "Logo versions",
+        "icon": null,
+        "line": "For every size, background and use."
+      },
+      {
+        "title": "Brand guidelines",
+        "icon": null,
+        "line": "Rules any designer can follow."
+      },
+      {
+        "title": "Full ownership",
+        "icon": null,
+        "line": "Every file and right in your name."
+      }
+    ]
+  },
+  "related": {
+    "type": "related",
+    "anchor": "related",
+    "eyebrow": "Related services",
+    "heading": "Pairs well with Branding",
+    "intro": null,
+    "link": null,
+    "items": [
+      {
+        "name": "Web Design",
+        "line": "Websites people understand in seconds — designed in your new identity.",
+        "href": "/services/web-design",
+        "linkLabel": "Explore service"
+      },
+      {
+        "name": "Digital Marketing",
+        "line": "Search, content and paid campaigns that put the brand to work.",
+        "href": "/services/digital-marketing",
+        "linkLabel": "Explore service"
+      },
+      {
+        "name": "Web Development",
+        "line": "Fast, secure sites built from your brand and design system.",
+        "href": "/services/web-development",
+        "linkLabel": "Explore service"
+      }
+    ]
+  },
+  "painPoints": [
+    "Your logo looks dated next to competitors",
+    "Every channel looks slightly different",
+    "No clear reason to choose you over others",
+    "A rebrand feels risky for existing clients"
+  ],
+  "offer": "Launch",
+  "timeline": "4–6 weeks",
+  "includes": "Strategy workshop, identity, logo suite, brand guidelines",
+  "pricing": "Fixed scope with milestone payments",
+  "resultsPoints": [
+    "One positioning statement the whole team uses",
+    "Logo and identity tested at every size",
+    "Brand guidelines ready for any designer"
+  ],
+  "handover": "Master logo files (SVG, PNG, PDF), colour and type specifications and a brand guidelines document — yours to use anywhere, with no licensing surprises.\n\nYou review progress at every stage, and every decision is written down, so the brand never depends on one person’s memory.",
+  "relatedCaseStudy": null,
+  "featuredImage": {
+    "url": "/images/761a6c8b0780be6b.jpg",
+    "height": 751,
+    "width": 1200,
+    "alt": "Calm studio desk with a laptop showing a design system, printed wireframes, a notebook and plants",
+    "srcset": []
+  },
+  "whatYouGet": [
+    {
+      "title": "A clear position",
+      "line": "Who you serve and why you are the better choice."
+    },
+    {
+      "title": "A complete identity",
+      "line": "Logo, colour, type and imagery that work together."
+    },
+    {
+      "title": "Brand guidelines",
+      "line": "Rules any designer, supplier or new hire can follow."
+    },
+    {
+      "title": "Files you own",
+      "line": "Every file and right, handed over in your name."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Do you only design logos?",
+      "answer": "No. A logo works best as part of a wider identity, so we usually start with strategy and design the logo to fit it. A logo-only project is possible if your positioning is already clear."
+    },
+    {
+      "question": "Where should we start — strategy, identity or a rebrand?",
+      "answer": "If the business is new or has changed direction, start with strategy. If you know what you stand for but look inconsistent, start with identity. If customers already recognise you, a rebrand evaluation tells you whether to refresh or rebuild."
+    },
+    {
+      "question": "Will the new brand work on our website?",
+      "answer": "Yes. Colours are checked for accessible contrast and type is chosen to read well on screen — our Web Design team can apply it directly."
+    },
+    {
+      "question": "Will we own the final files?",
+      "answer": "Yes. On final payment, all files and rights are transferred to you, including the editable source files."
+    }
+  ],
+  "subServices": [
+    {
+      "name": "Brand Strategy",
+      "slug": "brand-strategy",
+      "href": "/services/branding/brand-strategy"
+    },
+    {
+      "name": "Brand Identity",
+      "slug": "brand-identity",
+      "href": "/services/branding/brand-identity"
+    },
+    {
+      "name": "Custom Logo Design",
+      "slug": "custom-logo-design",
+      "href": "/services/branding/custom-logo-design"
+    },
+    {
+      "name": "Rebrand Solutions",
+      "slug": "rebrand-solutions",
+      "href": "/services/branding/rebrand-solutions"
+    }
+  ],
+  "showCtaBand": true,
+  "ctaBand": {
+    "heading": "Ready for a clearer brand? Let’s start with strategy.",
+    "highlight": "Let’s start with strategy.",
+    "text": "Tell us where your brand is today. We reply with next steps and a suggested scope.",
+    "buttonLabel": null
+  },
+  "seo": {
+    "metaTitle": "Branding — strategy, identity & logo design",
+    "metaDescription": "Brand strategy, visual identity, custom logo design and rebrands for growing businesses — fixed scope, with every file and right handed over.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

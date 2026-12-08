@@ -1,0 +1,34 @@
+description: |
+  One section of a sub-service page, told apart by `type`. Sections appear in page order. The
+  hero, the mobile sticky button (= hero primary button) and the closing band (`ctaBand`) are not
+  sections.
+oneOf:
+  - $ref: ./SubServiceSectionCapabilities.yaml
+  - $ref: ./SubServiceSectionTechnology.yaml
+  - $ref: ./SubServiceSectionTools.yaml
+  - $ref: ./SubServiceSectionProcess.yaml
+  - $ref: ./SubServiceSectionFeatures.yaml
+  - $ref: ./SubServiceSectionStandards.yaml
+  - $ref: ./SubServiceSectionEngagement.yaml
+  - $ref: ./SubServiceSectionWork.yaml
+  - $ref: ./SubServiceSectionFaq.yaml
+  - $ref: ./SubServiceSectionRelated.yaml
+  - $ref: ./SubServiceSectionOutcomes.yaml
+  - $ref: ./SubServiceSectionOffer.yaml
+  - $ref: ./SubServiceSectionEnquiry.yaml
+discriminator:
+  propertyName: type
+  mapping:
+    capabilities: ./SubServiceSectionCapabilities.yaml
+    technology: ./SubServiceSectionTechnology.yaml
+    tools: ./SubServiceSectionTools.yaml
+    process: ./SubServiceSectionProcess.yaml
+    features: ./SubServiceSectionFeatures.yaml
+    standards: ./SubServiceSectionStandards.yaml
+    engagement: ./SubServiceSectionEngagement.yaml
+    work: ./SubServiceSectionWork.yaml
+    faq: ./SubServiceSectionFaq.yaml
+    related: ./SubServiceSectionRelated.yaml
+    outcomes: ./SubServiceSectionOutcomes.yaml
+    offer: ./SubServiceSectionOffer.yaml
+    enquiry: ./SubServiceSectionEnquiry.yaml

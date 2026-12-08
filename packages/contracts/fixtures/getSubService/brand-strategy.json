@@ -1,0 +1,259 @@
+{
+  "name": "Brand Strategy",
+  "slug": "brand-strategy",
+  "pillar": "branding",
+  "href": "/services/branding/brand-strategy",
+  "layout": "sections-form",
+  "hero": {
+    "eyebrow": "Branding · Brand Strategy",
+    "headline": "Know what you stand for — and who it’s for.",
+    "highlight": "and who it’s for.",
+    "lead": "Positioning, audience and messaging worked out with your team and grounded in research, so every design, page and campaign that follows pulls in the same direction.",
+    "buttons": [
+      {
+        "label": "Plan my brand strategy",
+        "href": "#enquiry-section"
+      },
+      {
+        "label": "See how it works",
+        "href": "#approach"
+      }
+    ],
+    "notes": [
+      "Fixed scope before we start",
+      "All files and rights are yours"
+    ]
+  },
+  "featuredImage": {
+    "url": "/images/314eaf1d00099111.jpg",
+    "height": 960,
+    "width": 1200,
+    "alt": "Two people pinning wireframe sketches to a studio wall, with a laptop showing a page layout",
+    "srcset": []
+  },
+  "sections": [
+    {
+      "type": "capabilities",
+      "anchor": "included",
+      "eyebrow": "What’s included",
+      "heading": "Our Brand Strategy services",
+      "intro": "The thinking a brand needs before anything is designed.",
+      "items": [
+        {
+          "title": "Market research",
+          "icon": "search",
+          "line": "How competitors present themselves — and the gaps you can own."
+        },
+        {
+          "title": "Audience analysis",
+          "icon": "users",
+          "line": "Who buys, why they choose, and what makes them hesitate."
+        },
+        {
+          "title": "Brand positioning",
+          "icon": "compass",
+          "line": "One clear statement of who you serve and why you are the better choice."
+        },
+        {
+          "title": "Messaging framework",
+          "icon": "message",
+          "line": "Value proposition, key messages and proof points for every audience."
+        },
+        {
+          "title": "Tone of voice",
+          "icon": "pen",
+          "line": "How the brand sounds, with examples your team can follow."
+        },
+        {
+          "title": "Strategic direction",
+          "icon": "target",
+          "line": "Priorities for identity, website and marketing, in order."
+        }
+      ],
+      "band": null
+    },
+    {
+      "type": "outcomes",
+      "anchor": "outcomes",
+      "eyebrow": "Why it matters",
+      "heading": "What a clear strategy changes",
+      "intro": "Strategy is the part of branding nobody sees — and the part everything else depends on.",
+      "items": [
+        "Everyone describes the business the same way",
+        "Design and marketing decisions get faster and easier",
+        "A clear reason for buyers to choose you over competitors",
+        "Messaging that sales, website and social can all reuse"
+      ]
+    },
+    {
+      "type": "process",
+      "anchor": "approach",
+      "eyebrow": "Our approach",
+      "heading": "How we shape your strategy",
+      "intro": "Four stages, each agreed with you before the next one starts.",
+      "steps": [
+        {
+          "title": "Discover",
+          "line": "Interviews with your team and a review of what exists today."
+        },
+        {
+          "title": "Research",
+          "line": "Competitors, customers and the market, summarised."
+        },
+        {
+          "title": "Define",
+          "line": "Positioning, audiences and messages drafted in a workshop."
+        },
+        {
+          "title": "Document",
+          "line": "A strategy you can hand to any designer, writer or agency."
+        }
+      ]
+    },
+    {
+      "type": "offer",
+      "anchor": "offer",
+      "eyebrow": "How it’s delivered",
+      "heading": "One fixed scope, agreed up front",
+      "intro": "Brand Strategy is delivered as a fixed scope with milestone payments, so you know the cost, the timeline and what you get before we begin.",
+      "points": [
+        "A written strategy, not just a slide deck",
+        "Agreed in a workshop with your team",
+        "Ready to brief identity, website and marketing"
+      ],
+      "linkedOffer": null,
+      "card": {
+        "tag": "Strategy",
+        "heading": "Positioning to messaging",
+        "bestFor": "For new brands, or before a redesign or rebrand.",
+        "includes": "Interviews, research, workshop, strategy document",
+        "timeline": "2–3 weeks",
+        "pricing": "Fixed scope with milestone payments"
+      },
+      "buttonLabel": "Ask about Brand Strategy"
+    },
+    {
+      "type": "tools",
+      "anchor": "tools",
+      "eyebrow": "Deliverables",
+      "heading": "What you receive",
+      "intro": "Every file in your name, ready for screen and print.",
+      "items": [
+        {
+          "code": "Pd",
+          "name": "Positioning statement",
+          "role": "One page"
+        },
+        {
+          "code": "Ap",
+          "name": "Audience profiles",
+          "role": "Who buys and why"
+        },
+        {
+          "code": "Ca",
+          "name": "Competitor review",
+          "role": "Gaps to own"
+        },
+        {
+          "code": "Mf",
+          "name": "Messaging framework",
+          "role": "Key messages"
+        },
+        {
+          "code": "Tv",
+          "name": "Tone-of-voice guide",
+          "role": "With examples"
+        },
+        {
+          "code": "Vp",
+          "name": "Value proposition",
+          "role": "Per audience"
+        },
+        {
+          "code": "Ws",
+          "name": "Workshop notes",
+          "role": "Decisions agreed"
+        },
+        {
+          "code": "Rm",
+          "name": "Brand roadmap",
+          "role": "What comes next"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "anchor": "faq",
+      "eyebrow": "FAQs",
+      "heading": "Brand Strategy questions",
+      "intro": "Something else on your mind? Ask in the form below — we reply within one working day.",
+      "buttonLabel": "Ask a question",
+      "items": [
+        {
+          "question": "Do we need a strategy if we just want a logo?",
+          "answer": "Not always. If you already know who you serve and why you are different, we can design straight away. If not, a short strategy makes the logo far easier to get right."
+        },
+        {
+          "question": "Who from our side needs to be involved?",
+          "answer": "Usually the founder or MD and one or two people who talk to customers. We need about three hours of their time across interviews and the workshop."
+        },
+        {
+          "question": "Do you speak to our customers?",
+          "answer": "Where possible, yes — a few short conversations give us real language and reasons for choosing you. We agree who to contact with you first."
+        },
+        {
+          "question": "What do we get at the end?",
+          "answer": "A written strategy: positioning, audiences, messaging and tone of voice, plus a short roadmap for what to do next."
+        }
+      ]
+    },
+    {
+      "type": "enquiry",
+      "anchor": "enquiry-section",
+      "eyebrow": "Start your branding project",
+      "heading": "Tell us about your brand.",
+      "intro": "Share where your brand is today and what needs to change. We reply with clear next steps and a suggested scope.",
+      "service": "branding"
+    },
+    {
+      "type": "related",
+      "anchor": "related",
+      "eyebrow": "More Branding services",
+      "heading": "Works well alongside Brand Strategy",
+      "intro": null,
+      "link": {
+        "label": "Branding overview",
+        "href": "/services/branding"
+      },
+      "items": [
+        {
+          "name": "Brand Identity",
+          "line": "A visual identity that looks like you everywhere.",
+          "href": "/services/branding/brand-identity",
+          "linkLabel": "Learn more"
+        },
+        {
+          "name": "Custom Logo Design",
+          "line": "An original logo, made for your business.",
+          "href": "/services/branding/custom-logo-design",
+          "linkLabel": "Learn more"
+        },
+        {
+          "name": "Rebrand Solutions",
+          "line": "Rebrand without losing what works.",
+          "href": "/services/branding/rebrand-solutions",
+          "linkLabel": "Learn more"
+        }
+      ]
+    }
+  ],
+  "showCtaBand": false,
+  "ctaBand": null,
+  "seo": {
+    "metaTitle": "Brand Strategy — positioning & messaging",
+    "metaDescription": "Brand positioning, market and audience research, messaging and strategic direction — the foundation for your identity, website and marketing.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

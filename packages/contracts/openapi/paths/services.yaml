@@ -1,0 +1,20 @@
+get:
+  operationId: listServices
+  tags: [services]
+  summary: Published services
+  description: The pillar services in menu order, each with its published sub-services.
+  security:
+    - bearerAuth: []
+  x-abilities: ['content:read']
+  x-cache-tags: ['services']
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/ServiceList.yaml
+    '401':
+      $ref: ../components/responses/Problem401.yaml
+    '403':
+      $ref: ../components/responses/Problem403.yaml

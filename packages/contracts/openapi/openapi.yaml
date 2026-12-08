@@ -36,6 +36,8 @@ tags:
     description: Homepage, About and Contact.
   - name: legal
     description: Privacy Policy, Terms and other legal pages.
+  - name: services
+    description: Pillar services and sub-service pages.
 
 paths:
   /health:
@@ -54,6 +56,12 @@ paths:
     $ref: paths/pages.yaml
   /legal/{slug}:
     $ref: paths/legal.yaml
+  /services:
+    $ref: paths/services.yaml
+  /services/{pillar}:
+    $ref: paths/service.yaml
+  /services/{pillar}/{slug}:
+    $ref: paths/sub-service.yaml
 
 components:
   securitySchemes:
@@ -154,3 +162,53 @@ components:
       $ref: components/schemas/LegalSection.yaml
     LegalPage:
       $ref: components/schemas/LegalPage.yaml
+    NavLinkNullable:
+      $ref: components/schemas/NavLinkNullable.yaml
+    FaqItem:
+      $ref: components/schemas/FaqItem.yaml
+    ServiceIconItem:
+      $ref: components/schemas/ServiceIconItem.yaml
+    ServiceToolItem:
+      $ref: components/schemas/ServiceToolItem.yaml
+    SubServiceSummary:
+      $ref: components/schemas/SubServiceSummary.yaml
+    ServiceSummary:
+      $ref: components/schemas/ServiceSummary.yaml
+    ServicesHub:
+      $ref: components/schemas/ServicesHub.yaml
+    ServiceList:
+      $ref: components/schemas/ServiceList.yaml
+    Service:
+      $ref: components/schemas/Service.yaml
+    SubServiceHero:
+      $ref: components/schemas/SubServiceHero.yaml
+    SubServiceSectionCapabilities:
+      $ref: components/schemas/SubServiceSectionCapabilities.yaml
+    SubServiceSectionTechnology:
+      $ref: components/schemas/SubServiceSectionTechnology.yaml
+    SubServiceSectionTools:
+      $ref: components/schemas/SubServiceSectionTools.yaml
+    SubServiceSectionProcess:
+      $ref: components/schemas/SubServiceSectionProcess.yaml
+    SubServiceSectionFeatures:
+      $ref: components/schemas/SubServiceSectionFeatures.yaml
+    SubServiceSectionStandards:
+      $ref: components/schemas/SubServiceSectionStandards.yaml
+    SubServiceSectionEngagement:
+      $ref: components/schemas/SubServiceSectionEngagement.yaml
+    SubServiceSectionWork:
+      $ref: components/schemas/SubServiceSectionWork.yaml
+    SubServiceSectionFaq:
+      $ref: components/schemas/SubServiceSectionFaq.yaml
+    SubServiceSectionRelated:
+      $ref: components/schemas/SubServiceSectionRelated.yaml
+    SubServiceSectionOutcomes:
+      $ref: components/schemas/SubServiceSectionOutcomes.yaml
+    SubServiceSectionOffer:
+      $ref: components/schemas/SubServiceSectionOffer.yaml
+    SubServiceSectionEnquiry:
+      $ref: components/schemas/SubServiceSectionEnquiry.yaml
+    SubServiceSection:
+      $ref: components/schemas/SubServiceSection.yaml
+    SubService:
+      $ref: components/schemas/SubService.yaml

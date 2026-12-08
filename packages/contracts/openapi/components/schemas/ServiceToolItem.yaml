@@ -1,0 +1,19 @@
+type: object
+description: A technology, tool or deliverable tile (CMS repeater fields Code, Name, Role).
+additionalProperties: false
+required: [code, name, role]
+properties:
+  code:
+    type: string
+    minLength: 1
+    maxLength: 3
+    description: Short monogram shown in the tile (e.g. `Lv`, `SVG`).
+    x-cms: Code
+  name:
+    type: string
+    minLength: 1
+    x-cms: Name
+  role:
+    type: string
+    minLength: 1
+    x-cms: Role

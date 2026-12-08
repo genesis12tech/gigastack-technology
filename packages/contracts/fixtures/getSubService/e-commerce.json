@@ -1,0 +1,397 @@
+{
+  "name": "E-Commerce",
+  "slug": "e-commerce",
+  "pillar": "web-development",
+  "href": "/services/web-development/e-commerce",
+  "layout": "sections",
+  "hero": {
+    "eyebrow": "Web Development · E-Commerce",
+    "headline": "Online stores that sell, not just list.",
+    "highlight": "sell, not just list.",
+    "lead": "Clear product pages, a checkout that converts and the order, stock and payment set-up behind it — on Shopify, WooCommerce or a custom build, whichever fits how you sell.",
+    "buttons": [
+      {
+        "label": "Discuss your online store",
+        "href": "/contact"
+      },
+      {
+        "label": "See how we work",
+        "href": "#process"
+      }
+    ],
+    "notes": [
+      "Fixed scope before we start",
+      "Code and accounts in your name"
+    ]
+  },
+  "featuredImage": {
+    "url": "/images/6b405a353ef2a4b7.jpg",
+    "height": 751,
+    "width": 1200,
+    "alt": "Phone showing a skincare product page beside bottles on a stone surface",
+    "srcset": []
+  },
+  "sections": [
+    {
+      "type": "capabilities",
+      "anchor": "what-we-build",
+      "eyebrow": "What we build",
+      "heading": "E-commerce development services",
+      "intro": "Six kinds of work we take on most — each scoped, built and tested the same careful way.",
+      "items": [
+        {
+          "title": "Store design & build",
+          "icon": "grid",
+          "line": "Category and product pages that answer questions and build trust."
+        },
+        {
+          "title": "Checkout & payments",
+          "icon": "wallet",
+          "line": "A short, mobile-first checkout with Indian and international gateways."
+        },
+        {
+          "title": "Catalogue & stock",
+          "icon": "package",
+          "line": "Products, variants and stock levels that are easy to manage."
+        },
+        {
+          "title": "Orders & shipping",
+          "icon": "truck",
+          "line": "Order flow, shipping rates and courier integrations."
+        },
+        {
+          "title": "Platform migration",
+          "icon": "refresh",
+          "line": "Move products, customers and orders without losing search rankings."
+        },
+        {
+          "title": "Tracking & optimisation",
+          "icon": "chart",
+          "line": "Funnel tracking and checkout fixes tested one change at a time."
+        }
+      ],
+      "band": {
+        "heading": "Have an E-Commerce project in mind?",
+        "text": "Share your requirement — we reply with a suggested approach and the questions we need answered.",
+        "button": {
+          "label": "Share your requirement",
+          "href": "/contact"
+        }
+      }
+    },
+    {
+      "type": "technology",
+      "anchor": "stack",
+      "eyebrow": "Technology",
+      "heading": "Platforms and tools we build stores with",
+      "intro": "Shopify for speed to market, WooCommerce if you are on WordPress, a custom build when your rules do not fit either.",
+      "items": [
+        {
+          "code": "Sh",
+          "name": "Shopify",
+          "role": "Hosted store"
+        },
+        {
+          "code": "Wc",
+          "name": "WooCommerce",
+          "role": "WordPress store"
+        },
+        {
+          "code": "Lv",
+          "name": "Laravel",
+          "role": "Custom store"
+        },
+        {
+          "code": "Nx",
+          "name": "Next.js",
+          "role": "Headless front end"
+        },
+        {
+          "code": "Rz",
+          "name": "Razorpay",
+          "role": "Payments (India)"
+        },
+        {
+          "code": "St",
+          "name": "Stripe",
+          "role": "Payments"
+        },
+        {
+          "code": "Ss",
+          "name": "Shiprocket",
+          "role": "Shipping"
+        },
+        {
+          "code": "Gs",
+          "name": "GST invoicing",
+          "role": "Tax"
+        },
+        {
+          "code": "Ga",
+          "name": "GA4 e-commerce",
+          "role": "Funnel tracking"
+        },
+        {
+          "code": "Mc",
+          "name": "Merchant Center",
+          "role": "Shopping ads"
+        },
+        {
+          "code": "Kl",
+          "name": "Email & WhatsApp",
+          "role": "Order updates"
+        },
+        {
+          "code": "Cf",
+          "name": "Cloudflare",
+          "role": "Speed & security"
+        }
+      ]
+    },
+    {
+      "type": "process",
+      "anchor": "process",
+      "eyebrow": "How we work",
+      "heading": "From first call to a stable release",
+      "intro": "The same six steps on every project, so you always know what happens next and what you approve.",
+      "steps": [
+        {
+          "title": "Discover",
+          "line": "Products, customers, margins and how orders are fulfilled."
+        },
+        {
+          "title": "Plan",
+          "line": "Platform, catalogue structure and payment set-up agreed."
+        },
+        {
+          "title": "Design",
+          "line": "Product, cart and checkout pages designed for mobile first."
+        },
+        {
+          "title": "Build",
+          "line": "Store, integrations and content in two-week sprints."
+        },
+        {
+          "title": "Test",
+          "line": "Real payments, shipping rules and devices tested end to end."
+        },
+        {
+          "title": "Launch & grow",
+          "line": "30 days of monitoring, then checkout reviews."
+        }
+      ]
+    },
+    {
+      "type": "features",
+      "anchor": "core",
+      "eyebrow": "What every build includes",
+      "heading": "What every store we build includes",
+      "intro": null,
+      "items": [
+        {
+          "title": "Mobile-first checkout",
+          "icon": "devices",
+          "line": "Fewer steps and fields, built for thumbs."
+        },
+        {
+          "title": "Trusted payments",
+          "icon": "wallet",
+          "line": "UPI, cards and wallets through certified gateways."
+        },
+        {
+          "title": "Security",
+          "icon": "shield",
+          "line": "HTTPS, updated platforms and no card data on your server."
+        },
+        {
+          "title": "Easy catalogue updates",
+          "icon": "package",
+          "line": "Products and prices managed by your team."
+        },
+        {
+          "title": "Product SEO",
+          "icon": "search",
+          "line": "Clean URLs, structured data and fast pages."
+        },
+        {
+          "title": "Funnel tracking",
+          "icon": "chart",
+          "line": "From product view to paid order, measured."
+        },
+        {
+          "title": "Accessibility",
+          "icon": "access",
+          "line": "Readable, keyboard-friendly shopping."
+        },
+        {
+          "title": "Documented handover",
+          "icon": "file",
+          "line": "How-to guides for orders, stock and offers."
+        }
+      ]
+    },
+    {
+      "type": "standards",
+      "anchor": null,
+      "eyebrow": "Our build standards",
+      "heading": "Commitments you can hold us to",
+      "intro": null,
+      "items": [
+        {
+          "figure": "0",
+          "label": "card details stored on your server — payments stay with certified gateways"
+        },
+        {
+          "figure": "14",
+          "label": "days between working demos you can click through"
+        },
+        {
+          "figure": "90+",
+          "label": "mobile performance score targeted at launch"
+        },
+        {
+          "figure": "100%",
+          "label": "of the code, repo and accounts in your name"
+        }
+      ]
+    },
+    {
+      "type": "engagement",
+      "anchor": "engagement",
+      "eyebrow": "Ways to work with us",
+      "heading": "Choose the engagement that fits",
+      "intro": "Start with one model and switch later — many clients begin with a fixed-scope build, then move to support.",
+      "items": [
+        {
+          "title": "Fixed-scope project",
+          "bestFor": "Best when requirements are clear.",
+          "points": [
+            "Agreed scope and milestones",
+            "Fixed price per milestone",
+            "Demo every two weeks"
+          ],
+          "buttonLabel": "Discuss this model"
+        },
+        {
+          "title": "Dedicated developer",
+          "bestFor": "Best for ongoing product work.",
+          "points": [
+            "Full-time or part-time developer",
+            "Works in your tools and sprints",
+            "Scale up or down monthly"
+          ],
+          "buttonLabel": "Discuss this model"
+        },
+        {
+          "title": "Support & maintenance",
+          "bestFor": "Best for live sites and applications.",
+          "points": [
+            "Security and dependency updates",
+            "Fixes with agreed response times",
+            "Monthly health report"
+          ],
+          "buttonLabel": "Discuss this model"
+        }
+      ]
+    },
+    {
+      "type": "work",
+      "anchor": "work",
+      "eyebrow": "Selected work",
+      "heading": "Proof, not promises",
+      "intro": null,
+      "link": {
+        "label": "All case studies",
+        "href": "/case-studies"
+      },
+      "caseStudy": "d2c-skincare"
+    },
+    {
+      "type": "faq",
+      "anchor": "faq",
+      "eyebrow": "FAQs",
+      "heading": "E-Commerce questions",
+      "intro": "Something else on your mind? Ask us directly — we reply within one working day.",
+      "buttonLabel": "Ask a question",
+      "items": [
+        {
+          "question": "Shopify, WooCommerce or custom — which should we choose?",
+          "answer": "Shopify is fastest to launch and easiest to run. WooCommerce suits businesses already on WordPress. A custom build makes sense when pricing, B2B rules or integrations do not fit either platform."
+        },
+        {
+          "question": "Which payment gateways can you set up?",
+          "answer": "Razorpay, Stripe, PayU, Cashfree and others, including UPI, cards and wallets. The merchant account is always in your name."
+        },
+        {
+          "question": "Can you move our existing store without losing rankings?",
+          "answer": "Yes. We migrate products, customers and orders, and map every old URL to its new one with redirects."
+        },
+        {
+          "question": "Who owns the store?",
+          "answer": "You do. Platform accounts, payment accounts, domain and data are in your name from day one."
+        },
+        {
+          "question": "Do you help after launch?",
+          "answer": "Every launch includes 30 days of monitoring and fixes. After that, an optional monthly plan covers updates, fixes and checkout reviews."
+        }
+      ]
+    },
+    {
+      "type": "related",
+      "anchor": "related",
+      "eyebrow": "More Web Development services",
+      "heading": "Other ways we build",
+      "intro": null,
+      "link": {
+        "label": "Web Development overview",
+        "href": "/services/web-development"
+      },
+      "items": [
+        {
+          "name": "PHP Framework",
+          "line": "Laravel and other proven PHP frameworks.",
+          "href": "/services/web-development/php-framework",
+          "linkLabel": null
+        },
+        {
+          "name": "MEAN Stack",
+          "line": "Business applications on one JavaScript stack.",
+          "href": "/services/web-development/mean-stack",
+          "linkLabel": null
+        },
+        {
+          "name": "MERN Stack",
+          "line": "Fast, interactive web apps built with React.",
+          "href": "/services/web-development/mern-stack",
+          "linkLabel": null
+        },
+        {
+          "name": "WordPress",
+          "line": "WordPress sites your team can update — without breaking them.",
+          "href": "/services/web-development/wordpress",
+          "linkLabel": null
+        },
+        {
+          "name": "CMS",
+          "line": "A CMS built around how your team publishes.",
+          "href": "/services/web-development/cms",
+          "linkLabel": null
+        }
+      ]
+    }
+  ],
+  "showCtaBand": true,
+  "ctaBand": {
+    "heading": "Planning an E-Commerce project? Let’s scope it.",
+    "highlight": "Let’s scope it.",
+    "text": "Tell us what it needs to do. We reply with next steps, a recommended approach and a clear way forward.",
+    "buttonLabel": null
+  },
+  "seo": {
+    "metaTitle": "E-Commerce Website Development",
+    "metaDescription": "E-commerce development: product pages, checkout, payments and order management on Shopify, WooCommerce or a custom build, with tracking from day one.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

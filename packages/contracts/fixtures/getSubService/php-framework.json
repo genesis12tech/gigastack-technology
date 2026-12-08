@@ -1,0 +1,347 @@
+{
+  "name": "PHP Framework",
+  "slug": "php-framework",
+  "pillar": "web-development",
+  "href": "/services/web-development/php-framework",
+  "layout": "sections",
+  "hero": {
+    "eyebrow": "Web Development · PHP Framework",
+    "headline": "PHP applications built to last and scale.",
+    "highlight": "last and scale.",
+    "lead": "Custom web applications, APIs and admin systems on Laravel and other proven PHP frameworks — secure by default, tested before launch and handed over with code you own.",
+    "buttons": [
+      {
+        "label": "Discuss your PHP project",
+        "href": "/contact"
+      },
+      {
+        "label": "See how we work",
+        "href": "#process"
+      }
+    ],
+    "notes": [
+      "Laravel specialists",
+      "Fixed scope before we start"
+    ]
+  },
+  "featuredImage": {
+    "url": "/images/5d9c58fe5d92d12b.jpg",
+    "height": 751,
+    "width": 1200,
+    "alt": "Two monitors showing a code editor and a web application preview on a desk",
+    "srcset": []
+  },
+  "sections": [
+    {
+      "type": "capabilities",
+      "anchor": "what-we-build",
+      "eyebrow": "What we build",
+      "heading": "PHP framework development services",
+      "intro": "Six kinds of work we take on most — each scoped, built and tested the same careful way.",
+      "items": [
+        {
+          "title": "Custom web applications",
+          "icon": "code",
+          "line": "Portals, booking systems and internal tools shaped around how your business actually works."
+        },
+        {
+          "title": "APIs & integrations",
+          "icon": "plug",
+          "line": "REST and GraphQL APIs that connect your app to payment, CRM, ERP and mobile clients."
+        },
+        {
+          "title": "Admin panels & CMS",
+          "icon": "dashboard",
+          "line": "Role-based dashboards your team can use from day one, without a developer on call."
+        },
+        {
+          "title": "E-commerce platforms",
+          "icon": "cart",
+          "line": "Catalogues, checkout, payments and order management built for your products and rules."
+        },
+        {
+          "title": "Upgrades & migration",
+          "icon": "refresh",
+          "line": "Move legacy PHP to a current framework and PHP version in stages, with tests at each step."
+        },
+        {
+          "title": "Maintenance & security",
+          "icon": "shield",
+          "line": "Framework and dependency updates, monitoring and fixes that keep a live app healthy."
+        }
+      ],
+      "band": null
+    },
+    {
+      "type": "technology",
+      "anchor": "stack",
+      "eyebrow": "Technology",
+      "heading": "Frameworks and tools we work with",
+      "intro": "We recommend the framework after discovery — Laravel for most new builds, others when you already run them.",
+      "items": [
+        {
+          "code": "Lv",
+          "name": "Laravel",
+          "role": "Framework"
+        },
+        {
+          "code": "Sf",
+          "name": "Symfony",
+          "role": "Framework"
+        },
+        {
+          "code": "CI",
+          "name": "CodeIgniter",
+          "role": "Framework"
+        },
+        {
+          "code": "Ck",
+          "name": "CakePHP",
+          "role": "Framework"
+        },
+        {
+          "code": "Yi",
+          "name": "Yii",
+          "role": "Framework"
+        },
+        {
+          "code": "Lw",
+          "name": "Livewire",
+          "role": "Reactive UI"
+        },
+        {
+          "code": "Fi",
+          "name": "Filament",
+          "role": "Admin panels"
+        },
+        {
+          "code": "My",
+          "name": "MySQL / MariaDB",
+          "role": "Database"
+        },
+        {
+          "code": "Pg",
+          "name": "PostgreSQL",
+          "role": "Database"
+        },
+        {
+          "code": "Rd",
+          "name": "Redis",
+          "role": "Cache & queues"
+        },
+        {
+          "code": "Ap",
+          "name": "REST & GraphQL",
+          "role": "APIs"
+        },
+        {
+          "code": "Pu",
+          "name": "PHPUnit & Pest",
+          "role": "Testing"
+        }
+      ]
+    },
+    {
+      "type": "process",
+      "anchor": "process",
+      "eyebrow": "How we work",
+      "heading": "From first call to a stable release",
+      "intro": "The same six steps on every PHP project, so you always know what happens next and what you approve.",
+      "steps": [
+        {
+          "title": "Discover",
+          "line": "Goals, users, data and the systems your app must talk to."
+        },
+        {
+          "title": "Architect",
+          "line": "Framework, database design and API contracts you sign off."
+        },
+        {
+          "title": "Design",
+          "line": "Screens and flows for every role, clicked through before we code."
+        },
+        {
+          "title": "Build",
+          "line": "Two-week sprints with a working demo at the end of each."
+        },
+        {
+          "title": "Test & secure",
+          "line": "Automated tests, security checks and load testing before launch."
+        },
+        {
+          "title": "Launch & support",
+          "line": "Zero-downtime release, monitoring and a 30-day warranty."
+        }
+      ]
+    },
+    {
+      "type": "features",
+      "anchor": "core",
+      "eyebrow": "What every build includes",
+      "heading": "The core of a well-built PHP application",
+      "intro": null,
+      "items": [
+        {
+          "title": "Clean MVC architecture",
+          "icon": "layers",
+          "line": "Code organised so new developers find their way quickly."
+        },
+        {
+          "title": "Security built in",
+          "icon": "shield",
+          "line": "CSRF, XSS and SQL-injection protection on every request."
+        },
+        {
+          "title": "Roles & permissions",
+          "icon": "key",
+          "line": "Each user sees and changes only what they should."
+        },
+        {
+          "title": "Automated tests",
+          "icon": "flask",
+          "line": "Critical paths covered before every release."
+        },
+        {
+          "title": "Queues & scheduled jobs",
+          "icon": "clock",
+          "line": "Emails, imports and reports run in the background."
+        },
+        {
+          "title": "Caching for speed",
+          "icon": "gauge",
+          "line": "Fast responses even as data and traffic grow."
+        },
+        {
+          "title": "Versioned database",
+          "icon": "database",
+          "line": "Migrations make every schema change repeatable."
+        },
+        {
+          "title": "Documented handover",
+          "icon": "file",
+          "line": "Setup notes, API docs and a walkthrough for your team."
+        }
+      ]
+    },
+    {
+      "type": "standards",
+      "anchor": null,
+      "eyebrow": "Our build standards",
+      "heading": "Commitments you can hold us to",
+      "intro": null,
+      "items": [
+        {
+          "figure": "8.3+",
+          "label": "minimum PHP version — current, supported releases only"
+        },
+        {
+          "figure": "14",
+          "label": "days between working demos you can click through"
+        },
+        {
+          "figure": "90+",
+          "label": "mobile performance score targeted at launch"
+        },
+        {
+          "figure": "100%",
+          "label": "of the code, repo and accounts in your name"
+        }
+      ]
+    },
+    {
+      "type": "engagement",
+      "anchor": "engagement",
+      "eyebrow": "Ways to work with us",
+      "heading": "Choose the engagement that fits",
+      "intro": "Start with one model and switch later — many clients begin with a fixed-scope build, then move to support.",
+      "items": [
+        {
+          "title": "Fixed-scope project",
+          "bestFor": "Best when requirements are clear.",
+          "points": [
+            "Agreed scope and milestones",
+            "Fixed price per milestone",
+            "Demo every two weeks"
+          ],
+          "buttonLabel": "Discuss this model"
+        },
+        {
+          "title": "Dedicated developer",
+          "bestFor": "Best for ongoing product work.",
+          "points": [
+            "Full-time or part-time developer",
+            "Works in your tools and sprints",
+            "Scale up or down monthly"
+          ],
+          "buttonLabel": "Discuss this model"
+        },
+        {
+          "title": "Support & maintenance",
+          "bestFor": "Best for live applications.",
+          "points": [
+            "Security and framework updates",
+            "Fixes with agreed response times",
+            "Monthly health report"
+          ],
+          "buttonLabel": "Discuss this model"
+        }
+      ]
+    },
+    {
+      "type": "work",
+      "anchor": "work",
+      "eyebrow": "Selected work",
+      "heading": "Proof, not promises",
+      "intro": null,
+      "link": {
+        "label": "All case studies",
+        "href": "/case-studies"
+      },
+      "caseStudy": "accounting-firm"
+    },
+    {
+      "type": "faq",
+      "anchor": "faq",
+      "eyebrow": "FAQs",
+      "heading": "Questions we hear most",
+      "intro": "Something else on your mind? Ask us directly — we reply within one working day.",
+      "buttonLabel": "Ask a question",
+      "items": [
+        {
+          "question": "Which PHP framework will you use?",
+          "answer": "Laravel for most new builds — it is mature, well documented and easy to hire for. We use Symfony for large, long-lived systems, and CodeIgniter, CakePHP or Yii when you already run them."
+        },
+        {
+          "question": "Can you take over or upgrade an existing PHP application?",
+          "answer": "Yes. We start with a short code audit, then upgrade the PHP version and framework in stages, with tests added at each step so nothing breaks unnoticed."
+        },
+        {
+          "question": "How do you keep the application secure?",
+          "answer": "We rely on the framework’s built-in protections, validate every input, apply role-based access and keep dependencies updated. Security checks run before every release."
+        },
+        {
+          "question": "Who owns the code?",
+          "answer": "You do. The repository, hosting and third-party accounts are in your name from day one, and everything is documented at handover."
+        },
+        {
+          "question": "Do you offer support after launch?",
+          "answer": "Every launch includes 30 days of monitoring and fixes. After that, an optional monthly support plan covers updates, fixes and a health report."
+        }
+      ]
+    }
+  ],
+  "showCtaBand": true,
+  "ctaBand": {
+    "heading": "Planning a PHP application? Let’s scope it.",
+    "highlight": "Let’s scope it.",
+    "text": "Tell us what it needs to do. We reply with next steps, a recommended framework and a clear way forward.",
+    "buttonLabel": null
+  },
+  "seo": {
+    "metaTitle": "PHP Framework Development — Laravel, Symfony & more",
+    "metaDescription": "Custom PHP web applications, APIs and admin systems on Laravel and other proven frameworks — secure, tested and handed over with code you own.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

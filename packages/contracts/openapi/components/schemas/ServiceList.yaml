@@ -1,0 +1,11 @@
+type: object
+description: Published pillar services in menu order, and the Services hub page content.
+additionalProperties: false
+required: [items, hub]
+properties:
+  items:
+    type: array
+    items:
+      $ref: ./ServiceSummary.yaml
+  hub:
+    $ref: ./ServicesHub.yaml

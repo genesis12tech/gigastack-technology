@@ -1,0 +1,524 @@
+{
+  "name": "Web Development",
+  "breadcrumb": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Services",
+      "href": "/services"
+    }
+  ],
+  "slug": "web-development",
+  "href": "/services/web-development",
+  "eyebrow": "Service · Web Development",
+  "headline": "Websites that are fast, secure and yours to own.",
+  "highlight": "fast, secure",
+  "lead": "Next.js front ends and Laravel CMS builds — tested for speed and accessibility, and handed over with documentation your team can use. You own the code, the content and the hosting account from day one.",
+  "buttons": [
+    {
+      "label": "Discuss Web Development",
+      "href": "/contact"
+    },
+    {
+      "label": "See the offer",
+      "href": "#matching-offer"
+    }
+  ],
+  "notes": [
+    "Launch offer · 8–12 weeks",
+    "Fixed scope with milestone payments"
+  ],
+  "sectionHeads": {
+    "whatYouGet": {
+      "eyebrow": "What you get",
+      "heading": "Four things every build includes",
+      "intro": "Every build includes the four things a site needs to launch well and keep working after we hand it over.",
+      "link": null
+    },
+    "services": {
+      "eyebrow": "Development services",
+      "heading": "What we build — and what we build it with",
+      "intro": "Six ways we deliver web development. Each is scoped, built and tested the same careful way.",
+      "link": {
+        "label": "All services",
+        "href": "/services"
+      }
+    },
+    "soundFamiliar": {
+      "eyebrow": "Sound familiar?",
+      "heading": "Where most rebuilds start",
+      "intro": "Most rebuilds start with one of these. If two or more sound familiar, the site is costing you enquiries.",
+      "link": null
+    },
+    "offer": {
+      "eyebrow": "The matching offer",
+      "heading": "One fixed scope, discovery to live site",
+      "intro": "Web Development is delivered through our Launch offer: one fixed scope, from discovery to a live, tested site.",
+      "link": {
+        "label": "Ask about Launch",
+        "href": "/contact"
+      }
+    },
+    "results": {
+      "eyebrow": "How we measure results",
+      "heading": "Numbers agreed before we build",
+      "intro": "We agree the numbers before the build starts, and report on them after launch.",
+      "link": null
+    },
+    "handover": {
+      "eyebrow": "Handover",
+      "heading": "How it’s built and handed over",
+      "intro": null,
+      "link": null
+    },
+    "faq": {
+      "eyebrow": "FAQs",
+      "heading": "Frequently asked",
+      "intro": "Something else on your mind? Ask us directly — we reply within one working day.",
+      "link": {
+        "label": "Ask a question",
+        "href": "/contact"
+      }
+    }
+  },
+  "subServiceCards": [
+    {
+      "name": "PHP Framework",
+      "line": "Laravel and other proven PHP frameworks for custom applications, APIs and admin systems.",
+      "href": "/services/web-development/php-framework",
+      "linkLabel": "Explore PHP Framework"
+    },
+    {
+      "name": "MEAN Stack",
+      "line": "MongoDB, Express, Angular and Node.js for data-rich, single-page business applications.",
+      "href": "/services/web-development/mean-stack",
+      "linkLabel": "Explore MEAN Stack"
+    },
+    {
+      "name": "MERN Stack",
+      "line": "MongoDB, Express, React and Node.js for fast, interactive web apps and dashboards.",
+      "href": "/services/web-development/mern-stack",
+      "linkLabel": "Explore MERN Stack"
+    },
+    {
+      "name": "E-Commerce",
+      "line": "Online stores with clear product pages, a checkout that converts and order management.",
+      "href": "/services/web-development/e-commerce",
+      "linkLabel": "Explore E-Commerce"
+    },
+    {
+      "name": "WordPress",
+      "line": "Custom WordPress themes and plugins your team can edit — without a page builder’s bloat.",
+      "href": "/services/web-development/wordpress",
+      "linkLabel": "Explore WordPress"
+    },
+    {
+      "name": "CMS",
+      "line": "Structured content models on Laravel or a headless CMS, so every page is easy to update.",
+      "href": "/services/web-development/cms",
+      "linkLabel": "Explore CMS"
+    }
+  ],
+  "servicesHelp": {
+    "style": "strip",
+    "heading": "Not sure which approach fits?",
+    "text": "Share your requirement — we reply with the stack we would recommend and why.",
+    "button": {
+      "label": "Share your requirement",
+      "href": "/contact"
+    }
+  },
+  "offerCard": {
+    "tag": "Launch",
+    "heading": "Discovery to live site",
+    "bestFor": "For a new site or a full rebuild.",
+    "buttonLabel": "Ask about Launch",
+    "labels": {
+      "includes": "Includes",
+      "timeline": "Typical timeline",
+      "pricing": "How it's priced"
+    }
+  },
+  "stats": [
+    {
+      "value": "90+",
+      "label": "mobile Lighthouse score on key templates"
+    },
+    {
+      "value": "100%",
+      "label": "of enquiries stored and tracked"
+    },
+    {
+      "value": "3",
+      "label": "Core Web Vitals reviews — at 30, 60 and 90 days"
+    },
+    {
+      "value": "AA",
+      "label": "WCAG 2.2 accessibility tested before launch"
+    }
+  ],
+  "handoverQuote": "Your code, your repository, your site — nothing locked away with us.",
+  "work": {
+    "head": {
+      "eyebrow": "Related work",
+      "heading": "Proof, not promises",
+      "intro": null,
+      "link": {
+        "label": "All case studies",
+        "href": "/case-studies"
+      }
+    },
+    "caseStudy": {
+      "slug": "logistics-saas",
+      "href": "/case-studies/logistics-saas",
+      "sampleLabel": "Sample case study — replaced by approved work",
+      "eyebrow": "B2B SaaS · Development + Digital Marketing",
+      "title": "A launch site and demo funnel for a logistics SaaS",
+      "summary": "Shipped a product site in six weeks, connected demo requests to the CRM and ran a 90-day search pilot on high-intent keywords.",
+      "image": {
+        "url": "/images/25713c6149f81304.jpg",
+        "height": 751,
+        "width": 1200,
+        "alt": "Laptop showing a SaaS product site with a pricing layout, warehouse in the background",
+        "srcset": []
+      },
+      "stats": [
+        {
+          "value": "38",
+          "label": "qualified demo requests in the first 90 days"
+        },
+        {
+          "value": "6 wks",
+          "label": "from kickoff to launch"
+        }
+      ],
+      "linkLabel": "Read the case study"
+    }
+  },
+  "process": {
+    "type": "process",
+    "anchor": "process",
+    "eyebrow": "Our approach",
+    "heading": "From first call to a site that keeps working",
+    "intro": "Six steps on every build, so you always know what happens next and what you approve.",
+    "steps": [
+      {
+        "title": "Discover",
+        "line": "Goals, audiences, content and what the site has to deliver."
+      },
+      {
+        "title": "Plan",
+        "line": "Site map, content model and the numbers we agree to measure."
+      },
+      {
+        "title": "Design",
+        "line": "Wireframes, then designs you click through before we code."
+      },
+      {
+        "title": "Build",
+        "line": "On a staging site you can review every two weeks."
+      },
+      {
+        "title": "Test",
+        "line": "Real devices, speed, accessibility and every enquiry path."
+      },
+      {
+        "title": "Launch & care",
+        "line": "30 days of monitoring, then reviews at 30, 60 and 90 days."
+      }
+    ]
+  },
+  "engagement": {
+    "type": "engagement",
+    "anchor": "engagement",
+    "eyebrow": "Ways to work with us",
+    "heading": "Choose the engagement that fits",
+    "intro": "Most clients start with a fixed-scope build, then move to a care plan once the site is live.",
+    "items": [
+      {
+        "title": "Fixed-scope build",
+        "bestFor": "Best for a new site or a full rebuild.",
+        "points": [
+          "Delivered as the Launch offer",
+          "Fixed price per milestone",
+          "Staging review every two weeks"
+        ],
+        "buttonLabel": "Discuss this model"
+      },
+      {
+        "title": "Dedicated developer",
+        "bestFor": "Best for ongoing product or site work.",
+        "points": [
+          "Full-time or part-time developer",
+          "Works in your tools and sprints",
+          "Scale up or down monthly"
+        ],
+        "buttonLabel": "Discuss this model"
+      },
+      {
+        "title": "Care & support plan",
+        "bestFor": "Best for a live site after launch.",
+        "points": [
+          "Monthly framework and CMS updates",
+          "Fixes with agreed response times",
+          "Speed and enquiry review each month"
+        ],
+        "buttonLabel": "Discuss this model"
+      }
+    ]
+  },
+  "stack": {
+    "type": "technology",
+    "anchor": "stack",
+    "eyebrow": "Technology",
+    "heading": "The stack we build on",
+    "intro": "We choose the stack after discovery — the one your team can run and grow, not the newest one.",
+    "items": [
+      {
+        "code": "Nx",
+        "name": "Next.js",
+        "role": "Front end"
+      },
+      {
+        "code": "Re",
+        "name": "React",
+        "role": "Front end"
+      },
+      {
+        "code": "Ng",
+        "name": "Angular",
+        "role": "Front end"
+      },
+      {
+        "code": "Tw",
+        "name": "Tailwind CSS",
+        "role": "Styling"
+      },
+      {
+        "code": "No",
+        "name": "Node.js",
+        "role": "Back end"
+      },
+      {
+        "code": "Ex",
+        "name": "Express",
+        "role": "APIs"
+      },
+      {
+        "code": "Lv",
+        "name": "Laravel",
+        "role": "Back end & CMS"
+      },
+      {
+        "code": "Wp",
+        "name": "WordPress",
+        "role": "CMS"
+      },
+      {
+        "code": "Wc",
+        "name": "WooCommerce",
+        "role": "E-commerce"
+      },
+      {
+        "code": "Mg",
+        "name": "MongoDB",
+        "role": "Database"
+      },
+      {
+        "code": "My",
+        "name": "MySQL / MariaDB",
+        "role": "Database"
+      },
+      {
+        "code": "Gh",
+        "name": "Git & CI",
+        "role": "Delivery"
+      }
+    ]
+  },
+  "core": {
+    "type": "features",
+    "anchor": "core",
+    "eyebrow": "Core elements",
+    "heading": "What goes into every site we build",
+    "intro": null,
+    "items": [
+      {
+        "title": "UX & site structure",
+        "icon": null,
+        "line": "Pages organised around the questions buyers ask."
+      },
+      {
+        "title": "Responsive front end",
+        "icon": null,
+        "line": "Every screen from 320 px up."
+      },
+      {
+        "title": "Back end & APIs",
+        "icon": null,
+        "line": "Forms, CRM and payment integrations that work."
+      },
+      {
+        "title": "Editable CMS",
+        "icon": null,
+        "line": "Structured fields your team can update."
+      },
+      {
+        "title": "Security",
+        "icon": null,
+        "line": "Updates tested on staging, then applied live."
+      },
+      {
+        "title": "Accessibility",
+        "icon": null,
+        "line": "WCAG 2.2 AA checks before launch."
+      },
+      {
+        "title": "SEO foundations",
+        "icon": null,
+        "line": "Clean URLs, metadata and structured data."
+      },
+      {
+        "title": "Analytics & tracking",
+        "icon": null,
+        "line": "Every enquiry stored, tracked and reported."
+      }
+    ]
+  },
+  "related": {
+    "type": "related",
+    "anchor": "related",
+    "eyebrow": "Related services",
+    "heading": "Pairs well with Web Development",
+    "intro": null,
+    "link": null,
+    "items": [
+      {
+        "name": "Web Design",
+        "line": "Websites people understand in seconds — structure, copy and design that earn the enquiry.",
+        "href": "/services/web-design",
+        "linkLabel": "Explore service"
+      },
+      {
+        "name": "Digital Marketing",
+        "line": "Search, content and paid campaigns measured in qualified enquiries.",
+        "href": "/services/digital-marketing",
+        "linkLabel": "Explore service"
+      },
+      {
+        "name": "Mobile App Development",
+        "line": "iOS and Android apps, native or cross-platform, built to fit your product.",
+        "href": "/services/mobile-app-development",
+        "linkLabel": "Explore service"
+      }
+    ]
+  },
+  "painPoints": [
+    "A slow site that loses mobile visitors",
+    "Every edit needs a developer",
+    "Forms that fail silently",
+    "No idea what the site is delivering"
+  ],
+  "offer": "Launch",
+  "timeline": "8–12 weeks",
+  "includes": "Discovery, UX, design, build, analytics, launch QA",
+  "pricing": "Fixed scope with milestone payments",
+  "resultsPoints": [
+    "Mobile Lighthouse 90+ on key templates",
+    "Every enquiry stored and tracked",
+    "Core Web Vitals reviewed at 30, 60, 90 days"
+  ],
+  "handover": "Code in your repository, a staging site you can review every two weeks, and a written handover: hosting, CMS guide and who to call.\n\nEvery page is built from structured CMS fields, tested on real devices and checked for speed and accessibility before it goes live.",
+  "relatedCaseStudy": "logistics-saas",
+  "featuredImage": {
+    "url": "/images/5d9c58fe5d92d12b.jpg",
+    "height": 751,
+    "width": 1200,
+    "alt": "Two monitors showing a code editor and a website preview on a desk",
+    "srcset": []
+  },
+  "whatYouGet": [
+    {
+      "title": "Responsive build",
+      "line": "Pages that work on every screen from 320 px up."
+    },
+    {
+      "title": "Editable CMS",
+      "line": "Your team updates text, images and SEO without a developer."
+    },
+    {
+      "title": "Enquiry form that never lies",
+      "line": "Leads are saved before anyone sees “success”."
+    },
+    {
+      "title": "Speed & accessibility checks",
+      "line": "Mobile Lighthouse 90+ target and WCAG 2.2 AA tests."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can we update the site ourselves?",
+      "answer": "Yes. Every page is built from structured CMS fields, so text, images and SEO can be changed and published without a developer."
+    },
+    {
+      "question": "Do you work with our existing hosting?",
+      "answer": "Usually, yes. If your hosting can run the site securely and fast enough, we deploy there. If it can’t, we recommend an option and help you move."
+    },
+    {
+      "question": "What happens after launch?",
+      "answer": "We monitor the site for the first 30 days, fix anything that comes up and review speed and enquiries at 30, 60 and 90 days. Ongoing support is optional."
+    },
+    {
+      "question": "How do you handle security updates?",
+      "answer": "Framework and CMS updates are tested on staging first, then applied to the live site. With a support plan we do this monthly; without one, we document how."
+    }
+  ],
+  "subServices": [
+    {
+      "name": "PHP Framework",
+      "slug": "php-framework",
+      "href": "/services/web-development/php-framework"
+    },
+    {
+      "name": "MEAN Stack",
+      "slug": "mean-stack",
+      "href": "/services/web-development/mean-stack"
+    },
+    {
+      "name": "MERN Stack",
+      "slug": "mern-stack",
+      "href": "/services/web-development/mern-stack"
+    },
+    {
+      "name": "E-Commerce",
+      "slug": "e-commerce",
+      "href": "/services/web-development/e-commerce"
+    },
+    {
+      "name": "WordPress",
+      "slug": "wordpress",
+      "href": "/services/web-development/wordpress"
+    },
+    {
+      "name": "CMS",
+      "slug": "cms",
+      "href": "/services/web-development/cms"
+    }
+  ],
+  "showCtaBand": true,
+  "ctaBand": {
+    "heading": "Planning a new site? Let’s scope it.",
+    "highlight": "Let’s scope it.",
+    "text": "Share what you need. We reply with next steps and a clear way forward.",
+    "buttonLabel": null
+  },
+  "seo": {
+    "metaTitle": "Web Development — fast, secure websites you own",
+    "metaDescription": "Next.js front ends and Laravel CMS builds — tested for speed and accessibility, and handed over with documentation your team can use.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

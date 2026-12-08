@@ -1,0 +1,397 @@
+{
+  "name": "Wireframes & prototyping",
+  "slug": "wireframes-prototyping",
+  "pillar": "web-design",
+  "href": "/services/web-design/wireframes-prototyping",
+  "layout": "sections",
+  "hero": {
+    "eyebrow": "Web Design · Wireframes & prototyping",
+    "headline": "Agree the structure before anything is designed.",
+    "highlight": "before anything is designed.",
+    "lead": "Clickable wireframes that settle layout, content order and calls to action early — when changes are quick and cheap — then tested with real users.",
+    "buttons": [
+      {
+        "label": "Plan my wireframes",
+        "href": "/contact"
+      },
+      {
+        "label": "See how we work",
+        "href": "#process"
+      }
+    ],
+    "notes": [
+      "Fixed scope before we start",
+      "Design files in your name"
+    ]
+  },
+  "featuredImage": {
+    "url": "/images/c55551939349253c.jpg",
+    "height": 751,
+    "width": 1200,
+    "alt": "Designer’s hands arranging wireframe cards next to a tablet showing a clean page layout",
+    "srcset": []
+  },
+  "sections": [
+    {
+      "type": "capabilities",
+      "anchor": "what-we-build",
+      "eyebrow": "What we build",
+      "heading": "Wireframing & prototyping services",
+      "intro": "Six parts of the work — each planned, reviewed with you and handed over the same careful way.",
+      "items": [
+        {
+          "title": "Page wireframes",
+          "icon": "layout",
+          "line": "Layouts for every key page, showing content order and hierarchy."
+        },
+        {
+          "title": "Clickable prototypes",
+          "icon": "mouse",
+          "line": "Linked screens you can click through like the real site."
+        },
+        {
+          "title": "User journeys",
+          "icon": "workflow",
+          "line": "Paths from first visit to enquiry, mapped step by step."
+        },
+        {
+          "title": "Mobile-first layouts",
+          "icon": "devices",
+          "line": "Every wireframe drawn for phone as well as desktop."
+        },
+        {
+          "title": "Content placeholders",
+          "icon": "pen",
+          "line": "Real headings and draft copy, not lorem ipsum."
+        },
+        {
+          "title": "Usability testing",
+          "icon": "flask",
+          "line": "Short tests with real users before design begins."
+        }
+      ],
+      "band": {
+        "heading": "Have a Wireframes & prototyping project in mind?",
+        "text": "Share your requirement — we reply with a suggested approach and the questions we need answered.",
+        "button": {
+          "label": "Share your requirement",
+          "href": "/contact"
+        }
+      }
+    },
+    {
+      "type": "technology",
+      "anchor": "stack",
+      "eyebrow": "Technology",
+      "heading": "Tools we wireframe and test with",
+      "intro": "Wireframes stay deliberately plain, so feedback is about structure — not colours.",
+      "items": [
+        {
+          "code": "Fg",
+          "name": "Figma",
+          "role": "Wireframes"
+        },
+        {
+          "code": "Fp",
+          "name": "Figma prototypes",
+          "role": "Click-through"
+        },
+        {
+          "code": "Fj",
+          "name": "FigJam",
+          "role": "User journeys"
+        },
+        {
+          "code": "Mz",
+          "name": "Maze",
+          "role": "Usability tests"
+        },
+        {
+          "code": "Ly",
+          "name": "Lyssna",
+          "role": "Five-second tests"
+        },
+        {
+          "code": "Hj",
+          "name": "Hotjar",
+          "role": "Current-site behaviour"
+        },
+        {
+          "code": "Gm",
+          "name": "Google Meet",
+          "role": "Moderated tests"
+        },
+        {
+          "code": "Lm",
+          "name": "Loom",
+          "role": "Walkthroughs"
+        },
+        {
+          "code": "Gd",
+          "name": "Google Docs",
+          "role": "Draft copy"
+        },
+        {
+          "code": "Nt",
+          "name": "Notion",
+          "role": "Feedback log"
+        },
+        {
+          "code": "G4",
+          "name": "Google Analytics 4",
+          "role": "Baseline data"
+        },
+        {
+          "code": "Ax",
+          "name": "axe DevTools",
+          "role": "Accessibility"
+        }
+      ]
+    },
+    {
+      "type": "process",
+      "anchor": "process",
+      "eyebrow": "How we work",
+      "heading": "From first call to signed-off work",
+      "intro": "The same six steps on every project, so you always know what happens next and what you approve.",
+      "steps": [
+        {
+          "title": "Brief",
+          "line": "Page briefs and site map reviewed together."
+        },
+        {
+          "title": "Sketch",
+          "line": "Quick layout options for the key pages."
+        },
+        {
+          "title": "Wireframe",
+          "line": "Mobile and desktop wireframes with real headings."
+        },
+        {
+          "title": "Prototype",
+          "line": "Screens linked into a clickable prototype."
+        },
+        {
+          "title": "Test",
+          "line": "Five-second and task tests with real users."
+        },
+        {
+          "title": "Sign off",
+          "line": "Agreed wireframes ready for visual design."
+        }
+      ]
+    },
+    {
+      "type": "features",
+      "anchor": "core",
+      "eyebrow": "What every build includes",
+      "heading": "What every wireframe set includes",
+      "intro": null,
+      "items": [
+        {
+          "title": "Mobile and desktop",
+          "icon": "devices",
+          "line": "Both drawn, not one squeezed into the other."
+        },
+        {
+          "title": "Real content",
+          "icon": "pen",
+          "line": "Draft headings and copy in place."
+        },
+        {
+          "title": "Clear calls to action",
+          "icon": "target",
+          "line": "One primary action marked on each page."
+        },
+        {
+          "title": "Mapped journeys",
+          "icon": "workflow",
+          "line": "How buyers move from page to page."
+        },
+        {
+          "title": "Clickable flow",
+          "icon": "mouse",
+          "line": "Linked screens you can share with your team."
+        },
+        {
+          "title": "Tested structure",
+          "icon": "flask",
+          "line": "Findings from real users applied."
+        },
+        {
+          "title": "Accessible order",
+          "icon": "access",
+          "line": "Heading and reading order planned for screen readers."
+        },
+        {
+          "title": "Annotated handover",
+          "icon": "file",
+          "line": "Notes on behaviour for designers and developers."
+        }
+      ]
+    },
+    {
+      "type": "standards",
+      "anchor": null,
+      "eyebrow": "Our build standards",
+      "heading": "Commitments you can hold us to",
+      "intro": null,
+      "items": [
+        {
+          "figure": "5 s",
+          "label": "test run on every key page"
+        },
+        {
+          "figure": "14",
+          "label": "days between design reviews you can click through"
+        },
+        {
+          "figure": "AA",
+          "label": "WCAG 2.2 accessibility checked in the designs"
+        },
+        {
+          "figure": "100%",
+          "label": "of design files and research in your name"
+        }
+      ]
+    },
+    {
+      "type": "engagement",
+      "anchor": "engagement",
+      "eyebrow": "Ways to work with us",
+      "heading": "Choose the engagement that fits",
+      "intro": "Start with one model and switch later — many clients begin with a fixed-scope build, then move to support.",
+      "items": [
+        {
+          "title": "Fixed-scope project",
+          "bestFor": "Best for a defined piece of design work.",
+          "points": [
+            "Agreed scope and milestones",
+            "Fixed price per milestone",
+            "Design review every two weeks"
+          ],
+          "buttonLabel": "Discuss this model"
+        },
+        {
+          "title": "Dedicated designer",
+          "bestFor": "Best for ongoing product or marketing work.",
+          "points": [
+            "Full-time or part-time designer",
+            "Works in your tools and sprints",
+            "Scale up or down monthly"
+          ],
+          "buttonLabel": "Discuss this model"
+        },
+        {
+          "title": "Design support plan",
+          "bestFor": "Best for a live site that keeps growing.",
+          "points": [
+            "New pages and landing pages each month",
+            "Design system kept up to date",
+            "Quarterly UX review"
+          ],
+          "buttonLabel": "Discuss this model"
+        }
+      ]
+    },
+    {
+      "type": "work",
+      "anchor": "work",
+      "eyebrow": "Selected work",
+      "heading": "Proof, not promises",
+      "intro": null,
+      "link": {
+        "label": "All case studies",
+        "href": "/case-studies"
+      },
+      "caseStudy": "accounting-firm"
+    },
+    {
+      "type": "faq",
+      "anchor": "faq",
+      "eyebrow": "FAQs",
+      "heading": "Wireframes & prototyping questions",
+      "intro": "Something else on your mind? Ask us directly — we reply within one working day.",
+      "buttonLabel": "Ask a question",
+      "items": [
+        {
+          "question": "Why wireframe before design?",
+          "answer": "Because structure is cheapest to change in wireframes. Agreeing layout and content first means visual design reviews focus on look and feel, not where things go."
+        },
+        {
+          "question": "Will the wireframes look like the final site?",
+          "answer": "No — they are deliberately plain, in greys, so feedback is about structure and content."
+        },
+        {
+          "question": "Who tests the prototype?",
+          "answer": "A small number of people who match your buyers, plus your team. Five to eight people usually reveal most problems."
+        },
+        {
+          "question": "Can we share the prototype internally?",
+          "answer": "Yes. You get a link anyone in your team can click through and comment on."
+        },
+        {
+          "question": "Do we need research first?",
+          "answer": "It helps. If you already have a site map and clear audiences, we can start wireframing straight away."
+        }
+      ]
+    },
+    {
+      "type": "related",
+      "anchor": "related",
+      "eyebrow": "More Web Design services",
+      "heading": "Other ways we design",
+      "intro": null,
+      "link": {
+        "label": "Web Design overview",
+        "href": "/services/web-design"
+      },
+      "items": [
+        {
+          "name": "Web Development",
+          "line": "We build what we design.",
+          "href": "/services/web-development",
+          "linkLabel": null
+        },
+        {
+          "name": "UX research & site map",
+          "line": "Know what buyers need before you design a page.",
+          "href": "/services/web-design/ux-research-site-map",
+          "linkLabel": null
+        },
+        {
+          "name": "UI & visual design system",
+          "line": "A design system that keeps every page consistent.",
+          "href": "/services/web-design/ui-visual-design-system",
+          "linkLabel": null
+        },
+        {
+          "name": "Landing page design",
+          "line": "Landing pages with one goal and one next step.",
+          "href": "/services/web-design/landing-page-design",
+          "linkLabel": null
+        },
+        {
+          "name": "Website redesign",
+          "line": "A clearer website — without losing what works.",
+          "href": "/services/web-design/website-redesign",
+          "linkLabel": null
+        }
+      ]
+    }
+  ],
+  "showCtaBand": true,
+  "ctaBand": {
+    "heading": "Planning a Wireframes & prototyping project? Let’s scope it.",
+    "highlight": "Let’s scope it.",
+    "text": "Tell us what it needs to do. We reply with next steps, a recommended approach and a clear way forward.",
+    "buttonLabel": null
+  },
+  "seo": {
+    "metaTitle": "Wireframes & Prototyping",
+    "metaDescription": "Clickable wireframes and prototypes that settle page structure, content order and user journeys before visual design — tested with real users.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

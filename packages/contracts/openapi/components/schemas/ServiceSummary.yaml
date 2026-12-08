@@ -1,0 +1,23 @@
+type: object
+description: A pillar service in GET /services, with its sub-services.
+additionalProperties: false
+required: [name, slug, href, summary, subServices]
+properties:
+  name:
+    type: string
+    minLength: 1
+  slug:
+    type: string
+    pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+  href:
+    type: string
+    minLength: 1
+    example: /services/web-design
+  summary:
+    type: string
+    minLength: 1
+    description: One-line summary shown on the homepage and Services page cards.
+  subServices:
+    type: array
+    items:
+      $ref: ./SubServiceSummary.yaml

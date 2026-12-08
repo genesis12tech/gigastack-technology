@@ -1,0 +1,513 @@
+{
+  "name": "Digital Marketing",
+  "breadcrumb": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Services",
+      "href": "/services"
+    }
+  ],
+  "slug": "digital-marketing",
+  "href": "/services/digital-marketing",
+  "eyebrow": "Service · Digital Marketing",
+  "headline": "Marketing measured in qualified enquiries.",
+  "highlight": "qualified enquiries.",
+  "lead": "Search, content and paid campaigns measured against qualified enquiries, not vanity clicks. We start with a 90-day pilot, so you see what works before you commit to anything longer.",
+  "buttons": [
+    {
+      "label": "Discuss Digital Marketing",
+      "href": "/contact"
+    },
+    {
+      "label": "See the offer",
+      "href": "#matching-offer"
+    }
+  ],
+  "notes": [
+    "Grow offer · 90-day pilot first",
+    "Accounts stay in your name"
+  ],
+  "sectionHeads": {
+    "whatYouGet": {
+      "eyebrow": "What you get",
+      "heading": "Four things every pilot includes",
+      "intro": "Every pilot starts with tracking you can trust, then puts budget only where the numbers say it belongs.",
+      "link": null
+    },
+    "services": {
+      "eyebrow": "Marketing services",
+      "heading": "Channels we run for you",
+      "intro": "Five channels, planned together and measured against the same thing: qualified enquiries.",
+      "link": {
+        "label": "All services",
+        "href": "/services"
+      }
+    },
+    "soundFamiliar": {
+      "eyebrow": "Sound familiar?",
+      "heading": "Where most pilots start",
+      "intro": "Most teams come to us with plenty of activity and too few real leads. These are the four problems we hear most often.",
+      "link": null
+    },
+    "offer": {
+      "eyebrow": "The matching offer",
+      "heading": "A 90-day pilot, then monthly",
+      "intro": "Digital Marketing is delivered through our Grow offer: a 90-day pilot first, then monthly work only if the numbers justify it.",
+      "link": {
+        "label": "Ask about Grow",
+        "href": "/contact"
+      }
+    },
+    "results": {
+      "eyebrow": "How we measure results",
+      "heading": "Numbers agreed before we spend",
+      "intro": "We agree what counts as a qualified enquiry before the pilot starts, and report against it every month.",
+      "link": null
+    },
+    "handover": {
+      "eyebrow": "Handover",
+      "heading": "How it’s run and handed over",
+      "intro": null,
+      "link": null
+    },
+    "faq": {
+      "eyebrow": "FAQs",
+      "heading": "Frequently asked",
+      "intro": "Something else on your mind? Ask us directly — we reply within one working day.",
+      "link": {
+        "label": "Ask a question",
+        "href": "/contact"
+      }
+    }
+  },
+  "subServiceCards": [
+    {
+      "name": "SEO and AI Optimization",
+      "line": "Technical fixes and pages that search engines and AI assistants can quote.",
+      "href": "/services/digital-marketing/seo-ai-optimization",
+      "linkLabel": "Explore SEO and AI Optimization"
+    },
+    {
+      "name": "PPC Management",
+      "line": "Google and social ads run as small tests, with a clear stop rule.",
+      "href": "/services/digital-marketing/ppc-management",
+      "linkLabel": "Explore PPC Management"
+    },
+    {
+      "name": "Email Marketing",
+      "line": "Permission-based lists and automated follow-up that run on their own.",
+      "href": "/services/digital-marketing/email-marketing",
+      "linkLabel": "Explore Email Marketing"
+    },
+    {
+      "name": "Social Media Marketing",
+      "line": "A focused presence on the platforms your buyers actually use.",
+      "href": "/services/digital-marketing/social-media-marketing",
+      "linkLabel": "Explore Social Media Marketing"
+    },
+    {
+      "name": "Content Marketing",
+      "line": "Articles, guides and service pages that answer buyer questions.",
+      "href": "/services/digital-marketing/content-marketing",
+      "linkLabel": "Explore Content Marketing"
+    }
+  ],
+  "servicesHelp": {
+    "style": "strip",
+    "heading": "Not sure where to start?",
+    "text": "Share your requirement — we reply with the channels we would test first and why.",
+    "button": {
+      "label": "Share your requirement",
+      "href": "/contact"
+    }
+  },
+  "offerCard": {
+    "tag": "Grow",
+    "heading": "Search, content and paid tests",
+    "bestFor": "For teams ready to grow qualified enquiries.",
+    "buttonLabel": "Ask about Grow",
+    "labels": {
+      "includes": null,
+      "timeline": "Typical timeline",
+      "pricing": "How it's priced"
+    }
+  },
+  "stats": [
+    {
+      "value": "90",
+      "label": "day pilot before any monthly commitment"
+    },
+    {
+      "value": "1",
+      "label": "agreed definition of a qualified enquiry"
+    },
+    {
+      "value": "0",
+      "label": "vanity metrics — reports show enquiries and cost per lead"
+    },
+    {
+      "value": "100%",
+      "label": "of ad accounts and data in your name"
+    }
+  ],
+  "handoverQuote": "Measured in qualified enquiries, not vanity clicks.",
+  "work": {
+    "head": {
+      "eyebrow": "Related work",
+      "heading": "Proof, not promises",
+      "intro": null,
+      "link": {
+        "label": "All case studies",
+        "href": "/case-studies"
+      }
+    },
+    "caseStudy": {
+      "slug": "d2c-skincare",
+      "href": "/case-studies/d2c-skincare",
+      "sampleLabel": "Sample case study — replaced by approved work",
+      "eyebrow": "E-commerce · Digital Marketing",
+      "title": "Fewer drop-offs at checkout for a D2C skincare brand",
+      "summary": "Audited the funnel, fixed three checkout blockers and tested new product-page layouts.",
+      "image": {
+        "url": "/images/6b405a353ef2a4b7.jpg",
+        "height": 751,
+        "width": 1200,
+        "alt": "Phone showing a skincare product page beside bottles on a stone surface",
+        "srcset": []
+      },
+      "stats": [
+        {
+          "value": "+27%",
+          "label": "checkout completion over 8 weeks"
+        },
+        {
+          "value": "−1.9 s",
+          "label": "product page load time"
+        }
+      ],
+      "linkLabel": "Read the case study"
+    }
+  },
+  "process": {
+    "type": "process",
+    "anchor": "process",
+    "eyebrow": "Our approach",
+    "heading": "From first call to the 90-day decision",
+    "intro": "Six steps in every pilot, so you always know what happens next and what you approve.",
+    "steps": [
+      {
+        "title": "Track",
+        "line": "Every enquiry tagged with its source before we spend."
+      },
+      {
+        "title": "Audit",
+        "line": "Channels, site and competitors reviewed against enquiries."
+      },
+      {
+        "title": "Plan",
+        "line": "Pilot channels, budgets and a stop rule agreed."
+      },
+      {
+        "title": "Launch",
+        "line": "Search, content and paid tests go live in small steps."
+      },
+      {
+        "title": "Review",
+        "line": "Monthly report on qualified enquiries and cost per lead."
+      },
+      {
+        "title": "Scale or stop",
+        "line": "At day 90, what works is funded and the rest is cut."
+      }
+    ]
+  },
+  "engagement": {
+    "type": "engagement",
+    "anchor": "engagement",
+    "eyebrow": "Ways to work with us",
+    "heading": "Choose the engagement that fits",
+    "intro": "Almost every client starts with the 90-day pilot; the retainer only follows if the numbers justify it.",
+    "items": [
+      {
+        "title": "90-day pilot",
+        "bestFor": "Best for proving which channels work.",
+        "points": [
+          "Delivered as the Grow offer",
+          "Fixed pilot fee",
+          "Clear stop rule per channel"
+        ],
+        "buttonLabel": "Discuss this model"
+      },
+      {
+        "title": "Monthly retainer",
+        "bestFor": "Best after a pilot that worked.",
+        "points": [
+          "Channels that earned their place",
+          "Monthly report and planning call",
+          "Budget moves with the numbers"
+        ],
+        "buttonLabel": "Discuss this model"
+      },
+      {
+        "title": "Specialist support",
+        "bestFor": "Best when your team runs marketing.",
+        "points": [
+          "Audits, set-up or a single channel",
+          "Training for your team",
+          "Monthly review on request"
+        ],
+        "buttonLabel": "Discuss this model"
+      }
+    ]
+  },
+  "stack": {
+    "type": "technology",
+    "anchor": "stack",
+    "eyebrow": "Tools",
+    "heading": "Platforms and tools we work with",
+    "intro": "Set up in your accounts, so the data and history stay with you.",
+    "items": [
+      {
+        "code": "G4",
+        "name": "Google Analytics 4",
+        "role": "Analytics"
+      },
+      {
+        "code": "Tm",
+        "name": "Tag Manager",
+        "role": "Tracking"
+      },
+      {
+        "code": "Sc",
+        "name": "Search Console",
+        "role": "Search"
+      },
+      {
+        "code": "Ga",
+        "name": "Google Ads",
+        "role": "Paid search"
+      },
+      {
+        "code": "Ma",
+        "name": "Meta Ads",
+        "role": "Paid social"
+      },
+      {
+        "code": "Li",
+        "name": "LinkedIn Ads",
+        "role": "B2B social"
+      },
+      {
+        "code": "Bp",
+        "name": "Business Profile",
+        "role": "Local"
+      },
+      {
+        "code": "Mc",
+        "name": "Mailchimp / Brevo",
+        "role": "Email"
+      },
+      {
+        "code": "Hs",
+        "name": "HubSpot / Zoho",
+        "role": "CRM"
+      },
+      {
+        "code": "Ct",
+        "name": "Call tracking",
+        "role": "Phone leads"
+      },
+      {
+        "code": "Ut",
+        "name": "UTM tagging",
+        "role": "Source tracking"
+      },
+      {
+        "code": "Ls",
+        "name": "Looker Studio",
+        "role": "Reporting"
+      }
+    ]
+  },
+  "core": {
+    "type": "features",
+    "anchor": "core",
+    "eyebrow": "Core elements",
+    "heading": "What goes into every pilot",
+    "intro": null,
+    "items": [
+      {
+        "title": "Source tracking",
+        "icon": null,
+        "line": "Every enquiry tied to its channel."
+      },
+      {
+        "title": "Agreed definition",
+        "icon": null,
+        "line": "What counts as a qualified enquiry, in writing."
+      },
+      {
+        "title": "Small tests",
+        "icon": null,
+        "line": "Time-boxed campaigns with a stop rule."
+      },
+      {
+        "title": "Budget control",
+        "icon": null,
+        "line": "Spend grows only where leads do."
+      },
+      {
+        "title": "Landing pages",
+        "icon": null,
+        "line": "Pages built for one campaign and one action."
+      },
+      {
+        "title": "Search foundations",
+        "icon": null,
+        "line": "Technical fixes before content and ads."
+      },
+      {
+        "title": "Plain-language report",
+        "icon": null,
+        "line": "What we tried, what worked, what is next."
+      },
+      {
+        "title": "Your accounts",
+        "icon": null,
+        "line": "Ad, analytics and CRM access stays yours."
+      }
+    ]
+  },
+  "related": {
+    "type": "related",
+    "anchor": "related",
+    "eyebrow": "Related services",
+    "heading": "Pairs well with Digital Marketing",
+    "intro": null,
+    "link": null,
+    "items": [
+      {
+        "name": "Web Design",
+        "line": "Websites people understand in seconds — so the traffic you pay for turns into enquiries.",
+        "href": "/services/web-design",
+        "linkLabel": "Explore service"
+      },
+      {
+        "name": "Web Development",
+        "line": "Fast, secure sites with tracking and landing pages built in.",
+        "href": "/services/web-development",
+        "linkLabel": "Explore service"
+      },
+      {
+        "name": "Branding",
+        "line": "Strategy, identity and messaging that make campaigns easier to recognise.",
+        "href": "/services/branding",
+        "linkLabel": "Explore service"
+      }
+    ]
+  },
+  "painPoints": [
+    "Traffic is up but enquiries are not",
+    "No idea which channel brings real leads",
+    "Ad spend with no stop rule",
+    "Reports full of clicks and impressions"
+  ],
+  "offer": "Grow",
+  "timeline": "90-day pilot, then monthly",
+  "includes": null,
+  "pricing": "Pilot fee, then retainer",
+  "resultsPoints": [
+    "Qualified enquiries tracked by source",
+    "Cost per qualified lead reported monthly",
+    "Channels cut or scaled at the 90-day review"
+  ],
+  "handover": "All ad accounts, analytics and dashboards stay in your name. If we stop working together, you keep everything and the history.\n\nYou get one monthly report in plain language — what we tried, what worked, what we stopped and what comes next.",
+  "relatedCaseStudy": "d2c-skincare",
+  "featuredImage": {
+    "url": "/images/227dca4647f16672.jpg",
+    "height": 751,
+    "width": 1200,
+    "alt": "Laptop showing an analytics dashboard with sticky notes beside it",
+    "srcset": []
+  },
+  "whatYouGet": [
+    {
+      "title": "Tracking you can trust",
+      "line": "Every enquiry tagged with its source before we spend."
+    },
+    {
+      "title": "Search & content plan",
+      "line": "High-intent keywords mapped to pages that convert."
+    },
+    {
+      "title": "Paid tests",
+      "line": "Small, time-boxed campaigns with a clear stop rule."
+    },
+    {
+      "title": "Monthly report",
+      "line": "Qualified enquiries and cost per lead, in plain language."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How soon will we see results?",
+      "answer": "The pilot runs for 90 days. Tracking and quick fixes land in the first two weeks; we review results and decide what to scale at day 90."
+    },
+    {
+      "question": "Do we need a large ad budget?",
+      "answer": "No. Pilots start small and stay time-boxed, with a clear stop rule. Budget only grows when a channel is producing qualified enquiries."
+    },
+    {
+      "question": "Who owns the ad accounts?",
+      "answer": "You do. Accounts, pixels and analytics are set up in your name, and we work in them with access you can remove at any time."
+    },
+    {
+      "question": "Can you work with our existing website?",
+      "answer": "Usually, yes. If the site blocks tracking or loses enquiries, we fix those first — or recommend our Web Development team if it needs more."
+    }
+  ],
+  "subServices": [
+    {
+      "name": "SEO and AI Optimization",
+      "slug": "seo-ai-optimization",
+      "href": "/services/digital-marketing/seo-ai-optimization"
+    },
+    {
+      "name": "PPC Management",
+      "slug": "ppc-management",
+      "href": "/services/digital-marketing/ppc-management"
+    },
+    {
+      "name": "Email Marketing",
+      "slug": "email-marketing",
+      "href": "/services/digital-marketing/email-marketing"
+    },
+    {
+      "name": "Social Media Marketing",
+      "slug": "social-media-marketing",
+      "href": "/services/digital-marketing/social-media-marketing"
+    },
+    {
+      "name": "Content Marketing",
+      "slug": "content-marketing",
+      "href": "/services/digital-marketing/content-marketing"
+    }
+  ],
+  "showCtaBand": true,
+  "ctaBand": {
+    "heading": "Ready to grow enquiries? Let’s plan a pilot.",
+    "highlight": "Let’s plan a pilot.",
+    "text": "Tell us where your leads come from today. We reply with next steps and a pilot plan.",
+    "buttonLabel": null
+  },
+  "seo": {
+    "metaTitle": "Digital Marketing — measured in qualified enquiries",
+    "metaDescription": "Search, content and paid campaigns measured against qualified enquiries, not vanity clicks — starting with a 90-day pilot.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

@@ -1,0 +1,391 @@
+{
+  "name": "Flutter",
+  "slug": "flutter-app-development",
+  "pillar": "mobile-app-development",
+  "href": "/services/mobile-app-development/flutter-app-development",
+  "layout": "sections",
+  "hero": {
+    "eyebrow": "Mobile App Development · Flutter",
+    "headline": "One codebase, pixel-perfect on every screen.",
+    "highlight": "pixel-perfect on every screen.",
+    "lead": "Flutter apps that look exactly as designed on iOS, Android and the web — ideal when your brand needs custom visuals and you want one team to build them.",
+    "buttons": [
+      {
+        "label": "Plan my Flutter app",
+        "href": "/contact"
+      },
+      {
+        "label": "See how we work",
+        "href": "#process"
+      }
+    ],
+    "notes": [
+      "Fixed scope before we start",
+      "Code and store accounts in your name"
+    ]
+  },
+  "featuredImage": {
+    "url": "/images/c55551939349253c.jpg",
+    "height": 751,
+    "width": 1200,
+    "alt": "Designer’s hands arranging wireframe cards next to a tablet showing a clean page layout",
+    "srcset": []
+  },
+  "sections": [
+    {
+      "type": "capabilities",
+      "anchor": "what-we-build",
+      "eyebrow": "What we build",
+      "heading": "Flutter development services",
+      "intro": "Six kinds of work we take on most — each scoped, built and tested the same careful way.",
+      "items": [
+        {
+          "title": "Custom, on-brand apps",
+          "icon": "sparkles",
+          "line": "Bespoke interfaces that match your brand exactly."
+        },
+        {
+          "title": "iOS, Android & web",
+          "icon": "devices",
+          "line": "One codebase for phones, tablets and the browser."
+        },
+        {
+          "title": "Dashboards & data apps",
+          "icon": "chart",
+          "line": "Charts and reports that stay smooth with lots of data."
+        },
+        {
+          "title": "Location & maps",
+          "icon": "pin",
+          "line": "Tracking, routes and nearby search for on-the-go users."
+        },
+        {
+          "title": "Platform channels",
+          "icon": "plug",
+          "line": "Native Swift and Kotlin code where a feature needs it."
+        },
+        {
+          "title": "MVP builds",
+          "icon": "flask",
+          "line": "A focused first version to test with real users quickly."
+        }
+      ],
+      "band": {
+        "heading": "Have a Flutter project in mind?",
+        "text": "Share your requirement — we reply with a suggested approach and the questions we need answered.",
+        "button": {
+          "label": "Share your requirement",
+          "href": "/contact"
+        }
+      }
+    },
+    {
+      "type": "technology",
+      "anchor": "stack",
+      "eyebrow": "Technology",
+      "heading": "Flutter tools and packages we use",
+      "intro": "Well-maintained packages only, checked for support and licence before we add them.",
+      "items": [
+        {
+          "code": "Fl",
+          "name": "Flutter",
+          "role": "App framework"
+        },
+        {
+          "code": "Dt",
+          "name": "Dart",
+          "role": "Language"
+        },
+        {
+          "code": "Rp",
+          "name": "Riverpod",
+          "role": "App state"
+        },
+        {
+          "code": "Bl",
+          "name": "Bloc",
+          "role": "App state"
+        },
+        {
+          "code": "GR",
+          "name": "go_router",
+          "role": "Navigation"
+        },
+        {
+          "code": "Dio",
+          "name": "Dio",
+          "role": "API calls"
+        },
+        {
+          "code": "Dr",
+          "name": "Drift",
+          "role": "On-device data"
+        },
+        {
+          "code": "Fb",
+          "name": "Firebase",
+          "role": "Push & analytics"
+        },
+        {
+          "code": "Cm",
+          "name": "Codemagic",
+          "role": "Cloud builds"
+        },
+        {
+          "code": "Cr",
+          "name": "Crashlytics",
+          "role": "Crash reports"
+        },
+        {
+          "code": "IT",
+          "name": "Integration tests",
+          "role": "Journey tests"
+        },
+        {
+          "code": "DT",
+          "name": "DevTools",
+          "role": "Performance"
+        }
+      ]
+    },
+    {
+      "type": "process",
+      "anchor": "process",
+      "eyebrow": "How we work",
+      "heading": "From first call to a live app",
+      "intro": "The same six steps on every project, so you always know what happens next and what you approve.",
+      "steps": [
+        {
+          "title": "Discover",
+          "line": "Goals, users and target platforms."
+        },
+        {
+          "title": "Design",
+          "line": "Custom screens and motion in your brand."
+        },
+        {
+          "title": "Build",
+          "line": "Dart screens, state and integrations."
+        },
+        {
+          "title": "Test",
+          "line": "Widget, integration and real-device tests."
+        },
+        {
+          "title": "Release",
+          "line": "App Store, Google Play and web."
+        },
+        {
+          "title": "Support",
+          "line": "Flutter, iOS and Android updates."
+        }
+      ]
+    },
+    {
+      "type": "features",
+      "anchor": "core",
+      "eyebrow": "What every build includes",
+      "heading": "What every Flutter app includes",
+      "intro": null,
+      "items": [
+        {
+          "title": "Your design system",
+          "icon": "palette",
+          "line": "Brand colours and type as reusable widgets."
+        },
+        {
+          "title": "Smooth animation",
+          "icon": "gauge",
+          "line": "Frame rate checked on real devices."
+        },
+        {
+          "title": "Adaptive layouts",
+          "icon": "devices",
+          "line": "Phone, tablet and web layouts."
+        },
+        {
+          "title": "Push notifications",
+          "icon": "bell",
+          "line": "Set up and tested on both stores."
+        },
+        {
+          "title": "Automated tests",
+          "icon": "flask",
+          "line": "Widget and journey tests on each build."
+        },
+        {
+          "title": "Accessible widgets",
+          "icon": "access",
+          "line": "Semantics, text scaling and contrast checked."
+        },
+        {
+          "title": "Crash monitoring",
+          "icon": "bug",
+          "line": "Errors reported with the exact cause."
+        },
+        {
+          "title": "Handover notes",
+          "icon": "file",
+          "line": "Builds and releases documented."
+        }
+      ]
+    },
+    {
+      "type": "standards",
+      "anchor": null,
+      "eyebrow": "Our build standards",
+      "heading": "Commitments you can hold us to",
+      "intro": null,
+      "items": [
+        {
+          "figure": "60",
+          "label": "frames per second targeted for scrolling and animation"
+        },
+        {
+          "figure": "99.5%",
+          "label": "crash-free sessions targeted and tracked from day one"
+        },
+        {
+          "figure": "AA",
+          "label": "accessibility checked for screen readers and text sizes"
+        },
+        {
+          "figure": "100%",
+          "label": "of source code, store accounts and pipelines in your name"
+        }
+      ]
+    },
+    {
+      "type": "engagement",
+      "anchor": "engagement",
+      "eyebrow": "Ways to work with us",
+      "heading": "Choose the engagement that fits",
+      "intro": "Start with one model and switch later — many clients begin with a fixed-scope build, then move to support.",
+      "items": [
+        {
+          "title": "Fixed-scope release",
+          "bestFor": "Best for a new app or a defined first version.",
+          "points": [
+            "Agreed scope and milestones",
+            "Fixed price per milestone",
+            "Test build every two weeks"
+          ],
+          "buttonLabel": "Discuss this model"
+        },
+        {
+          "title": "Dedicated app team",
+          "bestFor": "Best for products that ship every few weeks.",
+          "points": [
+            "Developers, QA and design as needed",
+            "Works in your sprints and tools",
+            "Scale up or down monthly"
+          ],
+          "buttonLabel": "Discuss this model"
+        },
+        {
+          "title": "App care plan",
+          "bestFor": "Best for a live app that must keep working.",
+          "points": [
+            "Updates for each new iOS and Android",
+            "Crash monitoring and fixes",
+            "Store listing and review checks"
+          ],
+          "buttonLabel": "Discuss this model"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "anchor": "faq",
+      "eyebrow": "FAQs",
+      "heading": "Flutter questions",
+      "intro": "Something else on your mind? Ask us directly — we reply within one working day.",
+      "buttonLabel": "Ask a question",
+      "items": [
+        {
+          "question": "Flutter or React Native?",
+          "answer": "Flutter suits apps with highly custom, branded visuals or a web version from the same code. React Native suits teams that already use React. We recommend one after discovery."
+        },
+        {
+          "question": "Is Flutter a safe long-term choice?",
+          "answer": "Flutter is open source, backed by Google and used by large companies worldwide. The code is yours, and Dart developers are increasingly easy to hire."
+        },
+        {
+          "question": "Do you publish to the App Store and Google Play?",
+          "answer": "Yes. We prepare the store listings, screenshots and privacy details, submit the builds and handle reviewer questions — using developer accounts in your company’s name."
+        },
+        {
+          "question": "Can the same app run on the web?",
+          "answer": "Yes. Flutter can build a web version too — best for app-like tools and dashboards rather than content websites."
+        },
+        {
+          "question": "Who owns the code and the store listing?",
+          "answer": "You do. Source code, signing keys, store accounts and the build pipeline are set up in your name from the start, with notes so any developer can continue."
+        }
+      ]
+    },
+    {
+      "type": "related",
+      "anchor": "related",
+      "eyebrow": "More Mobile App Development services",
+      "heading": "Other ways we build apps",
+      "intro": null,
+      "link": {
+        "label": "Mobile App Development overview",
+        "href": "/services/mobile-app-development"
+      },
+      "items": [
+        {
+          "name": "Hybrid App Development",
+          "line": "One app for iOS and Android, built from your web skills.",
+          "href": "/services/mobile-app-development/hybrid-app-development",
+          "linkLabel": null
+        },
+        {
+          "name": "Swift",
+          "line": "iPhone and iPad apps built the way Apple intends.",
+          "href": "/services/mobile-app-development/swift-app-development",
+          "linkLabel": null
+        },
+        {
+          "name": "React Native",
+          "line": "Native apps for iOS and Android from one React codebase.",
+          "href": "/services/mobile-app-development/react-native-app-development",
+          "linkLabel": null
+        },
+        {
+          "name": "Kotlin",
+          "line": "Android apps that feel at home on every Android phone.",
+          "href": "/services/mobile-app-development/kotlin-app-development",
+          "linkLabel": null
+        },
+        {
+          "name": "Java",
+          "line": "Keep your Java Android app stable, secure and up to date.",
+          "href": "/services/mobile-app-development/java-app-development",
+          "linkLabel": null
+        },
+        {
+          "name": "Native App Development",
+          "line": "Separate iOS and Android apps for the best possible experience.",
+          "href": "/services/mobile-app-development/native-app-development",
+          "linkLabel": null
+        }
+      ]
+    }
+  ],
+  "showCtaBand": true,
+  "ctaBand": {
+    "heading": "Planning a Flutter project? Let’s scope it.",
+    "highlight": "Let’s scope it.",
+    "text": "Tell us what it needs to do. We reply with next steps, a recommended approach and a clear way forward.",
+    "buttonLabel": null
+  },
+  "seo": {
+    "metaTitle": "Flutter App Development",
+    "metaDescription": "Flutter apps for iOS, Android and web from one Dart codebase — custom, on-brand visuals with smooth performance on every device.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

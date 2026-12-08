@@ -1,0 +1,265 @@
+{
+  "name": "SEO and AI Optimization",
+  "slug": "seo-ai-optimization",
+  "pillar": "digital-marketing",
+  "href": "/services/digital-marketing/seo-ai-optimization",
+  "layout": "sections-form",
+  "hero": {
+    "eyebrow": "Digital Marketing · SEO and AI Optimization",
+    "headline": "Be found in search — and in AI answers.",
+    "highlight": "and in AI answers.",
+    "lead": "Technical fixes, pages built around buyer questions and structured content that search engines and AI assistants can quote — measured in qualified enquiries, not rankings alone.",
+    "buttons": [
+      {
+        "label": "Get an SEO review",
+        "href": "#enquiry-section"
+      },
+      {
+        "label": "See how it works",
+        "href": "#approach"
+      }
+    ],
+    "notes": [
+      "90-day pilot first",
+      "Accounts stay in your name"
+    ]
+  },
+  "featuredImage": {
+    "url": "/images/b13c8ea0390da677.jpg",
+    "height": 675,
+    "width": 1200,
+    "alt": "Laptop showing a circular performance gauge on screen",
+    "srcset": []
+  },
+  "sections": [
+    {
+      "type": "capabilities",
+      "anchor": "included",
+      "eyebrow": "What’s included",
+      "heading": "Our SEO and AI Optimization services",
+      "intro": "Six workstreams, planned together so each fix builds on the last.",
+      "items": [
+        {
+          "title": "Technical SEO",
+          "icon": "gauge",
+          "line": "Crawlability, indexing, Core Web Vitals and site structure fixed first."
+        },
+        {
+          "title": "Keyword & intent research",
+          "icon": "search",
+          "line": "High-intent searches mapped to the pages that should answer them."
+        },
+        {
+          "title": "On-page optimisation",
+          "icon": "file",
+          "line": "Titles, headings, internal links and copy that answer buyer questions."
+        },
+        {
+          "title": "AI search optimisation",
+          "icon": "sparkles",
+          "line": "Clear, structured answers and schema that AI assistants can cite."
+        },
+        {
+          "title": "Local SEO",
+          "icon": "pin",
+          "line": "Business Profile, local pages and listings for searches near you."
+        },
+        {
+          "title": "Authority building",
+          "icon": "link",
+          "line": "Relevant mentions and links earned through useful content, not link schemes."
+        }
+      ],
+      "band": null
+    },
+    {
+      "type": "outcomes",
+      "anchor": "outcomes",
+      "eyebrow": "Business outcomes",
+      "heading": "What changes when search works",
+      "intro": "SEO is slow to start and compounding once it works. We set expectations at the start and report against them.",
+      "items": [
+        "More enquiries from people already searching for what you sell",
+        "Pages that answer questions clearly enough for AI assistants to quote",
+        "Fewer technical issues holding good pages back",
+        "A monthly report that links rankings to enquiries"
+      ]
+    },
+    {
+      "type": "process",
+      "anchor": "approach",
+      "eyebrow": "Our approach",
+      "heading": "How we run SEO for you",
+      "intro": "Four steps, reviewed with you at each stage — and a clear decision at day 90.",
+      "steps": [
+        {
+          "title": "Audit",
+          "line": "Technical, content and tracking audit of the current site."
+        },
+        {
+          "title": "Research",
+          "line": "Keywords and questions mapped to pages, by intent."
+        },
+        {
+          "title": "Fix & build",
+          "line": "Technical fixes first, then page improvements in priority order."
+        },
+        {
+          "title": "Measure & scale",
+          "line": "Enquiries by page reviewed monthly; what works is extended."
+        }
+      ]
+    },
+    {
+      "type": "offer",
+      "anchor": "offer",
+      "eyebrow": "How we start",
+      "heading": "A 90-day pilot, then monthly",
+      "intro": "SEO and AI Optimization is delivered through our Grow offer: a 90-day pilot first, then monthly work only if the numbers justify it.",
+      "points": [
+        "Qualified enquiries tracked by source",
+        "Cost per qualified lead reported monthly",
+        "Channels cut or scaled at the 90-day review"
+      ],
+      "linkedOffer": "Grow",
+      "card": {
+        "tag": "Grow",
+        "heading": "Search, content and paid tests",
+        "bestFor": "For teams ready to grow qualified enquiries.",
+        "includes": null,
+        "timeline": "90-day pilot, then monthly",
+        "pricing": "Pilot fee, then retainer"
+      },
+      "buttonLabel": "Ask about Grow"
+    },
+    {
+      "type": "tools",
+      "anchor": "tools",
+      "eyebrow": "Tools",
+      "heading": "Platforms and tools we work with",
+      "intro": "Set up in your accounts, so the data and history stay with you.",
+      "items": [
+        {
+          "code": "Sc",
+          "name": "Search Console",
+          "role": "Indexing"
+        },
+        {
+          "code": "G4",
+          "name": "Google Analytics 4",
+          "role": "Analytics"
+        },
+        {
+          "code": "Tm",
+          "name": "Tag Manager",
+          "role": "Tracking"
+        },
+        {
+          "code": "Bp",
+          "name": "Business Profile",
+          "role": "Local"
+        },
+        {
+          "code": "Sf",
+          "name": "Screaming Frog",
+          "role": "Crawling"
+        },
+        {
+          "code": "Lh",
+          "name": "Lighthouse",
+          "role": "Speed"
+        },
+        {
+          "code": "Sm",
+          "name": "Schema markup",
+          "role": "Structured data"
+        },
+        {
+          "code": "Ls",
+          "name": "Looker Studio",
+          "role": "Reporting"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "anchor": "faq",
+      "eyebrow": "FAQs",
+      "heading": "SEO and AI Optimization questions",
+      "intro": "Something else on your mind? Ask in the form below — we reply within one working day.",
+      "buttonLabel": "Ask a question",
+      "items": [
+        {
+          "question": "How long does SEO take to show results?",
+          "answer": "Technical fixes and tracking land in the first weeks. Rankings and enquiries usually build over three to six months, which is why we review the pilot at day 90 against agreed numbers."
+        },
+        {
+          "question": "What is AI search optimisation?",
+          "answer": "Making your pages easy for AI assistants and AI search results to understand and quote: clear answers to real questions, structured data and consistent facts about your business across the web."
+        },
+        {
+          "question": "Do you guarantee first-page rankings?",
+          "answer": "No one can honestly guarantee rankings. We commit to the work, the reporting and a clear decision at day 90 on what to scale or stop."
+        },
+        {
+          "question": "Will you need to change our website?",
+          "answer": "Often a little. Most technical fixes and page improvements can be made in your CMS. If the site itself blocks progress, we say so and can involve our Web Development team."
+        }
+      ]
+    },
+    {
+      "type": "enquiry",
+      "anchor": "enquiry-section",
+      "eyebrow": "Start with a 90-day pilot",
+      "heading": "Tell us about your goals.",
+      "intro": "Share where your enquiries come from today. We reply with clear next steps and a pilot plan.",
+      "service": "digital-marketing"
+    },
+    {
+      "type": "related",
+      "anchor": "related",
+      "eyebrow": "More Digital Marketing services",
+      "heading": "Works well alongside SEO and AI Optimization",
+      "intro": null,
+      "link": {
+        "label": "Digital Marketing overview",
+        "href": "/services/digital-marketing"
+      },
+      "items": [
+        {
+          "name": "PPC Management",
+          "line": "Paid campaigns with a clear stop rule.",
+          "href": "/services/digital-marketing/ppc-management",
+          "linkLabel": "Learn more"
+        },
+        {
+          "name": "Email Marketing",
+          "line": "Emails people open, read and act on.",
+          "href": "/services/digital-marketing/email-marketing",
+          "linkLabel": "Learn more"
+        },
+        {
+          "name": "Social Media Marketing",
+          "line": "Social media that brings enquiries, not just likes.",
+          "href": "/services/digital-marketing/social-media-marketing",
+          "linkLabel": "Learn more"
+        },
+        {
+          "name": "Content Marketing",
+          "line": "Content that answers the questions buyers ask.",
+          "href": "/services/digital-marketing/content-marketing",
+          "linkLabel": "Learn more"
+        }
+      ]
+    }
+  ],
+  "showCtaBand": false,
+  "ctaBand": null,
+  "seo": {
+    "metaTitle": "SEO and AI Optimization",
+    "metaDescription": "Technical SEO, on-page work and AI-search optimisation measured in qualified enquiries. Start with a 90-day pilot under our Grow offer.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

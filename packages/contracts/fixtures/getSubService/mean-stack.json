@@ -1,0 +1,397 @@
+{
+  "name": "MEAN Stack",
+  "slug": "mean-stack",
+  "pillar": "web-development",
+  "href": "/services/web-development/mean-stack",
+  "layout": "sections",
+  "hero": {
+    "eyebrow": "Web Development · MEAN Stack",
+    "headline": "Business applications on one JavaScript stack.",
+    "highlight": "one JavaScript stack.",
+    "lead": "MongoDB, Express, Angular and Node.js for data-rich portals, dashboards and internal tools — structured, typed and tested, with code your team can take over.",
+    "buttons": [
+      {
+        "label": "Discuss your MEAN project",
+        "href": "/contact"
+      },
+      {
+        "label": "See how we work",
+        "href": "#process"
+      }
+    ],
+    "notes": [
+      "Fixed scope before we start",
+      "Code and accounts in your name"
+    ]
+  },
+  "featuredImage": {
+    "url": "/images/5d9c58fe5d92d12b.jpg",
+    "height": 751,
+    "width": 1200,
+    "alt": "Two monitors showing a code editor and a web application preview on a desk",
+    "srcset": []
+  },
+  "sections": [
+    {
+      "type": "capabilities",
+      "anchor": "what-we-build",
+      "eyebrow": "What we build",
+      "heading": "MEAN stack development services",
+      "intro": "Six kinds of work we take on most — each scoped, built and tested the same careful way.",
+      "items": [
+        {
+          "title": "Enterprise web applications",
+          "icon": "dash",
+          "line": "Portals and line-of-business apps with complex forms, roles and workflows."
+        },
+        {
+          "title": "Dashboards & reporting",
+          "icon": "chart",
+          "line": "Real-time views of your data, with filters, exports and alerts."
+        },
+        {
+          "title": "APIs & integrations",
+          "icon": "plug",
+          "line": "Node.js and Express APIs that connect your app to CRM, ERP and payment systems."
+        },
+        {
+          "title": "Single-page applications",
+          "icon": "code",
+          "line": "Fast Angular front ends that feel like desktop software in the browser."
+        },
+        {
+          "title": "Migration & modernisation",
+          "icon": "refresh",
+          "line": "Move ageing AngularJS or legacy apps to current Angular in stages."
+        },
+        {
+          "title": "Maintenance & support",
+          "icon": "shield",
+          "line": "Dependency updates, monitoring and fixes for live MEAN applications."
+        }
+      ],
+      "band": {
+        "heading": "Have a MEAN Stack project in mind?",
+        "text": "Share your requirement — we reply with a suggested approach and the questions we need answered.",
+        "button": {
+          "label": "Share your requirement",
+          "href": "/contact"
+        }
+      }
+    },
+    {
+      "type": "technology",
+      "anchor": "stack",
+      "eyebrow": "Technology",
+      "heading": "The MEAN stack and the tools around it",
+      "intro": "Angular suits large, form-heavy business apps; we will say so if MERN or PHP fits your project better.",
+      "items": [
+        {
+          "code": "Mg",
+          "name": "MongoDB",
+          "role": "Database"
+        },
+        {
+          "code": "Ex",
+          "name": "Express",
+          "role": "API framework"
+        },
+        {
+          "code": "Ng",
+          "name": "Angular",
+          "role": "Front end"
+        },
+        {
+          "code": "No",
+          "name": "Node.js",
+          "role": "Runtime"
+        },
+        {
+          "code": "Ts",
+          "name": "TypeScript",
+          "role": "Typed code"
+        },
+        {
+          "code": "Rx",
+          "name": "RxJS",
+          "role": "Data streams"
+        },
+        {
+          "code": "Ma",
+          "name": "Angular Material",
+          "role": "UI components"
+        },
+        {
+          "code": "Mo",
+          "name": "Mongoose",
+          "role": "Data models"
+        },
+        {
+          "code": "Jw",
+          "name": "JWT & OAuth",
+          "role": "Sign-in"
+        },
+        {
+          "code": "Rd",
+          "name": "Redis",
+          "role": "Cache & queues"
+        },
+        {
+          "code": "Je",
+          "name": "Jest & Cypress",
+          "role": "Testing"
+        },
+        {
+          "code": "Dk",
+          "name": "Docker",
+          "role": "Deployment"
+        }
+      ]
+    },
+    {
+      "type": "process",
+      "anchor": "process",
+      "eyebrow": "How we work",
+      "heading": "From first call to a stable release",
+      "intro": "The same six steps on every project, so you always know what happens next and what you approve.",
+      "steps": [
+        {
+          "title": "Discover",
+          "line": "Users, data, roles and the systems the app must connect to."
+        },
+        {
+          "title": "Architect",
+          "line": "Data model, API contracts and module plan you sign off."
+        },
+        {
+          "title": "Design",
+          "line": "Screens and flows for every role, clicked through first."
+        },
+        {
+          "title": "Build",
+          "line": "Two-week sprints with a working demo at the end of each."
+        },
+        {
+          "title": "Test & secure",
+          "line": "Unit, end-to-end and security tests before release."
+        },
+        {
+          "title": "Launch & support",
+          "line": "Monitored release and a 30-day warranty."
+        }
+      ]
+    },
+    {
+      "type": "features",
+      "anchor": "core",
+      "eyebrow": "What every build includes",
+      "heading": "What every MEAN build includes",
+      "intro": null,
+      "items": [
+        {
+          "title": "TypeScript throughout",
+          "icon": "code",
+          "line": "Typed code on both front and back end."
+        },
+        {
+          "title": "Modular architecture",
+          "icon": "layers",
+          "line": "Features split into modules that grow cleanly."
+        },
+        {
+          "title": "Roles & permissions",
+          "icon": "key",
+          "line": "Every user sees only what they should."
+        },
+        {
+          "title": "Designed data model",
+          "icon": "db",
+          "line": "MongoDB schemas planned, validated and indexed."
+        },
+        {
+          "title": "Automated tests",
+          "icon": "flask",
+          "line": "Unit and end-to-end tests on critical paths."
+        },
+        {
+          "title": "Secure APIs",
+          "icon": "shield",
+          "line": "Validated input, rate limits and token sign-in."
+        },
+        {
+          "title": "Performance",
+          "icon": "gauge",
+          "line": "Lazy-loaded modules and cached API responses."
+        },
+        {
+          "title": "Documented handover",
+          "icon": "file",
+          "line": "Setup notes, API docs and a team walkthrough."
+        }
+      ]
+    },
+    {
+      "type": "standards",
+      "anchor": null,
+      "eyebrow": "Our build standards",
+      "heading": "Commitments you can hold us to",
+      "intro": null,
+      "items": [
+        {
+          "figure": "TS",
+          "label": "TypeScript end to end — typed front end and API"
+        },
+        {
+          "figure": "14",
+          "label": "days between working demos you can click through"
+        },
+        {
+          "figure": "90+",
+          "label": "mobile performance score targeted at launch"
+        },
+        {
+          "figure": "100%",
+          "label": "of the code, repo and accounts in your name"
+        }
+      ]
+    },
+    {
+      "type": "engagement",
+      "anchor": "engagement",
+      "eyebrow": "Ways to work with us",
+      "heading": "Choose the engagement that fits",
+      "intro": "Start with one model and switch later — many clients begin with a fixed-scope build, then move to support.",
+      "items": [
+        {
+          "title": "Fixed-scope project",
+          "bestFor": "Best when requirements are clear.",
+          "points": [
+            "Agreed scope and milestones",
+            "Fixed price per milestone",
+            "Demo every two weeks"
+          ],
+          "buttonLabel": "Discuss this model"
+        },
+        {
+          "title": "Dedicated developer",
+          "bestFor": "Best for ongoing product work.",
+          "points": [
+            "Full-time or part-time developer",
+            "Works in your tools and sprints",
+            "Scale up or down monthly"
+          ],
+          "buttonLabel": "Discuss this model"
+        },
+        {
+          "title": "Support & maintenance",
+          "bestFor": "Best for live sites and applications.",
+          "points": [
+            "Security and dependency updates",
+            "Fixes with agreed response times",
+            "Monthly health report"
+          ],
+          "buttonLabel": "Discuss this model"
+        }
+      ]
+    },
+    {
+      "type": "work",
+      "anchor": "work",
+      "eyebrow": "Selected work",
+      "heading": "Proof, not promises",
+      "intro": null,
+      "link": {
+        "label": "All case studies",
+        "href": "/case-studies"
+      },
+      "caseStudy": "logistics-saas"
+    },
+    {
+      "type": "faq",
+      "anchor": "faq",
+      "eyebrow": "FAQs",
+      "heading": "MEAN Stack questions",
+      "intro": "Something else on your mind? Ask us directly — we reply within one working day.",
+      "buttonLabel": "Ask a question",
+      "items": [
+        {
+          "question": "When is MEAN a better choice than MERN?",
+          "answer": "Angular gives large, form-heavy business apps a clear structure out of the box, which helps bigger teams. For lighter, highly interactive interfaces we often recommend React (MERN) instead."
+        },
+        {
+          "question": "Is MongoDB right for our data?",
+          "answer": "For flexible or document-shaped data, yes. If your data is highly relational — accounts, ledgers, strict reporting — we may recommend PostgreSQL or MySQL alongside or instead."
+        },
+        {
+          "question": "Can you take over an existing Angular or Node.js app?",
+          "answer": "Yes. We start with a short code audit, then fix, upgrade or extend it in stages, with tests added as we go."
+        },
+        {
+          "question": "Who owns the code?",
+          "answer": "You do. The repository, hosting and accounts are in your name from day one, and everything is documented at handover."
+        },
+        {
+          "question": "Do you offer support after launch?",
+          "answer": "Every launch includes 30 days of monitoring and fixes. After that, an optional monthly support plan covers updates and fixes."
+        }
+      ]
+    },
+    {
+      "type": "related",
+      "anchor": "related",
+      "eyebrow": "More Web Development services",
+      "heading": "Other ways we build",
+      "intro": null,
+      "link": {
+        "label": "Web Development overview",
+        "href": "/services/web-development"
+      },
+      "items": [
+        {
+          "name": "PHP Framework",
+          "line": "Laravel and other proven PHP frameworks.",
+          "href": "/services/web-development/php-framework",
+          "linkLabel": null
+        },
+        {
+          "name": "MERN Stack",
+          "line": "Fast, interactive web apps built with React.",
+          "href": "/services/web-development/mern-stack",
+          "linkLabel": null
+        },
+        {
+          "name": "E-Commerce",
+          "line": "Online stores that sell, not just list.",
+          "href": "/services/web-development/e-commerce",
+          "linkLabel": null
+        },
+        {
+          "name": "WordPress",
+          "line": "WordPress sites your team can update — without breaking them.",
+          "href": "/services/web-development/wordpress",
+          "linkLabel": null
+        },
+        {
+          "name": "CMS",
+          "line": "A CMS built around how your team publishes.",
+          "href": "/services/web-development/cms",
+          "linkLabel": null
+        }
+      ]
+    }
+  ],
+  "showCtaBand": true,
+  "ctaBand": {
+    "heading": "Planning a MEAN Stack project? Let’s scope it.",
+    "highlight": "Let’s scope it.",
+    "text": "Tell us what it needs to do. We reply with next steps, a recommended approach and a clear way forward.",
+    "buttonLabel": null
+  },
+  "seo": {
+    "metaTitle": "MEAN Stack Development — MongoDB, Express, Angular, Node.js",
+    "metaDescription": "MEAN stack web applications — Angular front ends on Node.js and MongoDB — for portals, dashboards and internal tools, tested and handed over with code you own.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

@@ -1,0 +1,391 @@
+{
+  "name": "Native App Development",
+  "slug": "native-app-development",
+  "pillar": "mobile-app-development",
+  "href": "/services/mobile-app-development/native-app-development",
+  "layout": "sections",
+  "hero": {
+    "eyebrow": "Mobile App Development · Native App Development",
+    "headline": "Separate iOS and Android apps for the best possible experience.",
+    "highlight": "for the best possible experience.",
+    "lead": "Two fully native apps — Swift for iOS, Kotlin for Android — when performance, device features and platform feel matter more than a shared codebase.",
+    "buttons": [
+      {
+        "label": "Plan my native apps",
+        "href": "/contact"
+      },
+      {
+        "label": "See how we work",
+        "href": "#process"
+      }
+    ],
+    "notes": [
+      "Fixed scope before we start",
+      "Code and store accounts in your name"
+    ]
+  },
+  "featuredImage": {
+    "url": "/images/b13c8ea0390da677.jpg",
+    "height": 675,
+    "width": 1200,
+    "alt": "Laptop showing a circular performance gauge on screen",
+    "srcset": []
+  },
+  "sections": [
+    {
+      "type": "capabilities",
+      "anchor": "what-we-build",
+      "eyebrow": "What we build",
+      "heading": "Native app development services",
+      "intro": "Six kinds of work we take on most — each scoped, built and tested the same careful way.",
+      "items": [
+        {
+          "title": "Performance-critical apps",
+          "icon": "cpu",
+          "line": "Smooth graphics, fast start-up and heavy on-device work."
+        },
+        {
+          "title": "Device features",
+          "icon": "pin",
+          "line": "Bluetooth, NFC, sensors, camera and background location."
+        },
+        {
+          "title": "Banking-grade security",
+          "icon": "fingerprint",
+          "line": "Biometrics, secure enclaves and certificate pinning."
+        },
+        {
+          "title": "Widgets & wearables",
+          "icon": "grid",
+          "line": "Home-screen widgets, Apple Watch and Wear OS."
+        },
+        {
+          "title": "Parallel releases",
+          "icon": "workflow",
+          "line": "iOS and Android built and released in step."
+        },
+        {
+          "title": "Shared back end",
+          "icon": "db",
+          "line": "One API and admin serving both apps."
+        }
+      ],
+      "band": {
+        "heading": "Have a Native App Development project in mind?",
+        "text": "Share your requirement — we reply with a suggested approach and the questions we need answered.",
+        "button": {
+          "label": "Share your requirement",
+          "href": "/contact"
+        }
+      }
+    },
+    {
+      "type": "technology",
+      "anchor": "stack",
+      "eyebrow": "Technology",
+      "heading": "Native tools we use on each platform",
+      "intro": "Each platform’s own language and tools — no extra layer between your app and the device.",
+      "items": [
+        {
+          "code": "Sw",
+          "name": "Swift",
+          "role": "iOS language"
+        },
+        {
+          "code": "SU",
+          "name": "SwiftUI",
+          "role": "iOS interface"
+        },
+        {
+          "code": "Kt",
+          "name": "Kotlin",
+          "role": "Android language"
+        },
+        {
+          "code": "JC",
+          "name": "Jetpack Compose",
+          "role": "Android interface"
+        },
+        {
+          "code": "Xc",
+          "name": "Xcode",
+          "role": "iOS development"
+        },
+        {
+          "code": "As",
+          "name": "Android Studio",
+          "role": "Android development"
+        },
+        {
+          "code": "KMP",
+          "name": "Kotlin Multiplatform",
+          "role": "Optional shared logic"
+        },
+        {
+          "code": "GQL",
+          "name": "REST & GraphQL",
+          "role": "Shared API"
+        },
+        {
+          "code": "TF",
+          "name": "TestFlight",
+          "role": "iOS beta"
+        },
+        {
+          "code": "GP",
+          "name": "Play Console",
+          "role": "Android testing"
+        },
+        {
+          "code": "Fb",
+          "name": "Firebase",
+          "role": "Push & analytics"
+        },
+        {
+          "code": "Cr",
+          "name": "Crashlytics",
+          "role": "Crash reports"
+        }
+      ]
+    },
+    {
+      "type": "process",
+      "anchor": "process",
+      "eyebrow": "How we work",
+      "heading": "From first call to a live app",
+      "intro": "The same six steps on every project, so you always know what happens next and what you approve.",
+      "steps": [
+        {
+          "title": "Discover",
+          "line": "Features, devices and performance goals."
+        },
+        {
+          "title": "Design",
+          "line": "One product design, adapted to each platform."
+        },
+        {
+          "title": "Build",
+          "line": "Swift and Kotlin teams working in parallel."
+        },
+        {
+          "title": "Test",
+          "line": "Matched test plans on iPhone and Android."
+        },
+        {
+          "title": "Release",
+          "line": "Both stores launched together."
+        },
+        {
+          "title": "Support",
+          "line": "Annual iOS and Android updates handled."
+        }
+      ]
+    },
+    {
+      "type": "features",
+      "anchor": "core",
+      "eyebrow": "What every build includes",
+      "heading": "What every native project includes",
+      "intro": null,
+      "items": [
+        {
+          "title": "Best performance",
+          "icon": "cpu",
+          "line": "No layer between the app and the device."
+        },
+        {
+          "title": "True platform feel",
+          "icon": "smartphone",
+          "line": "Each app follows its own platform."
+        },
+        {
+          "title": "Features in step",
+          "icon": "workflow",
+          "line": "One backlog, released on both platforms."
+        },
+        {
+          "title": "Strong security",
+          "icon": "fingerprint",
+          "line": "Platform security features used fully."
+        },
+        {
+          "title": "Accessibility",
+          "icon": "access",
+          "line": "VoiceOver and TalkBack both checked."
+        },
+        {
+          "title": "Push notifications",
+          "icon": "bell",
+          "line": "Set up on both platforms."
+        },
+        {
+          "title": "Crash monitoring",
+          "icon": "bug",
+          "line": "Both apps tracked in one place."
+        },
+        {
+          "title": "Handover notes",
+          "icon": "file",
+          "line": "Each codebase documented."
+        }
+      ]
+    },
+    {
+      "type": "standards",
+      "anchor": null,
+      "eyebrow": "Our build standards",
+      "heading": "Commitments you can hold us to",
+      "intro": null,
+      "items": [
+        {
+          "figure": "2",
+          "label": "native codebases released in step, from one shared backlog"
+        },
+        {
+          "figure": "99.5%",
+          "label": "crash-free sessions targeted and tracked from day one"
+        },
+        {
+          "figure": "AA",
+          "label": "accessibility checked for screen readers and text sizes"
+        },
+        {
+          "figure": "100%",
+          "label": "of source code, store accounts and pipelines in your name"
+        }
+      ]
+    },
+    {
+      "type": "engagement",
+      "anchor": "engagement",
+      "eyebrow": "Ways to work with us",
+      "heading": "Choose the engagement that fits",
+      "intro": "Start with one model and switch later — many clients begin with a fixed-scope build, then move to support.",
+      "items": [
+        {
+          "title": "Fixed-scope release",
+          "bestFor": "Best for a new app or a defined first version.",
+          "points": [
+            "Agreed scope and milestones",
+            "Fixed price per milestone",
+            "Test build every two weeks"
+          ],
+          "buttonLabel": "Discuss this model"
+        },
+        {
+          "title": "Dedicated app team",
+          "bestFor": "Best for products that ship every few weeks.",
+          "points": [
+            "Developers, QA and design as needed",
+            "Works in your sprints and tools",
+            "Scale up or down monthly"
+          ],
+          "buttonLabel": "Discuss this model"
+        },
+        {
+          "title": "App care plan",
+          "bestFor": "Best for a live app that must keep working.",
+          "points": [
+            "Updates for each new iOS and Android",
+            "Crash monitoring and fixes",
+            "Store listing and review checks"
+          ],
+          "buttonLabel": "Discuss this model"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "anchor": "faq",
+      "eyebrow": "FAQs",
+      "heading": "Native App Development questions",
+      "intro": "Something else on your mind? Ask us directly — we reply within one working day.",
+      "buttonLabel": "Ask a question",
+      "items": [
+        {
+          "question": "Native or cross-platform — which do we need?",
+          "answer": "It depends on the features and budget. Cross-platform (React Native or Flutter) suits most business apps; native Swift and Kotlin is better for heavy device or performance needs. We recommend one after discovery."
+        },
+        {
+          "question": "Does native cost twice as much?",
+          "answer": "Building two apps costs more than one shared codebase, though design, back end and testing plans are shared. We will tell you honestly if cross-platform would serve you just as well."
+        },
+        {
+          "question": "Do you publish to the App Store and Google Play?",
+          "answer": "Yes. We prepare the store listings, screenshots and privacy details, submit the builds and handle reviewer questions — using developer accounts in your company’s name."
+        },
+        {
+          "question": "Can we start with one platform?",
+          "answer": "Yes. Many clients launch on the platform most of their customers use, then add the second once the first is proven."
+        },
+        {
+          "question": "Who owns the code and the store listing?",
+          "answer": "You do. Source code, signing keys, store accounts and the build pipeline are set up in your name from the start, with notes so any developer can continue."
+        }
+      ]
+    },
+    {
+      "type": "related",
+      "anchor": "related",
+      "eyebrow": "More Mobile App Development services",
+      "heading": "Other ways we build apps",
+      "intro": null,
+      "link": {
+        "label": "Mobile App Development overview",
+        "href": "/services/mobile-app-development"
+      },
+      "items": [
+        {
+          "name": "Hybrid App Development",
+          "line": "One app for iOS and Android, built from your web skills.",
+          "href": "/services/mobile-app-development/hybrid-app-development",
+          "linkLabel": null
+        },
+        {
+          "name": "Swift",
+          "line": "iPhone and iPad apps built the way Apple intends.",
+          "href": "/services/mobile-app-development/swift-app-development",
+          "linkLabel": null
+        },
+        {
+          "name": "React Native",
+          "line": "Native apps for iOS and Android from one React codebase.",
+          "href": "/services/mobile-app-development/react-native-app-development",
+          "linkLabel": null
+        },
+        {
+          "name": "Kotlin",
+          "line": "Android apps that feel at home on every Android phone.",
+          "href": "/services/mobile-app-development/kotlin-app-development",
+          "linkLabel": null
+        },
+        {
+          "name": "Flutter",
+          "line": "One codebase, pixel-perfect on every screen.",
+          "href": "/services/mobile-app-development/flutter-app-development",
+          "linkLabel": null
+        },
+        {
+          "name": "Java",
+          "line": "Keep your Java Android app stable, secure and up to date.",
+          "href": "/services/mobile-app-development/java-app-development",
+          "linkLabel": null
+        }
+      ]
+    }
+  ],
+  "showCtaBand": true,
+  "ctaBand": {
+    "heading": "Planning a Native App Development project? Let’s scope it.",
+    "highlight": "Let’s scope it.",
+    "text": "Tell us what it needs to do. We reply with next steps, a recommended approach and a clear way forward.",
+    "buttonLabel": null
+  },
+  "seo": {
+    "metaTitle": "Native App Development",
+    "metaDescription": "Fully native iOS (Swift) and Android (Kotlin) apps for the best performance, device features and platform feel, built and released together.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

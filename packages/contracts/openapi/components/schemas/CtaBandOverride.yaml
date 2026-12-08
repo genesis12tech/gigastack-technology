@@ -11,8 +11,10 @@ properties:
   heading:
     type: string
     minLength: 1
-    maxLength: 60
-    description: The whole heading, highlighted part included.
+    description: |
+      The whole heading, highlighted part included. No length limit: the editors that set a page's
+      own band (page "CTA band", sub-service "Closing call to action") have none. Settings
+      footer.cta.heading keeps its 60.
     x-cms: CTA band / Headline + Highlighted phrase
   highlight:
     type: string

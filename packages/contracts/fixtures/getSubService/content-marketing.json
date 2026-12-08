@@ -1,0 +1,265 @@
+{
+  "name": "Content Marketing",
+  "slug": "content-marketing",
+  "pillar": "digital-marketing",
+  "href": "/services/digital-marketing/content-marketing",
+  "layout": "sections-form",
+  "hero": {
+    "eyebrow": "Digital Marketing · Content Marketing",
+    "headline": "Content that answers the questions buyers ask.",
+    "highlight": "the questions buyers ask.",
+    "lead": "Articles, guides and service pages planned around real buyer questions, written in your voice and published on a schedule — so search, email and social all have something worth sharing.",
+    "buttons": [
+      {
+        "label": "Plan my content",
+        "href": "#enquiry-section"
+      },
+      {
+        "label": "See how it works",
+        "href": "#approach"
+      }
+    ],
+    "notes": [
+      "90-day pilot first",
+      "Accounts stay in your name"
+    ]
+  },
+  "featuredImage": {
+    "url": "/images/9af580ee80cfe5d5.jpg",
+    "height": 675,
+    "width": 1200,
+    "alt": "Printed page layouts with highlighted headings and pen annotations",
+    "srcset": []
+  },
+  "sections": [
+    {
+      "type": "capabilities",
+      "anchor": "included",
+      "eyebrow": "What’s included",
+      "heading": "Our Content Marketing services",
+      "intro": "A content engine that serves search, sales and social at the same time.",
+      "items": [
+        {
+          "title": "Content strategy",
+          "icon": "target",
+          "line": "The questions buyers ask, mapped to the content that answers them."
+        },
+        {
+          "title": "Articles & guides",
+          "icon": "pen",
+          "line": "Useful, well-researched pieces written in your voice."
+        },
+        {
+          "title": "Service page copy",
+          "icon": "file",
+          "line": "Pages that explain what you do and why it matters, clearly."
+        },
+        {
+          "title": "Case studies",
+          "icon": "book",
+          "line": "Your best projects written up as proof buyers can trust."
+        },
+        {
+          "title": "Distribution",
+          "icon": "share",
+          "line": "Each piece shared through email, social and sales conversations."
+        },
+        {
+          "title": "Refresh & repurpose",
+          "icon": "refresh",
+          "line": "Older content updated and turned into new formats."
+        }
+      ],
+      "band": null
+    },
+    {
+      "type": "outcomes",
+      "anchor": "outcomes",
+      "eyebrow": "Business outcomes",
+      "heading": "What good content does",
+      "intro": "Content takes time to pay back. Planned well, it keeps working long after it is published.",
+      "items": [
+        "Answers to buyer questions that sales can share",
+        "Pages that rank for searches your buyers make",
+        "Material for email and social every month",
+        "Content performance tracked to enquiries"
+      ]
+    },
+    {
+      "type": "process",
+      "anchor": "approach",
+      "eyebrow": "Our approach",
+      "heading": "How we run content for you",
+      "intro": "Four steps, reviewed with you at each stage — and a clear decision at day 90.",
+      "steps": [
+        {
+          "title": "Research",
+          "line": "Buyer questions, search data and sales conversations gathered."
+        },
+        {
+          "title": "Plan",
+          "line": "A content calendar agreed, with one goal per piece."
+        },
+        {
+          "title": "Write & publish",
+          "line": "Drafts reviewed by you, then published and shared."
+        },
+        {
+          "title": "Measure & refresh",
+          "line": "What brings enquiries is extended; the rest is improved."
+        }
+      ]
+    },
+    {
+      "type": "offer",
+      "anchor": "offer",
+      "eyebrow": "How we start",
+      "heading": "A 90-day pilot, then monthly",
+      "intro": "Content Marketing is delivered through our Grow offer: a 90-day pilot first, then monthly work only if the numbers justify it.",
+      "points": [
+        "Qualified enquiries tracked by source",
+        "Cost per qualified lead reported monthly",
+        "Channels cut or scaled at the 90-day review"
+      ],
+      "linkedOffer": "Grow",
+      "card": {
+        "tag": "Grow",
+        "heading": "Search, content and paid tests",
+        "bestFor": "For teams ready to grow qualified enquiries.",
+        "includes": null,
+        "timeline": "90-day pilot, then monthly",
+        "pricing": "Pilot fee, then retainer"
+      },
+      "buttonLabel": "Ask about Grow"
+    },
+    {
+      "type": "tools",
+      "anchor": "tools",
+      "eyebrow": "Tools",
+      "heading": "Platforms and tools we work with",
+      "intro": "Set up in your accounts, so the data and history stay with you.",
+      "items": [
+        {
+          "code": "Sc",
+          "name": "Search Console",
+          "role": "Search data"
+        },
+        {
+          "code": "G4",
+          "name": "Google Analytics 4",
+          "role": "Analytics"
+        },
+        {
+          "code": "Gd",
+          "name": "Google Docs",
+          "role": "Drafts & review"
+        },
+        {
+          "code": "Gr",
+          "name": "Grammarly",
+          "role": "Editing"
+        },
+        {
+          "code": "Cv",
+          "name": "Canva",
+          "role": "Graphics"
+        },
+        {
+          "code": "Wp",
+          "name": "Your CMS",
+          "role": "Publishing"
+        },
+        {
+          "code": "Ut",
+          "name": "UTM tagging",
+          "role": "Tracking"
+        },
+        {
+          "code": "Ls",
+          "name": "Looker Studio",
+          "role": "Reporting"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "anchor": "faq",
+      "eyebrow": "FAQs",
+      "heading": "Content Marketing questions",
+      "intro": "Something else on your mind? Ask in the form below — we reply within one working day.",
+      "buttonLabel": "Ask a question",
+      "items": [
+        {
+          "question": "Who writes the content?",
+          "answer": "Our writers, working from interviews with your team and approved sources. You review and approve every piece before it is published."
+        },
+        {
+          "question": "Do you use AI to write?",
+          "answer": "We may use AI tools for research and outlines, but every piece is written, fact-checked and edited by a person, in your voice."
+        },
+        {
+          "question": "How much content do we need?",
+          "answer": "Fewer, better pieces beat a high volume. Most clients start with two to four substantial pieces a month, plus updates to existing pages."
+        },
+        {
+          "question": "How do we know content is working?",
+          "answer": "Each piece has one goal — search visibility, enquiries or sales use — and we report against it monthly, alongside the enquiries it leads to."
+        }
+      ]
+    },
+    {
+      "type": "enquiry",
+      "anchor": "enquiry-section",
+      "eyebrow": "Start with a 90-day pilot",
+      "heading": "Tell us about your goals.",
+      "intro": "Share where your enquiries come from today. We reply with clear next steps and a pilot plan.",
+      "service": "digital-marketing"
+    },
+    {
+      "type": "related",
+      "anchor": "related",
+      "eyebrow": "More Digital Marketing services",
+      "heading": "Works well alongside Content Marketing",
+      "intro": null,
+      "link": {
+        "label": "Digital Marketing overview",
+        "href": "/services/digital-marketing"
+      },
+      "items": [
+        {
+          "name": "SEO and AI Optimization",
+          "line": "Be found in search — and in AI answers.",
+          "href": "/services/digital-marketing/seo-ai-optimization",
+          "linkLabel": "Learn more"
+        },
+        {
+          "name": "PPC Management",
+          "line": "Paid campaigns with a clear stop rule.",
+          "href": "/services/digital-marketing/ppc-management",
+          "linkLabel": "Learn more"
+        },
+        {
+          "name": "Email Marketing",
+          "line": "Emails people open, read and act on.",
+          "href": "/services/digital-marketing/email-marketing",
+          "linkLabel": "Learn more"
+        },
+        {
+          "name": "Social Media Marketing",
+          "line": "Social media that brings enquiries, not just likes.",
+          "href": "/services/digital-marketing/social-media-marketing",
+          "linkLabel": "Learn more"
+        }
+      ]
+    }
+  ],
+  "showCtaBand": false,
+  "ctaBand": null,
+  "seo": {
+    "metaTitle": "Content Marketing — strategy & writing",
+    "metaDescription": "Content strategy, articles, guides and service pages built around buyer questions, then distributed through search, email and social.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

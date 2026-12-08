@@ -1,0 +1,30 @@
+type: object
+description: |
+  "Tools" (Digital Marketing) / "Deliverables" (Branding) tiles. CMS repeater `tool`: 0–12 items.
+additionalProperties: false
+required: [type, anchor, eyebrow, heading, intro, items]
+properties:
+  type:
+    type: string
+    enum: [tools]
+  anchor:
+    type: string
+    pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+    description: The section id on the page (target of in-page links such as the hero secondary button).
+  eyebrow:
+    type: string
+    nullable: true
+  heading:
+    type: string
+    minLength: 1
+    x-cms: Section heading
+  intro:
+    type: string
+    nullable: true
+    x-cms: Intro
+  items:
+    type: array
+    minItems: 0
+    maxItems: 12
+    items:
+      $ref: ./ServiceToolItem.yaml

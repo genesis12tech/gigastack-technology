@@ -1,0 +1,397 @@
+{
+  "name": "UI & visual design system",
+  "slug": "ui-visual-design-system",
+  "pillar": "web-design",
+  "href": "/services/web-design/ui-visual-design-system",
+  "layout": "sections",
+  "hero": {
+    "eyebrow": "Web Design · UI & visual design system",
+    "headline": "A design system that keeps every page consistent.",
+    "highlight": "every page consistent.",
+    "lead": "Colours, type, spacing and components defined once and used everywhere — so new pages look right first time and your developers build faster.",
+    "buttons": [
+      {
+        "label": "Plan my design system",
+        "href": "/contact"
+      },
+      {
+        "label": "See how we work",
+        "href": "#process"
+      }
+    ],
+    "notes": [
+      "Fixed scope before we start",
+      "Design files in your name"
+    ]
+  },
+  "featuredImage": {
+    "url": "/images/761a6c8b0780be6b.jpg",
+    "height": 751,
+    "width": 1200,
+    "alt": "Calm studio desk with a laptop showing a design system, printed wireframes, a notebook and plants",
+    "srcset": []
+  },
+  "sections": [
+    {
+      "type": "capabilities",
+      "anchor": "what-we-build",
+      "eyebrow": "What we build",
+      "heading": "UI & design system services",
+      "intro": "Six parts of the work — each planned, reviewed with you and handed over the same careful way.",
+      "items": [
+        {
+          "title": "Visual direction",
+          "icon": "palette",
+          "line": "A look that fits your brand and stands apart from competitors."
+        },
+        {
+          "title": "Design tokens",
+          "icon": "type",
+          "line": "Colour, type, spacing and radius values named and documented."
+        },
+        {
+          "title": "Component library",
+          "icon": "blocks",
+          "line": "Buttons, forms, cards and navigation in every state."
+        },
+        {
+          "title": "Page designs",
+          "icon": "layout",
+          "line": "Full designs for every key page, mobile and desktop."
+        },
+        {
+          "title": "Accessibility checks",
+          "icon": "access",
+          "line": "Contrast, focus states and type sizes that meet WCAG 2.2 AA."
+        },
+        {
+          "title": "Documentation",
+          "icon": "file",
+          "line": "Usage notes so anyone can design and build with it."
+        }
+      ],
+      "band": {
+        "heading": "Have a UI & visual design system project in mind?",
+        "text": "Share your requirement — we reply with a suggested approach and the questions we need answered.",
+        "button": {
+          "label": "Share your requirement",
+          "href": "/contact"
+        }
+      }
+    },
+    {
+      "type": "technology",
+      "anchor": "stack",
+      "eyebrow": "Technology",
+      "heading": "Tools we design systems with",
+      "intro": "Tokens defined in design become variables in code, so design and build stay in step.",
+      "items": [
+        {
+          "code": "Fg",
+          "name": "Figma",
+          "role": "Design"
+        },
+        {
+          "code": "Fv",
+          "name": "Figma variables",
+          "role": "Tokens"
+        },
+        {
+          "code": "Tk",
+          "name": "Tokens Studio",
+          "role": "Token export"
+        },
+        {
+          "code": "Sb",
+          "name": "Storybook",
+          "role": "Coded components"
+        },
+        {
+          "code": "Tw",
+          "name": "Tailwind CSS",
+          "role": "Styling"
+        },
+        {
+          "code": "Gf",
+          "name": "Google Fonts",
+          "role": "Typography"
+        },
+        {
+          "code": "Lu",
+          "name": "Lucide",
+          "role": "Icons"
+        },
+        {
+          "code": "Ax",
+          "name": "axe DevTools",
+          "role": "Accessibility"
+        },
+        {
+          "code": "Cc",
+          "name": "Contrast checker",
+          "role": "Colour contrast"
+        },
+        {
+          "code": "Zh",
+          "name": "Zeroheight",
+          "role": "Documentation"
+        },
+        {
+          "code": "Lm",
+          "name": "Loom",
+          "role": "Walkthroughs"
+        },
+        {
+          "code": "Gt",
+          "name": "Git",
+          "role": "Version control"
+        }
+      ]
+    },
+    {
+      "type": "process",
+      "anchor": "process",
+      "eyebrow": "How we work",
+      "heading": "From first call to signed-off work",
+      "intro": "The same six steps on every project, so you always know what happens next and what you approve.",
+      "steps": [
+        {
+          "title": "Audit",
+          "line": "Existing styles, pages and brand assets reviewed."
+        },
+        {
+          "title": "Direction",
+          "line": "Two visual directions on a key page."
+        },
+        {
+          "title": "Tokens",
+          "line": "Colour, type and spacing defined as tokens."
+        },
+        {
+          "title": "Components",
+          "line": "Components designed in every state."
+        },
+        {
+          "title": "Pages",
+          "line": "Key pages designed from the components."
+        },
+        {
+          "title": "Document",
+          "line": "Usage notes and handover to developers."
+        }
+      ]
+    },
+    {
+      "type": "features",
+      "anchor": "core",
+      "eyebrow": "What every build includes",
+      "heading": "What every design system includes",
+      "intro": null,
+      "items": [
+        {
+          "title": "Colour tokens",
+          "icon": "palette",
+          "line": "Light and dark values with accessible pairings."
+        },
+        {
+          "title": "Type scale",
+          "icon": "type",
+          "line": "Sizes and weights for every heading and text."
+        },
+        {
+          "title": "Spacing & layout",
+          "icon": "grid",
+          "line": "A spacing scale and responsive grid."
+        },
+        {
+          "title": "Components in every state",
+          "icon": "blocks",
+          "line": "Default, hover, focus, error and disabled."
+        },
+        {
+          "title": "Accessible contrast",
+          "icon": "access",
+          "line": "WCAG 2.2 AA checked on every pairing."
+        },
+        {
+          "title": "Responsive rules",
+          "icon": "devices",
+          "line": "How components adapt from phone to desktop."
+        },
+        {
+          "title": "Icons & imagery",
+          "icon": "image",
+          "line": "One icon set and image style."
+        },
+        {
+          "title": "Documented usage",
+          "icon": "file",
+          "line": "Do’s and don’ts for every component."
+        }
+      ]
+    },
+    {
+      "type": "standards",
+      "anchor": null,
+      "eyebrow": "Our build standards",
+      "heading": "Commitments you can hold us to",
+      "intro": null,
+      "items": [
+        {
+          "figure": "1",
+          "label": "source of truth for colours, type and components"
+        },
+        {
+          "figure": "14",
+          "label": "days between design reviews you can click through"
+        },
+        {
+          "figure": "AA",
+          "label": "WCAG 2.2 accessibility checked in the designs"
+        },
+        {
+          "figure": "100%",
+          "label": "of design files and research in your name"
+        }
+      ]
+    },
+    {
+      "type": "engagement",
+      "anchor": "engagement",
+      "eyebrow": "Ways to work with us",
+      "heading": "Choose the engagement that fits",
+      "intro": "Start with one model and switch later — many clients begin with a fixed-scope build, then move to support.",
+      "items": [
+        {
+          "title": "Fixed-scope project",
+          "bestFor": "Best for a defined piece of design work.",
+          "points": [
+            "Agreed scope and milestones",
+            "Fixed price per milestone",
+            "Design review every two weeks"
+          ],
+          "buttonLabel": "Discuss this model"
+        },
+        {
+          "title": "Dedicated designer",
+          "bestFor": "Best for ongoing product or marketing work.",
+          "points": [
+            "Full-time or part-time designer",
+            "Works in your tools and sprints",
+            "Scale up or down monthly"
+          ],
+          "buttonLabel": "Discuss this model"
+        },
+        {
+          "title": "Design support plan",
+          "bestFor": "Best for a live site that keeps growing.",
+          "points": [
+            "New pages and landing pages each month",
+            "Design system kept up to date",
+            "Quarterly UX review"
+          ],
+          "buttonLabel": "Discuss this model"
+        }
+      ]
+    },
+    {
+      "type": "work",
+      "anchor": "work",
+      "eyebrow": "Selected work",
+      "heading": "Proof, not promises",
+      "intro": null,
+      "link": {
+        "label": "All case studies",
+        "href": "/case-studies"
+      },
+      "caseStudy": "accounting-firm"
+    },
+    {
+      "type": "faq",
+      "anchor": "faq",
+      "eyebrow": "FAQs",
+      "heading": "UI & visual design system questions",
+      "intro": "Something else on your mind? Ask us directly — we reply within one working day.",
+      "buttonLabel": "Ask a question",
+      "items": [
+        {
+          "question": "Do we need a design system for a small site?",
+          "answer": "A lightweight one, yes. Even a small set of tokens and components keeps new pages consistent and saves design and build time."
+        },
+        {
+          "question": "Will it match our brand?",
+          "answer": "Yes. We start from your brand guidelines; if you do not have any, our Branding team can create them first."
+        },
+        {
+          "question": "Can our developers use it directly?",
+          "answer": "Yes. Tokens are exported in a form developers can use, and components are specified for build."
+        },
+        {
+          "question": "Does it include dark mode?",
+          "answer": "If you want it, yes — tokens are defined for both light and dark themes from the start."
+        },
+        {
+          "question": "Who owns the design files?",
+          "answer": "You do. The Figma files and documentation are handed over in your name."
+        }
+      ]
+    },
+    {
+      "type": "related",
+      "anchor": "related",
+      "eyebrow": "More Web Design services",
+      "heading": "Other ways we design",
+      "intro": null,
+      "link": {
+        "label": "Web Design overview",
+        "href": "/services/web-design"
+      },
+      "items": [
+        {
+          "name": "Web Development",
+          "line": "We build what we design.",
+          "href": "/services/web-development",
+          "linkLabel": null
+        },
+        {
+          "name": "UX research & site map",
+          "line": "Know what buyers need before you design a page.",
+          "href": "/services/web-design/ux-research-site-map",
+          "linkLabel": null
+        },
+        {
+          "name": "Wireframes & prototyping",
+          "line": "Agree the structure before anything is designed.",
+          "href": "/services/web-design/wireframes-prototyping",
+          "linkLabel": null
+        },
+        {
+          "name": "Landing page design",
+          "line": "Landing pages with one goal and one next step.",
+          "href": "/services/web-design/landing-page-design",
+          "linkLabel": null
+        },
+        {
+          "name": "Website redesign",
+          "line": "A clearer website — without losing what works.",
+          "href": "/services/web-design/website-redesign",
+          "linkLabel": null
+        }
+      ]
+    }
+  ],
+  "showCtaBand": true,
+  "ctaBand": {
+    "heading": "Planning a UI & visual design system project? Let’s scope it.",
+    "highlight": "Let’s scope it.",
+    "text": "Tell us what it needs to do. We reply with next steps, a recommended approach and a clear way forward.",
+    "buttonLabel": null
+  },
+  "seo": {
+    "metaTitle": "UI & Visual Design System",
+    "metaDescription": "UI design and design systems: colour and type tokens, reusable components and full page designs, documented for designers and developers.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

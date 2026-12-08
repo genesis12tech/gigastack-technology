@@ -1,0 +1,391 @@
+{
+  "name": "Swift",
+  "slug": "swift-app-development",
+  "pillar": "mobile-app-development",
+  "href": "/services/mobile-app-development/swift-app-development",
+  "layout": "sections",
+  "hero": {
+    "eyebrow": "Mobile App Development · Swift",
+    "headline": "iPhone and iPad apps built the way Apple intends.",
+    "highlight": "built the way Apple intends.",
+    "lead": "Native iOS apps in Swift and SwiftUI — smooth, secure and ready for Face ID, Apple Pay, widgets and the latest iOS features from day one.",
+    "buttons": [
+      {
+        "label": "Plan my iOS app",
+        "href": "/contact"
+      },
+      {
+        "label": "See how we work",
+        "href": "#process"
+      }
+    ],
+    "notes": [
+      "Fixed scope before we start",
+      "Code and store accounts in your name"
+    ]
+  },
+  "featuredImage": {
+    "url": "/images/3543b3b97d853a7f.jpg",
+    "height": 675,
+    "width": 1200,
+    "alt": "Hand holding a phone showing a short three-field form",
+    "srcset": []
+  },
+  "sections": [
+    {
+      "type": "capabilities",
+      "anchor": "what-we-build",
+      "eyebrow": "What we build",
+      "heading": "Swift development services",
+      "intro": "Six kinds of work we take on most — each scoped, built and tested the same careful way.",
+      "items": [
+        {
+          "title": "iPhone apps",
+          "icon": "smartphone",
+          "line": "Native apps in SwiftUI, designed to Apple’s guidelines."
+        },
+        {
+          "title": "iPad & universal apps",
+          "icon": "devices",
+          "line": "Layouts that adapt to iPad, split view and larger screens."
+        },
+        {
+          "title": "Face ID & secure sign-in",
+          "icon": "fingerprint",
+          "line": "Biometric login and keychain storage for sensitive data."
+        },
+        {
+          "title": "Apple Pay & in-app purchase",
+          "icon": "wallet",
+          "line": "Payments and subscriptions handled the Apple way."
+        },
+        {
+          "title": "Widgets & extensions",
+          "icon": "grid",
+          "line": "Home-screen widgets, notifications and share extensions."
+        },
+        {
+          "title": "Objective-C modernisation",
+          "icon": "refresh",
+          "line": "Older iOS apps moved to Swift, screen by screen."
+        }
+      ],
+      "band": {
+        "heading": "Have a Swift project in mind?",
+        "text": "Share your requirement — we reply with a suggested approach and the questions we need answered.",
+        "button": {
+          "label": "Share your requirement",
+          "href": "/contact"
+        }
+      }
+    },
+    {
+      "type": "technology",
+      "anchor": "stack",
+      "eyebrow": "Technology",
+      "heading": "iOS tools and frameworks we use",
+      "intro": "Apple’s own tools first — so the app keeps working as iOS changes each year.",
+      "items": [
+        {
+          "code": "Sw",
+          "name": "Swift",
+          "role": "Language"
+        },
+        {
+          "code": "SU",
+          "name": "SwiftUI",
+          "role": "Interface"
+        },
+        {
+          "code": "UK",
+          "name": "UIKit",
+          "role": "Legacy screens"
+        },
+        {
+          "code": "Xc",
+          "name": "Xcode",
+          "role": "Development"
+        },
+        {
+          "code": "SD",
+          "name": "SwiftData",
+          "role": "On-device data"
+        },
+        {
+          "code": "Cm",
+          "name": "Combine",
+          "role": "Async data"
+        },
+        {
+          "code": "AP",
+          "name": "Apple Pay",
+          "role": "Payments"
+        },
+        {
+          "code": "SK",
+          "name": "StoreKit",
+          "role": "Subscriptions"
+        },
+        {
+          "code": "TF",
+          "name": "TestFlight",
+          "role": "Beta testing"
+        },
+        {
+          "code": "XC",
+          "name": "Xcode Cloud",
+          "role": "Builds & CI"
+        },
+        {
+          "code": "Fb",
+          "name": "Firebase",
+          "role": "Push & analytics"
+        },
+        {
+          "code": "Cr",
+          "name": "Crashlytics",
+          "role": "Crash reports"
+        }
+      ]
+    },
+    {
+      "type": "process",
+      "anchor": "process",
+      "eyebrow": "How we work",
+      "heading": "From first call to a live app",
+      "intro": "The same six steps on every project, so you always know what happens next and what you approve.",
+      "steps": [
+        {
+          "title": "Discover",
+          "line": "Goals, users and the iOS features you need."
+        },
+        {
+          "title": "Design",
+          "line": "Screens that follow Apple’s interface guidelines."
+        },
+        {
+          "title": "Build",
+          "line": "SwiftUI screens, data and integrations."
+        },
+        {
+          "title": "Beta",
+          "line": "TestFlight builds for your team every two weeks."
+        },
+        {
+          "title": "Release",
+          "line": "App Store listing, review and launch."
+        },
+        {
+          "title": "Support",
+          "line": "Updates for each new iOS release."
+        }
+      ]
+    },
+    {
+      "type": "features",
+      "anchor": "core",
+      "eyebrow": "What every build includes",
+      "heading": "What every Swift app includes",
+      "intro": null,
+      "items": [
+        {
+          "title": "Native feel",
+          "icon": "smartphone",
+          "line": "Gestures and navigation iPhone users expect."
+        },
+        {
+          "title": "VoiceOver support",
+          "icon": "access",
+          "line": "Labels, Dynamic Type and contrast checked."
+        },
+        {
+          "title": "Secure by default",
+          "icon": "fingerprint",
+          "line": "Keychain storage and biometric sign-in."
+        },
+        {
+          "title": "Push notifications",
+          "icon": "bell",
+          "line": "Set up with Apple’s push service."
+        },
+        {
+          "title": "Smooth performance",
+          "icon": "gauge",
+          "line": "Launch time and memory measured."
+        },
+        {
+          "title": "Privacy labels",
+          "icon": "shield",
+          "line": "App Store privacy details prepared."
+        },
+        {
+          "title": "Crash monitoring",
+          "icon": "bug",
+          "line": "Crashes reported and fixed fast."
+        },
+        {
+          "title": "Handover notes",
+          "icon": "file",
+          "line": "Build, signing and release documented."
+        }
+      ]
+    },
+    {
+      "type": "standards",
+      "anchor": null,
+      "eyebrow": "Our build standards",
+      "heading": "Commitments you can hold us to",
+      "intro": null,
+      "items": [
+        {
+          "figure": "1",
+          "label": "TestFlight build every two weeks for your team to try"
+        },
+        {
+          "figure": "99.5%",
+          "label": "crash-free sessions targeted and tracked from day one"
+        },
+        {
+          "figure": "AA",
+          "label": "accessibility checked for screen readers and text sizes"
+        },
+        {
+          "figure": "100%",
+          "label": "of source code, store accounts and pipelines in your name"
+        }
+      ]
+    },
+    {
+      "type": "engagement",
+      "anchor": "engagement",
+      "eyebrow": "Ways to work with us",
+      "heading": "Choose the engagement that fits",
+      "intro": "Start with one model and switch later — many clients begin with a fixed-scope build, then move to support.",
+      "items": [
+        {
+          "title": "Fixed-scope release",
+          "bestFor": "Best for a new app or a defined first version.",
+          "points": [
+            "Agreed scope and milestones",
+            "Fixed price per milestone",
+            "Test build every two weeks"
+          ],
+          "buttonLabel": "Discuss this model"
+        },
+        {
+          "title": "Dedicated app team",
+          "bestFor": "Best for products that ship every few weeks.",
+          "points": [
+            "Developers, QA and design as needed",
+            "Works in your sprints and tools",
+            "Scale up or down monthly"
+          ],
+          "buttonLabel": "Discuss this model"
+        },
+        {
+          "title": "App care plan",
+          "bestFor": "Best for a live app that must keep working.",
+          "points": [
+            "Updates for each new iOS and Android",
+            "Crash monitoring and fixes",
+            "Store listing and review checks"
+          ],
+          "buttonLabel": "Discuss this model"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "anchor": "faq",
+      "eyebrow": "FAQs",
+      "heading": "Swift questions",
+      "intro": "Something else on your mind? Ask us directly — we reply within one working day.",
+      "buttonLabel": "Ask a question",
+      "items": [
+        {
+          "question": "Should we build iOS only?",
+          "answer": "If most of your customers use iPhones, starting with iOS is often sensible. If you need Android too, compare Swift plus Kotlin with a cross-platform option like Flutter or React Native."
+        },
+        {
+          "question": "Can you update our old Objective-C app?",
+          "answer": "Yes. We move it to Swift gradually, screen by screen, so the app stays live throughout."
+        },
+        {
+          "question": "Do you publish to the App Store and Google Play?",
+          "answer": "Yes. We prepare the store listings, screenshots and privacy details, submit the builds and handle reviewer questions — using developer accounts in your company’s name."
+        },
+        {
+          "question": "Do you support older iPhones?",
+          "answer": "We usually support the last two or three iOS versions, which covers the vast majority of active iPhones. We agree the minimum version with you up front."
+        },
+        {
+          "question": "Who owns the code and the store listing?",
+          "answer": "You do. Source code, signing keys, store accounts and the build pipeline are set up in your name from the start, with notes so any developer can continue."
+        }
+      ]
+    },
+    {
+      "type": "related",
+      "anchor": "related",
+      "eyebrow": "More Mobile App Development services",
+      "heading": "Other ways we build apps",
+      "intro": null,
+      "link": {
+        "label": "Mobile App Development overview",
+        "href": "/services/mobile-app-development"
+      },
+      "items": [
+        {
+          "name": "Hybrid App Development",
+          "line": "One app for iOS and Android, built from your web skills.",
+          "href": "/services/mobile-app-development/hybrid-app-development",
+          "linkLabel": null
+        },
+        {
+          "name": "React Native",
+          "line": "Native apps for iOS and Android from one React codebase.",
+          "href": "/services/mobile-app-development/react-native-app-development",
+          "linkLabel": null
+        },
+        {
+          "name": "Kotlin",
+          "line": "Android apps that feel at home on every Android phone.",
+          "href": "/services/mobile-app-development/kotlin-app-development",
+          "linkLabel": null
+        },
+        {
+          "name": "Flutter",
+          "line": "One codebase, pixel-perfect on every screen.",
+          "href": "/services/mobile-app-development/flutter-app-development",
+          "linkLabel": null
+        },
+        {
+          "name": "Java",
+          "line": "Keep your Java Android app stable, secure and up to date.",
+          "href": "/services/mobile-app-development/java-app-development",
+          "linkLabel": null
+        },
+        {
+          "name": "Native App Development",
+          "line": "Separate iOS and Android apps for the best possible experience.",
+          "href": "/services/mobile-app-development/native-app-development",
+          "linkLabel": null
+        }
+      ]
+    }
+  ],
+  "showCtaBand": true,
+  "ctaBand": {
+    "heading": "Planning a Swift project? Let’s scope it.",
+    "highlight": "Let’s scope it.",
+    "text": "Tell us what it needs to do. We reply with next steps, a recommended approach and a clear way forward.",
+    "buttonLabel": null
+  },
+  "seo": {
+    "metaTitle": "Swift iOS App Development",
+    "metaDescription": "Native iOS and iPadOS apps in Swift and SwiftUI — fast, secure and built for Apple features like Face ID, Apple Pay and widgets.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

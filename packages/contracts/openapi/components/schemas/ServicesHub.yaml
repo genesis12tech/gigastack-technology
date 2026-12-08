@@ -1,0 +1,134 @@
+type: object
+description: |
+  The Services hub page (/services). No CMS screen edits it yet, so every field is `x-cms: none`.
+x-cms: none
+additionalProperties: false
+required: [title, breadcrumb, hero, featured, catalogue, strip, showCtaBand, ctaBand, seo]
+properties:
+  title:
+    type: string
+    minLength: 1
+    description: Breadcrumb label.
+  breadcrumb:
+    type: array
+    description: Breadcrumb ancestors (Home); the current page is the title.
+    items:
+      $ref: ./NavLink.yaml
+  hero:
+    type: object
+    additionalProperties: false
+    required: [eyebrow, headline, lead]
+    properties:
+      eyebrow:
+        type: string
+        nullable: true
+      headline:
+        type: string
+        minLength: 1
+      lead:
+        type: string
+        nullable: true
+  featured:
+    type: array
+    description: The large service cards.
+    items:
+      type: object
+      additionalProperties: false
+      required: [name, summary, image, points, offerLabel, offers, link]
+      properties:
+        name:
+          type: string
+          minLength: 1
+        summary:
+          type: string
+          minLength: 1
+        image:
+          $ref: ./Media.yaml
+        points:
+          type: array
+          items:
+            type: string
+            minLength: 1
+        offerLabel:
+          type: string
+          minLength: 1
+        offers:
+          type: array
+          items:
+            type: string
+            enum: [Launch, Optimize, Grow, Evolve]
+        link:
+          $ref: ./NavLink.yaml
+  catalogue:
+    type: object
+    description: The full service list, grouped by practice area.
+    additionalProperties: false
+    required: [head, categories]
+    properties:
+      head:
+        $ref: ./SectionHead.yaml
+      categories:
+        type: array
+        items:
+          type: object
+          additionalProperties: false
+          required: [slug, name, countLabel, description, items, link]
+          properties:
+            slug:
+              type: string
+              pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+            name:
+              type: string
+              minLength: 1
+            countLabel:
+              type: string
+              minLength: 1
+            description:
+              type: string
+              minLength: 1
+            items:
+              type: array
+              items:
+                type: string
+                minLength: 1
+            link:
+              $ref: ./NavLink.yaml
+  strip:
+    type: object
+    additionalProperties: false
+    required: [heading, text, button]
+    properties:
+      heading:
+        type: string
+        minLength: 1
+      text:
+        type: string
+        nullable: true
+      button:
+        $ref: ./NavLink.yaml
+  showCtaBand:
+    type: boolean
+  ctaBand:
+    $ref: ./CtaBandOverride.yaml
+  seo:
+    type: object
+    description: |
+      Same fields as Seo, but `metaTitle` has no length limit: the hub's website title is 80
+      characters and no CMS SEO panel edits this page.
+    additionalProperties: false
+    required: [metaTitle, metaDescription, canonicalUrl, socialImage, noindex]
+    properties:
+      metaTitle:
+        type: string
+        nullable: true
+      metaDescription:
+        type: string
+        nullable: true
+        maxLength: 160
+      canonicalUrl:
+        type: string
+        nullable: true
+      socialImage:
+        $ref: ./MediaNullable.yaml
+      noindex:
+        type: boolean

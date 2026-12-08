@@ -1,0 +1,371 @@
+{
+  "items": [
+    {
+      "name": "Web Design",
+      "slug": "web-design",
+      "href": "/services/web-design",
+      "summary": "Websites people understand in seconds — clear structure, credible proof and one obvious next step.",
+      "subServices": [
+        {
+          "name": "UX research & site map",
+          "slug": "ux-research-site-map",
+          "href": "/services/web-design/ux-research-site-map"
+        },
+        {
+          "name": "Wireframes & prototyping",
+          "slug": "wireframes-prototyping",
+          "href": "/services/web-design/wireframes-prototyping"
+        },
+        {
+          "name": "UI & visual design system",
+          "slug": "ui-visual-design-system",
+          "href": "/services/web-design/ui-visual-design-system"
+        },
+        {
+          "name": "Landing page design",
+          "slug": "landing-page-design",
+          "href": "/services/web-design/landing-page-design"
+        },
+        {
+          "name": "Website redesign",
+          "slug": "website-redesign",
+          "href": "/services/web-design/website-redesign"
+        }
+      ]
+    },
+    {
+      "name": "Web Development",
+      "slug": "web-development",
+      "href": "/services/web-development",
+      "summary": "Fast, secure Next.js and Laravel builds your team can run, update and own after handover.",
+      "subServices": [
+        {
+          "name": "PHP Framework",
+          "slug": "php-framework",
+          "href": "/services/web-development/php-framework"
+        },
+        {
+          "name": "MEAN Stack",
+          "slug": "mean-stack",
+          "href": "/services/web-development/mean-stack"
+        },
+        {
+          "name": "MERN Stack",
+          "slug": "mern-stack",
+          "href": "/services/web-development/mern-stack"
+        },
+        {
+          "name": "E-Commerce",
+          "slug": "e-commerce",
+          "href": "/services/web-development/e-commerce"
+        },
+        {
+          "name": "WordPress",
+          "slug": "wordpress",
+          "href": "/services/web-development/wordpress"
+        },
+        {
+          "name": "CMS",
+          "slug": "cms",
+          "href": "/services/web-development/cms"
+        }
+      ]
+    },
+    {
+      "name": "Digital Marketing",
+      "slug": "digital-marketing",
+      "href": "/services/digital-marketing",
+      "summary": "Search, content and paid campaigns measured against qualified enquiries, not vanity clicks.",
+      "subServices": [
+        {
+          "name": "SEO and AI Optimization",
+          "slug": "seo-ai-optimization",
+          "href": "/services/digital-marketing/seo-ai-optimization"
+        },
+        {
+          "name": "PPC Management",
+          "slug": "ppc-management",
+          "href": "/services/digital-marketing/ppc-management"
+        },
+        {
+          "name": "Email Marketing",
+          "slug": "email-marketing",
+          "href": "/services/digital-marketing/email-marketing"
+        },
+        {
+          "name": "Social Media Marketing",
+          "slug": "social-media-marketing",
+          "href": "/services/digital-marketing/social-media-marketing"
+        },
+        {
+          "name": "Content Marketing",
+          "slug": "content-marketing",
+          "href": "/services/digital-marketing/content-marketing"
+        }
+      ]
+    },
+    {
+      "name": "Branding",
+      "slug": "branding",
+      "href": "/services/branding",
+      "summary": "Strategy, identity and a custom logo that make you easy to remember — and easy to choose.",
+      "subServices": [
+        {
+          "name": "Brand Strategy",
+          "slug": "brand-strategy",
+          "href": "/services/branding/brand-strategy"
+        },
+        {
+          "name": "Brand Identity",
+          "slug": "brand-identity",
+          "href": "/services/branding/brand-identity"
+        },
+        {
+          "name": "Custom Logo Design",
+          "slug": "custom-logo-design",
+          "href": "/services/branding/custom-logo-design"
+        },
+        {
+          "name": "Rebrand Solutions",
+          "slug": "rebrand-solutions",
+          "href": "/services/branding/rebrand-solutions"
+        }
+      ]
+    },
+    {
+      "name": "Mobile App Development",
+      "slug": "mobile-app-development",
+      "href": "/services/mobile-app-development",
+      "summary": "iOS and Android apps, native or cross-platform, built to fit your product, budget and team.",
+      "subServices": [
+        {
+          "name": "Hybrid App Development",
+          "slug": "hybrid-app-development",
+          "href": "/services/mobile-app-development/hybrid-app-development"
+        },
+        {
+          "name": "Swift",
+          "slug": "swift-app-development",
+          "href": "/services/mobile-app-development/swift-app-development"
+        },
+        {
+          "name": "React Native",
+          "slug": "react-native-app-development",
+          "href": "/services/mobile-app-development/react-native-app-development"
+        },
+        {
+          "name": "Kotlin",
+          "slug": "kotlin-app-development",
+          "href": "/services/mobile-app-development/kotlin-app-development"
+        },
+        {
+          "name": "Flutter",
+          "slug": "flutter-app-development",
+          "href": "/services/mobile-app-development/flutter-app-development"
+        },
+        {
+          "name": "Java",
+          "slug": "java-app-development",
+          "href": "/services/mobile-app-development/java-app-development"
+        },
+        {
+          "name": "Native App Development",
+          "slug": "native-app-development",
+          "href": "/services/mobile-app-development/native-app-development"
+        }
+      ]
+    }
+  ],
+  "hub": {
+    "title": "Services",
+    "breadcrumb": [
+      {
+        "label": "Home",
+        "href": "/"
+      }
+    ],
+    "hero": {
+      "eyebrow": "Services",
+      "headline": "Five practice areas, one accountable partner",
+      "lead": "Choose one, or combine them — we plan design, build and growth as one journey."
+    },
+    "featured": [
+      {
+        "name": "Web Design",
+        "summary": "Websites people understand in seconds — clear structure, credible proof and one obvious next step.",
+        "image": {
+          "url": "/images/a4ccb225d4c034b9.jpg",
+          "height": 563,
+          "width": 900,
+          "alt": "Designer's hands arranging wireframe cards beside a tablet showing a page layout",
+          "srcset": []
+        },
+        "points": [
+          "UX structure, sitemap and content plan",
+          "Wireframes, then the visual system",
+          "Designs for every key page template"
+        ],
+        "offerLabel": "Matching offer",
+        "offers": [
+          "Launch"
+        ],
+        "link": {
+          "label": "Explore Web Design",
+          "href": "/services/web-design"
+        }
+      },
+      {
+        "name": "Web Development",
+        "summary": "Fast, secure Next.js and Laravel builds your team can run, update and own after handover.",
+        "image": {
+          "url": "/images/4637f7547e3cd6aa.jpg",
+          "height": 563,
+          "width": 900,
+          "alt": "Two monitors showing a code editor and a website preview on a desk",
+          "srcset": []
+        },
+        "points": [
+          "Next.js front end, responsive from 320 px",
+          "Laravel CMS your team can edit",
+          "Speed and accessibility checks before launch"
+        ],
+        "offerLabel": "Matching offer",
+        "offers": [
+          "Launch",
+          "Evolve"
+        ],
+        "link": {
+          "label": "Explore Web Development",
+          "href": "/services/web-development"
+        }
+      },
+      {
+        "name": "Digital Marketing",
+        "summary": "Search, content and paid campaigns measured against qualified enquiries, not vanity clicks.",
+        "image": {
+          "url": "/images/230b189ec2a49072.jpg",
+          "height": 563,
+          "width": 900,
+          "alt": "Laptop showing an analytics dashboard with sticky notes beside it",
+          "srcset": []
+        },
+        "points": [
+          "Search and content plan",
+          "Paid campaign tests",
+          "Reporting on qualified enquiries"
+        ],
+        "offerLabel": "Matching offer",
+        "offers": [
+          "Grow",
+          "Optimize"
+        ],
+        "link": {
+          "label": "Explore Digital Marketing",
+          "href": "/services/digital-marketing"
+        }
+      }
+    ],
+    "catalogue": {
+      "head": {
+        "eyebrow": "Full service list",
+        "heading": "Everything we offer",
+        "intro": "Every service we offer, grouped by practice area — 22 in all. Ask about any one, or combine them into a single project.",
+        "link": null
+      },
+      "categories": [
+        {
+          "slug": "branding",
+          "name": "Branding",
+          "countLabel": "4 services",
+          "description": "A clear position and an identity people remember — from the first strategy session to a full rebrand.",
+          "items": [
+            "Strategy",
+            "Identity",
+            "Custom Logo Design",
+            "Rebrand Solutions"
+          ],
+          "link": {
+            "label": "Explore Branding",
+            "href": "/services/branding"
+          }
+        },
+        {
+          "slug": "digital-marketing",
+          "name": "Digital Marketing",
+          "countLabel": "5 services",
+          "description": "Channels planned together and measured against qualified enquiries, not vanity clicks.",
+          "items": [
+            "SEO and AI Optimization",
+            "PPC Management",
+            "Email Marketing",
+            "Social Media Marketing",
+            "Content Marketing"
+          ],
+          "link": {
+            "label": "Explore Digital Marketing",
+            "href": "/services/digital-marketing"
+          }
+        },
+        {
+          "slug": "mobile-app-development",
+          "name": "Mobile App Development",
+          "countLabel": "7 services",
+          "description": "iOS and Android apps, built native or cross-platform to suit your product, budget and team.",
+          "items": [
+            "Hybrid",
+            "Swift",
+            "React Native",
+            "Kotlin",
+            "Flutter",
+            "Java",
+            "Native App Development"
+          ],
+          "link": {
+            "label": "Explore Mobile App Development",
+            "href": "/services/mobile-app-development"
+          }
+        },
+        {
+          "slug": "web-development",
+          "name": "Web Development",
+          "countLabel": "6 services",
+          "description": "Custom builds, online stores and content-managed sites on the stack that fits your business.",
+          "items": [
+            "PHP Framework",
+            "MEAN Stack",
+            "MERN Stack",
+            "E-Commerce",
+            "WordPress",
+            "CMS"
+          ],
+          "link": {
+            "label": "Explore Web Development",
+            "href": "/services/web-development"
+          }
+        }
+      ]
+    },
+    "strip": {
+      "heading": "Not sure which?",
+      "text": "Tell us what you want to achieve and we'll suggest where to start.",
+      "button": {
+        "label": "Discuss a Project",
+        "href": "/contact"
+      }
+    },
+    "showCtaBand": true,
+    "ctaBand": {
+      "heading": "Have a project in mind? Let's talk it through.",
+      "highlight": "Let's talk it through.",
+      "text": "Tell us what you want to build or improve. We reply with clear next steps — no sales script.",
+      "buttonLabel": null
+    },
+    "seo": {
+      "metaTitle": "Services — web design, development, mobile apps, branding and digital marketing",
+      "metaDescription": "Five practice areas, one accountable partner. Choose one, or combine them — we plan design, build and growth as one journey.",
+      "canonicalUrl": null,
+      "socialImage": null,
+      "noindex": false
+    }
+  }
+}

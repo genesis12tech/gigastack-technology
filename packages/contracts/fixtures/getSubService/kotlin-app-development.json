@@ -1,0 +1,391 @@
+{
+  "name": "Kotlin",
+  "slug": "kotlin-app-development",
+  "pillar": "mobile-app-development",
+  "href": "/services/mobile-app-development/kotlin-app-development",
+  "layout": "sections",
+  "hero": {
+    "eyebrow": "Mobile App Development · Kotlin",
+    "headline": "Android apps that feel at home on every Android phone.",
+    "highlight": "on every Android phone.",
+    "lead": "Native Android apps in Kotlin and Jetpack Compose — Google’s recommended way to build Android — tested across the screen sizes and versions your customers actually use.",
+    "buttons": [
+      {
+        "label": "Plan my Android app",
+        "href": "/contact"
+      },
+      {
+        "label": "See how we work",
+        "href": "#process"
+      }
+    ],
+    "notes": [
+      "Fixed scope before we start",
+      "Code and store accounts in your name"
+    ]
+  },
+  "featuredImage": {
+    "url": "/images/3543b3b97d853a7f.jpg",
+    "height": 675,
+    "width": 1200,
+    "alt": "Hand holding a phone showing a short three-field form",
+    "srcset": []
+  },
+  "sections": [
+    {
+      "type": "capabilities",
+      "anchor": "what-we-build",
+      "eyebrow": "What we build",
+      "heading": "Kotlin development services",
+      "intro": "Six kinds of work we take on most — each scoped, built and tested the same careful way.",
+      "items": [
+        {
+          "title": "Android phone apps",
+          "icon": "smartphone",
+          "line": "Native apps in Jetpack Compose, following Material Design."
+        },
+        {
+          "title": "Tablets & foldables",
+          "icon": "devices",
+          "line": "Layouts that adapt to larger and folding screens."
+        },
+        {
+          "title": "Payments & UPI",
+          "icon": "wallet",
+          "line": "Google Pay, UPI and card payments through certified gateways."
+        },
+        {
+          "title": "Offline-first apps",
+          "icon": "wifioff",
+          "line": "Local data and sync for field teams and poor networks."
+        },
+        {
+          "title": "Java to Kotlin",
+          "icon": "refresh",
+          "line": "Older Android apps moved to Kotlin, module by module."
+        },
+        {
+          "title": "Kotlin Multiplatform",
+          "icon": "share",
+          "line": "Shared business logic with iOS where it makes sense."
+        }
+      ],
+      "band": {
+        "heading": "Have a Kotlin project in mind?",
+        "text": "Share your requirement — we reply with a suggested approach and the questions we need answered.",
+        "button": {
+          "label": "Share your requirement",
+          "href": "/contact"
+        }
+      }
+    },
+    {
+      "type": "technology",
+      "anchor": "stack",
+      "eyebrow": "Technology",
+      "heading": "Android tools and libraries we use",
+      "intro": "Google’s Jetpack libraries first, so the app keeps pace with Android each year.",
+      "items": [
+        {
+          "code": "Kt",
+          "name": "Kotlin",
+          "role": "Language"
+        },
+        {
+          "code": "JC",
+          "name": "Jetpack Compose",
+          "role": "Interface"
+        },
+        {
+          "code": "As",
+          "name": "Android Studio",
+          "role": "Development"
+        },
+        {
+          "code": "Co",
+          "name": "Coroutines",
+          "role": "Async work"
+        },
+        {
+          "code": "Rm",
+          "name": "Room",
+          "role": "On-device data"
+        },
+        {
+          "code": "Hl",
+          "name": "Hilt",
+          "role": "Dependency injection"
+        },
+        {
+          "code": "Rt",
+          "name": "Retrofit",
+          "role": "API calls"
+        },
+        {
+          "code": "WM",
+          "name": "WorkManager",
+          "role": "Background sync"
+        },
+        {
+          "code": "KMP",
+          "name": "Kotlin Multiplatform",
+          "role": "Shared logic"
+        },
+        {
+          "code": "Fb",
+          "name": "Firebase",
+          "role": "Push & analytics"
+        },
+        {
+          "code": "Cr",
+          "name": "Crashlytics",
+          "role": "Crash reports"
+        },
+        {
+          "code": "GP",
+          "name": "Play Console",
+          "role": "Releases"
+        }
+      ]
+    },
+    {
+      "type": "process",
+      "anchor": "process",
+      "eyebrow": "How we work",
+      "heading": "From first call to a live app",
+      "intro": "The same six steps on every project, so you always know what happens next and what you approve.",
+      "steps": [
+        {
+          "title": "Discover",
+          "line": "Goals, users and the devices they own."
+        },
+        {
+          "title": "Design",
+          "line": "Material Design screens for phones and tablets."
+        },
+        {
+          "title": "Build",
+          "line": "Compose screens, data and integrations."
+        },
+        {
+          "title": "Test",
+          "line": "Low-end and flagship phones, several Android versions."
+        },
+        {
+          "title": "Release",
+          "line": "Play Store listing, testing tracks and launch."
+        },
+        {
+          "title": "Support",
+          "line": "Updates for each new Android release."
+        }
+      ]
+    },
+    {
+      "type": "features",
+      "anchor": "core",
+      "eyebrow": "What every build includes",
+      "heading": "What every Kotlin app includes",
+      "intro": null,
+      "items": [
+        {
+          "title": "Material Design",
+          "icon": "smartphone",
+          "line": "Navigation Android users expect."
+        },
+        {
+          "title": "Device coverage",
+          "icon": "devices",
+          "line": "Tested on budget and flagship phones."
+        },
+        {
+          "title": "Battery-friendly",
+          "icon": "gauge",
+          "line": "Background work scheduled carefully."
+        },
+        {
+          "title": "Push notifications",
+          "icon": "bell",
+          "line": "Set up with Firebase Cloud Messaging."
+        },
+        {
+          "title": "TalkBack support",
+          "icon": "access",
+          "line": "Labels, font scaling and contrast checked."
+        },
+        {
+          "title": "Secure storage",
+          "icon": "shield",
+          "line": "Encrypted data and safe sign-in."
+        },
+        {
+          "title": "Crash monitoring",
+          "icon": "bug",
+          "line": "Crashes and slow screens reported."
+        },
+        {
+          "title": "Handover notes",
+          "icon": "file",
+          "line": "Builds, signing and releases documented."
+        }
+      ]
+    },
+    {
+      "type": "standards",
+      "anchor": null,
+      "eyebrow": "Our build standards",
+      "heading": "Commitments you can hold us to",
+      "intro": null,
+      "items": [
+        {
+          "figure": "3",
+          "label": "Android versions tested — plus budget and flagship phones"
+        },
+        {
+          "figure": "99.5%",
+          "label": "crash-free sessions targeted and tracked from day one"
+        },
+        {
+          "figure": "AA",
+          "label": "accessibility checked for screen readers and text sizes"
+        },
+        {
+          "figure": "100%",
+          "label": "of source code, store accounts and pipelines in your name"
+        }
+      ]
+    },
+    {
+      "type": "engagement",
+      "anchor": "engagement",
+      "eyebrow": "Ways to work with us",
+      "heading": "Choose the engagement that fits",
+      "intro": "Start with one model and switch later — many clients begin with a fixed-scope build, then move to support.",
+      "items": [
+        {
+          "title": "Fixed-scope release",
+          "bestFor": "Best for a new app or a defined first version.",
+          "points": [
+            "Agreed scope and milestones",
+            "Fixed price per milestone",
+            "Test build every two weeks"
+          ],
+          "buttonLabel": "Discuss this model"
+        },
+        {
+          "title": "Dedicated app team",
+          "bestFor": "Best for products that ship every few weeks.",
+          "points": [
+            "Developers, QA and design as needed",
+            "Works in your sprints and tools",
+            "Scale up or down monthly"
+          ],
+          "buttonLabel": "Discuss this model"
+        },
+        {
+          "title": "App care plan",
+          "bestFor": "Best for a live app that must keep working.",
+          "points": [
+            "Updates for each new iOS and Android",
+            "Crash monitoring and fixes",
+            "Store listing and review checks"
+          ],
+          "buttonLabel": "Discuss this model"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "anchor": "faq",
+      "eyebrow": "FAQs",
+      "heading": "Kotlin questions",
+      "intro": "Something else on your mind? Ask us directly — we reply within one working day.",
+      "buttonLabel": "Ask a question",
+      "items": [
+        {
+          "question": "Why Kotlin rather than Java?",
+          "answer": "Kotlin is Google’s recommended language for Android. It is safer, more concise and gets new Android features first. Existing Java code can live alongside it while you migrate."
+        },
+        {
+          "question": "Will the app work on cheaper phones?",
+          "answer": "Yes. We test on budget devices as well as flagships, and keep the app small and battery-friendly."
+        },
+        {
+          "question": "Do you publish to Google Play?",
+          "answer": "Yes. We prepare the listing, data-safety details and screenshots, run internal and closed testing tracks, then release — using a developer account in your company’s name."
+        },
+        {
+          "question": "Can the iOS app share code?",
+          "answer": "With Kotlin Multiplatform, business logic can be shared with an iOS app while each keeps its own native screens."
+        },
+        {
+          "question": "Who owns the code and the store listing?",
+          "answer": "You do. Source code, signing keys, store accounts and the build pipeline are set up in your name from the start, with notes so any developer can continue."
+        }
+      ]
+    },
+    {
+      "type": "related",
+      "anchor": "related",
+      "eyebrow": "More Mobile App Development services",
+      "heading": "Other ways we build apps",
+      "intro": null,
+      "link": {
+        "label": "Mobile App Development overview",
+        "href": "/services/mobile-app-development"
+      },
+      "items": [
+        {
+          "name": "Hybrid App Development",
+          "line": "One app for iOS and Android, built from your web skills.",
+          "href": "/services/mobile-app-development/hybrid-app-development",
+          "linkLabel": null
+        },
+        {
+          "name": "Swift",
+          "line": "iPhone and iPad apps built the way Apple intends.",
+          "href": "/services/mobile-app-development/swift-app-development",
+          "linkLabel": null
+        },
+        {
+          "name": "React Native",
+          "line": "Native apps for iOS and Android from one React codebase.",
+          "href": "/services/mobile-app-development/react-native-app-development",
+          "linkLabel": null
+        },
+        {
+          "name": "Flutter",
+          "line": "One codebase, pixel-perfect on every screen.",
+          "href": "/services/mobile-app-development/flutter-app-development",
+          "linkLabel": null
+        },
+        {
+          "name": "Java",
+          "line": "Keep your Java Android app stable, secure and up to date.",
+          "href": "/services/mobile-app-development/java-app-development",
+          "linkLabel": null
+        },
+        {
+          "name": "Native App Development",
+          "line": "Separate iOS and Android apps for the best possible experience.",
+          "href": "/services/mobile-app-development/native-app-development",
+          "linkLabel": null
+        }
+      ]
+    }
+  ],
+  "showCtaBand": true,
+  "ctaBand": {
+    "heading": "Planning a Kotlin project? Let’s scope it.",
+    "highlight": "Let’s scope it.",
+    "text": "Tell us what it needs to do. We reply with next steps, a recommended approach and a clear way forward.",
+    "buttonLabel": null
+  },
+  "seo": {
+    "metaTitle": "Kotlin Android App Development",
+    "metaDescription": "Native Android apps in Kotlin and Jetpack Compose — fast, secure and tested across the phones and Android versions your customers use.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

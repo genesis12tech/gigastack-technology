@@ -1,0 +1,265 @@
+{
+  "name": "PPC Management",
+  "slug": "ppc-management",
+  "pillar": "digital-marketing",
+  "href": "/services/digital-marketing/ppc-management",
+  "layout": "sections-form",
+  "hero": {
+    "eyebrow": "Digital Marketing · PPC Management",
+    "headline": "Paid campaigns with a clear stop rule.",
+    "highlight": "clear stop rule.",
+    "lead": "Google and social ads set up around qualified enquiries, run as small, time-boxed tests and scaled only when the numbers justify it. You own every account.",
+    "buttons": [
+      {
+        "label": "Get a PPC plan",
+        "href": "#enquiry-section"
+      },
+      {
+        "label": "See how it works",
+        "href": "#approach"
+      }
+    ],
+    "notes": [
+      "90-day pilot first",
+      "Accounts stay in your name"
+    ]
+  },
+  "featuredImage": {
+    "url": "/images/227dca4647f16672.jpg",
+    "height": 751,
+    "width": 1200,
+    "alt": "Laptop showing an analytics dashboard with sticky notes beside it",
+    "srcset": []
+  },
+  "sections": [
+    {
+      "type": "capabilities",
+      "anchor": "included",
+      "eyebrow": "What’s included",
+      "heading": "Our PPC Management services",
+      "intro": "Everything a paid campaign needs to be measured honestly — from tracking to the landing page.",
+      "items": [
+        {
+          "title": "Search ads",
+          "icon": "search",
+          "line": "Campaigns on high-intent searches, with tight keyword and negative lists."
+        },
+        {
+          "title": "Social & display ads",
+          "icon": "target",
+          "line": "Audience-based campaigns where your buyers actually spend time."
+        },
+        {
+          "title": "Remarketing",
+          "icon": "refresh",
+          "line": "Reach people who visited but did not enquire — with a reason to come back."
+        },
+        {
+          "title": "Landing pages",
+          "icon": "mouse",
+          "line": "Pages built for one campaign and one action, so clicks turn into enquiries."
+        },
+        {
+          "title": "Conversion tracking",
+          "icon": "chart",
+          "line": "Every enquiry tagged with its campaign before any budget is spent."
+        },
+        {
+          "title": "Testing & bid strategy",
+          "icon": "split",
+          "line": "Ads, audiences and bids tested in small steps with a stop rule."
+        }
+      ],
+      "band": null
+    },
+    {
+      "type": "outcomes",
+      "anchor": "outcomes",
+      "eyebrow": "Business outcomes",
+      "heading": "What good PPC looks like",
+      "intro": "Paid search can bring enquiries quickly — and spend money quickly. These are the guard-rails we put in place.",
+      "items": [
+        "A cost per qualified lead you can see every month",
+        "Budgets that only grow when a campaign produces enquiries",
+        "Wasted spend cut early through negative keywords and stop rules",
+        "Ad accounts, pixels and data that stay yours"
+      ]
+    },
+    {
+      "type": "process",
+      "anchor": "approach",
+      "eyebrow": "Our approach",
+      "heading": "How we run PPC for you",
+      "intro": "Four steps, reviewed with you at each stage — and a clear decision at day 90.",
+      "steps": [
+        {
+          "title": "Track",
+          "line": "Conversion tracking and enquiry tagging set up first."
+        },
+        {
+          "title": "Plan",
+          "line": "Campaigns, budgets and the stop rule agreed with you."
+        },
+        {
+          "title": "Launch & test",
+          "line": "Small, time-boxed campaigns with weekly checks."
+        },
+        {
+          "title": "Scale or stop",
+          "line": "Winners funded, losers cut — reviewed at day 90."
+        }
+      ]
+    },
+    {
+      "type": "offer",
+      "anchor": "offer",
+      "eyebrow": "How we start",
+      "heading": "A 90-day pilot, then monthly",
+      "intro": "PPC Management is delivered through our Grow offer: a 90-day pilot first, then monthly work only if the numbers justify it.",
+      "points": [
+        "Qualified enquiries tracked by source",
+        "Cost per qualified lead reported monthly",
+        "Channels cut or scaled at the 90-day review"
+      ],
+      "linkedOffer": "Grow",
+      "card": {
+        "tag": "Grow",
+        "heading": "Search, content and paid tests",
+        "bestFor": "For teams ready to grow qualified enquiries.",
+        "includes": null,
+        "timeline": "90-day pilot, then monthly",
+        "pricing": "Pilot fee, then retainer"
+      },
+      "buttonLabel": "Ask about Grow"
+    },
+    {
+      "type": "tools",
+      "anchor": "tools",
+      "eyebrow": "Tools",
+      "heading": "Platforms and tools we work with",
+      "intro": "Set up in your accounts, so the data and history stay with you.",
+      "items": [
+        {
+          "code": "Ga",
+          "name": "Google Ads",
+          "role": "Search & display"
+        },
+        {
+          "code": "Mb",
+          "name": "Meta Ads",
+          "role": "Social"
+        },
+        {
+          "code": "Li",
+          "name": "LinkedIn Ads",
+          "role": "B2B social"
+        },
+        {
+          "code": "Ms",
+          "name": "Microsoft Ads",
+          "role": "Search"
+        },
+        {
+          "code": "G4",
+          "name": "Google Analytics 4",
+          "role": "Analytics"
+        },
+        {
+          "code": "Tm",
+          "name": "Tag Manager",
+          "role": "Tracking"
+        },
+        {
+          "code": "Ct",
+          "name": "Call tracking",
+          "role": "Phone leads"
+        },
+        {
+          "code": "Ls",
+          "name": "Looker Studio",
+          "role": "Reporting"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "anchor": "faq",
+      "eyebrow": "FAQs",
+      "heading": "PPC Management questions",
+      "intro": "Something else on your mind? Ask in the form below — we reply within one working day.",
+      "buttonLabel": "Ask a question",
+      "items": [
+        {
+          "question": "How much should we spend on ads?",
+          "answer": "Pilots start small and stay time-boxed. We recommend a test budget once we know your market and average deal value, and it only grows when a campaign produces qualified enquiries."
+        },
+        {
+          "question": "Is the ad budget included in your fee?",
+          "answer": "No. Ad spend is paid directly to the platforms from your own accounts. Our fee covers planning, setup, management and reporting."
+        },
+        {
+          "question": "Who owns the ad accounts?",
+          "answer": "You do. Accounts, pixels and analytics are set up in your name, and we work in them with access you can remove at any time."
+        },
+        {
+          "question": "Which platforms do you run ads on?",
+          "answer": "Mostly Google search and Meta. LinkedIn and Microsoft Ads when your buyers are there. We pick platforms by where qualified enquiries come from, not by habit."
+        }
+      ]
+    },
+    {
+      "type": "enquiry",
+      "anchor": "enquiry-section",
+      "eyebrow": "Start with a 90-day pilot",
+      "heading": "Tell us about your goals.",
+      "intro": "Share where your enquiries come from today. We reply with clear next steps and a pilot plan.",
+      "service": "digital-marketing"
+    },
+    {
+      "type": "related",
+      "anchor": "related",
+      "eyebrow": "More Digital Marketing services",
+      "heading": "Works well alongside PPC Management",
+      "intro": null,
+      "link": {
+        "label": "Digital Marketing overview",
+        "href": "/services/digital-marketing"
+      },
+      "items": [
+        {
+          "name": "SEO and AI Optimization",
+          "line": "Be found in search — and in AI answers.",
+          "href": "/services/digital-marketing/seo-ai-optimization",
+          "linkLabel": "Learn more"
+        },
+        {
+          "name": "Email Marketing",
+          "line": "Emails people open, read and act on.",
+          "href": "/services/digital-marketing/email-marketing",
+          "linkLabel": "Learn more"
+        },
+        {
+          "name": "Social Media Marketing",
+          "line": "Social media that brings enquiries, not just likes.",
+          "href": "/services/digital-marketing/social-media-marketing",
+          "linkLabel": "Learn more"
+        },
+        {
+          "name": "Content Marketing",
+          "line": "Content that answers the questions buyers ask.",
+          "href": "/services/digital-marketing/content-marketing",
+          "linkLabel": "Learn more"
+        }
+      ]
+    }
+  ],
+  "showCtaBand": false,
+  "ctaBand": null,
+  "seo": {
+    "metaTitle": "PPC Management — Google & social ads",
+    "metaDescription": "Search and social ad campaigns run as time-boxed tests with a clear stop rule, tracked to qualified enquiries. Accounts stay in your name.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

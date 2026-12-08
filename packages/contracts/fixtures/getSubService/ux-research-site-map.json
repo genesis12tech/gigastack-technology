@@ -1,0 +1,397 @@
+{
+  "name": "UX research & site map",
+  "slug": "ux-research-site-map",
+  "pillar": "web-design",
+  "href": "/services/web-design/ux-research-site-map",
+  "layout": "sections",
+  "hero": {
+    "eyebrow": "Web Design · UX research & site map",
+    "headline": "Know what buyers need before you design a page.",
+    "highlight": "before you design a page.",
+    "lead": "Interviews, analytics and search data turned into a site map where every page has one job — so design and content start from evidence, not opinion.",
+    "buttons": [
+      {
+        "label": "Plan my UX research",
+        "href": "/contact"
+      },
+      {
+        "label": "See how we work",
+        "href": "#process"
+      }
+    ],
+    "notes": [
+      "Fixed scope before we start",
+      "Design files in your name"
+    ]
+  },
+  "featuredImage": {
+    "url": "/images/314eaf1d00099111.jpg",
+    "height": 960,
+    "width": 1200,
+    "alt": "Two people pinning wireframe sketches to a studio wall, with a laptop showing a page layout",
+    "srcset": []
+  },
+  "sections": [
+    {
+      "type": "capabilities",
+      "anchor": "what-we-build",
+      "eyebrow": "What we build",
+      "heading": "UX research & site map services",
+      "intro": "Six parts of the work — each planned, reviewed with you and handed over the same careful way.",
+      "items": [
+        {
+          "title": "Buyer interviews",
+          "icon": "users2",
+          "line": "Short conversations with customers and sales about how buyers decide."
+        },
+        {
+          "title": "Analytics review",
+          "icon": "chart",
+          "line": "Where visitors arrive, what they read and where they leave."
+        },
+        {
+          "title": "Search & question research",
+          "icon": "search",
+          "line": "The questions buyers type, mapped to the pages that should answer them."
+        },
+        {
+          "title": "Card sorting",
+          "icon": "grid",
+          "line": "How buyers group your services — so the menu makes sense to them."
+        },
+        {
+          "title": "Site map & navigation",
+          "icon": "sitemap",
+          "line": "Every page, its parent and its place in the menu."
+        },
+        {
+          "title": "Page briefs",
+          "icon": "file",
+          "line": "One job, one audience and one next step for every page."
+        }
+      ],
+      "band": {
+        "heading": "Have a UX research & site map project in mind?",
+        "text": "Share your requirement — we reply with a suggested approach and the questions we need answered.",
+        "button": {
+          "label": "Share your requirement",
+          "href": "/contact"
+        }
+      }
+    },
+    {
+      "type": "technology",
+      "anchor": "stack",
+      "eyebrow": "Technology",
+      "heading": "Tools we research with",
+      "intro": "Research is kept light and practical — enough evidence to decide, not a report that sits on a shelf.",
+      "items": [
+        {
+          "code": "G4",
+          "name": "Google Analytics 4",
+          "role": "Behaviour data"
+        },
+        {
+          "code": "Sc",
+          "name": "Search Console",
+          "role": "Search queries"
+        },
+        {
+          "code": "Hj",
+          "name": "Hotjar",
+          "role": "Heatmaps & recordings"
+        },
+        {
+          "code": "Mz",
+          "name": "Maze",
+          "role": "Tree tests"
+        },
+        {
+          "code": "Os",
+          "name": "Optimal Workshop",
+          "role": "Card sorting"
+        },
+        {
+          "code": "Fj",
+          "name": "FigJam",
+          "role": "Site maps"
+        },
+        {
+          "code": "Gm",
+          "name": "Google Meet",
+          "role": "Interviews"
+        },
+        {
+          "code": "Gf",
+          "name": "Google Forms",
+          "role": "Surveys"
+        },
+        {
+          "code": "Ls",
+          "name": "Looker Studio",
+          "role": "Reporting"
+        },
+        {
+          "code": "Kw",
+          "name": "Keyword tools",
+          "role": "Search demand"
+        },
+        {
+          "code": "Nt",
+          "name": "Notion",
+          "role": "Research notes"
+        },
+        {
+          "code": "Fg",
+          "name": "Figma",
+          "role": "Page briefs"
+        }
+      ]
+    },
+    {
+      "type": "process",
+      "anchor": "process",
+      "eyebrow": "How we work",
+      "heading": "From first call to signed-off work",
+      "intro": "The same six steps on every project, so you always know what happens next and what you approve.",
+      "steps": [
+        {
+          "title": "Kick-off",
+          "line": "Goals, audiences and what we already know."
+        },
+        {
+          "title": "Listen",
+          "line": "Interviews with customers and your sales team."
+        },
+        {
+          "title": "Measure",
+          "line": "Analytics, search data and heatmaps reviewed."
+        },
+        {
+          "title": "Organise",
+          "line": "Card sorting and a draft site map."
+        },
+        {
+          "title": "Validate",
+          "line": "Tree tests confirm buyers find what they need."
+        },
+        {
+          "title": "Brief",
+          "line": "Site map and page briefs you sign off."
+        }
+      ]
+    },
+    {
+      "type": "features",
+      "anchor": "core",
+      "eyebrow": "What every build includes",
+      "heading": "What every research project includes",
+      "intro": null,
+      "items": [
+        {
+          "title": "Real buyer voices",
+          "icon": "users2",
+          "line": "Quotes and reasons from actual customers."
+        },
+        {
+          "title": "Data, not guesses",
+          "icon": "chart",
+          "line": "Analytics and search data behind each decision."
+        },
+        {
+          "title": "Clear hierarchy",
+          "icon": "sitemap",
+          "line": "Pages grouped the way buyers look for them."
+        },
+        {
+          "title": "One job per page",
+          "icon": "target",
+          "line": "A goal and next step for every page."
+        },
+        {
+          "title": "Search-aware structure",
+          "icon": "search",
+          "line": "URLs and pages matched to real queries."
+        },
+        {
+          "title": "Inclusive by default",
+          "icon": "access",
+          "line": "Navigation that works for keyboard and screen readers."
+        },
+        {
+          "title": "Plain-language labels",
+          "icon": "message",
+          "line": "Menu names buyers actually use."
+        },
+        {
+          "title": "Shareable findings",
+          "icon": "file",
+          "line": "A short summary your whole team can read."
+        }
+      ]
+    },
+    {
+      "type": "standards",
+      "anchor": null,
+      "eyebrow": "Our build standards",
+      "heading": "Commitments you can hold us to",
+      "intro": null,
+      "items": [
+        {
+          "figure": "1",
+          "label": "job, one audience and one next step for every page"
+        },
+        {
+          "figure": "14",
+          "label": "days between design reviews you can click through"
+        },
+        {
+          "figure": "AA",
+          "label": "WCAG 2.2 accessibility checked in the designs"
+        },
+        {
+          "figure": "100%",
+          "label": "of design files and research in your name"
+        }
+      ]
+    },
+    {
+      "type": "engagement",
+      "anchor": "engagement",
+      "eyebrow": "Ways to work with us",
+      "heading": "Choose the engagement that fits",
+      "intro": "Start with one model and switch later — many clients begin with a fixed-scope build, then move to support.",
+      "items": [
+        {
+          "title": "Fixed-scope project",
+          "bestFor": "Best for a defined piece of design work.",
+          "points": [
+            "Agreed scope and milestones",
+            "Fixed price per milestone",
+            "Design review every two weeks"
+          ],
+          "buttonLabel": "Discuss this model"
+        },
+        {
+          "title": "Dedicated designer",
+          "bestFor": "Best for ongoing product or marketing work.",
+          "points": [
+            "Full-time or part-time designer",
+            "Works in your tools and sprints",
+            "Scale up or down monthly"
+          ],
+          "buttonLabel": "Discuss this model"
+        },
+        {
+          "title": "Design support plan",
+          "bestFor": "Best for a live site that keeps growing.",
+          "points": [
+            "New pages and landing pages each month",
+            "Design system kept up to date",
+            "Quarterly UX review"
+          ],
+          "buttonLabel": "Discuss this model"
+        }
+      ]
+    },
+    {
+      "type": "work",
+      "anchor": "work",
+      "eyebrow": "Selected work",
+      "heading": "Proof, not promises",
+      "intro": null,
+      "link": {
+        "label": "All case studies",
+        "href": "/case-studies"
+      },
+      "caseStudy": "accounting-firm"
+    },
+    {
+      "type": "faq",
+      "anchor": "faq",
+      "eyebrow": "FAQs",
+      "heading": "UX research & site map questions",
+      "intro": "Something else on your mind? Ask us directly — we reply within one working day.",
+      "buttonLabel": "Ask a question",
+      "items": [
+        {
+          "question": "Do we need research for a small website?",
+          "answer": "A light version, yes. Even a handful of interviews and an analytics review usually changes the site map — and saves rework later."
+        },
+        {
+          "question": "Who do you interview?",
+          "answer": "A few customers, ideally recent ones, plus the people in your team who talk to buyers. We agree the list with you first."
+        },
+        {
+          "question": "How long does it take?",
+          "answer": "Usually two to three weeks, depending on how quickly interviews can be booked."
+        },
+        {
+          "question": "What do we get at the end?",
+          "answer": "A short findings summary, a site map and a one-page brief for every page — ready for wireframes."
+        },
+        {
+          "question": "Can you work with our existing analytics?",
+          "answer": "Yes. We review what you have, and set up missing tracking if it is needed for the decisions ahead."
+        }
+      ]
+    },
+    {
+      "type": "related",
+      "anchor": "related",
+      "eyebrow": "More Web Design services",
+      "heading": "Other ways we design",
+      "intro": null,
+      "link": {
+        "label": "Web Design overview",
+        "href": "/services/web-design"
+      },
+      "items": [
+        {
+          "name": "Web Development",
+          "line": "We build what we design.",
+          "href": "/services/web-development",
+          "linkLabel": null
+        },
+        {
+          "name": "Wireframes & prototyping",
+          "line": "Agree the structure before anything is designed.",
+          "href": "/services/web-design/wireframes-prototyping",
+          "linkLabel": null
+        },
+        {
+          "name": "UI & visual design system",
+          "line": "A design system that keeps every page consistent.",
+          "href": "/services/web-design/ui-visual-design-system",
+          "linkLabel": null
+        },
+        {
+          "name": "Landing page design",
+          "line": "Landing pages with one goal and one next step.",
+          "href": "/services/web-design/landing-page-design",
+          "linkLabel": null
+        },
+        {
+          "name": "Website redesign",
+          "line": "A clearer website — without losing what works.",
+          "href": "/services/web-design/website-redesign",
+          "linkLabel": null
+        }
+      ]
+    }
+  ],
+  "showCtaBand": true,
+  "ctaBand": {
+    "heading": "Planning a UX research & site map project? Let’s scope it.",
+    "highlight": "Let’s scope it.",
+    "text": "Tell us what it needs to do. We reply with next steps, a recommended approach and a clear way forward.",
+    "buttonLabel": null
+  },
+  "seo": {
+    "metaTitle": "UX Research & Site Map",
+    "metaDescription": "UX research and information architecture: buyer interviews, analytics review, card sorting and a site map where every page has one job.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}
