@@ -54,7 +54,7 @@ An operation with no path parameter uses a single `200` fixture named after its 
 
 - Reference-derived content (everything the website renders today) is generated, not written. Run
   `pnpm contracts:extract`. It rebuilds `packages/contracts/fixtures` and `packages/tokens/tokens.json` from
-  `reference/website` (and the CMS defaults in `reference/cms`). It is idempotent and CI checks that it
+  `reference/website` and cross-checks them against `reference/cms`. It is idempotent and CI checks that it
   leaves both unchanged. Never hand-edit those files; if the output is wrong, fix the extractor or the
   reference (the reference is read-only without an approved design change).
 - CMS-owned data (content authors change after launch) is not extracted again. Once the CMS is the source,
@@ -81,4 +81,4 @@ All run from the repo root.
 | `pnpm contracts:smoke`     | Checks each operation against the Prism mock.                         |
 | `pnpm api-client:gen`      | Regenerates the typed SDK and Zod schemas in `packages/api-client`.   |
 | `pnpm test:scripts`        | Runs the tests for the scripts above.                                 |
-| `pnpm build` / `test` / `lint` / `typecheck` | Turborepo runs across all packages.                 |
+| `pnpm build` / `test` / `lint` / `typecheck` | Turborepo runs across all packages.               |

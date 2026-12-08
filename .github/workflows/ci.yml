@@ -42,7 +42,12 @@ jobs:
       - name: Regenerate fixtures and fail on drift
         run: |
           pnpm contracts:extract
-          git diff --exit-code -- packages/contracts/fixtures packages/tokens/tokens.json
+          changes="$(git status --porcelain -- packages/contracts/fixtures packages/tokens/tokens.json)"
+          if [ -n "$changes" ]; then
+            echo "Fixtures or tokens drifted from reference/website. Run pnpm contracts:extract and commit:"
+            echo "$changes"
+            exit 1
+          fi
 
       - name: Generate client
         run: |
