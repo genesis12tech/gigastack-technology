@@ -3,12 +3,18 @@ description: |
   A sub-service page under a pillar (CMS "Edit <sub-service>" / "New sub-service page"). `layout`
   is the CMS "Page layout"; `sections` are the page's sections in order.
 additionalProperties: false
-required: [name, slug, pillar, href, layout, hero, featuredImage, sections, showCtaBand, ctaBand, seo]
+required: [name, breadcrumb, slug, pillar, href, layout, hero, featuredImage, sections, showCtaBand, ctaBand, seo]
 properties:
   name:
     type: string
     minLength: 1
     x-cms: Basics / Name
+  breadcrumb:
+    type: array
+    description: Breadcrumb ancestors (Home, Services, the pillar); the current page is the name.
+    x-cms: none
+    items:
+      $ref: ./NavLink.yaml
   slug:
     type: string
     pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$

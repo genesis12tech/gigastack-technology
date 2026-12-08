@@ -11,7 +11,9 @@ properties:
     type: string
     nullable: true
     pattern: ^[a-z0-9]+$
-    description: Icon key from the CMS Icon select (e.g. `sitemap`, `pentool`); null shows no icon.
+    description: |
+      Icon key from the CMS Icon select (e.g. `sitemap`, `pentool`); null shows no icon. Editors may
+      use synonyms for one drawing (`dash`/`dashboard`, `clip`/`clipboard`).
     x-cms: Icon
   line:
     type: string

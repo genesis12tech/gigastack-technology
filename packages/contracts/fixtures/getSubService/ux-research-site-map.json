@@ -1,5 +1,19 @@
 {
   "name": "UX research & site map",
+  "breadcrumb": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Services",
+      "href": "/services"
+    },
+    {
+      "label": "Web Design",
+      "href": "/services/web-design"
+    }
+  ],
   "slug": "ux-research-site-map",
   "pillar": "web-design",
   "href": "/services/web-design/ux-research-site-map",

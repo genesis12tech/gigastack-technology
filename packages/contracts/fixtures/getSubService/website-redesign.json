@@ -1,5 +1,19 @@
 {
   "name": "Website redesign",
+  "breadcrumb": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Services",
+      "href": "/services"
+    },
+    {
+      "label": "Web Design",
+      "href": "/services/web-design"
+    }
+  ],
   "slug": "website-redesign",
   "pillar": "web-design",
   "href": "/services/web-design/website-redesign",

@@ -317,42 +317,42 @@
     "items": [
       {
         "title": "Platform feel",
-        "icon": null,
+        "icon": "devices",
         "line": "iOS and Android conventions respected."
       },
       {
         "title": "Accessible screens",
-        "icon": null,
+        "icon": "access",
         "line": "Screen readers and large text supported."
       },
       {
         "title": "Push notifications",
-        "icon": null,
+        "icon": "bell",
         "line": "Set up and tested on both stores."
       },
       {
         "title": "Offline states",
-        "icon": null,
+        "icon": "wifioff",
         "line": "Clear behaviour when the signal drops."
       },
       {
         "title": "Secure sign-in",
-        "icon": null,
+        "icon": "fingerprint",
         "line": "Biometrics and secure token storage."
       },
       {
         "title": "Performance checks",
-        "icon": null,
+        "icon": "gauge",
         "line": "Start-up time and scrolling measured."
       },
       {
         "title": "Crash monitoring",
-        "icon": null,
+        "icon": "bug",
         "line": "Crashes reported and fixed fast."
       },
       {
         "title": "Full ownership",
-        "icon": null,
+        "icon": "key",
         "line": "Code and store accounts in your name."
       }
     ]

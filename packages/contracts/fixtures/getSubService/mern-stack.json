@@ -1,5 +1,19 @@
 {
   "name": "MERN Stack",
+  "breadcrumb": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Services",
+      "href": "/services"
+    },
+    {
+      "label": "Web Development",
+      "href": "/services/web-development"
+    }
+  ],
   "slug": "mern-stack",
   "pillar": "web-development",
   "href": "/services/web-development/mern-stack",

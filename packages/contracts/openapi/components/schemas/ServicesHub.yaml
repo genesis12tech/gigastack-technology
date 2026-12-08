@@ -111,24 +111,4 @@ properties:
   ctaBand:
     $ref: ./CtaBandOverride.yaml
   seo:
-    type: object
-    description: |
-      Same fields as Seo, but `metaTitle` has no length limit: the hub's website title is 80
-      characters and no CMS SEO panel edits this page.
-    additionalProperties: false
-    required: [metaTitle, metaDescription, canonicalUrl, socialImage, noindex]
-    properties:
-      metaTitle:
-        type: string
-        nullable: true
-      metaDescription:
-        type: string
-        nullable: true
-        maxLength: 160
-      canonicalUrl:
-        type: string
-        nullable: true
-      socialImage:
-        $ref: ./MediaNullable.yaml
-      noindex:
-        type: boolean
+    $ref: ./Seo.yaml

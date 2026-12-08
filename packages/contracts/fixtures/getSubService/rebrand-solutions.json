@@ -1,5 +1,19 @@
 {
   "name": "Rebrand Solutions",
+  "breadcrumb": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Services",
+      "href": "/services"
+    },
+    {
+      "label": "Branding",
+      "href": "/services/branding"
+    }
+  ],
   "slug": "rebrand-solutions",
   "pillar": "branding",
   "href": "/services/branding/rebrand-solutions",
@@ -128,7 +142,12 @@
         "bestFor": "For established businesses whose brand no longer fits.",
         "includes": "Brand audit, strategy, identity, guidelines, rollout plan",
         "timeline": "6–10 weeks",
-        "pricing": "Fixed scope with milestone payments"
+        "pricing": "Fixed scope with milestone payments",
+        "labels": {
+          "includes": "Includes",
+          "timeline": "Typical timeline",
+          "pricing": "How it’s priced"
+        }
       },
       "buttonLabel": "Ask about Rebrand Solutions"
     },

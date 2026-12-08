@@ -341,42 +341,42 @@
     "items": [
       {
         "title": "Source tracking",
-        "icon": null,
+        "icon": "chart",
         "line": "Every enquiry tied to its channel."
       },
       {
         "title": "Agreed definition",
-        "icon": null,
+        "icon": "target",
         "line": "What counts as a qualified enquiry, in writing."
       },
       {
         "title": "Small tests",
-        "icon": null,
+        "icon": "split",
         "line": "Time-boxed campaigns with a stop rule."
       },
       {
         "title": "Budget control",
-        "icon": null,
+        "icon": "wallet",
         "line": "Spend grows only where leads do."
       },
       {
         "title": "Landing pages",
-        "icon": null,
+        "icon": "mouse",
         "line": "Pages built for one campaign and one action."
       },
       {
         "title": "Search foundations",
-        "icon": null,
+        "icon": "search",
         "line": "Technical fixes before content and ads."
       },
       {
         "title": "Plain-language report",
-        "icon": null,
+        "icon": "file",
         "line": "What we tried, what worked, what is next."
       },
       {
         "title": "Your accounts",
-        "icon": null,
+        "icon": "key",
         "line": "Ad, analytics and CRM access stays yours."
       }
     ]

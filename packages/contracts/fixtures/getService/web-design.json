@@ -341,42 +341,42 @@
     "items": [
       {
         "title": "Information architecture",
-        "icon": null,
+        "icon": "sitemap",
         "line": "Pages grouped the way buyers look for them."
       },
       {
         "title": "Clear messaging",
-        "icon": null,
+        "icon": "message",
         "line": "Headings that say what you do in seconds."
       },
       {
         "title": "One next step",
-        "icon": null,
+        "icon": "target",
         "line": "One primary action on every page."
       },
       {
         "title": "Proof placement",
-        "icon": null,
+        "icon": "clip",
         "line": "Case studies and numbers beside each claim."
       },
       {
         "title": "Responsive layouts",
-        "icon": null,
+        "icon": "devices",
         "line": "Designed for phone, tablet and desktop."
       },
       {
         "title": "Accessible design",
-        "icon": null,
+        "icon": "access",
         "line": "WCAG 2.2 AA colour, type and focus states."
       },
       {
         "title": "Reusable components",
-        "icon": null,
+        "icon": "blocks",
         "line": "A component library, not one-off pages."
       },
       {
         "title": "Developer-ready handover",
-        "icon": null,
+        "icon": "file",
         "line": "Specs, tokens and notes for any developer."
       }
     ]

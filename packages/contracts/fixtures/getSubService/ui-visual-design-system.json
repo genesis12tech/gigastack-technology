@@ -1,5 +1,19 @@
 {
   "name": "UI & visual design system",
+  "breadcrumb": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Services",
+      "href": "/services"
+    },
+    {
+      "label": "Web Design",
+      "href": "/services/web-design"
+    }
+  ],
   "slug": "ui-visual-design-system",
   "pillar": "web-design",
   "href": "/services/web-design/ui-visual-design-system",

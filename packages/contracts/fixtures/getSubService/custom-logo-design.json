@@ -1,5 +1,19 @@
 {
   "name": "Custom Logo Design",
+  "breadcrumb": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Services",
+      "href": "/services"
+    },
+    {
+      "label": "Branding",
+      "href": "/services/branding"
+    }
+  ],
   "slug": "custom-logo-design",
   "pillar": "branding",
   "href": "/services/branding/custom-logo-design",
@@ -128,7 +142,12 @@
         "bestFor": "For new businesses or a logo that no longer fits.",
         "includes": "Research, concepts, refinement, variations, file set",
         "timeline": "2–4 weeks",
-        "pricing": "Fixed scope with milestone payments"
+        "pricing": "Fixed scope with milestone payments",
+        "labels": {
+          "includes": "Includes",
+          "timeline": "Typical timeline",
+          "pricing": "How it’s priced"
+        }
       },
       "buttonLabel": "Ask about Custom Logo Design"
     },

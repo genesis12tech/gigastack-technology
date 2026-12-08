@@ -347,42 +347,42 @@
     "items": [
       {
         "title": "UX & site structure",
-        "icon": null,
+        "icon": "sitemap",
         "line": "Pages organised around the questions buyers ask."
       },
       {
         "title": "Responsive front end",
-        "icon": null,
+        "icon": "devices",
         "line": "Every screen from 320 px up."
       },
       {
         "title": "Back end & APIs",
-        "icon": null,
+        "icon": "plug",
         "line": "Forms, CRM and payment integrations that work."
       },
       {
         "title": "Editable CMS",
-        "icon": null,
+        "icon": "pen",
         "line": "Structured fields your team can update."
       },
       {
         "title": "Security",
-        "icon": null,
+        "icon": "shield",
         "line": "Updates tested on staging, then applied live."
       },
       {
         "title": "Accessibility",
-        "icon": null,
+        "icon": "access",
         "line": "WCAG 2.2 AA checks before launch."
       },
       {
         "title": "SEO foundations",
-        "icon": null,
+        "icon": "search",
         "line": "Clean URLs, metadata and structured data."
       },
       {
         "title": "Analytics & tracking",
-        "icon": null,
+        "icon": "chart",
         "line": "Every enquiry stored, tracked and reported."
       }
     ]

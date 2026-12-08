@@ -1,5 +1,19 @@
 {
   "name": "Wireframes & prototyping",
+  "breadcrumb": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Services",
+      "href": "/services"
+    },
+    {
+      "label": "Web Design",
+      "href": "/services/web-design"
+    }
+  ],
   "slug": "wireframes-prototyping",
   "pillar": "web-design",
   "href": "/services/web-design/wireframes-prototyping",

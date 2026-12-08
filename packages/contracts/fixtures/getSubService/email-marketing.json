@@ -1,5 +1,19 @@
 {
   "name": "Email Marketing",
+  "breadcrumb": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Services",
+      "href": "/services"
+    },
+    {
+      "label": "Digital Marketing",
+      "href": "/services/digital-marketing"
+    }
+  ],
   "slug": "email-marketing",
   "pillar": "digital-marketing",
   "href": "/services/digital-marketing/email-marketing",
@@ -128,7 +142,12 @@
         "bestFor": "For teams ready to grow qualified enquiries.",
         "includes": null,
         "timeline": "90-day pilot, then monthly",
-        "pricing": "Pilot fee, then retainer"
+        "pricing": "Pilot fee, then retainer",
+        "labels": {
+          "includes": null,
+          "timeline": "Typical timeline",
+          "pricing": "How it's priced"
+        }
       },
       "buttonLabel": "Ask about Grow"
     },

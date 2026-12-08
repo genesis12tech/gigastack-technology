@@ -299,42 +299,42 @@
     "items": [
       {
         "title": "Clear positioning",
-        "icon": null,
+        "icon": "compass",
         "line": "One statement of who you serve and why."
       },
       {
         "title": "Messaging",
-        "icon": null,
+        "icon": "message",
         "line": "Key messages and tone of voice with examples."
       },
       {
         "title": "Original logo",
-        "icon": null,
+        "icon": "pentool",
         "line": "Never a template, never AI-generated."
       },
       {
         "title": "Accessible colour",
-        "icon": null,
+        "icon": "palette",
         "line": "Pairings checked for contrast on screen."
       },
       {
         "title": "Typography",
-        "icon": null,
+        "icon": "type",
         "line": "Typefaces that read well everywhere."
       },
       {
         "title": "Logo versions",
-        "icon": null,
+        "icon": "grid",
         "line": "For every size, background and use."
       },
       {
         "title": "Brand guidelines",
-        "icon": null,
+        "icon": "file",
         "line": "Rules any designer can follow."
       },
       {
         "title": "Full ownership",
-        "icon": null,
+        "icon": "key",
         "line": "Every file and right in your name."
       }
     ]

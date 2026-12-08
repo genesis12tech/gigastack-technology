@@ -4,7 +4,6 @@
 // mega menu, through navigation.ts. Read-only.
 import { CMS_DIR, loadPage, media, txt, txtOrNull, type Media } from './dom.ts';
 import { extractNavigation, hrefFor, routeFor } from './navigation.ts';
-import { extractSettings } from './settings.ts';
 import { extractPage, ctaBand, seoFromHead, showCtaBand, type CtaBand, type Seo } from './pages.ts';
 
 export const LAYOUTS = ['sections', 'sections-form', 'article'] as const;
@@ -89,7 +88,7 @@ export type Service = {
   ctaBand: CtaBand | null;
   seo: Seo;
 };
-type IconItem = { title: string; icon: string | null; line: string };
+type IconItem = { title: string; icon: string; line: string };
 export type SubServiceSection =
   | ({ type: 'capabilities'; anchor: string } & Head & { items: IconItem[]; band: { heading: string; text: string | null; button: Link } | null })
   | ({ type: 'technology' | 'tools'; anchor: string } & Head & { items: { code: string; name: string; role: string }[] })
@@ -109,12 +108,21 @@ export type SubServiceSection =
   | ({ type: 'offer'; anchor: string } & Head & {
       points: string[];
       linkedOffer: Offer | null;
-      card: { tag: string; heading: string; bestFor: string | null; includes: string | null; timeline: string | null; pricing: string | null };
+      card: {
+        tag: string;
+        heading: string;
+        bestFor: string | null;
+        includes: string | null;
+        timeline: string | null;
+        pricing: string | null;
+        labels: { includes: string | null; timeline: string | null; pricing: string | null };
+      };
       buttonLabel: string;
     })
   | ({ type: 'enquiry'; anchor: string } & Head & { service: string });
 export type SubService = {
   name: string;
+  breadcrumb: Link[];
   slug: string;
   pillar: string;
   href: string;
@@ -207,12 +215,80 @@ function offerName(s: string): Offer {
 const faqItems = (section: Element): Faq[] =>
   all(section, '.faq-item').map((i) => ({ question: txt(one(i, '.faq-q')), answer: txt(one(i, '.faq-a')) }));
 
-/** Icon keys from a CMS editor repeater (`<prefix>N-i` selects), in order. */
-function icons(ed: Document, prefix: string, count: number): (string | null)[] {
-  const keys = all(ed, 'select')
+/** Icon keys selected in a CMS editor repeater (`<prefix>N-i` selects), in order. */
+function cmsIconKeys(ed: Document, prefix: string): string[] {
+  return all(ed, 'select')
     .filter((s) => new RegExp(`^${prefix}\\d+-i$`).test(s.id))
-    .map((s) => s.querySelector('option[selected]')?.getAttribute('value') ?? null);
-  return Array.from({ length: count }, (_, i) => (keys.length === count ? keys[i] : null));
+    .map((s) => need(s.querySelector('option[selected]')?.getAttribute('value'), `${s.id} icon`));
+}
+
+/** An icon's SVG drawing, normalised: child elements with sorted attributes; classes and extra spaces dropped. */
+export function svgKey(svg: Element): string {
+  return [...svg.querySelectorAll('*')]
+    .map((e) => {
+      const attrs = [...e.attributes]
+        .filter((a) => a.name !== 'class')
+        .map((a) => `${a.name}=${a.value.replace(/\s+/g, ' ').trim()}`)
+        .sort();
+      return `<${e.tagName.toLowerCase()} ${attrs.join(' ')}>`;
+    })
+    .join('');
+}
+
+const ICON_SOURCES: [string, string][] = [
+  ['#what-we-build article', 'cap'],
+  ['#included article', 'inc'],
+  ['#core li.feature-tile', 'core'],
+];
+let registry: Map<string, Map<string, number>> | null = null;
+
+/**
+ * SVG drawing -> icon key, learned from every sub-service page whose CMS editor names each tile's
+ * icon (matched by position). Editors may name one drawing differently (e.g. `dash` and `dashboard`),
+ * so each drawing counts every key it was given.
+ */
+function iconRegistry(): Map<string, Map<string, number>> {
+  if (registry) return registry;
+  const reg = new Map<string, Map<string, number>>();
+  for (const p of tree()) {
+    for (const slug of p.children) {
+      const doc = loadPage(page(slug));
+      const ed = editor(slug);
+      for (const [sel, prefix] of ICON_SOURCES) {
+        const tiles = all(doc, `main ${sel}`);
+        if (!tiles.length) continue;
+        const keys = cmsIconKeys(ed, prefix);
+        if (keys.length !== tiles.length) throw new Error(`${slug}: ${tiles.length} ${prefix} tiles but ${keys.length} CMS icons`);
+        tiles.forEach((t, i) => {
+          const k = svgKey(one(t, '.icon-badge svg'));
+          const uses = reg.get(k) ?? new Map<string, number>();
+          uses.set(keys[i], (uses.get(keys[i]) ?? 0) + 1);
+          reg.set(k, uses);
+        });
+      }
+    }
+  }
+  return (registry = reg);
+}
+
+/**
+ * Icon keys for a page's tiles. When the CMS editor has icon selects, the counts must match (by
+ * position). A pillar editor has none, so each tile's SVG is looked up among drawings whose key is
+ * known; an unknown drawing throws.
+ */
+function icons(ed: Document, prefix: string, tiles: Element[]): string[] {
+  const keys = cmsIconKeys(ed, prefix);
+  if (keys.length) {
+    if (keys.length !== tiles.length) throw new Error(`${tiles.length} ${prefix} tiles but ${keys.length} CMS icons`);
+    return keys;
+  }
+  return tiles.map((t) => {
+    // Most used key for this drawing; ties go to the alphabetically first key.
+    const uses = [...(iconRegistry().get(svgKey(one(t, '.icon-badge svg'))) ?? new Map<string, number>())];
+    const k = uses.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0];
+    if (!k) throw new Error(`No known icon key for the ${prefix} tile "${txt(one(t, 'h3, strong'))}"`);
+    return k;
+  });
 }
 
 function selected(ed: Document, id: string): Element | null {
@@ -223,8 +299,8 @@ function section(el: Element, ed: Document): SubServiceSection {
   const id = el.id;
   if (id === 'what-we-build' || id === 'included') {
     const arts = all(el, 'article');
-    const ic = icons(ed, id === 'included' ? 'inc' : 'cap', arts.length);
-    const strip = el.querySelector('.svc-strip');
+    const ic = icons(ed, id === 'included' ? 'inc' : 'cap', arts);
+    const strip = el.querySelector('.strip');
     return {
       type: 'capabilities',
       anchor: id,
@@ -255,7 +331,7 @@ function section(el: Element, ed: Document): SubServiceSection {
   }
   if (id === 'core') {
     const tiles = all(el, 'li.feature-tile');
-    const ic = icons(ed, 'core', tiles.length);
+    const ic = icons(ed, 'core', tiles);
     return {
       type: 'features',
       anchor: id,
@@ -329,6 +405,7 @@ function section(el: Element, ed: Document): SubServiceSection {
         includes: kv(card, 'Includes'),
         timeline: kv(card, 'Typical timeline'),
         pricing: kv(card, "How it's priced"),
+        labels: kvLabels(card),
       },
       buttonLabel: txt(one(card, 'a')),
     };
@@ -373,6 +450,7 @@ function subService(slug: string, pillar: string, pillarLabel: string): SubServi
   const bodies = all(doc, 'main > section').filter((s) => !s.matches('.hero') && !s.querySelector('.cta-band'));
   return {
     name,
+    breadcrumb: breadcrumb(doc),
     slug,
     pillar,
     href: `/services/${pillar}/${slug}`,
@@ -425,7 +503,7 @@ function service(slug: string, children: SubServiceSummary[]): Service {
   const results = ['n13', 'n14', 'n15'].map((id) => need(ed.querySelector(`input#${id}`)?.getAttribute('value'), `${slug} results ${id}`));
   const sec = (id: string) => one(doc, `main section#${id}`);
   const grid = sec('services');
-  const help = grid.querySelector('.svc-strip, article.card-help');
+  const help = grid.querySelector('.strip, article.card-help');
   return {
     name: pageName(doc),
     breadcrumb: breadcrumb(doc),
@@ -551,7 +629,8 @@ function hub(): ServicesHub {
     strip: { heading: txt(one(strip, 'h2')), text: txtOrNull(strip.querySelector('p')), button: link(one(strip, 'a')) },
     showCtaBand: showCtaBand(doc),
     ctaBand: ctaBand(doc),
-    seo: hubSeo(doc),
+    // The website title (80 chars) is over 60: null, so the Settings default applies, as on home.
+    seo: seoFromHead(doc, { home: true }),
   };
 }
 
@@ -564,19 +643,6 @@ export function notFound(kind: 'service' | 'sub-service') {
     detail: kind === 'service' ? 'No published service has this slug.' : 'No published sub-service page has this slug under this service.',
     errors: {},
   };
-}
-
-/**
- * Hub SEO. No CMS screen edits the hub, and its website <title> (80 chars) is over the SEO panel's
- * 60, so the title is kept whole (without the pattern suffix) under a hub-only schema with no limit.
- */
-function hubSeo(doc: Document): Seo {
-  const base = seoFromHead(doc, { home: true });
-  const title = txt(doc.querySelector('head title'));
-  const pattern = extractSettings().seo.titlePattern as string;
-  const suffix = pattern.slice(pattern.indexOf('{page}') + '{page}'.length);
-  if (!title.endsWith(suffix)) throw new Error(`Hub title off the pattern: ${title}`);
-  return { ...base, metaTitle: title.slice(0, -suffix.length) };
 }
 
 /** The offer card's key-fact labels as the page writes them (apostrophes vary), or null when absent. */

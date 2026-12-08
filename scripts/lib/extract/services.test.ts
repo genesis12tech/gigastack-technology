@@ -39,8 +39,10 @@ test('whatYouGet with 3 or 7 items and painPoints with 3 items are rejected', ()
   assert.deepEqual(validateFixture(spec(), 'getService/web-design.json', s).errors, []);
   const three = { ...s, whatYouGet: s.whatYouGet.slice(0, 3) };
   const seven = { ...s, whatYouGet: [...s.whatYouGet, ...s.whatYouGet].slice(0, 7) };
-  assert.equal(validateFixture(spec(), 'getService/web-design.json', three).ok, false);
-  assert.equal(validateFixture(spec(), 'getService/web-design.json', seven).ok, false);
+  const r3 = validateFixture(spec(), 'getService/web-design.json', three);
+  assert.ok(r3.errors.includes('/whatYouGet must NOT have fewer than 4 items'), r3.errors.join('; '));
+  const r7 = validateFixture(spec(), 'getService/web-design.json', seven);
+  assert.ok(r7.errors.includes('/whatYouGet must NOT have more than 6 items'), r7.errors.join('; '));
   const pains = { ...s, painPoints: s.painPoints.slice(0, 3) };
   const r = validateFixture(spec(), 'getService/web-design.json', pains);
   assert.ok(r.errors.some((e) => e.startsWith('/painPoints must NOT have fewer than 4 items')), r.errors.join('; '));
@@ -136,25 +138,123 @@ function strings(x: unknown, out: string[] = []): string[] {
   return out;
 }
 
-/** Visible <main> text nodes (outside svg/script/style) that no fixture string contains. */
+// Multi-paragraph values (e.g. handover) join paragraphs with a blank line; each paragraph counts.
+const set = (x: unknown) => new Set(strings(x).flatMap((v) => [v, ...v.split('\n\n')]));
+const norm = (t: string) => t.replace(/[ \t\n\r\f]+/g, ' ').trim();
+
+/** Case-study card strings by slug, from the resolved cards in the home and pillar fixtures. */
+function caseCards(): Map<string, Set<string>> {
+  const cards = [...extractPage('home').featuredCaseStudies, ...Object.values(services).flatMap((s) => (s.work ? [s.work.caseStudy] : []))];
+  return new Map(cards.map((c) => [c.slug, set(c)]));
+}
+
+/** The shared enquiry-form copy: the Contact page fixture, the EnquiryRequest labels and Settings contact. */
+function enquiryCopy(): Set<string> {
+  return set([extractPage('contact'), spec().components.schemas.EnquiryRequest, extractSettings().contact]);
+}
+
+/**
+ * Visible <main> text nodes (outside svg/script/style) not found in the page's own fixture. A node
+ * matches when its whole text, or the whole text of one of its 3 nearest ancestors (a headline
+ * holding a highlight span, a label holding a marker), equals a stored string value. Other sources
+ * are allowed only for: the breadcrumb "Home"; text inside a case-study card (that slug's card);
+ * text inside the enquiry form section (shared enquiry copy); text inside the CTA band (Settings
+ * footer.cta, which a null override stands for).
+ */
 function uncovered(fileName: string, body: unknown): string[] {
-  const pool = strings([body, extractSettings(), extractNavigation()]);
+  const own = set(body);
+  const cards = caseCards();
+  const enquiry = enquiryCopy();
+  const band = set(extractSettings().footer.cta);
   const doc = loadPage(fileName);
-  const walk = doc.createTreeWalker(doc.querySelector('main')!, 4 /* NodeFilter.SHOW_TEXT */);
+  const main = doc.querySelector('main')!;
+  const walk = doc.createTreeWalker(main, 4 /* NodeFilter.SHOW_TEXT */);
   const missing = new Set<string>();
   for (let n = walk.nextNode(); n; n = walk.nextNode()) {
-    const t = (n.textContent ?? '').replace(/[ \t\n\r\f]+/g, ' ').trim();
-    if (!t || n.parentElement!.closest('svg, script, style')) continue;
-    // Derived chrome: step numbers come from the order.
-    if (/^\d{2}$/.test(t) && n.parentElement!.matches('.step-num')) continue;
-    if (!pool.some((s) => s.includes(t))) missing.add(t);
+    const el = n.parentElement!;
+    const t = norm(n.textContent ?? '');
+    if (!t || el.closest('svg, script, style')) continue;
+    if (/^\d{2}$/.test(t) && el.matches('.step-num')) continue; // step numbers come from the order
+    const candidates = [t];
+    for (let e: Element | null = el, i = 0; e && e !== main && i < 3; e = e.parentElement, i++) candidates.push(txt(e));
+    const inPool = (pool: Set<string>) => candidates.some((c) => pool.has(c));
+    if (inPool(own)) continue;
+    if (t === 'Home' && el.closest('nav.breadcrumb')) continue;
+    const row = el.closest('#work .case-row');
+    if (row) {
+      const slug = row.querySelector('a.link')!.getAttribute('href')!.replace(/^gigastack-technology-case-study-|\.html$/g, '');
+      if (cards.has(slug) && inPool(cards.get(slug)!)) continue;
+    }
+    if (el.closest('#enquiry-section')) {
+      if (inPool(enquiry)) continue;
+      // Form chrome, rendered rather than stored: step dots come from the order; "*" and "(optional)"
+      // from EnquiryRequest's required list; the form sub line is the Contact form.intro once "*" is
+      // read for its screen-reader text "with an asterisk" (as the Contact extractor does).
+      if (el.matches('.step-dot') && /^\d$/.test(t)) continue;
+      if ((el.matches('.req') && t === '*') || (el.matches('.optional') && t === '(optional)')) continue;
+      const sub = el.closest('.form-sub');
+      if (sub) {
+        const copy = sub.cloneNode(true) as Element;
+        for (const r of copy.querySelectorAll('.req')) r.textContent = '*';
+        for (const r of copy.querySelectorAll('.sr-only')) r.remove();
+        if (enquiry.has(txt(copy))) continue;
+      }
+    }
+    if (el.closest('.cta-band') && inPool(band)) continue;
+    missing.add(t);
   }
   return [...missing];
 }
 
-test('every visible <main> text on the 5 pillar pages and the hub is in a fixture', () => {
-  for (const s of Object.values(services)) assert.deepEqual(uncovered(file(s.slug), s), [], s.slug);
-  assert.deepEqual(uncovered('gigastack-technology-services.html', list.hub), [], 'hub');
+test('every visible <main> text on the 32 service pages and the hub is in its own fixture (or an allowed shared source)', () => {
+  const missing: Record<string, string[]> = {};
+  const check = (name: string, f: string, body: unknown) => {
+    const m = uncovered(f, body);
+    if (m.length) missing[name] = m;
+  };
+  for (const s of Object.values(services)) check(s.slug, file(s.slug), s);
+  for (const s of Object.values(subServices)) check(s.slug, file(s.slug), s);
+  check('hub', 'gigastack-technology-services.html', list.hub);
+  assert.deepEqual(missing, {});
+  // Not vacuous: an empty body leaves most of a page uncovered.
+  assert.ok(uncovered(file('web-design'), {}).length > 100);
+  assert.ok(uncovered(file('cms'), {}).length > 100);
+});
+
+test('php-framework keeps its requirement band (strip variant .php-strip)', () => {
+  const cap = subServices['php-framework'].sections.find((x) => x.type === 'capabilities');
+  assert.ok(cap && cap.type === 'capabilities');
+  assert.deepEqual(cap.band, {
+    heading: 'Have a PHP application in mind?',
+    text: 'Share your requirement — we reply with a suggested approach and the questions we need answered.',
+    button: { label: 'Share your requirement', href: '/contact' },
+  });
+});
+
+test('offer card fact labels keep each page’s apostrophe', () => {
+  const labels = (slug: string) => {
+    const o = subServices[slug].sections.find((x) => x.type === 'offer');
+    assert.ok(o && o.type === 'offer');
+    return o.card.labels;
+  };
+  assert.equal(labels('brand-identity').pricing, 'How it’s priced');
+  assert.equal(labels('seo-ai-optimization').pricing, "How it's priced");
+  assert.equal(labels('seo-ai-optimization').includes, null);
+  assert.equal(services.branding.offerCard.labels.pricing, 'How it’s priced');
+  assert.equal(services['web-design'].offerCard.labels.pricing, "How it's priced");
+});
+
+test('every pillar core tile has an icon key, matched by its SVG drawing', () => {
+  for (const s of Object.values(services)) {
+    assert.ok(s.core.type === 'features');
+    for (const i of s.core.items) assert.notEqual(i.icon, null, `${s.slug}: ${i.title}`);
+  }
+  assert.equal(services['web-design'].core.type === 'features' && services['web-design'].core.items[0].icon, 'sitemap');
+});
+
+test('hub SEO uses the shared Seo: the 80-char title is null (Settings default), the description is kept', () => {
+  assert.equal(list.hub.seo.metaTitle, null);
+  assert.equal(list.hub.seo.metaDescription, loadPage('gigastack-technology-services.html').querySelector('head meta[name=description]')!.getAttribute('content'));
 });
 
 test('pillar stats are the website results figures; resultsPoints stay the 3 CMS lines', () => {

@@ -1,5 +1,19 @@
 {
   "name": "Landing page design",
+  "breadcrumb": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Services",
+      "href": "/services"
+    },
+    {
+      "label": "Web Design",
+      "href": "/services/web-design"
+    }
+  ],
   "slug": "landing-page-design",
   "pillar": "web-design",
   "href": "/services/web-design/landing-page-design",

@@ -1,5 +1,19 @@
 {
   "name": "Brand Strategy",
+  "breadcrumb": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Services",
+      "href": "/services"
+    },
+    {
+      "label": "Branding",
+      "href": "/services/branding"
+    }
+  ],
   "slug": "brand-strategy",
   "pillar": "branding",
   "href": "/services/branding/brand-strategy",
@@ -128,7 +142,12 @@
         "bestFor": "For new brands, or before a redesign or rebrand.",
         "includes": "Interviews, research, workshop, strategy document",
         "timeline": "2–3 weeks",
-        "pricing": "Fixed scope with milestone payments"
+        "pricing": "Fixed scope with milestone payments",
+        "labels": {
+          "includes": "Includes",
+          "timeline": "Typical timeline",
+          "pricing": "How it’s priced"
+        }
       },
       "buttonLabel": "Ask about Brand Strategy"
     },

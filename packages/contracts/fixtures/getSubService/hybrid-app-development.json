@@ -1,5 +1,19 @@
 {
   "name": "Hybrid App Development",
+  "breadcrumb": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Services",
+      "href": "/services"
+    },
+    {
+      "label": "Mobile App Development",
+      "href": "/services/mobile-app-development"
+    }
+  ],
   "slug": "hybrid-app-development",
   "pillar": "mobile-app-development",
   "href": "/services/mobile-app-development/hybrid-app-development",

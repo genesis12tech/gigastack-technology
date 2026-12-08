@@ -1,5 +1,19 @@
 {
   "name": "Brand Identity",
+  "breadcrumb": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Services",
+      "href": "/services"
+    },
+    {
+      "label": "Branding",
+      "href": "/services/branding"
+    }
+  ],
   "slug": "brand-identity",
   "pillar": "branding",
   "href": "/services/branding/brand-identity",
@@ -128,7 +142,12 @@
         "bestFor": "For new brands or businesses outgrowing their look.",
         "includes": "Strategy workshop, identity, logo suite, brand guidelines",
         "timeline": "4–6 weeks",
-        "pricing": "Fixed scope with milestone payments"
+        "pricing": "Fixed scope with milestone payments",
+        "labels": {
+          "includes": "Includes",
+          "timeline": "Typical timeline",
+          "pricing": "How it’s priced"
+        }
       },
       "buttonLabel": "Ask about Brand Identity"
     },
