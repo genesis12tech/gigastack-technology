@@ -4,10 +4,12 @@
   "private": true,
   "description": "OpenAPI 3.0.3 spec and fixtures: the only contract between apps/web and apps/cms.",
   "exports": {
-    "./openapi.yaml": "./dist/openapi.yaml"
+    "./openapi.yaml": "./dist/openapi.yaml",
+    "./openapi.json": "./dist/openapi.json"
   },
   "scripts": {
-    "build": "redocly bundle openapi/openapi.yaml -o dist/openapi.yaml",
+    "build": "redocly bundle openapi/openapi.yaml -o dist/openapi.yaml && redocly bundle openapi/openapi.yaml -o dist/openapi.json",
+    "bundle": "pnpm build",
     "lint": "redocly lint openapi/openapi.yaml",
     "mock": "prism mock openapi/openapi.yaml --port 4010"
   },
