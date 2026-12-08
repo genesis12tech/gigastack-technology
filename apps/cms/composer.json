@@ -60,8 +60,8 @@
             "@php artisan config:clear --ansi @no_additional_args",
             "@php artisan test"
         ],
-        "lint": "pint --parallel",
-        "lint:check": "pint --parallel --test",
+        "lint": "pint --parallel . ../../scripts",
+        "lint:check": "pint --parallel --test . ../../scripts",
         "types:check": "phpstan analyse --memory-limit=1G",
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",

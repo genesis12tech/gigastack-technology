@@ -183,21 +183,19 @@ final class CmsAudit
      */
     private static function fields(HTMLDocument $doc): array
     {
+        /** @var array<string, Field> $fields keyed so a radio group's options fold into one entry; insertion order kept */
         $fields = [];
-        $radioGroups = [];
-        foreach ($doc->querySelectorAll('input, select, textarea') as $el) {
+        foreach ($doc->querySelectorAll('input, select, textarea') as $index => $el) {
             $type = self::typeOf($el);
             if ($type === 'hidden' || $el->closest('.repeat-item') !== null) {
                 continue;
             }
             if ($type === 'radio') {
-                $group = (string) ($el->getAttribute('name') ?? self::nameOf($doc, $el));
-                if (! isset($radioGroups[$group])) {
-                    $radioGroups[$group] = count($fields);
-                    $fields[] = self::field($group, 'radio', $el, []);
-                }
-                $fields[$radioGroups[$group]]['options'][] = self::optionLabel($doc, $el);
-                $fields[$radioGroups[$group]]['required'] = $fields[$radioGroups[$group]]['required'] || self::isRequired($el);
+                $group = $el->getAttribute('name') ?? self::nameOf($doc, $el);
+                $field = $fields['radio:'.$group] ?? self::field($group, 'radio', $el, []);
+                $field['options'][] = self::optionLabel($doc, $el);
+                $field['required'] = $field['required'] || self::isRequired($el);
+                $fields['radio:'.$group] = $field;
 
                 continue;
             }
@@ -207,10 +205,10 @@ final class CmsAudit
                     $options[] = self::clean($option->textContent);
                 }
             }
-            $fields[] = self::field(self::nameOf($doc, $el), $type, $el, $options);
+            $fields['el:'.$index] = self::field(self::nameOf($doc, $el), $type, $el, $options);
         }
 
-        return $fields;
+        return array_values($fields);
     }
 
     /**
