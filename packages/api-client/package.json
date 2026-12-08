@@ -11,6 +11,7 @@
     "build": "openapi-ts",
     "gen": "openapi-ts",
     "lint": "eslint .",
+    "test": "node --test src/client.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

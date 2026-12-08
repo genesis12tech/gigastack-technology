@@ -40,6 +40,18 @@
       "dependsOn": ["^build"],
       "cache": false,
       "persistent": true
+    },
+    "@gigastack/api-client#test": {
+      "dependsOn": ["^build", "@gigastack/api-client#build"],
+      "outputs": []
+    },
+    "@gigastack/api-client#typecheck": {
+      "dependsOn": ["^build", "@gigastack/api-client#build"],
+      "outputs": []
+    },
+    "@gigastack/api-client#lint": {
+      "dependsOn": ["@gigastack/api-client#build"],
+      "outputs": []
     }
   }
 }
