@@ -1,0 +1,13 @@
+type: object
+description: The Challenge or Solution column of a case study. The editor holds only the text.
+additionalProperties: false
+required: [heading, text]
+properties:
+  heading:
+    type: string
+    minLength: 1
+    x-cms: none
+  text:
+    type: string
+    minLength: 1
+    x-cms: Story / Challenge, Story / Solution

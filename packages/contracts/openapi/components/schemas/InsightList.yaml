@@ -1,0 +1,16 @@
+type: object
+description: Published articles, newest first, the topic filter options and the list page content.
+additionalProperties: false
+required: [items, topics, hub]
+properties:
+  items:
+    type: array
+    items:
+      $ref: ./InsightSummary.yaml
+  topics:
+    type: array
+    description: Topic chips after "All", in order. Labels are InsightTopic `x-enum-labels`.
+    items:
+      $ref: ./InsightTopic.yaml
+  hub:
+    $ref: ./InsightsHub.yaml

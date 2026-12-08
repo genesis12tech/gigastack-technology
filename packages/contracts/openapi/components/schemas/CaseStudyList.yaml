@@ -1,0 +1,29 @@
+type: object
+description: Published case studies in list order, the filter options and the list page content.
+additionalProperties: false
+required: [items, filters, hub]
+properties:
+  items:
+    type: array
+    items:
+      $ref: ./CaseStudySummary.yaml
+  filters:
+    type: object
+    description: |
+      Filter options, from the published case studies in list order: each industry once, and each
+      service slug once in menu order.
+    additionalProperties: false
+    required: [industries, services]
+    properties:
+      industries:
+        type: array
+        items:
+          type: string
+          minLength: 1
+      services:
+        type: array
+        items:
+          type: string
+          pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+  hub:
+    $ref: ./CaseStudiesHub.yaml

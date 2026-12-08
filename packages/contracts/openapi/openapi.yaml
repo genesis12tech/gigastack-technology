@@ -38,6 +38,10 @@ tags:
     description: Privacy Policy, Terms and other legal pages.
   - name: services
     description: Pillar services and sub-service pages.
+  - name: case-studies
+    description: Case studies.
+  - name: insights
+    description: Insights (articles).
 
 paths:
   /health:
@@ -62,6 +66,14 @@ paths:
     $ref: paths/service.yaml
   /services/{pillar}/{slug}:
     $ref: paths/sub-service.yaml
+  /case-studies:
+    $ref: paths/case-studies.yaml
+  /case-studies/{slug}:
+    $ref: paths/case-study.yaml
+  /insights:
+    $ref: paths/insights.yaml
+  /insights/{slug}:
+    $ref: paths/insight.yaml
 
 components:
   securitySchemes:
@@ -212,3 +224,25 @@ components:
       $ref: components/schemas/SubServiceSection.yaml
     SubService:
       $ref: components/schemas/SubService.yaml
+    CaseStudyResult:
+      $ref: components/schemas/CaseStudyResult.yaml
+    CaseStudyStoryPart:
+      $ref: components/schemas/CaseStudyStoryPart.yaml
+    CaseStudy:
+      $ref: components/schemas/CaseStudy.yaml
+    CaseStudySummary:
+      $ref: components/schemas/CaseStudySummary.yaml
+    CaseStudiesHub:
+      $ref: components/schemas/CaseStudiesHub.yaml
+    CaseStudyList:
+      $ref: components/schemas/CaseStudyList.yaml
+    InsightTopic:
+      $ref: components/schemas/InsightTopic.yaml
+    Insight:
+      $ref: components/schemas/Insight.yaml
+    InsightSummary:
+      $ref: components/schemas/InsightSummary.yaml
+    InsightsHub:
+      $ref: components/schemas/InsightsHub.yaml
+    InsightList:
+      $ref: components/schemas/InsightList.yaml

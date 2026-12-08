@@ -11,6 +11,8 @@ import { extractMisc } from './lib/extract/misc.ts';
 import { extractPage } from './lib/extract/pages.ts';
 import { extractLegal, notFound as legalNotFound } from './lib/extract/legal.ts';
 import { extractServices, notFound as serviceNotFound } from './lib/extract/services.ts';
+import { extractCaseStudies, notFound as caseStudyNotFound } from './lib/extract/case-studies.ts';
+import { extractInsights, notFound as insightNotFound } from './lib/extract/insights.ts';
 
 const FIXTURES = new URL('../packages/contracts/fixtures/', import.meta.url);
 const TOKENS = new URL('../packages/tokens/tokens.json', import.meta.url);
@@ -65,6 +67,26 @@ export const extractors: Array<{ area: string; run: () => Record<string, unknown
       for (const [slug, s] of Object.entries(subServices)) out[`getSubService/${slug}.json`] = s;
       out['getService/404.json'] = serviceNotFound('service');
       out['getSubService/404.json'] = serviceNotFound('sub-service');
+      return out;
+    },
+  },
+  {
+    area: 'case-studies',
+    run: () => {
+      const { list, items } = extractCaseStudies();
+      const out: Record<string, unknown> = { 'listCaseStudies/default.json': list };
+      for (const [slug, c] of Object.entries(items)) out[`getCaseStudy/${slug}.json`] = c;
+      out['getCaseStudy/404.json'] = caseStudyNotFound();
+      return out;
+    },
+  },
+  {
+    area: 'insights',
+    run: () => {
+      const { list, items } = extractInsights();
+      const out: Record<string, unknown> = { 'listInsights/default.json': list };
+      for (const [slug, i] of Object.entries(items)) out[`getInsight/${slug}.json`] = i;
+      out['getInsight/404.json'] = insightNotFound();
       return out;
     },
   },

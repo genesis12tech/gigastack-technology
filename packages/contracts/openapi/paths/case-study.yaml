@@ -1,0 +1,30 @@
+get:
+  operationId: getCaseStudy
+  tags: [case-studies]
+  summary: Published case study
+  description: A case study page. Unknown or unpublished case studies answer 404 with a Problem.
+  security:
+    - bearerAuth: []
+  x-abilities: ['content:read']
+  x-cache-tags: ['case-study:{slug}']
+  parameters:
+    - name: slug
+      in: path
+      required: true
+      schema:
+        type: string
+        pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+        example: accounting-firm
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/CaseStudy.yaml
+    '401':
+      $ref: ../components/responses/Problem401.yaml
+    '403':
+      $ref: ../components/responses/Problem403.yaml
+    '404':
+      $ref: ../components/responses/Problem404.yaml

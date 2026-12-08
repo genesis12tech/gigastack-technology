@@ -1,0 +1,20 @@
+get:
+  operationId: listCaseStudies
+  tags: [case-studies]
+  summary: Published case studies
+  description: The published case studies in list order, the filter options and the Case Studies page content.
+  security:
+    - bearerAuth: []
+  x-abilities: ['content:read']
+  x-cache-tags: ['case-studies']
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/CaseStudyList.yaml
+    '401':
+      $ref: ../components/responses/Problem401.yaml
+    '403':
+      $ref: ../components/responses/Problem403.yaml

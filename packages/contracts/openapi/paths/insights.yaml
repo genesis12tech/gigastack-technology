@@ -1,0 +1,20 @@
+get:
+  operationId: listInsights
+  tags: [insights]
+  summary: Published insights
+  description: The published articles, newest first, the topic filter options and the Insights page content.
+  security:
+    - bearerAuth: []
+  x-abilities: ['content:read']
+  x-cache-tags: ['insights']
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/InsightList.yaml
+    '401':
+      $ref: ../components/responses/Problem401.yaml
+    '403':
+      $ref: ../components/responses/Problem403.yaml

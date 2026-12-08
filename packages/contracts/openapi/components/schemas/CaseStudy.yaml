@@ -1,0 +1,191 @@
+type: object
+description: |
+  A published case study (CMS "Edit Case Study" / "New case study"). Copy comes from the website
+  case-study page. Fields the editor does not hold (breadcrumb, short name, page labels, challenge and
+  solution headings, the next case study) are `x-cms: none`.
+additionalProperties: false
+required:
+  - name
+  - breadcrumb
+  - slug
+  - href
+  - title
+  - sample
+  - sampleLabel
+  - industry
+  - services
+  - timeline
+  - labels
+  - featuredImage
+  - context
+  - challenge
+  - solution
+  - resultsHeading
+  - results
+  - gallery
+  - blocks
+  - next
+  - showCtaBand
+  - ctaBand
+  - seo
+properties:
+  name:
+    type: string
+    minLength: 1
+    description: Short name shown as the breadcrumb's current item (e.g. "Accounting firm").
+    x-cms: none
+  breadcrumb:
+    type: array
+    description: Breadcrumb ancestors (Home, Case Studies); the current page is `name`.
+    x-cms: none
+    items:
+      $ref: ./NavLink.yaml
+  slug:
+    type: string
+    pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+    x-cms: Basics / Slug
+  href:
+    type: string
+    minLength: 1
+    example: /case-studies/accounting-firm
+  title:
+    type: string
+    minLength: 1
+    x-cms: Basics / Title
+  sample:
+    type: boolean
+    description: True while this is a sample (not yet approved) case study; the page shows the sample tag.
+    x-cms: Basics / Show “Sample case study” tag
+  sampleLabel:
+    type: string
+    nullable: true
+    description: The sample tag text on this page and on cards outside the list page; null when `sample` is false.
+    x-cms: none
+  industry:
+    type: string
+    minLength: 1
+    description: Shown as the eyebrow and the "Industry" meta value.
+    x-cms: Basics / Industry
+  services:
+    type: array
+    description: |
+      Services used, in order: the "Services used" chips. The "Services" meta value is their names
+      joined with " + ". The CMS text field holds the names separated by commas.
+    x-cms: Basics / Services used
+    items:
+      type: object
+      additionalProperties: false
+      required: [name, slug, href]
+      properties:
+        name:
+          type: string
+          minLength: 1
+        slug:
+          type: string
+          pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+        href:
+          type: string
+          minLength: 1
+  timeline:
+    type: string
+    nullable: true
+    x-cms: Basics / Timeline
+  labels:
+    type: object
+    description: Fixed page labels (meta keys and section eyebrows).
+    x-cms: none
+    additionalProperties: false
+    required: [industry, services, timeline, context, challenge, solution, results, servicesUsed, nextCaseStudy, readNext]
+    properties:
+      industry:
+        type: string
+        minLength: 1
+      services:
+        type: string
+        minLength: 1
+      timeline:
+        type: string
+        minLength: 1
+      context:
+        type: string
+        minLength: 1
+      challenge:
+        type: string
+        minLength: 1
+      solution:
+        type: string
+        minLength: 1
+      results:
+        type: string
+        minLength: 1
+      servicesUsed:
+        type: string
+        minLength: 1
+      nextCaseStudy:
+        type: string
+        minLength: 1
+      readNext:
+        type: string
+        minLength: 1
+  featuredImage:
+    $ref: ./Media.yaml
+  context:
+    type: string
+    minLength: 1
+    x-cms: Story / Context
+  challenge:
+    $ref: ./CaseStudyStoryPart.yaml
+  solution:
+    $ref: ./CaseStudyStoryPart.yaml
+  resultsHeading:
+    type: string
+    minLength: 1
+    x-cms: none
+  results:
+    type: array
+    description: |
+      CMS "Results" repeater (no upper limit). Publishing needs at least one result ("Results *"
+      on New case study) and every result verified by the client. Cards show the first two.
+    x-cms: Results
+    minItems: 1
+    items:
+      $ref: ./CaseStudyResult.yaml
+  gallery:
+    type: array
+    description: CMS "Gallery (2)". Empty when the page shows no gallery.
+    x-cms: Gallery (2)
+    maxItems: 2
+    items:
+      $ref: ./Media.yaml
+  blocks:
+    type: array
+    description: |
+      Free body blocks after the gallery. The case-study editor has no body editor yet and the three
+      reference case studies have none, so this is empty today.
+    x-cms: none
+    items:
+      $ref: ./ContentBlock.yaml
+  next:
+    type: object
+    nullable: true
+    description: The "Next case study" card, the next published case study in list order (wrapping); null when there is only one.
+    x-cms: none
+    additionalProperties: false
+    required: [slug, href, title]
+    properties:
+      slug:
+        type: string
+        pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+      href:
+        type: string
+        minLength: 1
+      title:
+        type: string
+        minLength: 1
+  showCtaBand:
+    type: boolean
+    description: Whether the "Before the footer" band shows on this page.
+  ctaBand:
+    $ref: ./CtaBandOverride.yaml
+  seo:
+    $ref: ./Seo.yaml

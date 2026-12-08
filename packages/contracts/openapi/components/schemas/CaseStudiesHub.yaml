@@ -1,0 +1,47 @@
+type: object
+description: |
+  The Case Studies list page (/case-studies). No CMS screen edits it yet, so every field is `x-cms: none`.
+x-cms: none
+additionalProperties: false
+required: [title, breadcrumb, eyebrow, headline, lead, empty, showCtaBand, ctaBand, seo]
+properties:
+  title:
+    type: string
+    minLength: 1
+    description: Breadcrumb label.
+  breadcrumb:
+    type: array
+    description: Breadcrumb ancestors (Home); the current page is the title.
+    items:
+      $ref: ./NavLink.yaml
+  eyebrow:
+    type: string
+    nullable: true
+  headline:
+    type: string
+    minLength: 1
+  lead:
+    type: string
+    nullable: true
+  empty:
+    type: object
+    description: Shown when no case study is published.
+    additionalProperties: false
+    required: [heading, text, buttons]
+    properties:
+      heading:
+        type: string
+        minLength: 1
+      text:
+        type: string
+        nullable: true
+      buttons:
+        type: array
+        items:
+          $ref: ./NavLink.yaml
+  showCtaBand:
+    type: boolean
+  ctaBand:
+    $ref: ./CtaBandOverride.yaml
+  seo:
+    $ref: ./Seo.yaml

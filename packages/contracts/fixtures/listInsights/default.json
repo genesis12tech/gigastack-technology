@@ -1,0 +1,88 @@
+{
+  "items": [
+    {
+      "slug": "enquiry-form-fixes",
+      "href": "/insights/enquiry-form-fixes",
+      "topic": "web-design",
+      "title": "Why your enquiry form loses leads — and the five fixes that work",
+      "publishedOn": "2026-10-14",
+      "readTimeMinutes": 6,
+      "image": {
+        "url": "/images/4e2cc0bfd89a5448.jpg",
+        "height": 450,
+        "width": 800,
+        "alt": "Hand holding a phone showing a short three-field form",
+        "srcset": []
+      },
+      "linkLabel": "Read article"
+    },
+    {
+      "slug": "mobile-performance",
+      "href": "/insights/mobile-performance",
+      "topic": "development",
+      "title": "What a 90+ mobile performance score really takes on a business site",
+      "publishedOn": "2026-10-02",
+      "readTimeMinutes": 8,
+      "image": {
+        "url": "/images/b1f72f1a15b710a3.jpg",
+        "height": 450,
+        "width": 800,
+        "alt": "Laptop showing a circular performance gauge on screen",
+        "srcset": []
+      },
+      "linkLabel": "Read article"
+    },
+    {
+      "slug": "service-pages",
+      "href": "/insights/service-pages",
+      "topic": "marketing",
+      "title": "Writing service pages that answer buyer questions before they ask",
+      "publishedOn": "2026-09-21",
+      "readTimeMinutes": 5,
+      "image": {
+        "url": "/images/78a28f64f7c68b1d.jpg",
+        "height": 450,
+        "width": 800,
+        "alt": "Printed page layouts with highlighted headings and pen annotations",
+        "srcset": []
+      },
+      "linkLabel": "Read article"
+    }
+  ],
+  "topics": [
+    "web-design",
+    "development",
+    "marketing"
+  ],
+  "hub": {
+    "title": "Insights",
+    "breadcrumb": [
+      {
+        "label": "Home",
+        "href": "/"
+      }
+    ],
+    "eyebrow": "Insights",
+    "headline": "Insights",
+    "lead": "Practical, first-hand thinking on websites that convert, engineering that lasts and marketing tied to business results.",
+    "filterLabel": "Filter by topic",
+    "allTopicsLabel": "All",
+    "empty": {
+      "heading": "No articles yet",
+      "text": "We’re writing our first insights. Meanwhile, see what we do.",
+      "link": {
+        "label": "Explore services",
+        "href": "/services"
+      }
+    },
+    "showCtaBand": true,
+    "ctaBand": null,
+    "seo": {
+      "metaTitle": "Insights — practical thinking on websites that convert",
+      "metaDescription": "Practical, first-hand thinking on websites that convert, engineering that lasts and marketing tied to business results.",
+      "canonicalUrl": null,
+      "socialImage": null,
+      "noindex": false
+    }
+  }
+}

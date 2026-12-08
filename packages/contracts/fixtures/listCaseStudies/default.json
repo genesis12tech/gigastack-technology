@@ -1,0 +1,146 @@
+{
+  "items": [
+    {
+      "slug": "accounting-firm",
+      "href": "/case-studies/accounting-firm",
+      "sample": true,
+      "sampleLabel": "Sample case study",
+      "eyebrow": "Professional services · Web Design + Development",
+      "industry": "Professional services",
+      "services": [
+        "web-design",
+        "web-development"
+      ],
+      "title": "A clearer website for a 40-person accounting firm",
+      "summary": "Rebuilt service pages around the questions clients actually ask, added a three-field enquiry form and moved the site to a fast, editable CMS.",
+      "image": {
+        "url": "/images/a10e1287419a17a5.jpg",
+        "height": 751,
+        "width": 1200,
+        "alt": "Laptop and phone showing a calm professional-services website on an office desk",
+        "srcset": []
+      },
+      "stats": [
+        {
+          "value": "2.1×",
+          "label": "enquiries per month, first quarter after launch"
+        },
+        {
+          "value": "1.4 s",
+          "label": "mobile load time, down from 5.8 s"
+        }
+      ],
+      "linkLabel": "Read the case study"
+    },
+    {
+      "slug": "logistics-saas",
+      "href": "/case-studies/logistics-saas",
+      "sample": true,
+      "sampleLabel": "Sample case study",
+      "eyebrow": "B2B SaaS · Development + Digital Marketing",
+      "industry": "B2B SaaS",
+      "services": [
+        "web-development",
+        "digital-marketing"
+      ],
+      "title": "A launch site and demo funnel for a logistics SaaS",
+      "summary": "Shipped a product site in six weeks, connected demo requests to the CRM and ran a 90-day search pilot on high-intent keywords.",
+      "image": {
+        "url": "/images/25713c6149f81304.jpg",
+        "height": 751,
+        "width": 1200,
+        "alt": "Laptop showing a SaaS product site with a pricing layout, warehouse in the background",
+        "srcset": []
+      },
+      "stats": [
+        {
+          "value": "38",
+          "label": "qualified demo requests in the first 90 days"
+        },
+        {
+          "value": "6 wks",
+          "label": "from kickoff to launch"
+        }
+      ],
+      "linkLabel": "Read the case study"
+    },
+    {
+      "slug": "d2c-skincare",
+      "href": "/case-studies/d2c-skincare",
+      "sample": true,
+      "sampleLabel": "Sample case study",
+      "eyebrow": "E-commerce · Digital Marketing",
+      "industry": "E-commerce",
+      "services": [
+        "digital-marketing"
+      ],
+      "title": "Fewer drop-offs at checkout for a D2C skincare brand",
+      "summary": "Audited the funnel, fixed three checkout blockers and tested new product-page layouts.",
+      "image": {
+        "url": "/images/6b405a353ef2a4b7.jpg",
+        "height": 751,
+        "width": 1200,
+        "alt": "Phone showing a skincare product page beside bottles on a stone surface",
+        "srcset": []
+      },
+      "stats": [
+        {
+          "value": "+27%",
+          "label": "checkout completion over 8 weeks"
+        },
+        {
+          "value": "−1.9 s",
+          "label": "product page load time"
+        }
+      ],
+      "linkLabel": "Read the case study"
+    }
+  ],
+  "filters": {
+    "industries": [
+      "Professional services",
+      "B2B SaaS",
+      "E-commerce"
+    ],
+    "services": [
+      "web-design",
+      "web-development",
+      "digital-marketing"
+    ]
+  },
+  "hub": {
+    "title": "Case Studies",
+    "breadcrumb": [
+      {
+        "label": "Home",
+        "href": "/"
+      }
+    ],
+    "eyebrow": "Case studies",
+    "headline": "Proof, not promises",
+    "lead": "Selected projects with their starting point and result. Every number here is approved by the client.",
+    "empty": {
+      "heading": "Case studies are on their way",
+      "text": "We’re publishing our first approved projects. Meanwhile, see how we work.",
+      "buttons": [
+        {
+          "label": "Explore services",
+          "href": "/services"
+        },
+        {
+          "label": "Discuss a Project",
+          "href": "/contact"
+        }
+      ]
+    },
+    "showCtaBand": true,
+    "ctaBand": null,
+    "seo": {
+      "metaTitle": "Case studies — proof, not promises",
+      "metaDescription": "Selected projects with their starting point and result. Every number here is approved by the client.",
+      "canonicalUrl": null,
+      "socialImage": null,
+      "noindex": false
+    }
+  }
+}

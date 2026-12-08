@@ -1,0 +1,53 @@
+type: object
+description: |
+  The Insights list page (/insights). No CMS screen edits it yet, so every field is `x-cms: none`.
+x-cms: none
+additionalProperties: false
+required: [title, breadcrumb, eyebrow, headline, lead, filterLabel, allTopicsLabel, empty, showCtaBand, ctaBand, seo]
+properties:
+  title:
+    type: string
+    minLength: 1
+    description: Breadcrumb label.
+  breadcrumb:
+    type: array
+    description: Breadcrumb ancestors (Home); the current page is the title.
+    items:
+      $ref: ./NavLink.yaml
+  eyebrow:
+    type: string
+    nullable: true
+  headline:
+    type: string
+    minLength: 1
+  lead:
+    type: string
+    nullable: true
+  filterLabel:
+    type: string
+    minLength: 1
+    description: Accessible name of the topic chip group.
+  allTopicsLabel:
+    type: string
+    minLength: 1
+    description: The first chip, which shows every topic.
+  empty:
+    type: object
+    description: Shown when no article is published.
+    additionalProperties: false
+    required: [heading, text, link]
+    properties:
+      heading:
+        type: string
+        minLength: 1
+      text:
+        type: string
+        nullable: true
+      link:
+        $ref: ./NavLinkNullable.yaml
+  showCtaBand:
+    type: boolean
+  ctaBand:
+    $ref: ./CtaBandOverride.yaml
+  seo:
+    $ref: ./Seo.yaml

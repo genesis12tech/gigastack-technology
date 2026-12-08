@@ -1,0 +1,27 @@
+type: object
+description: |
+  One result figure (CMS "Results" repeater: Value, Label, Verified by client). A result that is
+  not verified by the client blocks publishing ("Unverified results cannot be published."), so a
+  published result is always `verified: true`, with `source` saying who verified it.
+additionalProperties: false
+required: [value, label, verified, source]
+properties:
+  value:
+    type: string
+    minLength: 1
+    example: 2.1×
+    x-cms: Results / Value
+  label:
+    type: string
+    minLength: 1
+    description: What the number measures.
+    x-cms: Results / Label
+  verified:
+    type: boolean
+    enum: [true]
+    x-cms: Results / Verified by client
+  source:
+    type: string
+    enum: [client]
+    description: Who verified the figure. The CMS offers one source, "Verified by client".
+    x-cms: Results / Verified by client

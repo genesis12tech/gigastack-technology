@@ -1,0 +1,10 @@
+type: string
+description: |
+  Article topic: the website's `data-topic` values (Insights filter chips). The CMS "Topic" select
+  shows the labels; the website shows them on the chips and as the article eyebrow.
+enum: [web-design, development, marketing]
+x-cms: Basics / Topic
+x-enum-labels:
+  web-design: Web design
+  development: Development
+  marketing: Marketing

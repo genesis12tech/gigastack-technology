@@ -1,0 +1,92 @@
+{
+  "name": "D2C skincare",
+  "breadcrumb": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Case Studies",
+      "href": "/case-studies"
+    }
+  ],
+  "slug": "d2c-skincare",
+  "href": "/case-studies/d2c-skincare",
+  "title": "Fewer drop-offs at checkout for a D2C skincare brand",
+  "sample": true,
+  "sampleLabel": "Sample case study — replaced by approved work",
+  "industry": "E-commerce",
+  "services": [
+    {
+      "name": "Digital Marketing",
+      "slug": "digital-marketing",
+      "href": "/services/digital-marketing"
+    }
+  ],
+  "timeline": "8 weeks",
+  "labels": {
+    "industry": "Industry",
+    "services": "Services",
+    "timeline": "Timeline",
+    "context": "Context",
+    "challenge": "Challenge",
+    "solution": "Solution",
+    "results": "Results",
+    "servicesUsed": "Services used",
+    "nextCaseStudy": "Next case study",
+    "readNext": "Read next"
+  },
+  "featuredImage": {
+    "url": "/images/df79ebd1e868ca4c.jpg",
+    "height": 992,
+    "width": 1586,
+    "alt": "Phone showing a skincare product page beside bottles on a stone surface",
+    "srcset": []
+  },
+  "context": "A direct-to-consumer skincare brand selling across India, with healthy product-page traffic and a checkout that lost too many orders.",
+  "challenge": {
+    "heading": "Traffic without orders",
+    "text": "Most visitors left at checkout, product pages were slow on mobile, and nobody could say which step caused the drop."
+  },
+  "solution": {
+    "heading": "Fix the blockers, then test",
+    "text": "We audited the funnel, fixed three checkout blockers, sped up product pages and tested new product-page layouts against the original."
+  },
+  "resultsHeading": "What changed",
+  "results": [
+    {
+      "value": "+27%",
+      "label": "checkout completion over 8 weeks",
+      "verified": true,
+      "source": "client"
+    },
+    {
+      "value": "−1.9 s",
+      "label": "product page load time",
+      "verified": true,
+      "source": "client"
+    },
+    {
+      "value": "3",
+      "label": "checkout blockers removed",
+      "verified": true,
+      "source": "client"
+    }
+  ],
+  "gallery": [],
+  "blocks": [],
+  "next": {
+    "slug": "accounting-firm",
+    "href": "/case-studies/accounting-firm",
+    "title": "A clearer website for a 40-person accounting firm"
+  },
+  "showCtaBand": true,
+  "ctaBand": null,
+  "seo": {
+    "metaTitle": null,
+    "metaDescription": "How we lifted checkout completion by 27% in eight weeks for a D2C skincare brand.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

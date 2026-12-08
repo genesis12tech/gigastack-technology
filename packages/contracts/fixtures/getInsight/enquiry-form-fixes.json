@@ -1,0 +1,123 @@
+{
+  "name": "Enquiry forms",
+  "breadcrumb": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Insights",
+      "href": "/insights"
+    }
+  ],
+  "slug": "enquiry-form-fixes",
+  "href": "/insights/enquiry-form-fixes",
+  "title": "Why your enquiry form loses leads — and the five fixes that work",
+  "topic": "web-design",
+  "publishedOn": "2026-10-14",
+  "readTimeMinutes": 6,
+  "author": "Gigastack Technology team",
+  "featuredImage": {
+    "url": "/images/c5f8a75de939663c.jpg",
+    "height": 900,
+    "width": 1600,
+    "alt": "Hand holding a phone showing a short three-field form",
+    "srcset": []
+  },
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Most enquiry forms don’t fail loudly. They fail quietly — a field that confuses, an error nobody notices, a success message shown before anything was saved. These five fixes close the gaps."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "1. Ask only what you need"
+    },
+    {
+      "type": "paragraph",
+      "text": "Every extra field is a reason to stop. For a first enquiry, a name, an email, the service and a short message are usually enough to start a useful conversation."
+    },
+    {
+      "type": "paragraph",
+      "text": "Anything else — budget, timeline, company size — can come in the reply. Ask for it when the visitor already trusts you."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "2. Put labels above fields"
+    },
+    {
+      "type": "paragraph",
+      "text": "Placeholder text disappears the moment someone starts typing, and with it the reminder of what the field is for. A visible label above each field stays put."
+    },
+    {
+      "type": "paragraph",
+      "text": "Labels above fields are also easier to scan on a phone and read correctly by screen readers."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "3. Never show success before the lead is saved"
+    },
+    {
+      "type": "paragraph",
+      "text": "A thank-you page that appears before the enquiry is stored is the quietest failure of all: the visitor thinks they are done, and nobody ever sees the message."
+    },
+    {
+      "type": "paragraph",
+      "text": "Save first, confirm second. If saving fails, say so plainly and keep everything the visitor typed."
+    },
+    {
+      "type": "quote",
+      "text": "Save first, confirm second. Success should mean the enquiry is safely stored.",
+      "attribution": null
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "4. Tell people what happens next"
+    },
+    {
+      "type": "paragraph",
+      "text": "After pressing send, people want to know who reads the enquiry and what the next step is. Say it in one or two lines, without promising a time you cannot keep."
+    },
+    {
+      "type": "paragraph",
+      "text": "A short list of next steps beside the form also answers the question before it is asked."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "5. Measure the form, not just the page"
+    },
+    {
+      "type": "paragraph",
+      "text": "Page views tell you who arrived. They do not tell you who started the form, where they stopped or which errors they saw."
+    },
+    {
+      "type": "paragraph",
+      "text": "Track starts, errors and saved enquiries separately, and review them every month alongside the leads themselves."
+    }
+  ],
+  "relatedService": {
+    "slug": "web-development",
+    "name": "Web Development",
+    "summary": "Fast, secure Next.js and Laravel builds your team can run, update and own after handover.",
+    "href": "/services/web-development",
+    "linkLabel": "Explore service"
+  },
+  "labels": {
+    "onThisPage": "On this page",
+    "relatedService": "Related service"
+  },
+  "showCtaBand": true,
+  "ctaBand": null,
+  "seo": {
+    "metaTitle": null,
+    "metaDescription": "Most enquiry forms fail quietly. Five fixes that close the gaps — from asking less to saving the lead before showing success.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

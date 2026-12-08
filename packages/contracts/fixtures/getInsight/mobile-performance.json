@@ -1,0 +1,123 @@
+{
+  "name": "Mobile performance",
+  "breadcrumb": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Insights",
+      "href": "/insights"
+    }
+  ],
+  "slug": "mobile-performance",
+  "href": "/insights/mobile-performance",
+  "title": "What a 90+ mobile performance score really takes on a business site",
+  "topic": "development",
+  "publishedOn": "2026-10-02",
+  "readTimeMinutes": 8,
+  "author": "Gigastack Technology team",
+  "featuredImage": {
+    "url": "/images/aadb4436ac8117d5.jpg",
+    "height": 900,
+    "width": 1600,
+    "alt": "Laptop showing a circular performance gauge on screen",
+    "srcset": []
+  },
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "A 90+ mobile score is rarely the result of one big fix. It comes from a handful of unglamorous decisions, made early and checked often. These are the five that matter most on a business website."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "1. Start with the images"
+    },
+    {
+      "type": "paragraph",
+      "text": "Images are usually the heaviest thing on the page. Serve them in a modern format such as WebP or AVIF, at the size they are shown, and let the browser pick the right one for each screen."
+    },
+    {
+      "type": "paragraph",
+      "text": "Load the first image straight away and the rest only as they scroll into view. That alone often saves more than every other fix combined."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "2. Load less JavaScript"
+    },
+    {
+      "type": "paragraph",
+      "text": "Every script has to be downloaded, read and run before the page feels ready, and phones do that slowly. Remove what the page does not use, and delay what it does not need yet."
+    },
+    {
+      "type": "paragraph",
+      "text": "Chat widgets, sliders and tag managers are the usual suspects. Load them after the page is usable, or only when someone asks for them."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "3. Make fonts behave"
+    },
+    {
+      "type": "paragraph",
+      "text": "Custom fonts can hold back the text people came to read. Use two families at most, only the weights you need, and let text appear in a fallback font while the brand font loads."
+    },
+    {
+      "type": "paragraph",
+      "text": "Hosting the fonts yourself and preloading the one used in the main heading avoids a visible jump when they swap in."
+    },
+    {
+      "type": "quote",
+      "text": "A fast site isn’t a launch task. It’s a habit you check every month.",
+      "attribution": null
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "4. Host close to your visitors"
+    },
+    {
+      "type": "paragraph",
+      "text": "A fast page served from far away still feels slow. Put the site, or at least a cache of it, close to the people who use it — for most of our clients, that means India."
+    },
+    {
+      "type": "paragraph",
+      "text": "Cache pages that rarely change and clear the cache automatically when something is published, so speed never costs freshness."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "5. Keep it fast after launch"
+    },
+    {
+      "type": "paragraph",
+      "text": "Sites get slower one small change at a time: a bigger image here, a new script there. Check the score on key templates every month, not just once before launch."
+    },
+    {
+      "type": "paragraph",
+      "text": "Set a budget for page weight and treat a drop below 90 like any other bug — something to fix, not to accept."
+    }
+  ],
+  "relatedService": {
+    "slug": "web-development",
+    "name": "Web Development",
+    "summary": "Fast, secure Next.js and Laravel builds your team can run, update and own after handover.",
+    "href": "/services/web-development",
+    "linkLabel": "Explore service"
+  },
+  "labels": {
+    "onThisPage": "On this page",
+    "relatedService": "Related service"
+  },
+  "showCtaBand": true,
+  "ctaBand": null,
+  "seo": {
+    "metaTitle": null,
+    "metaDescription": "A 90+ mobile performance score is rarely one big fix. It is images, scripts, fonts, hosting and a monthly habit.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

@@ -1,0 +1,116 @@
+type: object
+description: |
+  A published article (CMS "Edit Article" / "New article"). Copy comes from the website insight
+  page. Fields the editor does not hold (breadcrumb, short name, author line, publish date, page
+  labels) are `x-cms: none`. The "On this page" list is built from the heading blocks.
+additionalProperties: false
+required:
+  - name
+  - breadcrumb
+  - slug
+  - href
+  - title
+  - topic
+  - publishedOn
+  - readTimeMinutes
+  - author
+  - featuredImage
+  - blocks
+  - relatedService
+  - labels
+  - showCtaBand
+  - ctaBand
+  - seo
+properties:
+  name:
+    type: string
+    minLength: 1
+    description: Short name shown as the breadcrumb's current item (e.g. "Enquiry forms").
+    x-cms: none
+  breadcrumb:
+    type: array
+    description: Breadcrumb ancestors (Home, Insights); the current page is `name`.
+    x-cms: none
+    items:
+      $ref: ./NavLink.yaml
+  slug:
+    type: string
+    pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+    x-cms: Basics / Slug
+  href:
+    type: string
+    minLength: 1
+    example: /insights/enquiry-form-fixes
+  title:
+    type: string
+    minLength: 1
+    x-cms: Basics / Title
+  topic:
+    $ref: ./InsightTopic.yaml
+  publishedOn:
+    type: string
+    format: date
+    description: Date the article was first published.
+    x-cms: none
+  readTimeMinutes:
+    type: integer
+    minimum: 1
+    description: Whole minutes ("6 min read"); the CMS calculates it from the body.
+    x-cms: Basics / Read time
+  author:
+    type: string
+    nullable: true
+    description: Byline at the end of the meta line.
+    x-cms: none
+  featuredImage:
+    $ref: ./Media.yaml
+  blocks:
+    type: array
+    description: Article body in order. The article editor adds Heading, Paragraph and Quote blocks.
+    x-cms: Body
+    minItems: 1
+    items:
+      $ref: ./ContentBlock.yaml
+  relatedService:
+    type: object
+    nullable: true
+    description: The "Related service" card, resolved from the published service; null for "None".
+    x-cms: Basics / Related service
+    additionalProperties: false
+    required: [slug, name, summary, href, linkLabel]
+    properties:
+      slug:
+        type: string
+        pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+      name:
+        type: string
+        minLength: 1
+      summary:
+        type: string
+        minLength: 1
+      href:
+        type: string
+        minLength: 1
+      linkLabel:
+        type: string
+        minLength: 1
+  labels:
+    type: object
+    description: Fixed page labels.
+    x-cms: none
+    additionalProperties: false
+    required: [onThisPage, relatedService]
+    properties:
+      onThisPage:
+        type: string
+        minLength: 1
+      relatedService:
+        type: string
+        minLength: 1
+  showCtaBand:
+    type: boolean
+    description: Whether the "Before the footer" band shows on this page.
+  ctaBand:
+    $ref: ./CtaBandOverride.yaml
+  seo:
+    $ref: ./Seo.yaml

@@ -1,0 +1,33 @@
+type: object
+description: |
+  An article in GET /insights: the insight card. A superset of InsightCard (same field names) plus
+  `topic` for the filter chips.
+additionalProperties: false
+required: [slug, href, topic, title, publishedOn, readTimeMinutes, image, linkLabel]
+properties:
+  slug:
+    type: string
+    pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+  href:
+    type: string
+    minLength: 1
+  topic:
+    $ref: ./InsightTopic.yaml
+  title:
+    type: string
+    minLength: 1
+    x-cms: Basics / Title
+  publishedOn:
+    type: string
+    format: date
+    x-cms: none
+  readTimeMinutes:
+    type: integer
+    minimum: 1
+    x-cms: Basics / Read time
+  image:
+    $ref: ./Media.yaml
+  linkLabel:
+    type: string
+    minLength: 1
+    x-cms: none
