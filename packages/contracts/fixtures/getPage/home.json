@@ -233,12 +233,12 @@
     "phone": null,
     "whatsapp": null
   },
+  "showCtaBand": true,
   "ctaBand": {
-    "enabled": true,
     "heading": "Have a project in mind? Let's talk it through.",
     "highlight": "Let's talk it through.",
     "text": "Tell us what you want to build or improve. We reply with clear next steps — no sales script.",
-    "buttonLabel": "Discuss a Project"
+    "buttonLabel": null
   },
   "seo": {
     "metaTitle": null,

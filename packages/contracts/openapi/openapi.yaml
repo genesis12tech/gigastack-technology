@@ -116,8 +116,8 @@ components:
       $ref: components/schemas/NavItem.yaml
     Navigation:
       $ref: components/schemas/Navigation.yaml
-    CtaBandNullable:
-      $ref: components/schemas/CtaBandNullable.yaml
+    CtaBandOverride:
+      $ref: components/schemas/CtaBandOverride.yaml
     SectionHero:
       $ref: components/schemas/SectionHero.yaml
     SectionHead:

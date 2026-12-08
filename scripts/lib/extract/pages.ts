@@ -7,7 +7,8 @@ import { extractSettings } from './settings.ts';
 
 export type PageKey = 'home' | 'about' | 'contact';
 type Link = { label: string; href: string };
-export type CtaBand = { enabled: boolean; heading: string; highlight: string | null; text: string | null; buttonLabel: string };
+/** A page's own band copy (CtaBandOverride); null fields fall back as the schema says. */
+export type CtaBand = { heading: string; highlight: string | null; text: string | null; buttonLabel: string | null };
 export type Seo = {
   metaTitle: string | null;
   metaDescription: string | null;
@@ -50,6 +51,7 @@ export type HomePage = {
   featuredCaseStudies: CaseStudyCard[];
   insights: InsightCard[];
   contactDetails: { email: string | null; phone: string | null; whatsapp: string | null };
+  showCtaBand: boolean;
   ctaBand: CtaBand | null;
   seo: Seo;
 };
@@ -61,6 +63,7 @@ export type AboutPage = {
   values: Cards;
   process: { head: SectionHead; steps: ProcessStep[] };
   commitments: Cards;
+  showCtaBand: boolean;
   ctaBand: CtaBand | null;
   seo: Seo;
 };
@@ -79,6 +82,7 @@ export type ContactPage = {
     submitLabel: string;
     keepOpenText: string;
   };
+  showCtaBand: boolean;
   ctaBand: CtaBand | null;
   seo: Seo;
 };
@@ -153,46 +157,84 @@ const cards = (section: Element): Cards => ({
   items: all(section, 'article').map((a) => ({ title: txt(one(a, 'h3')), text: txt(one(a, 'p')) })),
 });
 
-/** The page's own CTA band, or null when it has none or it equals the Settings default. */
-function ctaBand(doc: Document): CtaBand | null {
-  const band = doc.querySelector('main .cta-band');
-  if (!band) return null;
-  const own: CtaBand = {
-    enabled: true,
-    heading: txt(one(band, 'h2')),
-    highlight: txtOrNull(band.querySelector('h2 .accent-on-dark')),
-    text: txtOrNull(band.querySelector('p')),
-    buttonLabel: txt(one(band, 'a.btn')),
-  };
-  return isDeepStrictEqual(own, extractSettings().footer.cta) ? null : own;
+/** Whether the reference page shows the "Before the footer" band. */
+export function showCtaBand(doc: Document): boolean {
+  return doc.querySelector('main .cta-band') !== null;
 }
 
 /**
- * SEO from <head>. The title is stored without the Settings title pattern suffix; a title that does
- * not follow the pattern, or a value over the CMS limits (60/160), is left null so the Settings
- * default applies (the homepage editor shows exactly those defaults).
+ * The page's own band copy, or null when it has no band or its copy equals Settings.footer.cta.
+ * A button label equal to the Settings label is stored as null (use the Settings label).
  */
-export function seoFromHead(doc: Document): Seo {
+function ctaBand(doc: Document): CtaBand | null {
+  const band = doc.querySelector('main .cta-band');
+  if (!band) return null;
+  const { enabled: _, ...def } = extractSettings().footer.cta;
+  const label = txt(one(band, 'a.btn'));
+  const own = {
+    heading: txt(one(band, 'h2')),
+    highlight: txtOrNull(band.querySelector('h2 .accent-on-dark')),
+    text: txtOrNull(band.querySelector('p')),
+    buttonLabel: label,
+  };
+  if (isDeepStrictEqual(own, def)) return null;
+  return { ...own, buttonLabel: label === def.buttonLabel ? null : label };
+}
+
+/**
+ * SEO from <head>. The title is stored without the Settings title pattern suffix. Only on the
+ * homepage (`home: true`) may a title off the pattern or a value over the CMS limits (60/160) be left
+ * null so the Settings default applies (the homepage editor shows exactly those defaults); on any
+ * other page that throws.
+ */
+export function seoFromHead(doc: Document, opts: { home?: boolean } = {}): Seo {
   const pattern = extractSettings().seo.titlePattern as string;
   const suffix = pattern.slice(pattern.indexOf('{page}') + '{page}'.length);
   const title = txt(doc.querySelector('head title'));
   const page = suffix && title.endsWith(suffix) ? title.slice(0, -suffix.length) : null;
   const description = doc.querySelector('head meta[name=description]')?.getAttribute('content') ?? null;
   const robots = doc.querySelector('head meta[name=robots]')?.getAttribute('content') ?? '';
+  const metaTitle = page && page.length <= 60 ? page : null;
+  const metaDescription = description && description.length <= 160 ? description : null;
+  if (!opts.home) {
+    if (title && metaTitle === null) throw new Error(`SEO title off the pattern or over 60: ${title}`);
+    if (description && metaDescription === null) throw new Error(`SEO description over 160: ${description}`);
+  }
   return {
-    metaTitle: page && page.length <= 60 ? page : null,
-    metaDescription: description && description.length <= 160 ? description : null,
+    metaTitle,
+    metaDescription,
     canonicalUrl: doc.querySelector('head link[rel=canonical]')?.getAttribute('href') ?? null,
     socialImage: null,
     noindex: /noindex/.test(robots),
   };
 }
 
-/** Indexes of the pressed buttons in a CMS homepage-editor picker group. */
-function picked(group: 'fc' | 'fi'): number[] {
+/** Labels of the pressed buttons in a CMS homepage-editor picker group, in order. */
+function picked(group: 'fc' | 'fi'): string[] {
   const doc = loadPage('gigastack-technology-page-editor-homepage.html', CMS_DIR);
-  const buttons = all(one(doc, `[aria-labelledby=${group}]`), 'button');
-  return buttons.flatMap((b, i) => (b.getAttribute('aria-pressed') === 'true' ? [i] : []));
+  return all(one(doc, `[aria-labelledby=${group}]`), 'button')
+    .filter((b) => b.getAttribute('aria-pressed') === 'true')
+    .map(txt);
+}
+
+/**
+ * Card index for each CMS pick: the one card whose title contains the pick's label (case-insensitive;
+ * the picker shows short names such as "Accounting firm"). Throws unless exactly one card matches.
+ */
+export function matchPicks(picks: string[], titles: string[]): number[] {
+  return picks.map((p) => {
+    const hits = titles.flatMap((t, i) => (t.toLowerCase().includes(p.toLowerCase()) ? [i] : []));
+    if (hits.length !== 1) throw new Error(`CMS pick "${p}" does not match exactly one card (${hits.length})`);
+    return hits[0];
+  });
+}
+
+/** Contact channel kind from its href. */
+export function channelKind(href: string): 'email' | 'phone' | 'whatsapp' {
+  if (href.startsWith('mailto:')) return 'email';
+  if (href.startsWith('tel:')) return 'phone';
+  if (/^https:\/\/(wa\.me\/|[a-z.]*whatsapp\.com\/)/.test(href)) return 'whatsapp';
+  throw new Error(`Unknown contact channel: ${href}`);
 }
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -207,11 +249,11 @@ function home(): HomePage {
   const doc = loadPage(FILES.home);
   const section = (id: string) => one(doc, `main section#${id}`);
   const rows = all(section('work'), '.case-row');
-  const cases = picked('fc');
   const insightCards = all(section('insights'), '.insight-card');
-  const insights = picked('fi');
-  if (cases.length > 2 || Math.max(...cases) >= rows.length) throw new Error('Featured case studies do not match the page');
-  if (insights.length !== 3 || Math.max(...insights) >= insightCards.length) throw new Error('Featured insights do not match the page');
+  const cases = matchPicks(picked('fc'), rows.map((r) => txt(one(r, 'h3'))));
+  const insights = matchPicks(picked('fi'), insightCards.map((c) => txt(one(c, 'h3'))));
+  if (cases.length > 2) throw new Error('More than 2 featured case studies');
+  if (insights.length !== 3) throw new Error('Featured insights must be exactly 3');
 
   return {
     key: 'home',
@@ -258,8 +300,9 @@ function home(): HomePage {
     }),
     // The homepage shows no contact details of its own: null = Settings.contact.channels.
     contactDetails: { email: null, phone: null, whatsapp: null },
+    showCtaBand: showCtaBand(doc),
     ctaBand: ctaBand(doc),
-    seo: seoFromHead(doc),
+    seo: seoFromHead(doc, { home: true }),
   };
 }
 
@@ -282,6 +325,7 @@ function about(): AboutPage {
     values: cards(valuesEl),
     process: { head: sectionHead(processEl), steps: steps(processEl) },
     commitments: cards(commitmentsEl),
+    showCtaBand: showCtaBand(doc),
     ctaBand: ctaBand(doc),
     seo: seoFromHead(doc),
   };
@@ -315,7 +359,7 @@ function contact(): ContactPage {
       heading: headingBefore('.channels'),
       channels: all(intro, '.channels a.channel').map((a) => {
         const href = a.getAttribute('href')!;
-        const kind = href.startsWith('mailto:') ? 'email' : href.startsWith('tel:') ? 'phone' : 'whatsapp';
+        const kind = channelKind(href);
         const value = txt(one(a, '.channel-value'));
         return { kind, label: txt(one(a, '.channel-label')), text: value === known[kind] ? null : value };
       }),
@@ -329,6 +373,7 @@ function contact(): ContactPage {
       submitLabel: txt(one(form, '.send-label')),
       keepOpenText: txt(one(form, '#keep-open')),
     },
+    showCtaBand: showCtaBand(doc),
     ctaBand: ctaBand(doc),
     seo: seoFromHead(doc),
   };

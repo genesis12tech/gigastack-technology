@@ -116,6 +116,7 @@
       }
     ]
   },
+  "showCtaBand": true,
   "ctaBand": null,
   "seo": {
     "metaTitle": "About Us — technology that creates opportunities",

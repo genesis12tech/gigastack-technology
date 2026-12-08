@@ -3,7 +3,7 @@ description: |
   The homepage (CMS "Edit Homepage"). Section order, visibility and backgrounds come from
   Settings.homepage.sections; `sectionHeads` keys match those section keys.
 additionalProperties: false
-required: [key, title, hero, sectionHeads, services, processSteps, featuredCaseStudies, insights, contactDetails, ctaBand, seo]
+required: [key, title, hero, sectionHeads, services, processSteps, featuredCaseStudies, insights, contactDetails, showCtaBand, ctaBand, seo]
 properties:
   key:
     type: string
@@ -65,7 +65,10 @@ properties:
       whatsapp:
         type: string
         nullable: true
+  showCtaBand:
+    type: boolean
+    description: Whether the "Before the footer" band shows on this page.
   ctaBand:
-    $ref: ./CtaBandNullable.yaml
+    $ref: ./CtaBandOverride.yaml
   seo:
     $ref: ./Seo.yaml

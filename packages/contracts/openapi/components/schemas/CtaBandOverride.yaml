@@ -1,14 +1,13 @@
 type: object
 nullable: true
 description: |
-  A page's own "Before the footer" band. Null means the page uses Settings.footer.cta (which is not
-  shown on Contact). Same shape as Settings.footer.cta; OpenAPI 3.0.3 cannot put `nullable` beside a
-  `$ref`, so the shape is repeated here. Keep the two in step.
+  A page's own copy for the "Before the footer" band (shared by Page, Service and SubService).
+  Null means the page uses Settings.footer.cta as it is. Whether the band shows at all is the page's
+  `showCtaBand`. Same fields as Settings.footer.cta without `enabled`; OpenAPI 3.0.3 cannot put
+  `nullable` beside a `$ref`, so the shape is written out here. Keep the two in step.
 additionalProperties: false
-required: [enabled, heading, highlight, text, buttonLabel]
+required: [heading, highlight, text, buttonLabel]
 properties:
-  enabled:
-    type: boolean
   heading:
     type: string
     minLength: 1
@@ -26,5 +25,7 @@ properties:
     x-cms: CTA band / Text
   buttonLabel:
     type: string
+    nullable: true
     minLength: 1
     maxLength: 24
+    description: Null uses Settings.footer.cta.buttonLabel.

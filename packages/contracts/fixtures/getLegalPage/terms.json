@@ -39,6 +39,7 @@
       "body": null
     }
   ],
+  "showCtaBand": false,
   "seo": {
     "metaTitle": "Terms & Conditions",
     "metaDescription": "The terms that apply when you use the Gigastack Technology website.",

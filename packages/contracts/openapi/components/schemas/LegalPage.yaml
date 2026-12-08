@@ -1,7 +1,7 @@
 type: object
 description: A legal page (CMS "Legal page" template). Returned only once published; drafts answer 404.
 additionalProperties: false
-required: [slug, title, effectiveDate, sections, seo]
+required: [slug, title, effectiveDate, sections, showCtaBand, seo]
 properties:
   slug:
     type: string
@@ -20,5 +20,8 @@ properties:
     minItems: 1
     items:
       $ref: ./LegalSection.yaml
+  showCtaBand:
+    type: boolean
+    description: Whether the "Before the footer" band (Settings.footer.cta) shows on this page.
   seo:
     $ref: ./Seo.yaml

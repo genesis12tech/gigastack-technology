@@ -365,7 +365,7 @@ properties:
         description: Show "Back to top" link.
       cta:
         type: object
-        description: The "Before the footer" band, on every page except Contact unless a page has its own.
+        description: The default "Before the footer" band. It shows on a page when `enabled` and the page's `showCtaBand` are both true; the page's `ctaBand`, when set, replaces this copy.
         additionalProperties: false
         required: [enabled, heading, highlight, text, buttonLabel]
         properties:

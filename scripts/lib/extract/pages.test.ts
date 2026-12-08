@@ -4,7 +4,8 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { loadSpec, validateFixture } from '../contracts/spec.ts';
 import { loadPage, txt } from './dom.ts';
-import { extractPage, fixtureFor } from './pages.ts';
+import { JSDOM } from 'jsdom';
+import { channelKind, extractPage, fixtureFor, matchPicks, seoFromHead } from './pages.ts';
 import { extractSettings } from './settings.ts';
 
 const DIST = fileURLToPath(new URL('../../../packages/contracts/dist/openapi.json', import.meta.url));
@@ -56,6 +57,8 @@ test('CTA band: home keeps its straight apostrophe; about uses the Settings defa
   assert.equal(home.ctaBand?.highlight, "Let's talk it through.");
   const settingsBand = extractSettings().footer.cta;
   assert.notDeepEqual(home.ctaBand, settingsBand);
+  assert.ok(home.ctaBand && !('enabled' in home.ctaBand));
+  assert.equal(home.ctaBand?.buttonLabel, null); // same label as Settings
   assert.equal(about.ctaBand, null);
   assert.equal(txt(loadPage('gigastack-technology-about.html').querySelector('main .cta-band h2')), settingsBand.heading);
   assert.equal(contact.ctaBand, null);
@@ -107,4 +110,41 @@ test('SEO: titles drop the Settings pattern suffix; home head values over 60/160
     about.seo.metaDescription,
     loadPage('gigastack-technology-about.html').querySelector('meta[name=description]')!.getAttribute('content'),
   );
+});
+
+test('showCtaBand follows the reference page: home and about true, contact false', () => {
+  assert.equal(home.showCtaBand, true);
+  assert.equal(about.showCtaBand, true);
+  assert.equal(contact.showCtaBand, false);
+  const spec = loadSpec(DIST);
+  const { showCtaBand: _, ...noFlag } = about;
+  assert.equal(validateFixture(spec, 'getPage/about.json', noFlag).ok, false);
+  assert.equal(validateFixture(spec, 'getPage/home.json', { ...home, ctaBand: { ...home.ctaBand, enabled: true } }).ok, false);
+});
+
+test('over-limit or off-pattern SEO values throw on any page but home', () => {
+  const head = (title: string, description: string) => {
+    const doc = new JSDOM('<!doctype html><html><head><title></title><meta name="description"></head></html>').window.document;
+    doc.querySelector('title')!.textContent = title;
+    doc.querySelector('meta')!.setAttribute('content', description);
+    return doc as Document;
+  };
+  const long = 'x'.repeat(161);
+  assert.throws(() => seoFromHead(head('Short | Gigastack Technology', long)), /description/);
+  assert.throws(() => seoFromHead(head('y'.repeat(61) + ' | Gigastack Technology', 'ok')), /title/);
+  assert.throws(() => seoFromHead(head('No pattern suffix', 'ok')), /title/);
+  assert.equal(seoFromHead(head('No pattern suffix', long), { home: true }).metaDescription, null);
+});
+
+test('channel kinds: mailto, tel, wa.me/whatsapp; anything else throws', () => {
+  assert.equal(channelKind('mailto:a@b.in'), 'email');
+  assert.equal(channelKind('tel:+919830000000'), 'phone');
+  assert.equal(channelKind('https://wa.me/919830000000'), 'whatsapp');
+  assert.equal(channelKind('https://api.whatsapp.com/send?phone=91'), 'whatsapp');
+  assert.throws(() => channelKind('https://t.me/gigastack'), /channel/);
+});
+
+test('featured picks are matched to cards by text', () => {
+  assert.deepEqual(matchPicks(['Logistics SaaS'], ['A clearer website for an accounting firm', 'A launch site for a logistics SaaS']), [1]);
+  assert.throws(() => matchPicks(['Unknown'], ['A', 'B']), /match/);
 });

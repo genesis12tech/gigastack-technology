@@ -46,3 +46,8 @@ test('fixtureFor maps the two legal files and nothing else', () => {
   assert.equal(fixtureFor('gigastack-technology-terms.html'), 'getLegalPage/terms.json');
   assert.equal(fixtureFor('gigastack-technology-home.html'), null);
 });
+
+test('legal pages show no CTA band (none on the reference pages)', () => {
+  assert.equal(terms.showCtaBand, false);
+  assert.equal(privacy.showCtaBand, false);
+});

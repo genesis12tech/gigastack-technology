@@ -2,11 +2,18 @@
 // The website shows CMS placeholders while approved text is missing: "Effective date: [to be supplied]"
 // and a placeholder line per section. Those are not content, so effectiveDate and body are null.
 import { loadPage, txt } from './dom.ts';
-import { seoFromHead, type Seo } from './pages.ts';
+import { seoFromHead, showCtaBand, type Seo } from './pages.ts';
 
 export type LegalSlug = 'privacy-policy' | 'terms';
 export type LegalSection = { number: number; heading: string; body: string | null };
-export type LegalPage = { slug: string; title: string; effectiveDate: string | null; sections: LegalSection[]; seo: Seo };
+export type LegalPage = {
+  slug: string;
+  title: string;
+  effectiveDate: string | null;
+  sections: LegalSection[];
+  showCtaBand: boolean;
+  seo: Seo;
+};
 
 const SLUGS: LegalSlug[] = ['privacy-policy', 'terms'];
 const file = (slug: LegalSlug) => `gigastack-technology-${slug}.html`;
@@ -48,6 +55,7 @@ export function extractLegal(slug: LegalSlug): LegalPage {
     title: txt(need(intro.querySelector('h1'), 'h1')),
     effectiveDate: effectiveDate(txt(need(intro.querySelector('p'), 'effective date'))),
     sections,
+    showCtaBand: showCtaBand(doc),
     seo: seoFromHead(doc),
   };
 }
