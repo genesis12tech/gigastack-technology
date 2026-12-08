@@ -2,7 +2,8 @@ type: object
 description: |
   The contact form (reference/website/gigastack-technology-contact.html, form#enquiry). Labels, hints,
   placeholders, options and the city suggestions are copied from that page as `x-` extensions so
-  the website can render the form from the contract. Blank optional fields are sent as null.
+  the website can render the form from the contract. A blank optional field may be sent as "" (as the
+  page's data() does, including a bare "+91" phone) or null; the CMS normalises "" to null.
   `website` is the honeypot: real visitors leave it empty; a filled value is accepted with 201 and
   discarded. `sourcePage` is the page the visitor sent the form from (CMS lead detail "Source page").
 additionalProperties: false
@@ -28,7 +29,7 @@ properties:
   phone:
     type: string
     nullable: true
-    pattern: ^\+?[0-9 ()-]{7,20}$
+    pattern: ^$|^\+?[0-9 ()-]{7,20}$
     x-label: Phone
     x-optional: true
     x-placeholder: '+91'
@@ -62,7 +63,7 @@ properties:
   budget:
     type: string
     nullable: true
-    enum: [under-50k, 50k-1.5l, 1.5l-5l, 5l-plus, not-sure, null]
+    enum: ['', under-50k, 50k-1.5l, 1.5l-5l, 5l-plus, not-sure, null]
     x-label: Budget
     x-optional: true
     x-placeholder: Choose a range
@@ -95,7 +96,7 @@ properties:
   sourcePage:
     type: string
     nullable: true
-    pattern: ^/
+    pattern: ^$|^/
     description: Website path the enquiry was sent from.
   website:
     type: string

@@ -252,12 +252,13 @@ export function extractSettings() {
     },
     integrations: {
       analytics: {
-        ga4: blank(D.integr.ga),
-        gtm: blank(D.integr.gtm),
-        metaPixel: blank(D.integr.pixel),
+        // The website loads no tags; a placeholder ID served by the mock would fire real ones.
+        ga4: null as string | null,
+        gtm: null as string | null,
+        metaPixel: null as string | null,
         consentGate: D.integr.consentGate as boolean,
       },
-      verification: { google: blank(D.integr.gsc), bing: blank(D.integr.bing) },
+      verification: { google: null as string | null, bing: null as string | null },
       scripts: { head: blank(D.integr.head), body: blank(D.integr.body) },
     },
     status: {

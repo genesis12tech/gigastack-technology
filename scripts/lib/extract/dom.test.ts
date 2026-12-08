@@ -13,8 +13,13 @@ test('txt keeps the curly apostrophe of the 404 heading', () => {
 
 test('txt collapses ASCII whitespace runs only and keeps decoded entities and nbsp', () => {
   const doc = new JSDOM('<p id="p">  a \n\t b&nbsp;c &amp; d&#8217;s  </p>').window.document;
-  assert.equal(txt(doc.getElementById('p')), 'a b c & d’s');
+  assert.equal(txt(doc.getElementById('p')), 'a b\u00a0c & d\u2019s');
   assert.equal(txt(null), '');
+});
+
+test('txt trims only ASCII whitespace at the ends, keeping an edge U+00A0', () => {
+  const doc = new JSDOM('<p id="p">\n&nbsp;a&nbsp; \t</p>').window.document;
+  assert.equal(txt(doc.getElementById('p')), '\u00a0a\u00a0');
 });
 
 test('media of the first home <img> points at an extracted image with real dimensions', () => {

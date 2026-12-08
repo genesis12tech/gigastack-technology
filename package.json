@@ -21,7 +21,7 @@
     "api-client:gen": "pnpm --filter @gigastack/api-client gen",
     "audit:website": "node scripts/audit-website.ts",
     "audit:cms": "php scripts/audit-cms.php",
-    "test:scripts": "node --test \"scripts/**/*.test.ts\""
+    "test:scripts": "pnpm contracts:bundle && node --test \"scripts/**/*.test.ts\""
   },
   "devDependencies": {
     "@gigastack/config": "workspace:*",

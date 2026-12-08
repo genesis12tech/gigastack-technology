@@ -31,3 +31,11 @@ test('the 404 page feeds the settings fixture', () => {
   assert.equal(fixtureFor('gigastack-technology-404.html'), 'getSettings/default.json');
   assert.equal(fixtureFor('gigastack-technology-home.html'), null);
 });
+
+test('analytics IDs and verification codes are null (the website loads no tags)', () => {
+  assert.deepEqual(
+    [settings.integrations.analytics.ga4, settings.integrations.analytics.gtm, settings.integrations.analytics.metaPixel],
+    [null, null, null],
+  );
+  assert.deepEqual(settings.integrations.verification, { google: null, bing: null });
+});

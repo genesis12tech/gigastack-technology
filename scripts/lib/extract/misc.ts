@@ -30,6 +30,7 @@ function redirects(): Redirect[] {
 
 function sitemap(): SitemapEntry[] {
   return websiteFiles()
+    .filter((f) => routeFor(f) !== '/404') // not an address; the website renders it for unknown paths
     .map((f) => {
       const robots = loadPage(f).querySelector('meta[name="robots"]')?.getAttribute('content') ?? '';
       return { path: routeFor(f), lastModified: LAST_MODIFIED, indexable: !/noindex/i.test(robots) };

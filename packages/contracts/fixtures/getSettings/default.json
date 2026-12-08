@@ -437,7 +437,7 @@
   },
   "integrations": {
     "analytics": {
-      "ga4": "G-7QX2LM4K9P",
+      "ga4": null,
       "gtm": null,
       "metaPixel": null,
       "consentGate": true

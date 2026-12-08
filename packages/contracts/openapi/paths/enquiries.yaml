@@ -34,6 +34,8 @@ post:
             $ref: ../components/schemas/EnquiryResponse.yaml
     '401':
       $ref: ../components/responses/Problem401.yaml
+    '403':
+      $ref: ../components/responses/Problem403.yaml
     '422':
       $ref: ../components/responses/Problem422.yaml
     '429':

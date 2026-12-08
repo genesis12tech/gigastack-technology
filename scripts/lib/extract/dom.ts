@@ -27,11 +27,11 @@ export function loadPage(file: string, dir: URL = WEBSITE_DIR): Document {
 }
 
 /**
- * textContent with ASCII whitespace runs collapsed to one space and the ends trimmed.
- * Entities are already decoded by the parser; curly quotes and U+00A0 are kept as they are.
+ * textContent with ASCII whitespace runs collapsed to one space and ASCII whitespace trimmed at the
+ * ends. Entities are already decoded by the parser; curly quotes and U+00A0 are kept as they are.
  */
 export function txt(el: Element | null | undefined): string {
-  return (el?.textContent ?? '').replace(/[ \t\n\r\f]+/g, ' ').trim();
+  return (el?.textContent ?? '').replace(/[ \t\n\r\f]+/g, ' ').replace(/^ | $/g, '');
 }
 
 /** Like txt() but null when the element is missing or its text is empty. */
