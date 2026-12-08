@@ -41,6 +41,9 @@ jobs:
       - name: Typecheck client
         run: pnpm --filter @gigastack/api-client typecheck
 
+      - name: Audit script tests
+        run: pnpm test:scripts
+
   cms:
     name: cms (${{ matrix.db.name }})
     runs-on: ubuntu-latest
@@ -49,9 +52,11 @@ jobs:
       matrix:
         db:
           - name: mysql-8.4
+            connection: mysql
             image: mysql:8.4
             healthcmd: mysqladmin ping -h 127.0.0.1 -proot
           - name: mariadb-12.3.4
+            connection: mariadb
             image: mariadb:12.3.4
             healthcmd: healthcheck.sh --connect --innodb_initialized
     services:
@@ -73,7 +78,7 @@ jobs:
       run:
         working-directory: apps/cms
     env:
-      DB_CONNECTION: mysql
+      DB_CONNECTION: ${{ matrix.db.connection }}
       DB_HOST: 127.0.0.1
       DB_PORT: 3306
       DB_DATABASE: gigastack_test
