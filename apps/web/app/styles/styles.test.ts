@@ -2,9 +2,9 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { compile } from "tailwindcss";
 import { beforeAll, describe, expect, it } from "vitest";
 import { renderTokensCss, type Tokens } from "../../scripts/generate-tokens-css";
+import { compileGlobals } from "../../test/tailwind";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
@@ -48,19 +48,9 @@ describe("tokens.css", () => {
 
 describe("theme.css (Tailwind v4 mapping)", () => {
   let build: (candidates: string[]) => string;
-  const twDir = path.dirname(require.resolve("tailwindcss/package.json"));
 
   beforeAll(async () => {
-    const compiler = await compile(read("../globals.css"), {
-      base: path.join(here, ".."),
-      loadStylesheet: async (id, base) => {
-        const file = id.startsWith("tailwindcss/")
-          ? path.join(twDir, id.slice("tailwindcss/".length))
-          : path.resolve(base, id);
-        return { path: file, base: path.dirname(file), content: readFileSync(file, "utf8") };
-      },
-    });
-    build = (candidates) => compiler.build(candidates);
+    build = await compileGlobals();
   });
 
   const rule = (css: string, selector: string) => {
@@ -112,6 +102,7 @@ describe("theme.css (Tailwind v4 mapping)", () => {
     expect(css).not.toContain("::file-selector-button");
     expect(css).toMatch(/@layer base \{[\s\S]*\* \{\s*box-sizing: border-box;/);
     expect(css).toMatch(/h1, h2, h3, h4, p \{\s*margin: 0;/);
+    expect(css).toMatch(/\ba \{\s*color: inherit;\s*text-decoration: none;/);
     expect(css).toContain("scroll-padding-top: calc(var(--header-height) + var(--space-4))");
     expect(css).toMatch(/@media \(prefers-reduced-motion:reduce\) \{\s*html \{\s*scroll-behavior: auto;/);
   });
@@ -189,7 +180,13 @@ describe("theme.css (Tailwind v4 mapping)", () => {
     expect(r).toContain("max-width: calc(var(--container-max) + 2*var(--gutter-desktop))");
     expect(r).toContain("margin: 0 auto");
     expect(r).toContain("padding: 0 var(--gutter-desktop)");
-    expect(r).toContain("padding: 0 var(--gutter-mobile)");
+    // Reference order: desktop gutters, 32px up to 1199.98px, mobile gutters up to 767.98px.
+    const tablet = r.indexOf("@media (max-width:1199.98px)");
+    const mobile = r.indexOf("@media (max-width:767.98px)");
+    expect(tablet).toBeGreaterThan(0);
+    expect(mobile).toBeGreaterThan(tablet);
+    expect(r.slice(tablet, mobile)).toMatch(/padding-left: var\(--space-8\);\s*padding-right: var\(--space-8\)/);
+    expect(r.slice(mobile)).toMatch(/padding-left: var\(--gutter-mobile\);\s*padding-right: var\(--gutter-mobile\)/);
     expect(rule(build(["max-w-content"]), ".max-w-content")).toContain("max-width: var(--container-max)");
   });
 

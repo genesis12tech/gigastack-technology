@@ -159,13 +159,18 @@
   --breakpoint-3xl: 1280px;
 }
 
-/* Reference .container: 1200 content width plus gutters, centred. */
+/* Reference .container: 1200 content width plus gutters, centred; 32px gutters below 1200px. */
 @utility site-container {
   max-width: calc(var(--container-max) + 2*var(--gutter-desktop));
   margin: 0 auto;
   padding: 0 var(--gutter-desktop);
+  @media (max-width:1199.98px) {
+    padding-left: var(--space-8);
+    padding-right: var(--space-8);
+  }
   @media (max-width:767.98px) {
-    padding: 0 var(--gutter-mobile);
+    padding-left: var(--gutter-mobile);
+    padding-right: var(--gutter-mobile);
   }
 }
 
