@@ -8,7 +8,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const sdk = { createEnquiry: vi.fn() };
 vi.mock("./client", () => ({ cmsEnquiryClient: () => ({ sdk }) }));
-const { postEnquiry } = await import("./enquiries");
+const { ENQUIRY_TIMEOUT_MS, postEnquiry } = await import("./enquiries");
 
 const answer = (code: number, data?: unknown) => ({
   data: code < 300 ? data : undefined,
@@ -23,10 +23,29 @@ beforeEach(() => {
 });
 
 describe("postEnquiry", () => {
+  it("gives up on a CMS that does not answer, as failed (a retry with the same key is safe)", async () => {
+    vi.useFakeTimers();
+    sdk.createEnquiry.mockImplementation(
+      ({ signal }: { signal?: AbortSignal }) =>
+        // Hangs like a stuck CMS; only an abort signal ends it.
+        new Promise((_, reject) => signal?.addEventListener("abort", () => reject(new Error("aborted")))),
+    );
+    let settled: unknown = "pending";
+    void postEnquiry(body, "k").then((r) => (settled = r));
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(ENQUIRY_TIMEOUT_MS).toBeLessThanOrEqual(10_000);
+    expect(settled).toEqual({ kind: "failed" });
+    vi.useRealTimers();
+  });
+
   it("returns the reference of a created lead, sending the idempotency key", async () => {
     sdk.createEnquiry.mockResolvedValue(answer(201, created));
     expect(await postEnquiry(body, "key-1")).toEqual({ kind: "created", reference: "LD-0149" });
-    expect(sdk.createEnquiry).toHaveBeenCalledWith({ body, headers: { "Idempotency-Key": "key-1" } });
+    expect(sdk.createEnquiry).toHaveBeenCalledWith({
+      body,
+      headers: { "Idempotency-Key": "key-1" },
+      signal: expect.any(AbortSignal),
+    });
   });
 
   it("returns the field errors of a 422", async () => {

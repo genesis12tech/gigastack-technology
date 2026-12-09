@@ -128,6 +128,9 @@ function summaryItems(errors: FieldErrors, labels: Record<string, string>) {
   });
 }
 
+/** How long a send waits for the spam check's next token before going without (the server then refuses). */
+const TOKEN_WAIT_MS = 15_000;
+
 function newKey(): string {
   return typeof crypto !== "undefined" && "randomUUID" in crypto
     ? crypto.randomUUID()
@@ -177,6 +180,8 @@ export function EnquiryFormClient({
   const [widgetReady, setWidgetReady] = useState(false);
   const token = useRef<string | null>(null);
   const turnstile = useRef<TurnstileInstance | undefined>(undefined);
+  // Sends waiting for the widget's next token (a Turnstile token is single-use).
+  const tokenWaiters = useRef<((token: string) => void)[]>([]);
   const honeypotRef = useRef<HTMLInputElement>(null);
   const alertRef = useRef<HTMLDivElement>(null);
   const [focusAlert, setFocusAlert] = useState(0);
@@ -200,6 +205,26 @@ export function EnquiryFormClient({
     show({ kind: "summary", lead: lead ?? summaryLead(Object.keys(errors).length), items: summaryItems(errors, labels) });
   };
 
+  /**
+   * The widget's current token, or the next one it issues (up to TOKEN_WAIT_MS) after a reset. Without a
+   * site key there is no widget, and the server's check fails as it should.
+   */
+  const freshToken = (): Promise<string | null> => {
+    if (token.current || !siteKey) return Promise.resolve(token.current);
+    return new Promise((resolve) => {
+      const timer = setTimeout(() => resolve(null), TOKEN_WAIT_MS);
+      tokenWaiters.current.push((t) => {
+        clearTimeout(timer);
+        resolve(t);
+      });
+    });
+  };
+  /** Cloudflare accepts a token once: after any answer from the server, ask the widget for a new one. */
+  const spendToken = () => {
+    token.current = null;
+    turnstile.current?.reset();
+  };
+
   const send = async (values: EnquiryFormValues) => {
     if (busyRef.current) return;
     busyRef.current = true;
@@ -212,12 +237,13 @@ export function EnquiryFormClient({
     } catch {
       // Storage off: the thank-you page shows its plain thanks line.
     }
+    const turnstileToken = await freshToken();
     let result: EnquiryActionResult | undefined;
     try {
       result = await sendEnquiry({
         values,
         website: honeypotRef.current?.value ?? "",
-        turnstileToken: token.current,
+        turnstileToken,
         idempotencyKey: (key.current ??= newKey()),
         sourcePage,
       });
@@ -226,12 +252,17 @@ export function EnquiryFormClient({
       if (error && typeof error === "object" && "digest" in error && String(error.digest).startsWith("NEXT_REDIRECT")) throw error;
       busyRef.current = false;
       setBusy(false);
+      spendToken();
       show({ kind: "network" });
       return;
     }
     busyRef.current = false;
     setBusy(false);
     if (!result) return;
+    spendToken();
+    // Nothing was saved after a 422 or a 429, so the next send is a new request with a new key (the CMS
+    // replays a key's first answer). After a 500 or a lost connection a lead may exist: keep the key.
+    if (result.status === "invalid" || result.status === "rate-limited") key.current = null;
     if (result.status === "invalid") {
       const errors: FieldErrors = {};
       for (const [field, messages] of Object.entries(result.errors)) {
@@ -241,8 +272,6 @@ export function EnquiryFormClient({
       }
       showFieldErrors(errors, ENQUIRY_COPY.serverLead);
     } else if (result.status === "verification-failed") {
-      token.current = null;
-      turnstile.current?.reset();
       setCaptchaFailed(true);
       show({ kind: "verification-failed" });
     } else if (result.status === "rate-limited") {
@@ -395,6 +424,7 @@ export function EnquiryFormClient({
                 onSuccess={(t) => {
                   token.current = t;
                   setCaptchaFailed(false);
+                  for (const resolve of tokenWaiters.current.splice(0)) resolve(t);
                 }}
                 onExpire={() => {
                   token.current = null;

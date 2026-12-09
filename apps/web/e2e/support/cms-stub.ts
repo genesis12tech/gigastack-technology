@@ -2,9 +2,11 @@
  * The CMS for the W4 e2e runs: forwards every request to the Prism mock (the contract fixtures) except
  *
  *   POST /enquiries            answers by body.company: "status-422" → 422 on email, "status-500" → 500,
- *                              "status-429" → the 429 fixture, anything else → 201 LD-0149; records the body
+ *                              "status-429" → the 429 fixture, anything else → 201 LD-0149; records the body.
+ *                              A repeated Idempotency-Key gets the key's first answer, as the contract says
+ *   POST /turnstile/siteverify success once per token starting "e2e-pass" (tokens are single-use, as at
+ *                              Cloudflare; TURNSTILE_VERIFY_URL points here)
  *   GET  /__enquiries          the bodies recorded so far (specs look for their own message marker)
- *   POST /turnstile/siteverify success only for the token "e2e-pass" (TURNSTILE_VERIFY_URL points here)
  *
  * With --empty, GET /case-studies and GET /insights publish nothing (the designed empty states).
  *
@@ -23,6 +25,8 @@ const fixture = (file: string): unknown => JSON.parse(readFileSync(path.join(FIX
 
 const CHECK_AGAIN = "Some information needs another check.";
 const recorded: unknown[] = [];
+const spentTokens = new Set<string>();
+const answers = new Map<string, { status: number; body: unknown; type: string }>();
 
 async function readBody(req: IncomingMessage): Promise<Buffer> {
   const chunks: Buffer[] = [];
@@ -35,7 +39,13 @@ function send(res: ServerResponse, status: number, body: unknown, type = "applic
   res.end(JSON.stringify(body));
 }
 
-function enquiry(body: Buffer, res: ServerResponse) {
+function enquiry(body: Buffer, res: ServerResponse, key: string | undefined) {
+  const replay = key ? answers.get(key) : undefined;
+  if (replay) return send(res, replay.status, replay.body, replay.type);
+  const remember = (status: number, out: unknown, type = "application/json") => {
+    if (key) answers.set(key, { status, body: out, type });
+    send(res, status, out, type);
+  };
   let parsed: { company?: unknown } = {};
   try {
     parsed = JSON.parse(body.toString("utf8"));
@@ -43,8 +53,7 @@ function enquiry(body: Buffer, res: ServerResponse) {
   recorded.push(parsed);
   switch (parsed.company) {
     case "status-422":
-      return send(
-        res,
+      return remember(
         422,
         {
           type: "https://gigastacktechnology.in/problems/validation",
@@ -55,11 +64,11 @@ function enquiry(body: Buffer, res: ServerResponse) {
         "application/problem+json",
       );
     case "status-500":
-      return send(res, 500, { type: "about:blank", title: "Server error", status: 500 }, "application/problem+json");
+      return remember(500, { type: "about:blank", title: "Server error", status: 500 }, "application/problem+json");
     case "status-429":
-      return send(res, 429, fixture("createEnquiry/429.json"), "application/problem+json");
+      return remember(429, fixture("createEnquiry/429.json"), "application/problem+json");
     default:
-      return send(res, 201, fixture("createEnquiry/201.json"));
+      return remember(201, fixture("createEnquiry/201.json"));
   }
 }
 
@@ -67,11 +76,16 @@ createServer(async (req, res) => {
   const url = new URL(req.url ?? "/", "http://stub");
   const body = await readBody(req);
 
-  if (req.method === "POST" && url.pathname === "/enquiries") return enquiry(body, res);
+  if (req.method === "POST" && url.pathname === "/enquiries") {
+    const key = req.headers["idempotency-key"];
+    return enquiry(body, res, typeof key === "string" ? key : undefined);
+  }
   if (req.method === "GET" && url.pathname === "/__enquiries") return send(res, 200, recorded);
   if (req.method === "POST" && url.pathname === "/turnstile/siteverify") {
-    const token = new URLSearchParams(body.toString("utf8")).get("response");
-    return send(res, 200, { success: token === "e2e-pass" });
+    const token = new URLSearchParams(body.toString("utf8")).get("response") ?? "";
+    const ok = token.startsWith("e2e-pass") && !spentTokens.has(token);
+    spentTokens.add(token);
+    return send(res, 200, ok ? { success: true } : { success: false, "error-codes": ["timeout-or-duplicate"] });
   }
 
   const headers = new Headers();
@@ -101,4 +115,4 @@ createServer(async (req, res) => {
   }
   res.writeHead(upstream.status, { "content-type": upstream.headers.get("content-type") ?? "application/json" });
   res.end(out);
-}).listen(Number(port), () => console.log(`e2e CMS stub on :${port} → ${mock}${empty ? " (empty lists)" : ""}`));
+}).listen(Number(port), "127.0.0.1", () => console.log(`e2e CMS stub on :${port} → ${mock}${empty ? " (empty lists)" : ""}`));

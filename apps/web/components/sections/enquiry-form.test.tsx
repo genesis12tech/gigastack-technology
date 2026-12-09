@@ -13,8 +13,12 @@ const sendEnquiry = vi.fn();
 vi.mock("@/app/(site)/contact/actions", () => ({ sendEnquiry: (...args: unknown[]) => sendEnquiry(...args) }));
 
 const turnstileReset = vi.fn();
+// Like Cloudflare: a token is single-use, and reset() makes the widget issue a fresh one shortly after.
+let latestOnSuccess: ((token: string) => void) | undefined;
+let issued = 0;
 vi.mock("@marsidev/react-turnstile", () => ({
   Turnstile: forwardRef(function FakeTurnstile({ onSuccess }: { onSuccess?: (token: string) => void }, ref) {
+    latestOnSuccess = onSuccess;
     useImperativeHandle(ref, () => ({ reset: turnstileReset, remove: vi.fn(), getResponse: () => "tok" }));
     // Like the widget: one success when it has rendered, not on every re-render.
     const done = useRef(false);
@@ -59,6 +63,10 @@ const submit = () => fireEvent.click(submitButton());
 beforeEach(() => {
   sendEnquiry.mockReset();
   turnstileReset.mockReset();
+  issued = 0;
+  turnstileReset.mockImplementation(() => {
+    setTimeout(() => latestOnSuccess?.(`tok-${++issued}`), 10);
+  });
   sessionStorage.clear();
 });
 afterEach(() => {
@@ -201,6 +209,36 @@ describe("EnquiryFormClient: answers", () => {
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
     await waitFor(() => expect(sendEnquiry).toHaveBeenCalledTimes(2));
     expect(sendEnquiry.mock.calls[1]![0].idempotencyKey).toBe(sendEnquiry.mock.calls[0]![0].idempotencyKey);
+  });
+
+  it("retries with a fresh spam-check token, never the one the server already spent", async () => {
+    sendEnquiry.mockResolvedValueOnce({ status: "failed" }).mockReturnValueOnce(new Promise(() => {}));
+    mount();
+    fillValid();
+    submit();
+    await waitFor(() => expect(alertBox().textContent).toContain("Your enquiry could not be saved. Please try again."));
+    expect(turnstileReset).toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    await waitFor(() => expect(sendEnquiry).toHaveBeenCalledTimes(2));
+    expect(sendEnquiry.mock.calls[0]![0].turnstileToken).toBe("tok");
+    expect(sendEnquiry.mock.calls[1]![0].turnstileToken).toBe("tok-1");
+  });
+
+  it("sends a corrected enquiry after a 422 with a new key and a fresh token (nothing was saved)", async () => {
+    sendEnquiry
+      .mockResolvedValueOnce({ status: "invalid", errors: { email: ["Some information needs another check."] } })
+      .mockReturnValueOnce(new Promise(() => {}));
+    mount();
+    fillValid();
+    submit();
+    await waitFor(() => expect(alertBox().textContent).toContain("Some information needs another check."));
+    fireEvent.change(control("email"), { target: { value: "alex@harbourline.co.in" } });
+    submit();
+    await waitFor(() => expect(sendEnquiry).toHaveBeenCalledTimes(2));
+    const [first, second] = sendEnquiry.mock.calls.map((c) => c[0]);
+    expect(second.idempotencyKey).toMatch(UUID);
+    expect(second.idempotencyKey).not.toBe(first.idempotencyKey);
+    expect(second.turnstileToken).toBe("tok-1");
   });
 
   it("holds the send button for a minute after too many attempts", async () => {

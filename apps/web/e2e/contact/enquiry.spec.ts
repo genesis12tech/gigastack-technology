@@ -79,6 +79,20 @@ test.describe("contact enquiry", () => {
     await expect(page.locator("#f-email")).toHaveAttribute("aria-invalid", "true");
   });
 
+  test("a corrected resend after a 422 is saved (fresh spam token, new key)", async ({ context, page }) => {
+    await fakeTurnstile(context);
+    await page.goto("/contact");
+    const message = marker("422-resend");
+    await fill(page, message, "status-422");
+    await submit(page);
+    await expect(page.locator("#form-alert")).toContainText("Some information needs another check.");
+    await page.locator("#f-company").fill(valid.company);
+    await submit(page);
+    await expect(page).toHaveURL(/\/contact\/thank-you\?ref=LD-0149$/, REDIRECT);
+    const sent = (await recorded()).filter((b) => b.message === message);
+    expect(sent.map((b) => b.company)).toEqual(["status-422", valid.company]);
+  });
+
   test("a 500 keeps the typed values and says it could not be saved", async ({ context, page }) => {
     await fakeTurnstile(context);
     await page.goto("/contact");

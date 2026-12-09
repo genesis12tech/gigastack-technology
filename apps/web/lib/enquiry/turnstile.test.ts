@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { verifyTurnstile } from "./turnstile";
+import { TURNSTILE_TIMEOUT_MS, verifyTurnstile } from "./turnstile";
 
 // FR-W07: the Server Action checks the Cloudflare Turnstile token on the website's server before any
 // enquiry reaches the CMS. Anything but a clear { success: true } is a failed check.
@@ -19,6 +19,20 @@ afterEach(() => {
 });
 
 describe("verifyTurnstile", () => {
+  it("fails a check whose endpoint does not answer, instead of holding the visitor", async () => {
+    vi.useFakeTimers();
+    fetchMock.mockImplementation(
+      (_url: string, init: RequestInit) =>
+        new Promise((_, reject) => init.signal?.addEventListener("abort", () => reject(new Error("aborted")))),
+    );
+    let settled: unknown = "pending";
+    void verifyTurnstile("tok", null).then((r) => (settled = r));
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(TURNSTILE_TIMEOUT_MS).toBeLessThanOrEqual(10_000);
+    expect(settled).toBe(false);
+    vi.useRealTimers();
+  });
+
   it("passes a token Cloudflare accepts, posting secret, response and remoteip", async () => {
     fetchMock.mockResolvedValue(json({ success: true }));
     expect(await verifyTurnstile("tok", "203.0.113.9")).toBe(true);

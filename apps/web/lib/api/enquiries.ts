@@ -9,13 +9,22 @@ export type PostEnquiryResult =
   | { kind: "rate-limited" }
   | { kind: "failed" };
 
+/** A CMS that has not answered by then is a failed send; the form's retry reuses the key, so it is safe. */
+export const ENQUIRY_TIMEOUT_MS = 10_000;
+
 /**
  * POST /enquiries with the enquiries token (FR-A02, NFR-06). The Idempotency-Key is the form's, so a
  * retried send never makes a second lead. Never throws: anything off the contract is `failed`.
  */
 export async function postEnquiry(body: EnquiryRequest, idempotencyKey: string): Promise<PostEnquiryResult> {
+  const abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), ENQUIRY_TIMEOUT_MS);
   try {
-    const result = await cmsEnquiryClient().sdk.createEnquiry({ body, headers: { "Idempotency-Key": idempotencyKey } });
+    const result = await cmsEnquiryClient().sdk.createEnquiry({
+      body,
+      headers: { "Idempotency-Key": idempotencyKey },
+      signal: abort.signal,
+    });
     const status = result.response?.status ?? 0;
     if (status === 201 || status === 200) {
       const created = zCreateEnquiryResponse.safeParse(result.data);
@@ -31,5 +40,7 @@ export async function postEnquiry(body: EnquiryRequest, idempotencyKey: string):
   } catch (error) {
     console.error(`[api] POST enquiries failed: ${error instanceof Error ? error.message : String(error)}`);
     return { kind: "failed" };
+  } finally {
+    clearTimeout(timer);
   }
 }
