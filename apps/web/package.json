@@ -9,10 +9,12 @@
     "start": "next start --port 3000",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --passWithNoTests",
+    "tokens:css": "node scripts/generate-tokens-css.ts"
   },
   "dependencies": {
     "@gigastack/api-client": "workspace:*",
+    "@gigastack/tokens": "workspace:*",
     "@hookform/resolvers": "^7.0.12",
     "@marsidev/react-turnstile": "^1.6.4",
     "@next/third-parties": "16.5.1",

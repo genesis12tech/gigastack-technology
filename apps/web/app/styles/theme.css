@@ -1,0 +1,240 @@
+/*
+ * Tailwind v4 theme over the design tokens in tokens.css.
+ *
+ * `reference` stops Tailwind emitting these as :root variables (the tokens use the same names, so an
+ * emitted `--color-primary: var(--color-primary)` would refer to itself); `inline` makes utilities read
+ * the token directly. Every value here is a token: never put a literal colour, size, radius or shadow here.
+ * Tailwind's default palette, spacing, type scale, radii, shadows and breakpoints are removed on purpose.
+ */
+@theme inline reference {
+  /* Colours: every solid --color-* token. Gradients are utilities below, not colours. */
+  --color-*: initial;
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-subtle: var(--color-primary-subtle);
+  --color-primary-soft: var(--color-primary-soft);
+  --color-primary-strong: var(--color-primary-strong);
+  --color-primary-border: var(--color-primary-border);
+  --color-accent: var(--color-accent);
+  --color-accent-soft: var(--color-accent-soft);
+  --color-accent-ring: var(--color-accent-ring);
+  --color-secondary: var(--color-secondary);
+  --color-secondary-text: var(--color-secondary-text);
+  --color-secondary-subtle: var(--color-secondary-subtle);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-on-primary: var(--color-text-on-primary);
+  --color-text-inverse: var(--color-text-inverse);
+  --color-text-inverse-muted: var(--color-text-inverse-muted);
+  --color-surface-page: var(--color-surface-page);
+  --color-surface-card: var(--color-surface-card);
+  --color-surface-sunken: var(--color-surface-sunken);
+  --color-surface-inverse: var(--color-surface-inverse);
+  --color-border-control: var(--color-border-control);
+  --color-border-subtle: var(--color-border-subtle);
+  --color-border-strong: var(--color-border-strong);
+  --color-overlay-row-hover: var(--color-overlay-row-hover);
+  --color-success-text: var(--color-success-text);
+  --color-success-tint: var(--color-success-tint);
+  --color-success-border: var(--color-success-border);
+  --color-warning-text: var(--color-warning-text);
+  --color-warning-tint: var(--color-warning-tint);
+  --color-warning-border: var(--color-warning-border);
+  --color-error-text: var(--color-error-text);
+  --color-error-tint: var(--color-error-tint);
+  --color-error-border: var(--color-error-border);
+  --color-info-text: var(--color-info-text);
+  --color-info-tint: var(--color-info-tint);
+  --color-info-border: var(--color-info-border);
+  --color-placeholder-text: var(--color-placeholder-text);
+  --color-canvas: var(--color-canvas);
+  --color-scrim: var(--color-scrim);
+  --color-text-on-accent: var(--color-text-on-accent);
+  --color-logo-chip: var(--color-logo-chip);
+  --color-band-edge: var(--color-band-edge);
+  --color-sidebar-bg: var(--color-sidebar-bg);
+  --color-sidebar-text: var(--color-sidebar-text);
+  --color-sidebar-muted: var(--color-sidebar-muted);
+  --color-sidebar-border: var(--color-sidebar-border);
+  --color-sidebar-hover: var(--color-sidebar-hover);
+  --color-sidebar-active-bg: var(--color-sidebar-active-bg);
+  --color-sidebar-active-text: var(--color-sidebar-active-text);
+  --color-sidebar-card: var(--color-sidebar-card);
+  --color-header-bg: var(--color-header-bg);
+  --color-header-text: var(--color-header-text);
+  --color-header-active: var(--color-header-active);
+  --color-header-border: var(--color-header-border);
+  --color-header-hover: var(--color-header-hover);
+
+  /* Type: families, weights, sizes (with line heights) and their mobile sizes. */
+  --font-*: initial;
+  --font-display: var(--font-family-display);
+  --font-body: var(--font-family-body);
+
+  --font-weight-*: initial;
+  --font-weight-regular: var(--font-weight-regular);
+  --font-weight-medium: var(--font-weight-medium);
+  --font-weight-semibold: var(--font-weight-semibold);
+  --font-weight-bold: var(--font-weight-bold);
+
+  --text-*: initial;
+  --text-display: var(--font-size-display);
+  --text-display--line-height: var(--line-height-display);
+  --text-display-mobile: var(--font-size-display-mobile);
+  --text-display-mobile--line-height: var(--line-height-display-mobile);
+  --text-h1: var(--font-size-h1);
+  --text-h1--line-height: var(--line-height-h1);
+  --text-h1-mobile: var(--font-size-h1-mobile);
+  --text-h2: var(--font-size-h2);
+  --text-h2--line-height: var(--line-height-h2);
+  --text-h2-mobile: var(--font-size-h2-mobile);
+  --text-h3: var(--font-size-h3);
+  --text-h3--line-height: var(--line-height-h3);
+  --text-h3-mobile: var(--font-size-h3-mobile);
+  --text-h4: var(--font-size-h4);
+  --text-h4--line-height: var(--line-height-h4);
+  --text-h4-mobile: var(--font-size-h4-mobile);
+  --text-body-lg: var(--font-size-body-lg);
+  --text-body-lg--line-height: var(--line-height-body);
+  --text-body: var(--font-size-body);
+  --text-body--line-height: var(--line-height-body);
+  --text-small: var(--font-size-small);
+  --text-small--line-height: var(--line-height-small);
+  --text-caption: var(--font-size-caption);
+  --text-stat: var(--font-size-stat);
+
+  --leading-*: initial;
+  --leading-body: var(--line-height-body);
+  --leading-small: var(--line-height-small);
+  --leading-tight: var(--line-height-tight);
+
+  --tracking-*: initial;
+  --tracking-eyebrow: var(--letter-spacing-eyebrow);
+
+  /* Spacing: p-4 = var(--space-4). Only the reference steps exist, plus zero (p-0, inset-0). */
+  --spacing-*: initial;
+  --spacing-0: 0px;
+  --spacing-1: var(--space-1);
+  --spacing-2: var(--space-2);
+  --spacing-3: var(--space-3);
+  --spacing-4: var(--space-4);
+  --spacing-5: var(--space-5);
+  --spacing-6: var(--space-6);
+  --spacing-8: var(--space-8);
+  --spacing-10: var(--space-10);
+  --spacing-12: var(--space-12);
+  --spacing-16: var(--space-16);
+  --spacing-20: var(--space-20);
+  --spacing-24: var(--space-24);
+  --spacing-28: var(--space-28);
+
+  /* Widths: max-w-content is the 1200 container; the others are reference measures. */
+  --container-*: initial;
+  --container-content: var(--container-max);
+  --container-section-head: var(--width-section-head);
+  --container-reading: var(--width-reading);
+
+  --radius-*: initial;
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-pill: var(--radius-pill);
+
+  --shadow-*: initial;
+  --shadow-card: var(--shadow-card);
+  --shadow-raised: var(--shadow-raised);
+  --shadow-frame: var(--shadow-frame);
+  --shadow-focus: var(--focus-ring);
+
+  /* Breakpoints: the widths the reference switches at (max-md: = max-width 767.98px). */
+  --breakpoint-*: initial;
+  --breakpoint-sm: 480px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 900px;
+  --breakpoint-xl: 1100px;
+  --breakpoint-2xl: 1200px;
+  --breakpoint-3xl: 1280px;
+}
+
+/* Reference .container: 1200 content width plus gutters, centred. */
+@utility site-container {
+  max-width: calc(var(--container-max) + 2*var(--gutter-desktop));
+  margin: 0 auto;
+  padding: 0 var(--gutter-desktop);
+  @media (max-width:767.98px) {
+    padding: 0 var(--gutter-mobile);
+  }
+}
+
+/* Reference .display and .h1-.h4, including their mobile sizes. */
+@utility type-display {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-display);
+  line-height: var(--line-height-display);
+  @media (max-width:767.98px) {
+    font-size: var(--font-size-display-mobile);
+    line-height: var(--line-height-display-mobile);
+  }
+}
+
+@utility type-h1 {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-h1);
+  line-height: var(--line-height-h1);
+  @media (max-width:767.98px) {
+    font-size: var(--font-size-h1-mobile);
+  }
+}
+
+@utility type-h2 {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-h2);
+  line-height: var(--line-height-h2);
+  @media (max-width:767.98px) {
+    font-size: var(--font-size-h2-mobile);
+  }
+}
+
+@utility type-h3 {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-h3);
+  line-height: var(--line-height-h3);
+  @media (max-width:767.98px) {
+    font-size: var(--font-size-h3-mobile);
+  }
+}
+
+@utility type-h4 {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-h4);
+  line-height: var(--line-height-h4);
+  @media (max-width:767.98px) {
+    font-size: var(--font-size-h4-mobile);
+  }
+}
+
+/* Gradients, written as the reference writes them (background shorthand). */
+@utility bg-gradient-brand {
+  background: var(--color-gradient-brand);
+}
+
+@utility bg-gradient-wash {
+  background: var(--color-gradient-wash);
+}
+
+@utility bg-placeholder {
+  background: var(--color-placeholder-bg);
+}
+
+@utility gradient-text {
+  background: var(--color-gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
