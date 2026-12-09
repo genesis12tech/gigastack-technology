@@ -4,7 +4,7 @@
 // 2. reference/cms site-settings `window.SS_DATA.defaults`: every value the website does not show
 //    (fonts, sizes, styles, announcement, messages, SEO defaults, integrations, region).
 import { readFileSync, readdirSync } from 'node:fs';
-import { parseTokens, type Tokens } from './tokens.ts';
+import { parseTokens, withComponentTokens, type Tokens } from './tokens.ts';
 import { CMS_DIR, WEBSITE_DIR, loadPage, media, txt, txtOrNull, type Media } from './dom.ts';
 import { hrefFor } from './navigation.ts';
 
@@ -13,6 +13,18 @@ const HOME = 'gigastack-technology-home.html';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Json = any;
+
+/** packages/tokens/tokens.json and Settings.theme.tokens: the website :root and dark blocks plus the component tokens. */
+export function referenceTokens(): Tokens {
+  // Read once: extractSettings runs many times per extract and test file, and each read builds two large DOMs.
+  if (!cachedTokens) {
+    const website = readFileSync(new URL(HOME, WEBSITE_DIR), 'utf8');
+    const cms = readFileSync(new URL('gigastack-technology-site-settings.html', CMS_DIR), 'utf8');
+    cachedTokens = withComponentTokens(parseTokens(website), { website, cms });
+  }
+  return structuredClone(cachedTokens);
+}
+let cachedTokens: Tokens | undefined;
 
 /** The CMS screen's own defaults object (reference/cms/gigastack-technology-site-settings.html). */
 export function cmsDefaults(): Json {
@@ -58,7 +70,7 @@ export function extractSettings() {
   const D = cmsDefaults();
   const site = loadPage(NOT_FOUND);
   const home = loadPage(HOME);
-  const tokens: Tokens = parseTokens(readFileSync(new URL(HOME, WEBSITE_DIR), 'utf8'));
+  const tokens = referenceTokens();
   const L = tokens.light;
 
   const header = site.querySelector('header.site-header')!;
