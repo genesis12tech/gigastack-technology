@@ -43,12 +43,62 @@ An operation with no path parameter uses a single `200` fixture named after its 
 
 ## Add a field
 
+Every response property is listed in `required`. A value that can be absent is `nullable: true` and sent
+as `null`; keys are never omitted. Follow the same rule for new fields. (The only optional response key is
+the RFC 9457 `Problem.detail`. Request bodies such as `EnquiryRequest` require only what the form requires.)
+
 1. Check the field against `docs/audit-cms.md`. If a CMS screen edits it, copy its type, required flag,
    limit (`maxLength`, `maxItems`, `minimum`, `pattern`, options) into the schema. The audit is the source
    of limits; do not invent them.
 2. If no CMS screen edits it, tag the property (or the whole schema) `x-cms: none`. Do not drop the field:
    the website still renders it.
 3. Add the field to every affected fixture, then run the checks above.
+
+## Serialising responses
+
+- **An empty JSON object is `{}`, never `[]`.** This covers `Problem.errors` (`{}` when there are no field
+  errors) and the token maps in Settings `theme.tokens`. Laravel serialises an empty PHP array as `[]`; the
+  PHP OpenAPI validator accepts that for an object schema, but the generated Zod schema rejects it, so the
+  website would fail on a response the CMS tests passed. Return `new stdClass()` or an `ArrayObject` (or
+  cast with `(object)`) for empty maps, and make the Pest contract tests compare the response with the exact
+  fixture JSON (`assertExactJson` on the decoded fixture), not only validate it against the schema.
+
+## Validating responses in the website
+
+The generated Zod schemas in `packages/api-client` are not strict (unknown keys are stripped, not
+rejected), and the SDK returned by `createApiClient` does not validate responses: it returns the parsed JSON
+typed as the response type. Web code that needs a checked value must call the schema itself, for example
+`zSubService.parse(data)` (or `safeParse`) on the result before rendering it.
+
+## Using the mock
+
+`pnpm contracts:mock` serves every fixture through Prism on `http://localhost:4010` (no `/api/v1` prefix).
+Send `Authorization: Bearer <anything>`; Prism checks the header is present, not the token.
+
+- **Prism does not route on path parameters.** For any path with a parameter it returns the first example
+  of that response, whatever the URL says: `GET /case-studies/logistics-saas` without a header returns the
+  first case study. In mock mode every request for a parametrised path must send
+  `Prefer: example=<key>`, where `<key>` is the fixture key of the last path parameter (the fixture file
+  name without `.json`):
+
+  ```sh
+  curl -H 'Authorization: Bearer test' -H 'Prefer: example=cms' http://localhost:4010/services/web-development/cms
+  curl -H 'Authorization: Bearer test' -H 'Prefer: example=logistics-saas' http://localhost:4010/case-studies/logistics-saas
+  ```
+
+  `getPreview` has a single fixture, `default`. Paths without parameters (`/settings`, `/navigation`, the
+  lists) have one `default` example and need no header.
+- **404s are only returned on request.** Send `Prefer: code=404, example=404`:
+
+  ```sh
+  curl -H 'Authorization: Bearer test' -H 'Prefer: code=404, example=404' http://localhost:4010/insights/does-not-exist
+  ```
+
+  Without that header an unknown slug returns `200` with the first example, not a 404. Code that handles
+  "not found" must be tested with the header (or against the real CMS).
+- Other error fixtures work the same way: `Prefer: code=422, example=422` on `POST /enquiries`.
+- `pnpm contracts:smoke` sends exactly these headers for every fixture and prints each request as a
+  `curl` line, so its output is a working list of mock calls.
 
 ## Regenerating fixtures
 
@@ -63,9 +113,11 @@ An operation with no path parameter uses a single `200` fixture named after its 
 
 ## Breaking changes
 
-Removing or renaming a field, tightening a type or making an optional field required is breaking. Do not
-change `/api/v1`. Add the new shape under `/api/v2` and keep `/v1` until the website has moved. Adding an
-optional field or a new endpoint is not breaking.
+Removing or renaming a field, tightening a type or making a nullable field non-nullable is breaking. Do not
+change `/api/v1`. Add the new shape under `/api/v2` and keep `/v1` until the website has moved. Adding a
+field to a response (required and, if it can be empty, nullable; see "Add a field") or adding a new
+endpoint is not breaking. Adding a required field to a request body (such as `EnquiryRequest`, which has
+`additionalProperties: false`) is breaking.
 
 ## Commands
 

@@ -28,9 +28,9 @@ from `packages/contracts/openapi`. See ADR-0001 and ADR-0002.
 | ID     | Requirement                                                   | Phase |
 | ------ | ------------------------------------------------------------- | ----- |
 | FR-A1  | `GET /api/v1/health` reports API status (contract: `getHealth`) | F1 (contract), C8 (implementation) |
-| FR-A01 | Read endpoints (contract: `getSettings`, `getNavigation`, `getPage`, `getLegalPage`, `listServices`, `getService`, `getSubService`, `listCaseStudies`, `getCaseStudy`, `listInsights`, `getInsight`, `listRedirects`, `getSitemap`, `getPreview`), published data only | F1 (contract), C8 (implementation) |
-| FR-A02 | `POST /api/v1/enquiries` creates a lead (contract: `createEnquiry`) | F1 (contract), C8 (implementation) |
-| FR-A04 | Every response conforms to the OpenAPI spec; fixtures validated in CI by `contracts:validate` and `contracts:smoke` (NFR2) | F1 (contract), C8 (implementation) |
+| FR-A01 | See FR-A01 in the API table below. Contract: `getSettings`, `getNavigation`, `getPage`, `getLegalPage`, `listServices`, `getService`, `getSubService`, `listCaseStudies`, `getCaseStudy`, `listInsights`, `getInsight`, `listRedirects`, `getSitemap`; also `getPreview`, which serves drafts to the signed preview link | F1 (contract), C8 (implementation) |
+| FR-A02 | See FR-A02 below. Contract: `createEnquiry` | F1 (contract), C8 (implementation) |
+| FR-A04 | See FR-A04 below. In F1: fixtures checked in CI by `contracts:validate` and `contracts:smoke` (NFR2) | F1 (contract), C8 (implementation) |
 
 ## NFR: Non-functional
 

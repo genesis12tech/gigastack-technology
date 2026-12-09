@@ -16,8 +16,10 @@ frontend work should not wait for backend endpoints.
 single source of truth. The workflow for any API change, in one PR:
 
 1. Edit the spec and add or update the matching JSON in `packages/contracts/fixtures/<operationId>/`.
-   `default.json` is the 200 response, `<status>.json` another response (for example `201.json`,
-   `422.json`) and `request.json` the request body.
+   Every `<key>.json` whose key is not a status code is a 200 response: `default.json` for an operation
+   without a path parameter, otherwise the path parameter's value (`getPage/home.json`,
+   `getSubService/cms.json`). `<status>.json` is the response for that status (for example `201.json`,
+   `404.json`, `422.json`), `<status>-<key>.json` a variant of it, and `request.json` the request body.
 2. `pnpm contracts:lint` with `@redocly/cli@^2.87.0`.
 3. `pnpm contracts:validate` bundles the spec with Redocly to `dist/openapi.yaml` and `dist/openapi.json`
    (`pnpm contracts:bundle`), then checks every fixture against its schema with Ajv (ADR-0004) and fails
