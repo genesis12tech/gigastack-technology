@@ -4,8 +4,9 @@ import type { Page } from "@playwright/test";
 
 /**
  * The W3 pages and the reference/website file each one ports: home, about, the services hub, the 5
- * pillar pages, the 27 sub-service pages and the two legal pages (37). The pillar and sub-service list
- * comes from the contract fixtures, which are the mock's content.
+ * pillar pages, the 27 sub-service pages and the two legal pages (37); W4 adds the case-study and insight
+ * lists and pages, contact and the thank-you page (10). The slugs come from the contract fixtures, which
+ * are the mock's content.
  */
 export const REFERENCE_DIR = path.join(import.meta.dirname, "..", "..", "..", "..", "reference", "website");
 const FIXTURES = path.join(import.meta.dirname, "..", "..", "..", "..", "packages", "contracts", "fixtures");
@@ -46,7 +47,16 @@ export const TARGETS: Target[] = [
   })),
   { route: "/privacy-policy", reference: ref("privacy-policy"), name: "privacy-policy" },
   { route: "/terms", reference: ref("terms"), name: "terms" },
+  { route: "/case-studies", reference: ref("case-studies"), name: "case-studies" },
+  ...slugs("getCaseStudy").map((slug) => ({ route: `/case-studies/${slug}`, reference: ref(`case-study-${slug}`), name: `case-study-${slug}` })),
+  { route: "/insights", reference: ref("insights"), name: "insights" },
+  ...slugs("getInsight").map((slug) => ({ route: `/insights/${slug}`, reference: ref(`insight-${slug}`), name: `insight-${slug}` })),
+  { route: "/contact", reference: ref("contact"), name: "contact" },
+  { route: "/contact/thank-you", reference: ref("thank-you"), name: "thank-you" },
 ];
+
+/** What neither side controls: the spam check is Turnstile in the app and a demo box in the reference. */
+export const MASK = ["#captcha"];
 
 export const shotName = (t: Target, width: number, scheme: string) => `page-${t.name}-${width}-${scheme}.png`;
 

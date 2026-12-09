@@ -139,7 +139,7 @@ export function InsightSummaryCard({
         <CmsImage
           media={card.image}
           sizes="(max-width: 767.98px) 100vw, (max-width: 899.98px) 50vw, 384px"
-          className="aspect-video rounded-b-none"
+          className="aspect-[16/9] rounded-b-none"
         />
         <div className="flex flex-col gap-3 p-6">
           <div className="flex gap-2 items-center text-(length:--font-size-caption) text-text-secondary">

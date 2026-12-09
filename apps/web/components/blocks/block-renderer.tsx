@@ -32,7 +32,7 @@ const H2 = cn(
 
 /** Reference .pull-quote: tinted panel with the brand rule on top. */
 const QUOTE = cn(
-  "relative overflow-hidden flex flex-col gap-3 my-4 p-8 rounded-lg bg-primary-subtle",
+  "relative overflow-hidden flex flex-col gap-3 my-4 mx-0 p-8 rounded-lg bg-primary-subtle",
   "font-display font-semibold text-(length:--font-size-h4) leading-(--line-height-h4)",
   "before:content-[''] before:absolute before:inset-x-0 before:top-0 before:h-(--rule-height) before:bg-gradient-brand",
   "max-md:p-5 max-md:text-(length:--font-size-h4-mobile)",

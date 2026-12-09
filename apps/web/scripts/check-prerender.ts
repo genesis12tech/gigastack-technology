@@ -1,7 +1,8 @@
 /**
- * W3 gate: after `next build` against the mock (CMS_API_URL=http://localhost:4010, CMS_API_MOCK=1), every
- * W3 page is prerendered: home, about, the services hub, 5 pillars, 27 sub-services and the 2 legal pages.
- * The pillar and sub-service list comes from the contract fixtures, the mock's content.
+ * W3 and W4 gate: after `next build` against the mock (CMS_API_URL=http://localhost:4010, CMS_API_MOCK=1),
+ * every page is prerendered: home, about, the services hub, 5 pillars, 27 sub-services and the 2 legal
+ * pages (W3, 37); the case-study and insight lists, their 3 + 3 pages, contact and thank-you (W4, 10).
+ * The slugs come from the contract fixtures, the mock's content.
  * Usage: node scripts/check-prerender.ts (after the build).
  */
 import { readdirSync, readFileSync } from "node:fs";
@@ -23,13 +24,19 @@ const expected = [
   ...fixtures("getSubService").map(({ slug, data }) => `/services/${(data as { pillar: string }).pillar}/${slug}`),
   "/privacy-policy",
   "/terms",
+  "/case-studies",
+  ...fixtures("getCaseStudy").map(({ slug }) => `/case-studies/${slug}`),
+  "/insights",
+  ...fixtures("getInsight").map(({ slug }) => `/insights/${slug}`),
+  "/contact",
+  "/contact/thank-you",
 ];
 
 const { routes } = JSON.parse(readFileSync(MANIFEST, "utf8")) as { routes: Record<string, unknown> };
 const missing = expected.filter((route) => !(route in routes));
 
-if (expected.length !== 37 || missing.length) {
-  console.error(`Expected 37 W3 pages, the fixtures give ${expected.length}; not prerendered: ${missing.join(", ") || "none"}`);
+if (expected.length !== 47 || missing.length) {
+  console.error(`Expected 47 pages, the fixtures give ${expected.length}; not prerendered: ${missing.join(", ") || "none"}`);
   process.exit(1);
 }
-console.log(`All ${expected.length} W3 pages are prerendered.`);
+console.log(`All ${expected.length} pages are prerendered.`);

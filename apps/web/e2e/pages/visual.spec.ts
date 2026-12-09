@@ -1,8 +1,10 @@
 import { expect, test } from "@playwright/test";
 import { answerCookieNotice } from "../shell/targets";
-import { SCHEMES, settlePage, shotName, TARGETS, VIEWPORT_HEIGHT, WIDTHS } from "./targets";
+import { appStateShots } from "./state-shots";
+import { STATES } from "./states";
+import { MASK, SCHEMES, settlePage, shotName, TARGETS, VIEWPORT_HEIGHT, WIDTHS } from "./targets";
 
-// W3 gate: every page's <main> within 1% of its reference/website page at 1440, 768 and 390, light and dark.
+// W3 and W4 gate: every page's <main> within 1% of its reference/website page at 1440, 768 and 390, light and dark.
 for (const target of TARGETS) {
   for (const width of WIDTHS) {
     for (const scheme of SCHEMES) {
@@ -13,9 +15,14 @@ for (const target of TARGETS) {
         await page.goto(target.route, { waitUntil: "networkidle" });
         await settlePage(page);
         expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe(scheme);
-        await expect(page.locator("main")).toHaveScreenshot(shotName(target, width, scheme));
+        await expect(page.locator("main")).toHaveScreenshot(shotName(target, width, scheme), {
+          mask: MASK.map((s) => page.locator(s)),
+        });
         await context.close();
       });
     }
   }
 }
+
+// W4 states against the reference's simulated answers (e2e/pages/states.ts).
+appStateShots(STATES.filter((s) => !s.emptyRun));

@@ -12,7 +12,8 @@ import { PageIntro } from "./legal";
 import { CmsImage, EmptyState } from "./primitives";
 
 /** Reference .split-2: two equal columns, one below 768px. */
-const SPLIT_2 = "grid grid-cols-2 gap-16 items-start max-xl:gap-10 max-md:grid-cols-[minmax(0,1fr)] max-md:gap-8";
+const SPLIT_2 = "grid grid-cols-2 gap-16 items-start max-xl:gap-10 max-md:grid-cols-[minmax(0,1fr)]";
+// The reference's phone gap (space-8) loses to its later 1099px rule (space-10), so phones keep gap-10.
 
 /**
  * reference/website case-studies: the intro, one row per published case study (alternating sides), or
@@ -43,7 +44,7 @@ export function CaseStudiesHubPage({ list }: { list: CaseStudyList }) {
               text={hub.empty.text}
             >
               {hub.empty.buttons.length > 0 && (
-                <div className="flex justify-center gap-3 mt-3 max-md:flex-col max-md:w-full">
+                <div className="flex justify-center gap-3 mt-3 max-md:flex-col">
                   {hub.empty.buttons.map((button, i, all) => {
                     // Reference: the last button is the primary one, with the arrow.
                     const primary = i === all.length - 1;
@@ -93,7 +94,7 @@ export function CaseStudyArticle({ study }: { study: CaseStudy }) {
           <div className="flex flex-col gap-4 max-w-section-head">
             <Breadcrumbs items={[...study.breadcrumb, { label: study.name }]} />
             {study.sample && study.sampleLabel && (
-              <Tag variant="sample" className="self-start">
+              <Tag variant="sample">
                 {study.sampleLabel}
               </Tag>
             )}
@@ -114,7 +115,7 @@ export function CaseStudyArticle({ study }: { study: CaseStudy }) {
       </section>
       <Section>
         <Container>
-          <CmsImage media={study.featuredImage} priority sizes="(max-width: 1279.98px) 100vw, 1200px" className="aspect-video" />
+          <CmsImage media={study.featuredImage} priority sizes="(max-width: 1279.98px) 100vw, 1200px" className="aspect-[16/9]" />
         </Container>
       </Section>
       <Section>

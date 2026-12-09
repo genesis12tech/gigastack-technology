@@ -2,7 +2,9 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { expect, test } from "@playwright/test";
 import { answerCookieNotice } from "../shell/targets";
-import { REFERENCE_DIR, SCHEMES, settlePage, shotName, TARGETS, VIEWPORT_HEIGHT, WIDTHS } from "./targets";
+import { referenceStateShots } from "./state-shots";
+import { STATES } from "./states";
+import { MASK, REFERENCE_DIR, SCHEMES, settlePage, shotName, TARGETS, VIEWPORT_HEIGHT, WIDTHS } from "./targets";
 
 /**
  * Baselines: each W3 page's <main> as reference/website renders it. visual.spec.ts compares against these.
@@ -48,9 +50,13 @@ for (const target of TARGETS) {
         await page.locator("main").screenshot({
           path: path.join(import.meta.dirname, "..", "__screenshots__", shotName(target, width, scheme)),
           animations: "disabled",
+          mask: MASK.map((s) => page.locator(s)),
         });
         await context.close();
       });
     }
   }
 }
+
+// W4 states (form answers, a topic filter); the empty lists have their own run (e2e/empty).
+referenceStateShots(STATES.filter((s) => !s.emptyRun));

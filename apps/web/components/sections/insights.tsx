@@ -73,7 +73,7 @@ export function InsightArticle({ insight, labels }: { insight: Insight; labels: 
             media={insight.featuredImage}
             priority
             sizes="(max-width: 1279.98px) 100vw, 1200px"
-            className="aspect-video"
+            className="aspect-[16/9]"
           />
         </Container>
       </Section>

@@ -13,6 +13,8 @@ const STUB = "http://localhost:4012";
  */
 export default defineConfig({
   testDir: "e2e",
+  // e2e/maintenance and e2e/empty need their own CMS stub; they have their own configs.
+  testIgnore: [/maintenance[\\/]/, /empty[\\/]/],
   snapshotPathTemplate: "{testDir}/__screenshots__/{arg}{ext}",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,

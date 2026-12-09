@@ -8,6 +8,8 @@ import { SCHEMES, settlePage, TARGETS, VIEWPORT_HEIGHT } from "./targets";
 for (const target of TARGETS) {
   for (const scheme of SCHEMES) {
     test(`${target.route} ${scheme} is axe clean`, async ({ browser, baseURL }) => {
+      // Two full-page loads and two axe passes: the default 30s is too tight once 47 pages share the server.
+      test.setTimeout(60_000);
       const context = await browser.newContext({ baseURL, colorScheme: scheme });
       await answerCookieNotice(context, baseURL);
       const page = await context.newPage();
