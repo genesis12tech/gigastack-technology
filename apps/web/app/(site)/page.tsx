@@ -13,7 +13,7 @@ async function load() {
 
 export async function generateMetadata(): Promise<Metadata> {
   const { page, settings } = await load();
-  return page ? pageMetadata(page.seo, settings) : {};
+  return page ? pageMetadata(page.seo, settings, { path: "/" }) : {};
 }
 
 /** reference/website home. The CTA band is the page's last section (section#contact). */

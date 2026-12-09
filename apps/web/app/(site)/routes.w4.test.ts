@@ -40,7 +40,7 @@ describe("/case-studies", async () => {
   });
 
   it("takes its metadata from the hub's Seo", async () => {
-    expect(await hub.generateMetadata()).toEqual(pageMetadata(caseStudies.hub.seo, settings as never));
+    expect(await hub.generateMetadata()).toEqual(pageMetadata(caseStudies.hub.seo, settings as never, { path: "/case-studies" }));
   });
 });
 
@@ -59,7 +59,7 @@ describe("/case-studies/[slug]", async () => {
   it("renders a published case study with metadata from its Seo", async () => {
     await expect(detail.default(params({ slug: "accounting-firm" }))).resolves.toBeTruthy();
     expect(await detail.generateMetadata(params({ slug: "accounting-firm" }))).toEqual(
-      pageMetadata(accounting.seo, settings as never),
+      pageMetadata(accounting.seo, settings as never, { path: accounting.href }),
     );
   });
 });
@@ -72,7 +72,7 @@ describe("/insights", async () => {
   });
 
   it("takes its metadata from the hub's Seo", async () => {
-    expect(await hub.generateMetadata()).toEqual(pageMetadata(insights.hub.seo, settings as never));
+    expect(await hub.generateMetadata()).toEqual(pageMetadata(insights.hub.seo, settings as never, { path: "/insights" }));
   });
 });
 
@@ -91,7 +91,7 @@ describe("/insights/[slug]", async () => {
   it("renders a published article with metadata from its Seo", async () => {
     await expect(detail.default(params({ slug: "enquiry-form-fixes" }))).resolves.toBeTruthy();
     expect(await detail.generateMetadata(params({ slug: "enquiry-form-fixes" }))).toEqual(
-      pageMetadata(formFixes.seo, settings as never),
+      pageMetadata(formFixes.seo, settings as never, { path: formFixes.href, type: "article", publishedTime: formFixes.publishedOn }),
     );
   });
 });
@@ -104,7 +104,7 @@ describe("/contact", async () => {
   });
 
   it("takes its metadata from the contact page's Seo", async () => {
-    expect(await route.generateMetadata()).toEqual(pageMetadata(contact.seo, settings as never));
+    expect(await route.generateMetadata()).toEqual(pageMetadata(contact.seo, settings as never, { path: "/contact" }));
   });
 });
 
@@ -117,7 +117,7 @@ describe("/contact/thank-you", async () => {
 
   it("is noindex, follow", async () => {
     const meta = await route.generateMetadata();
-    expect(meta).toEqual(pageMetadata(contact.thankYou.seo, settings as never));
+    expect(meta).toEqual(pageMetadata(contact.thankYou.seo, settings as never, { path: "/contact/thank-you" }));
     expect(meta.robots).toEqual({ index: false, follow: true });
   });
 });

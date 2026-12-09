@@ -7,7 +7,7 @@ import { ctaBand } from "@/lib/shell";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [list, settings] = await Promise.all([listCaseStudies(), getSettings()]);
-  return pageMetadata(list.hub.seo, settings);
+  return pageMetadata(list.hub.seo, settings, { path: "/case-studies" });
 }
 
 /** reference/website case-studies (GET /case-studies: the published list and the page's own copy). */

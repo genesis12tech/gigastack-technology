@@ -17,7 +17,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { pillar } = await params;
   const [service, settings] = await Promise.all([getService(pillar), getSettings()]);
-  return service ? pageMetadata(service.seo, settings) : {};
+  return service ? pageMetadata(service.seo, settings, { path: service.href }) : {};
 }
 
 /** reference/website service-<pillar>. An unknown or unpublished pillar is a 404. */

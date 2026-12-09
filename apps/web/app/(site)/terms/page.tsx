@@ -10,7 +10,7 @@ const SLUG = "terms";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [page, settings] = await Promise.all([getLegalPage(SLUG), getSettings()]);
-  return page ? pageMetadata(page.seo, settings) : {};
+  return page ? pageMetadata(page.seo, settings, { path: "/terms" }) : {};
 }
 
 /** reference/website terms (FR-W: legal pages). A page still in Draft is a 404. */

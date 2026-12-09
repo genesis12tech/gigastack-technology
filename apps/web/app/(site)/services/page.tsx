@@ -7,7 +7,7 @@ import { ctaBand } from "@/lib/shell";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [services, settings] = await Promise.all([listServices(), getSettings()]);
-  return pageMetadata(services.hub.seo, settings);
+  return pageMetadata(services.hub.seo, settings, { path: "/services" });
 }
 
 /** reference/website services (the hub, from listServices.hub). */

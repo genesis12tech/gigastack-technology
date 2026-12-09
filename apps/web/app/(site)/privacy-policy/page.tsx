@@ -10,7 +10,7 @@ const SLUG = "privacy-policy";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [page, settings] = await Promise.all([getLegalPage(SLUG), getSettings()]);
-  return page ? pageMetadata(page.seo, settings) : {};
+  return page ? pageMetadata(page.seo, settings, { path: "/privacy-policy" }) : {};
 }
 
 /** reference/website privacy-policy (FR-W: legal pages). A page still in Draft is a 404. */

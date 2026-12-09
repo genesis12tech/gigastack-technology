@@ -18,7 +18,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const [insight, settings] = await Promise.all([getInsight(slug), getSettings()]);
-  return insight ? pageMetadata(insight.seo, settings) : {};
+  return insight ? pageMetadata(insight.seo, settings, { path: insight.href, type: "article", publishedTime: insight.publishedOn }) : {};
 }
 
 /** reference/website insight-<slug>. */

@@ -12,7 +12,7 @@ async function load() {
 /** Noindex, follow: the thank-you Seo sets noindex (FR-W12). */
 export async function generateMetadata(): Promise<Metadata> {
   const { copy, settings } = await load();
-  return copy ? pageMetadata(copy.seo, settings) : {};
+  return copy ? pageMetadata(copy.seo, settings, { path: "/contact/thank-you" }) : {};
 }
 
 /** reference/website thank-you, where a sent enquiry lands with ?ref=LD-xxxx (FR-W07). */

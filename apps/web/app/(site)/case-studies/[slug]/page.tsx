@@ -17,7 +17,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const [study, settings] = await Promise.all([getCaseStudy(slug), getSettings()]);
-  return study ? pageMetadata(study.seo, settings) : {};
+  return study ? pageMetadata(study.seo, settings, { path: study.href }) : {};
 }
 
 /** reference/website case-study-<slug>. */
