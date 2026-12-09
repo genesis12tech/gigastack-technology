@@ -1,7 +1,8 @@
 import "server-only";
 import type { Settings } from "@gigastack/api-client";
 import { cacheLife, cacheTag } from "next/cache";
-import { getSettings } from "@/lib/api/settings";
+import { getSettings } from "@/lib/api";
+import { tagsFor } from "@/lib/api/tags";
 import { fontStacks } from "@/lib/fonts";
 import { DEFAULT_DARK_MODE, type DarkModePolicy } from "./dark-mode";
 import { buildThemeCss } from "./theme-css";
@@ -21,7 +22,7 @@ export type Theme = {
  */
 export async function getTheme(): Promise<Theme> {
   "use cache";
-  cacheTag("settings");
+  cacheTag(...tagsFor.getSettings());
   let settings: Settings | null = null;
   try {
     settings = await getSettings();

@@ -6,7 +6,7 @@ export function Stats({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       className={cn(
-        "flex flex-wrap gap-10 py-5 border-t-(length:--border-width) border-solid border-border-subtle max-md:gap-6",
+        "flex flex-wrap gap-10 py-5 border-t-(length:--border-width) border-border-subtle max-md:gap-6",
         className,
       )}
       {...props}

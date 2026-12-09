@@ -37,7 +37,8 @@ export function Field({ id, label, required, optional, hint, error, full, classN
   return (
     <div className={cn("flex flex-col gap-2", full && "col-span-full", className)}>
       <label className="text-(length:--font-size-small) font-semibold" htmlFor={id}>
-        {label}{" "}
+        {/* One text node, as in the reference, so the marker sits at the same sub-pixel offset. */}
+        {typeof label === "string" ? `${label} ` : <>{label} </>}
         {required && (
           <span className="text-error-text" aria-hidden="true">
             *

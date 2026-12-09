@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
  */
 export const buttonVariants = cva(
   [
-    "inline-flex items-center justify-center gap-2 h-(--control-height) px-6 rounded-md whitespace-nowrap cursor-pointer",
+    "inline-flex items-center justify-center gap-2 h-(--control-height) py-0 px-6 rounded-md whitespace-nowrap cursor-pointer",
     "font-body font-semibold text-(length:--font-size-body) leading-tight",
     "border-(length:--border-width-control) border-solid border-transparent",
     "transition-[color,background-color,border-color,box-shadow]",
@@ -27,7 +27,8 @@ export const buttonVariants = cva(
       },
       size: {
         md: "",
-        sm: "h-(--control-height-sm) px-4 text-(length:--font-size-small)",
+        // leading-tight again: tailwind-merge drops a line height that comes before a font size.
+        sm: "h-(--control-height-sm) px-4 text-(length:--font-size-small) leading-tight",
       },
       block: { true: "w-full", false: "" },
       state: {

@@ -117,6 +117,13 @@ describe("components/ui markup", () => {
     expect(doc(<Button disabled>x</Button>).querySelector("button")?.hasAttribute("disabled")).toBe(true);
   });
 
+  it("Button keeps the reference's zero block padding and tight line height at every size", () => {
+    for (const size of ["md", "sm"] as const) {
+      const button = doc(<Button size={size}>x</Button>).querySelector("button");
+      expect(classes(button), size).toEqual(expect.arrayContaining(["py-0", "leading-tight"]));
+    }
+  });
+
   it("Field wires label, required marker, error and hint like the reference form", () => {
     const root = doc(
       <Field id="f-message" label="Project message" required hint="Two or three sentences is plenty." error="Add a message">

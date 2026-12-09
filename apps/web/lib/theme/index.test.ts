@@ -5,7 +5,7 @@ const getSettings = vi.fn();
 const cacheLife = vi.fn();
 const cacheTag = vi.fn();
 vi.mock("next/cache", () => ({ cacheLife, cacheTag }));
-vi.mock("@/lib/api/settings", () => ({ getSettings }));
+vi.mock("@/lib/api", () => ({ getSettings }));
 vi.mock("@/lib/fonts", () => ({
   fontStacks: (fonts?: { heading: string; body: string } | null) => ({
     display: `'${fonts?.heading ?? "Sora"}'`,
@@ -33,7 +33,7 @@ describe("getTheme", () => {
     expect(darkMode).toBe("light");
     expect(css).toContain("--color-primary:#123456");
     expect(css).toContain("--font-family-display:'Poppins'");
-    expect(cacheTag).toHaveBeenCalledWith("settings");
+    expect(cacheTag).toHaveBeenCalledWith("settings", "all");
     expect(cacheLife).toHaveBeenCalledWith("max");
   });
 
@@ -44,7 +44,7 @@ describe("getTheme", () => {
       darkMode: "toggle",
     });
     expect(console.error).toHaveBeenCalledOnce();
-    expect(cacheTag).toHaveBeenCalledWith("settings");
+    expect(cacheTag).toHaveBeenCalledWith("settings", "all");
     expect(cacheLife).toHaveBeenCalledWith("minutes");
     expect(cacheLife).not.toHaveBeenCalledWith("max");
   });
