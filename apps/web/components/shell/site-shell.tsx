@@ -1,8 +1,7 @@
 import type { Navigation, Settings } from "@gigastack/api-client";
 import type { ReactNode } from "react";
 import { AnnouncementBar } from "./announcement-bar";
-import { ConsentedScripts } from "./consented-scripts";
-import { CookieBanner } from "./cookie-banner";
+import { ConsentedScripts, CookieBanner } from "./cookie-banner";
 import { FloatingButtons } from "./floating-buttons";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
@@ -20,7 +19,7 @@ export function SiteShell({ settings, navigation, children }: { settings: Settin
       <a
         href="#main"
         className={[
-          "absolute left-4 -top-[100px] z-30 py-3 px-4 rounded-md bg-surface-card text-primary shadow-raised font-semibold",
+          "absolute left-4 -top-(--offset-offscreen) z-30 py-3 px-4 rounded-md bg-surface-card text-primary shadow-raised font-semibold",
           "focus:top-4 focus:outline-none focus:shadow-focus",
         ].join(" ")}
       >
@@ -39,7 +38,7 @@ export function SiteShell({ settings, navigation, children }: { settings: Settin
           privacyHref={privacy}
         />
       )}
-      <ConsentedScripts analytics={settings.integrations.analytics} />
+      <ConsentedScripts analytics={settings.integrations.analytics} noticeEnabled={settings.cookies.enabled} />
     </>
   );
 }

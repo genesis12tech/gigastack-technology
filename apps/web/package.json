@@ -10,7 +10,7 @@
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run --passWithNoTests",
-    "test:e2e": "playwright test",
+    "test:e2e": "playwright test && playwright test -c playwright.maintenance.config.ts",
     "tokens:css": "node scripts/generate-tokens-css.ts"
   },
   "dependencies": {

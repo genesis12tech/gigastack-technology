@@ -81,6 +81,18 @@ describe("shell helpers", () => {
         buttonLabel: CTA.buttonLabel,
       });
     });
+
+    it("treats empty and whitespace-only fields as blank", () => {
+      const own = { heading: " ", highlight: "ignored", text: "", buttonLabel: "" };
+      expect(ctaBand(CTA, { path: "/services", ctaBand: own })).toEqual({
+        heading: CTA.heading,
+        highlight: CTA.highlight,
+        text: CTA.text,
+        buttonLabel: CTA.buttonLabel,
+      });
+      expect(ctaBand(CTA, { path: "/services", ctaBand: { heading: "Ship it.", highlight: "", text: "Go", buttonLabel: "Call us" } }))
+        .toEqual({ heading: "Ship it.", highlight: null, text: "Go", buttonLabel: "Call us" });
+    });
   });
 
   it("shows the header button only with a label and a link", () => {

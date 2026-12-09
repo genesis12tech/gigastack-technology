@@ -15,7 +15,7 @@ import { WhatsAppIcon } from "./icons";
  * the document, smoothly unless reduced motion (base.css).
  */
 const FAB = cn(
-  "flex items-center justify-center size-[52px] rounded-pill shadow-raised [&_svg]:size-(--icon-lg)",
+  "flex items-center justify-center size-(--size-fab) rounded-pill shadow-raised [&_svg]:size-(--icon-lg)",
   "focus-visible:outline-none focus-visible:shadow-focus",
 );
 
@@ -25,7 +25,7 @@ export function FloatingButtons({ settings }: { settings: Settings }) {
   if (!whatsapp && !floating.backToTop) return null;
 
   return (
-    <div className="fixed right-5 bottom-4 z-55 flex gap-[10px]">
+    <div className="fixed right-5 bottom-4 z-55 flex gap-(--space-2-5)">
       {floating.backToTop && (
         <a
           href="#top"

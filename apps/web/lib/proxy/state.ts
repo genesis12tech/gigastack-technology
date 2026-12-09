@@ -9,15 +9,19 @@ import { parse } from "@/lib/api/read";
 import { tagsFor } from "@/lib/api/tags";
 import { remember } from "./tag-cache";
 
-export type ProxyState = { maintenance: boolean; redirects: Redirect[] };
+export type Maintenance = { enabled: boolean; message: string | null };
+export type ProxyState = { maintenance: Maintenance; redirects: Redirect[] };
+
+const SITE_UP: Maintenance = { enabled: false, message: null };
 
 export async function proxyState(): Promise<ProxyState> {
   const [maintenance, redirects] = await Promise.all([
     // If settings cannot be read, the site stays up.
     remember("settings:maintenance", tagsFor.getSettings(), async () => {
       const settings = parse("settings", await cmsReadClient().sdk.getSettings(), zGetSettingsResponse);
-      return settings.status.maintenance.enabled;
-    }, false),
+      const { enabled, message } = settings.status.maintenance;
+      return { enabled, message: message ?? null };
+    }, SITE_UP),
     remember("redirects", tagsFor.listRedirects(), async () => {
       return parse("redirects", await cmsReadClient().sdk.listRedirects(), zListRedirectsResponse);
     }, [] as Redirect[]),

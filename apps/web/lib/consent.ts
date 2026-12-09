@@ -60,9 +60,12 @@ export type Tags = { ga4: string | null; gtm: string | null; metaPixel: string |
 /**
  * Which tags may load. GA4 and GTM count as analytics, the Meta pixel as marketing. With the consent
  * gate on (the default) nothing loads before the visitor grants the category.
+ *
+ * The gate needs the cookie notice: with Settings.cookies.enabled off no visitor could ever grant
+ * consent, so the gate counts as off and the configured tags load (decided in W2 review).
  */
-export function allowedTags(analytics: Analytics, consent: Consent | null): Tags {
-  const gate = analytics.consentGate;
+export function allowedTags(analytics: Analytics, consent: Consent | null, noticeEnabled: boolean): Tags {
+  const gate = analytics.consentGate && noticeEnabled;
   const analyticsOk = !gate || consent?.analytics === true;
   const marketingOk = !gate || consent?.marketing === true;
   return {

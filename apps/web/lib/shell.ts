@@ -81,8 +81,8 @@ export const CONTACT_PATH = "/contact";
 
 /**
  * The "Before the footer" band (Settings.footer.cta): it shows when Settings enables it and the page's
- * showCtaBand is on, never on Contact; a page's own ctaBand replaces the copy (blank fields keep the
- * Settings copy).
+ * showCtaBand is on, never on Contact; a page's own ctaBand replaces the copy (blank fields, null or
+ * empty, keep the Settings copy).
  */
 export function ctaBand(
   cta: Settings["footer"]["cta"],
@@ -90,13 +90,19 @@ export function ctaBand(
 ): CtaBandCopy | null {
   if (!cta.enabled || page.showCtaBand === false || page.path === CONTACT_PATH) return null;
   const own = page.ctaBand;
-  if (!own) return { heading: cta.heading, highlight: cta.highlight, text: cta.text, buttonLabel: cta.buttonLabel };
+  // A blank heading keeps the Settings heading and its highlight together: the highlight is part of it.
+  const ownHeading = filled(own?.heading);
   return {
-    heading: own.heading,
-    highlight: own.highlight,
-    text: own.text ?? cta.text,
-    buttonLabel: own.buttonLabel ?? cta.buttonLabel,
+    heading: ownHeading ?? cta.heading,
+    highlight: ownHeading ? filled(own?.highlight) : cta.highlight,
+    text: filled(own?.text) ?? cta.text,
+    buttonLabel: filled(own?.buttonLabel) ?? cta.buttonLabel,
   };
+}
+
+/** null for a missing, empty or whitespace-only field. */
+function filled(value: string | null | undefined): string | null {
+  return value?.trim() ? value : null;
 }
 
 /** Settings.header.button, or null when it is hidden (a null label hides it; it needs a link to show). */

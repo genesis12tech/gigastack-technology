@@ -4,13 +4,15 @@ import path from "node:path";
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type * as previewModule from "./preview";
+import { tagsFor } from "@/lib/api/tags";
+import { INTERNAL_HEADER, internalToken } from "./maintenance";
 import { isPreview, resetPreviewModeId } from "./preview";
 import { matchRedirect, normalizePath } from "./redirects";
-import { forgetTags, remember, RETRY_MS } from "./tag-cache";
+import { forgetTags, remember, RETRY_MS, TTL_MS } from "./tag-cache";
 
 type PreviewModule = typeof previewModule;
 
-const state = vi.hoisted(() => ({ maintenance: false, redirects: [] as { from: string; to: string; type: 301 | 302 }[] }));
+const state = vi.hoisted(() => ({ maintenance: { enabled: false, message: null as string | null }, redirects: [] as { from: string; to: string; type: 301 | 302 }[] }));
 const preview = vi.hoisted(() => ({ id: null as string | null }));
 vi.mock("./state", () => ({ proxyState: async () => state }));
 // The proxy's view of the build's preview id; the manifest reader itself is tested through importActual.
@@ -33,6 +35,14 @@ describe("redirects", () => {
     expect(matchRedirect(rules, "/blog", "?x=1")).toEqual({ to: "/insights?from=blog", status: 302 });
     expect(matchRedirect(rules, "/loop", "")).toBeNull();
     expect(matchRedirect(rules, "/services", "")).toBeNull();
+  });
+
+  it("puts the visitor's query before the target's #fragment", () => {
+    const anchored = [{ from: "/old", to: "/services#seo", type: 301 as const }];
+    expect(matchRedirect(anchored, "/old", "?utm_source=x")).toEqual({ to: "/services?utm_source=x#seo", status: 301 });
+    expect(matchRedirect(anchored, "/old", "")).toEqual({ to: "/services#seo", status: 301 });
+    const both = [{ from: "/old", to: "/services?tab=1#seo", type: 301 as const }];
+    expect(matchRedirect(both, "/old", "?utm_source=x")).toEqual({ to: "/services?tab=1#seo", status: 301 });
   });
 });
 
@@ -66,6 +76,48 @@ describe("tag cache", () => {
     await remember("k", ["t"], load, "fallback");
     expect(load).toHaveBeenCalledTimes(2);
   });
+
+  it("expires after TTL_MS even if no one forgets its tags", async () => {
+    vi.useFakeTimers();
+    const load = vi.fn(async () => 1);
+    await remember("k", ["t"], load, 0);
+    vi.advanceTimersByTime(TTL_MS - 1);
+    await remember("k", ["t"], load, 0);
+    expect(load).toHaveBeenCalledTimes(1);
+    vi.advanceTimersByTime(2);
+    await remember("k", ["t"], load, 0);
+    expect(load).toHaveBeenCalledTimes(2);
+  });
+
+  it("keeps serving the last good value while the API is down", async () => {
+    vi.useFakeTimers();
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    await remember("k", ["t"], async () => "good", "fallback");
+    vi.advanceTimersByTime(TTL_MS + 1);
+    expect(await remember("k", ["t"], async () => Promise.reject(new Error("down")), "fallback")).toBe("good");
+  });
+
+  it("shares one load between concurrent misses", async () => {
+    let release!: (v: number) => void;
+    const load = vi.fn(() => new Promise<number>((r) => (release = r)));
+    const all = Promise.all([remember("k", ["t"], load, 0), remember("k", ["t"], load, 0), remember("k", ["t"], load, 0)]);
+    await vi.waitFor(() => expect(load).toHaveBeenCalled());
+    release(7);
+    expect(await all).toEqual([7, 7, 7]);
+    expect(load).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not store a load that was running when its tag was forgotten", async () => {
+    let release!: (v: string) => void;
+    const stale = remember("k", ["t"], () => new Promise<string>((r) => (release = r)), "fallback");
+    forgetTags(["t"]); // the CMS changed while the old read was in flight
+    const fresh = remember("k", ["t"], async () => "new", "fallback");
+    await vi.waitFor(() => expect(release).toBeTypeOf("function"));
+    release("old");
+    expect(await stale).toBe("old");
+    expect(await fresh).toBe("new");
+    expect(await remember("k", ["t"], async () => "unused", "fallback")).toBe("new");
+  });
 });
 
 describe("preview bypass", () => {
@@ -91,40 +143,71 @@ describe("preview bypass", () => {
 });
 
 describe("proxy", () => {
-  const request = (url: string, cookie?: string) =>
-    new NextRequest(`http://localhost:3000${url}`, cookie ? { headers: { cookie } } : undefined);
+  const PAGE = "<!DOCTYPE html><html><body><h1>We’ll be right back</h1></body></html>";
+  const request = (url: string, headers?: Record<string, string>) => new NextRequest(`http://localhost:3000${url}`, { headers });
+  const fetchPage = vi.fn<(url: string | URL | Request, init?: RequestInit) => Promise<Response>>(async () => new Response(PAGE, { status: 200 }));
 
   beforeEach(() => {
-    state.maintenance = false;
+    state.maintenance = { enabled: false, message: "Back soon." };
     state.redirects = [{ from: "/our-services", to: "/services", type: 301 }];
     preview.id = "build-id";
+    forgetTags(tagsFor.getSettings());
+    fetchPage.mockClear();
+    vi.stubGlobal("fetch", fetchPage);
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("answers every page with the maintenance page, 503, while maintenance is on", async () => {
+    const { proxy } = await import("@/proxy");
+    state.maintenance.enabled = true;
+    for (const url of ["/our-services", "/", "/maintenance"]) {
+      const res = await proxy(request(url));
+      expect(res.status).toBe(503);
+      expect(res.headers.get("cache-control")).toBe("no-store");
+      expect(res.headers.get("retry-after")).toBe("3600");
+      expect(res.headers.get("content-type")).toBe("text/html; charset=utf-8");
+      expect(await res.text()).toBe(PAGE);
+    }
+    // Fetched once over loopback, with this process's token, then kept.
+    expect(fetchPage).toHaveBeenCalledTimes(1);
+    const [url, init] = fetchPage.mock.calls[0]!;
+    expect(String(url)).toBe("http://127.0.0.1:3000/maintenance");
+    expect(new Headers(init?.headers).get(INTERNAL_HEADER)).toBe(internalToken());
   });
 
-  it("answers every page with the 503 maintenance page while maintenance is on", async () => {
+  it("lets its own fetch of /maintenance through, but not a guessed token", async () => {
     const { proxy } = await import("@/proxy");
-    state.maintenance = true;
-    const res = await proxy(request("/our-services"));
+    state.maintenance.enabled = true;
+    expect((await proxy(request("/maintenance", { [INTERNAL_HEADER]: internalToken() }))).headers.get("x-middleware-next")).toBe("1");
+    expect((await proxy(request("/maintenance", { [INTERNAL_HEADER]: "guess" }))).status).toBe(503);
+  });
+
+  it("serves a plain page with the message when the maintenance page cannot be fetched", async () => {
+    const { proxy } = await import("@/proxy");
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    fetchPage.mockRejectedValueOnce(new Error("refused"));
+    state.maintenance = { enabled: true, message: "Back <soon>." };
+    const res = await proxy(request("/"));
     expect(res.status).toBe(503);
-    expect(res.headers.get("x-middleware-rewrite")).toBe("http://localhost:3000/maintenance");
-    expect(res.headers.get("cache-control")).toBe("no-store");
-    expect(res.headers.get("retry-after")).toBe("3600");
+    expect(await res.text()).toContain("<p>Back &lt;soon&gt;.</p>");
   });
 
   it("lets a CMS preview through maintenance, but not a forged cookie", async () => {
     const { proxy } = await import("@/proxy");
-    state.maintenance = true;
-    expect((await proxy(request("/", "__prerender_bypass=build-id"))).status).toBe(200);
-    expect((await proxy(request("/", "__prerender_bypass=guess"))).status).toBe(503);
+    state.maintenance.enabled = true;
+    expect((await proxy(request("/", { cookie: "__prerender_bypass=build-id" }))).status).toBe(200);
+    expect((await proxy(request("/", { cookie: "__prerender_bypass=guess" }))).status).toBe(503);
     preview.id = null; // next dev: no bypass
-    expect((await proxy(request("/", "__prerender_bypass=build-id"))).status).toBe(503);
+    expect((await proxy(request("/", { cookie: "__prerender_bypass=build-id" }))).status).toBe(503);
   });
 
-  it("redirects, and hides /maintenance while maintenance is off", async () => {
+  it("redirects, and answers 404 for /maintenance while maintenance is off", async () => {
     const { proxy } = await import("@/proxy");
     const res = await proxy(request("/our-services?ref=nav"));
     expect(res.status).toBe(301);
     expect(res.headers.get("location")).toBe("http://localhost:3000/services?ref=nav");
-    expect((await proxy(request("/maintenance"))).headers.get("x-middleware-rewrite")).toBe("http://localhost:3000/_not-found");
+    expect((await proxy(request("/maintenance"))).headers.get("x-middleware-rewrite")).toBe("http://localhost:3000/_gigastack-technology/not-a-page");
     expect((await proxy(request("/about"))).headers.get("x-middleware-next")).toBe("1");
+    expect(fetchPage).not.toHaveBeenCalled();
   });
 });

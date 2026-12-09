@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ThemeProvider } from "next-themes";
+import { announcementInstaller } from "@/lib/announcement";
 import { getTheme } from "@/lib/theme";
 import { themeProviderProps } from "@/lib/theme/dark-mode";
 import "./globals.css";
@@ -19,6 +20,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" suppressHydrationWarning>
       <head>
         <style id="theme" dangerouslySetInnerHTML={{ __html: theme.css }} />
+        {/* Announcement bar schedule and dismissal, for every bar that mounts in this document (lib/announcement). */}
+        <script dangerouslySetInnerHTML={{ __html: announcementInstaller() }} />
       </head>
       <body>
         <ThemeProvider {...themeProviderProps(theme.darkMode)}>{children}</ThemeProvider>

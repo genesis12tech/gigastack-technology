@@ -49,7 +49,7 @@ const PANEL = [
   "absolute inset-x-0 top-full z-25 bg-surface-card text-text-primary shadow-raised",
   "border-0 border-y-(length:--border-width) border-solid border-border-subtle",
   "transition-[opacity,translate,visibility] duration-fast",
-  "data-[state=closed]:opacity-0 data-[state=closed]:invisible data-[state=closed]:-translate-y-[6px]",
+  "data-[state=closed]:opacity-0 data-[state=closed]:invisible data-[state=closed]:-translate-y-(--offset-reveal)",
   "data-[state=closed]:[transition:opacity_var(--duration-fast),translate_var(--duration-fast),visibility_0s_linear_var(--duration-fast)]",
   "motion-reduce:transition-none",
 ].join(" ");
@@ -109,12 +109,12 @@ function MegaPanel({ megaMenu, button }: Pick<Props, "megaMenu" | "button">) {
                   >
                     {pillar.label}
                   </strong>
-                  <span className="block mt-[2px] text-(length:--font-size-caption) leading-body font-regular text-text-secondary">
+                  <span className="block mt-(--space-0-5) text-(length:--font-size-caption) leading-body font-regular text-text-secondary">
                     {pillar.tagline}
                   </span>
                 </span>
               </External>
-              <ul className="list-none m-0 p-0 pl-[calc(var(--size-icon-badge-sm)_+_var(--space-3))] max-3xl:pl-4 flex flex-col gap-[2px]">
+              <ul className="list-none m-0 p-0 pl-[calc(var(--size-icon-badge-sm)_+_var(--space-3))] max-3xl:pl-4 flex flex-col gap-(--space-0-5)">
                 {pillar.children.map((child) => (
                   <li key={child.href} className="flex">
                     <External
@@ -124,7 +124,7 @@ function MegaPanel({ megaMenu, button }: Pick<Props, "megaMenu" | "button">) {
                         "text-(length:--font-size-small) font-medium text-text-secondary",
                         "transition-[color,background-color] hover:text-primary hover:bg-primary-subtle",
                         "focus-visible:outline-none focus-visible:shadow-focus focus-visible:text-primary",
-                        "before:content-[''] before:absolute before:left-[4px] before:top-1/2 before:size-[6px] before:-mt-[3px]",
+                        "before:content-[''] before:absolute before:left-(--space-1) before:top-1/2 before:size-(--size-bullet) before:-mt-[calc(var(--size-bullet)_/_2)]",
                         "before:rounded-pill before:bg-primary before:opacity-55 before:transition-[opacity,transform]",
                         "hover:before:opacity-100 hover:before:scale-120",
                       )}
@@ -166,7 +166,7 @@ function MegaPanel({ megaMenu, button }: Pick<Props, "megaMenu" | "button">) {
 /** A "link" item with children: a dropdown list (no website design; follows the mega menu's look). */
 function DropdownPanel({ item }: { item: NavItem }) {
   return (
-    <ul className="list-none m-0 p-2 flex flex-col gap-[2px] min-w-[calc(var(--width-drawer)_*_0.75)]">
+    <ul className="list-none m-0 p-2 flex flex-col gap-(--space-0-5) min-w-[calc(var(--width-drawer)_*_0.75)]">
       {item.children.map((child) => (
         <li key={child.href} className="flex">
           <External

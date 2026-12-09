@@ -39,12 +39,16 @@ describe("consent", () => {
   });
 
   it("loads no tag before consent and only the granted category's tags after (NFR-08)", () => {
-    expect(allowedTags(ANALYTICS, null)).toEqual({ ga4: null, gtm: null, metaPixel: null });
-    expect(allowedTags(ANALYTICS, { analytics: true, marketing: false })).toEqual({ ga4: "G-TEST", gtm: "GTM-TEST", metaPixel: null });
-    expect(allowedTags(ANALYTICS, { analytics: false, marketing: true })).toEqual({ ga4: null, gtm: null, metaPixel: "123" });
+    expect(allowedTags(ANALYTICS, null, true)).toEqual({ ga4: null, gtm: null, metaPixel: null });
+    expect(allowedTags(ANALYTICS, { analytics: true, marketing: false }, true)).toEqual({ ga4: "G-TEST", gtm: "GTM-TEST", metaPixel: null });
+    expect(allowedTags(ANALYTICS, { analytics: false, marketing: true }, true)).toEqual({ ga4: null, gtm: null, metaPixel: "123" });
   });
 
   it("loads every configured tag when the consent gate is off", () => {
-    expect(allowedTags({ ...ANALYTICS, consentGate: false, gtm: null }, null)).toEqual({ ga4: "G-TEST", gtm: null, metaPixel: "123" });
+    expect(allowedTags({ ...ANALYTICS, consentGate: false, gtm: null }, null, true)).toEqual({ ga4: "G-TEST", gtm: null, metaPixel: "123" });
+  });
+
+  it("treats the gate as off when the cookie notice is turned off: no one could grant consent", () => {
+    expect(allowedTags(ANALYTICS, null, false)).toEqual({ ga4: "G-TEST", gtm: "GTM-TEST", metaPixel: "123" });
   });
 });

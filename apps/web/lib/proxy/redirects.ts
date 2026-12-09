@@ -9,6 +9,13 @@ export function normalizePath(path: string): string {
   return trimmed.toLowerCase();
 }
 
+/** The visitor's query on the target, before any #fragment; a target with its own query keeps it. */
+function withSearch(to: string, search: string): string {
+  const hash = to.indexOf("#");
+  const [base, fragment] = hash < 0 ? [to, ""] : [to.slice(0, hash), to.slice(hash)];
+  return search && !base.includes("?") ? `${base}${search}${fragment}` : to;
+}
+
 export type RedirectMatch = { to: string; status: 301 | 302 };
 
 /**
@@ -20,8 +27,7 @@ export function matchRedirect(rules: readonly Redirect[], pathname: string, sear
   for (const rule of rules) {
     if (normalizePath(rule.from) !== path) continue;
     if (normalizePath(rule.to.split(/[?#]/)[0]!) === path) continue;
-    const to = search && !rule.to.includes("?") ? `${rule.to}${search}` : rule.to;
-    return { to, status: rule.type };
+    return { to: withSearch(rule.to, search), status: rule.type };
   }
   return null;
 }
