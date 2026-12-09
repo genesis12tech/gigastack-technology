@@ -10,9 +10,10 @@
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run --passWithNoTests",
-    "test:e2e": "playwright test && playwright test -c playwright.maintenance.config.ts && playwright test -c playwright.empty.config.ts",
+    "test:e2e": "playwright test && playwright test -c playwright.maintenance.config.ts && playwright test -c playwright.empty.config.ts && playwright test -c playwright.prod.config.ts",
     "check:prerender": "node scripts/check-prerender.ts",
-    "tokens:css":"node scripts/generate-tokens-css.ts"
+    "tokens:css": "node scripts/generate-tokens-css.ts",
+    "test:e2e:prod": "playwright test -c playwright.prod.config.ts"
   },
   "dependencies": {
     "@gigastack/api-client": "workspace:*",

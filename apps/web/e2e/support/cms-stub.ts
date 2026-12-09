@@ -8,6 +8,8 @@
  *                              Cloudflare; TURNSTILE_VERIFY_URL points here)
  *   GET  /__enquiries          the bodies recorded so far (specs look for their own message marker)
  *
+ *   POST /__override           W5: { path: "/pages/about", field: "hero.headline", value } changes that field
+ *                              of the forwarded answer for that path until DELETE /__override
  *   GET  /preview/{type}/{id}  W5 draft preview: the draft of an item in e2e/support/preview-items.ts when
  *                              signature is "e2e-valid" and expires is still ahead, else 403
  *
@@ -31,6 +33,16 @@ const CHECK_AGAIN = "Some information needs another check.";
 const recorded: unknown[] = [];
 const spentTokens = new Set<string>();
 const answers = new Map<string, { status: number; body: unknown; type: string }>();
+const overrides = new Map<string, { field: string; value: unknown }[]>();
+
+/** Sets a dotted field ("footer.copyright") in a parsed answer. */
+function setField(target: Record<string, unknown>, field: string, value: unknown) {
+  const parts = field.split(".");
+  const last = parts.pop()!;
+  let node = target;
+  for (const part of parts) node = node[part] as Record<string, unknown>;
+  node[last] = value;
+}
 
 async function readBody(req: IncomingMessage): Promise<Buffer> {
   const chunks: Buffer[] = [];
@@ -102,6 +114,15 @@ createServer(async (req, res) => {
   }
   if (req.method === "GET" && url.pathname === "/__enquiries") return send(res, 200, recorded);
   if (req.method === "GET" && url.pathname.startsWith("/preview/")) return preview(url, res);
+  if (req.method === "POST" && url.pathname === "/__override") {
+    const { path: target, field, value } = JSON.parse(body.toString("utf8")) as { path: string; field: string; value: unknown };
+    overrides.set(target, [...(overrides.get(target) ?? []), { field, value }]);
+    return send(res, 200, { ok: true });
+  }
+  if (req.method === "DELETE" && url.pathname === "/__override") {
+    overrides.clear();
+    return send(res, 200, { ok: true });
+  }
   if (req.method === "POST" && url.pathname === "/turnstile/siteverify") {
     const token = new URLSearchParams(body.toString("utf8")).get("response") ?? "";
     const ok = token.startsWith("e2e-pass") && !spentTokens.has(token);
@@ -133,6 +154,12 @@ createServer(async (req, res) => {
     if (Array.isArray(list.filters)) list.filters = [];
     if (Array.isArray(list.topics)) list.topics = [];
     out = Buffer.from(JSON.stringify(list));
+  }
+  const changes = upstream.ok && req.method === "GET" ? overrides.get(url.pathname) : undefined;
+  if (changes) {
+    const data = JSON.parse(out.toString("utf8")) as Record<string, unknown>;
+    for (const c of changes) setField(data, c.field, c.value);
+    out = Buffer.from(JSON.stringify(data));
   }
   res.writeHead(upstream.status, { "content-type": upstream.headers.get("content-type") ?? "application/json" });
   res.end(out);
