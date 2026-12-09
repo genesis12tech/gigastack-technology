@@ -1,6 +1,8 @@
 import settings from "@gigastack/contracts/fixtures/getSettings/default.json";
 import caseStudies from "@gigastack/contracts/fixtures/listCaseStudies/default.json";
 import accounting from "@gigastack/contracts/fixtures/getCaseStudy/accounting-firm.json";
+import insights from "@gigastack/contracts/fixtures/listInsights/default.json";
+import formFixes from "@gigastack/contracts/fixtures/getInsight/enquiry-form-fixes.json";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -12,12 +14,16 @@ vi.mock("next/navigation", () => ({
   notFound: () => {
     throw NOT_FOUND;
   },
+  useSearchParams: () => new URLSearchParams(),
+  usePathname: () => "/insights",
 }));
 
 const api = {
   getSettings: vi.fn(async () => settings),
   listCaseStudies: vi.fn(async () => caseStudies),
   getCaseStudy: vi.fn(async (slug: string) => (slug === "accounting-firm" ? accounting : null)),
+  listInsights: vi.fn(async () => insights),
+  getInsight: vi.fn(async (slug: string) => (slug === "enquiry-form-fixes" ? formFixes : null)),
 };
 vi.mock("@/lib/api", () => api);
 
@@ -52,6 +58,38 @@ describe("/case-studies/[slug]", async () => {
     await expect(detail.default(params({ slug: "accounting-firm" }))).resolves.toBeTruthy();
     expect(await detail.generateMetadata(params({ slug: "accounting-firm" }))).toEqual(
       pageMetadata(accounting.seo, settings as never),
+    );
+  });
+});
+
+describe("/insights", async () => {
+  const hub = await import("./insights/page");
+
+  it("renders the list", async () => {
+    await expect(hub.default()).resolves.toBeTruthy();
+  });
+
+  it("takes its metadata from the hub's Seo", async () => {
+    expect(await hub.generateMetadata()).toEqual(pageMetadata(insights.hub.seo, settings as never));
+  });
+});
+
+describe("/insights/[slug]", async () => {
+  const detail = await import("./insights/[slug]/page");
+
+  it("prerenders every published article", async () => {
+    expect(await detail.generateStaticParams()).toEqual(insights.items.map((item) => ({ slug: item.slug })));
+  });
+
+  it("is notFound() for an unknown slug, with empty metadata", async () => {
+    await expect(detail.default(params({ slug: "nope" }))).rejects.toBe(NOT_FOUND);
+    expect(await detail.generateMetadata(params({ slug: "nope" }))).toEqual({});
+  });
+
+  it("renders a published article with metadata from its Seo", async () => {
+    await expect(detail.default(params({ slug: "enquiry-form-fixes" }))).resolves.toBeTruthy();
+    expect(await detail.generateMetadata(params({ slug: "enquiry-form-fixes" }))).toEqual(
+      pageMetadata(formFixes.seo, settings as never),
     );
   });
 });

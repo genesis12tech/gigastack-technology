@@ -27,7 +27,7 @@ export function CaseStudiesHubPage({ list }: { list: CaseStudyList }) {
         {hub.lead && <p className="m-0 text-body-lg text-text-secondary">{hub.lead}</p>}
       </PageIntro>
       {items.length > 0 ? (
-        <Section id="case-list" aria-label={hub.title}>
+        <Section id="case-list">
           <Container>
             {items.map((item, i) => (
               <CaseRow key={item.slug} card={item} flipped={i % 2 === 1} anchor={item.slug} priority={i === 0} />
@@ -35,7 +35,7 @@ export function CaseStudiesHubPage({ list }: { list: CaseStudyList }) {
           </Container>
         </Section>
       ) : (
-        <Section id="case-empty" aria-label={hub.empty.heading}>
+        <Section id="case-empty">
           <Container>
             <EmptyState
               icon={<Briefcase className={iconSize.xl} strokeWidth={ICON_STROKE} aria-hidden="true" />}

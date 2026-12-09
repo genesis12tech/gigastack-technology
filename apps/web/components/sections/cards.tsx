@@ -123,10 +123,19 @@ export function CaseRow({
 }
 
 /** Reference .insight-card: 16:9 image, date and read time, title and "Read article". */
-export function InsightSummaryCard({ card }: { card: InsightCard }) {
+export function InsightSummaryCard({
+  card,
+  topic,
+  hidden,
+}: {
+  card: InsightCard;
+  /** The list page's data-topic (the topic filter shows and hides cards by it). */
+  topic?: string;
+  hidden?: boolean;
+}) {
   return (
-    <Card asChild className={LINKED_CARD}>
-      <article>
+    <Card asChild className={cn(LINKED_CARD, "[&[hidden]]:hidden")}>
+      <article data-topic={topic} hidden={hidden}>
         <CmsImage
           media={card.image}
           sizes="(max-width: 767.98px) 100vw, (max-width: 899.98px) 50vw, 384px"
