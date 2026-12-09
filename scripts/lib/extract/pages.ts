@@ -83,12 +83,24 @@ export type ContactPage = {
     submitLabel: string;
     keepOpenText: string;
   };
+  thankYou: ThankYou;
   showCtaBand: boolean;
   ctaBand: CtaBand | null;
   seo: Seo;
 };
+export type ThankYou = {
+  heading: string;
+  thanks: string;
+  thanksNamed: string;
+  referenceTemplate: string;
+  nextSteps: { heading: string; steps: { title: string; text: string | null }[] };
+  button: Link;
+  link: Link;
+  seo: Seo;
+};
 export type Page = HomePage | AboutPage | ContactPage;
 
+const THANK_YOU = 'gigastack-technology-thank-you.html';
 const FILES: Record<PageKey, string> = {
   home: 'gigastack-technology-home.html',
   about: 'gigastack-technology-about.html',
@@ -98,6 +110,8 @@ const ROUTES: Record<PageKey, string> = { home: '/', about: '/about', contact: '
 
 /** Reference page file -> fixture path (relative to packages/contracts/fixtures), or null. */
 export function fixtureFor(file: string): string | null {
+  // The thank-you page's copy is ContactPage.thankYou.
+  if (file === THANK_YOU) return 'getPage/contact.json';
   const key = (Object.keys(FILES) as PageKey[]).find((k) => FILES[k] === file);
   return key ? `getPage/${key}.json` : null;
 }
@@ -332,6 +346,38 @@ function about(): AboutPage {
   };
 }
 
+/** A page link as a site route: reference file names become their routes. */
+function pageLink(a: Element): Link {
+  return { label: txt(a), href: hrefFor(a.getAttribute('href')!) };
+}
+
+/**
+ * The thank-you page (ContactPage.thankYou). The named thanks line and the reference line exist only in
+ * the page's inline script, so they are read from there; a script change that drops them fails here.
+ */
+function thankYou(): ThankYou {
+  const doc = loadPage(THANK_YOU);
+  const card = one(doc, 'main .ty-card');
+  const script = all(doc, 'script').map((el) => el.textContent ?? '').find((t) => t.includes('ty-thanks')) ?? '';
+  const named = /"(Thanks, )"\+d\.name\+"([^"]+)"/.exec(script);
+  const ref = /"(Reference: )"\+d\.ref\b/.exec(script);
+  if (!named || !ref) throw new Error(`${THANK_YOU}: the thanks or reference line is no longer in the script`);
+  const heading = one(card, 'h2');
+  return {
+    heading: txt(one(card, 'h1')),
+    thanks: txt(one(card, '#ty-thanks')),
+    thanksNamed: `${named[1]}{name}${named[2]}`,
+    referenceTemplate: `${ref[1]}{reference}`,
+    nextSteps: {
+      heading: txt(heading),
+      steps: all(card, 'ol.steps li').map((li) => ({ title: txt(one(li, 'strong')), text: txtOrNull(li.querySelector('.muted')) })),
+    },
+    button: pageLink(one(card, '.ty-links .btn')),
+    link: pageLink(one(card, '.ty-links .link')),
+    seo: seoFromHead(doc),
+  };
+}
+
 function contact(): ContactPage {
   const doc = loadPage(FILES.contact);
   const s = extractSettings();
@@ -374,6 +420,7 @@ function contact(): ContactPage {
       submitLabel: txt(one(form, '.send-label')),
       keepOpenText: txt(one(form, '#keep-open')),
     },
+    thankYou: thankYou(),
     showCtaBand: showCtaBand(doc),
     ctaBand: ctaBand(doc),
     seo: seoFromHead(doc),

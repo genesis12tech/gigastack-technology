@@ -116,14 +116,6 @@ const RAISED: { topic: string; text: string }[] = [
     topic: 'Generic pages',
     text: 'reference/cms `page-new` offers "Standard page" and "Landing page" templates with a hero, call to action and sections, but the contract serves only home, about, contact and legal pages. Decide whether new standard pages are in scope (then the contract needs a page type) or the template select should offer only "Legal page".',
   },
-  {
-    topic: 'Thank-you page',
-    text: 'The /contact/thank-you page has no fixture and no endpoint: its copy is not in the contract (section 5). Decide whether it is CMS content (add it to `ContactPage`) or fixed web-app copy.',
-  },
-  {
-    topic: 'Enquiry spam protection',
-    text: 'The contact and inline enquiry forms show a spam-protection check ("Spam-protection check (provider to be confirmed)"), but `EnquiryRequest` has `additionalProperties: false` and no token field, so the website cannot send a challenge token. Adding a required request field after v1 ships is a breaking change, so decide the provider and the field name (for example `captchaToken`) before v1.',
-  },
 ];
 
 /** Contract notes for the C and W phase engineers: no product decision needed, but act on them. */

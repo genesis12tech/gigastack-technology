@@ -1,0 +1,55 @@
+type: object
+description: |
+  The /contact/thank-you page, shown after an enquiry is saved (reference/website
+  gigastack-technology-thank-you.html). No CMS screen edits it yet, so every field is `x-cms: none`.
+  The website fills `{name}` (the visitor's first name) and `{reference}` (the lead's LD reference) on
+  the visitor's browser.
+x-cms: none
+additionalProperties: false
+required: [heading, thanks, thanksNamed, referenceTemplate, nextSteps, button, link, seo]
+properties:
+  heading:
+    type: string
+    minLength: 1
+  thanks:
+    type: string
+    minLength: 1
+    description: The thanks line when the visitor's name is not known.
+  thanksNamed:
+    type: string
+    minLength: 1
+    pattern: '\{name\}'
+    description: The thanks line with `{name}` for the visitor's first name.
+  referenceTemplate:
+    type: string
+    minLength: 1
+    pattern: '\{reference\}'
+    description: The reference line with `{reference}` for the lead's reference (e.g. LD-0149).
+  nextSteps:
+    type: object
+    additionalProperties: false
+    required: [heading, steps]
+    properties:
+      heading:
+        type: string
+        minLength: 1
+      steps:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required: [title, text]
+          properties:
+            title:
+              type: string
+              minLength: 1
+            text:
+              type: string
+              nullable: true
+  button:
+    $ref: ./NavLink.yaml
+  link:
+    $ref: ./NavLink.yaml
+  seo:
+    $ref: ./Seo.yaml

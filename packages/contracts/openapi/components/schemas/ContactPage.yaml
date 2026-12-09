@@ -1,7 +1,7 @@
 type: object
 description: The Contact page.
 additionalProperties: false
-required: [key, title, hero, nextSteps, directContact, form, showCtaBand, ctaBand, seo]
+required: [key, title, hero, nextSteps, directContact, form, thankYou, showCtaBand, ctaBand, seo]
 properties:
   key:
     type: string
@@ -18,6 +18,8 @@ properties:
     $ref: ./SectionChannels.yaml
   form:
     $ref: ./SectionEnquiryForm.yaml
+  thankYou:
+    $ref: ./ContactThankYou.yaml
   showCtaBand:
     type: boolean
     description: Whether the "Before the footer" band shows on this page.
