@@ -6,8 +6,9 @@ For the product owner and the CMS (C) and web (W) phase engineers. A gap is a fi
 
 | Section | Count |
 | --- | --- |
-| 1. Decisions needed from the product owner | 6 |
+| 1. Decisions needed from the product owner | 7 |
 | 1. Recorded gaps from controller rulings | 8 |
+| 1. Notes for the C and W phases | 3 |
 | 2. CMS screen fields not covered by the spec | 21 |
 | 3. Website content with no CMS field (`x-cms: none`) | 41 |
 | 3. Untagged website fields no CMS field sets | 64 |
@@ -29,6 +30,7 @@ Raised by this gap analysis:
 4. **New sub-service screen.** reference/cms `sub-service-new` shows pillar fields (pain points, results points, handover, what you get, unlimited FAQs) that none of the 27 sub-service editors, the website sub-service pages or `SubService` have; it also lacks the sub-service hero, sections and band. Decide which design the C-phase builds (section 2).
 5. **Generic pages.** reference/cms `page-new` offers "Standard page" and "Landing page" templates with a hero, call to action and sections, but the contract serves only home, about, contact and legal pages. Decide whether new standard pages are in scope (then the contract needs a page type) or the template select should offer only "Legal page".
 6. **Thank-you page.** The /contact/thank-you page has no fixture and no endpoint: its copy is not in the contract (section 5). Decide whether it is CMS content (add it to `ContactPage`) or fixed web-app copy.
+7. **Enquiry spam protection.** The contact and inline enquiry forms show a spam-protection check ("Spam-protection check (provider to be confirmed)"), but `EnquiryRequest` has `additionalProperties: false` and no token field, so the website cannot send a challenge token. Adding a required request field after v1 ships is a breaking change, so decide the provider and the field name (for example `captchaToken`) before v1.
 
 ### Recorded gaps from controller rulings
 
@@ -42,6 +44,14 @@ Raised by this gap analysis:
 | T6 | Card images and featured images | Case-study and insight cards use a different image file (1200×751, 800×450) from the detail hero (1586×992, 1600×900). The CMS has one "Featured image", so it must serve the card size as a rendition of it. |
 | T6 | Case-study industry | `CaseStudy.industry` is required (the website groups and filters by it); the CMS case-study editor marks Industry optional. The CMS must require it before publish, or the contract must allow null. |
 | T8 | Template chrome | The legal "On this page" label is template chrome hardcoded in the web app, like the "Home" breadcrumb (section 6). |
+
+### Notes for the C and W phases
+
+| Phase | Topic | Note |
+| --- | --- | --- |
+| C, W | HTTP caching headers | The PRD says the CMS sends `ETag` and `Cache-Control: private, max-age=0` on reads, but no operation declares `ETag` or `Cache-Control` response headers or a `304 Not Modified` response. Declare them in the spec (and fixtures, if a 304 is tested) before the CMS implements conditional requests, or the contract tests cannot cover them. |
+| C | Duplicated schemas kept in step by hand | OpenAPI 3.0.3 cannot put `nullable` beside a `$ref`, so three pairs repeat a shape: `MediaNullable`/`Media`, `NavLinkNullable`/`NavLink` and `CtaBandOverride`/`Settings.footer.cta`. A change to one must be made to the other in the same PR; nothing checks it yet. |
+| W | Preview response union | `getPreview` returns a `oneOf` of 8 page schemas with no `discriminator`. The generated type is a plain union and the Zod schema tries each member, so the web preview route must pick the schema from the `{type}` path parameter it requested rather than infer it from the body. |
 
 ## 2. CMS screen fields not covered by the spec
 
@@ -256,35 +266,35 @@ Visible `<main>` text nodes of 3+ characters (outside script, style and svg) tha
 | service-brand-identity | getSubService/brand-identity.json | 0 | enquiry-form 42, optional-marker 4, sr-asterisk 1 |
 | service-brand-strategy | getSubService/brand-strategy.json | 0 | enquiry-form 43, optional-marker 4, sr-asterisk 1 |
 | service-branding | getService/branding.json | 0 | cta-band 1 |
-| service-cms | getSubService/cms.json | 0 | case-card 9, cta-band 1 |
+| service-cms | getSubService/cms.json | 0 | cta-band 1 |
 | service-content-marketing | getSubService/content-marketing.json | 0 | enquiry-form 42, optional-marker 4, sr-asterisk 1 |
 | service-custom-logo-design | getSubService/custom-logo-design.json | 0 | enquiry-form 43, optional-marker 4, sr-asterisk 1 |
 | service-digital-marketing | getService/digital-marketing.json | 0 | cta-band 1 |
-| service-e-commerce | getSubService/e-commerce.json | 0 | case-card 9, cta-band 1 |
+| service-e-commerce | getSubService/e-commerce.json | 0 | cta-band 1 |
 | service-email-marketing | getSubService/email-marketing.json | 0 | enquiry-form 42, optional-marker 4, sr-asterisk 1 |
 | service-flutter-app-development | getSubService/flutter-app-development.json | 0 | cta-band 1 |
 | service-hybrid-app-development | getSubService/hybrid-app-development.json | 0 | cta-band 1 |
 | service-java-app-development | getSubService/java-app-development.json | 0 | cta-band 1 |
 | service-kotlin-app-development | getSubService/kotlin-app-development.json | 0 | cta-band 1 |
-| service-landing-page-design | getSubService/landing-page-design.json | 0 | case-card 9, cta-band 1 |
-| service-mean-stack | getSubService/mean-stack.json | 0 | case-card 8, cta-band 1 |
-| service-mern-stack | getSubService/mern-stack.json | 0 | case-card 8, cta-band 1 |
+| service-landing-page-design | getSubService/landing-page-design.json | 0 | cta-band 1 |
+| service-mean-stack | getSubService/mean-stack.json | 0 | cta-band 1 |
+| service-mern-stack | getSubService/mern-stack.json | 0 | cta-band 1 |
 | service-mobile-app-development | getService/mobile-app-development.json | 0 | cta-band 1 |
 | service-native-app-development | getSubService/native-app-development.json | 0 | cta-band 1 |
-| service-php-framework | getSubService/php-framework.json | 0 | case-card 9, cta-band 1 |
+| service-php-framework | getSubService/php-framework.json | 0 | cta-band 1 |
 | service-ppc-management | getSubService/ppc-management.json | 0 | enquiry-form 39, optional-marker 4, sr-asterisk 1 |
 | service-react-native-app-development | getSubService/react-native-app-development.json | 0 | cta-band 1 |
 | service-rebrand-solutions | getSubService/rebrand-solutions.json | 0 | enquiry-form 42, optional-marker 4, sr-asterisk 1 |
 | service-seo-ai-optimization | getSubService/seo-ai-optimization.json | 0 | enquiry-form 41, optional-marker 4, sr-asterisk 1 |
 | service-social-media-marketing | getSubService/social-media-marketing.json | 0 | enquiry-form 39, optional-marker 4, sr-asterisk 1 |
 | service-swift-app-development | getSubService/swift-app-development.json | 0 | cta-band 1 |
-| service-ui-visual-design-system | getSubService/ui-visual-design-system.json | 0 | case-card 9, cta-band 1 |
-| service-ux-research-site-map | getSubService/ux-research-site-map.json | 0 | case-card 9, cta-band 1 |
+| service-ui-visual-design-system | getSubService/ui-visual-design-system.json | 0 | cta-band 1 |
+| service-ux-research-site-map | getSubService/ux-research-site-map.json | 0 | cta-band 1 |
 | service-web-design | getService/web-design.json | 0 | cta-band 1 |
 | service-web-development | getService/web-development.json | 0 | cta-band 1 |
-| service-website-redesign | getSubService/website-redesign.json | 0 | case-card 9, cta-band 1 |
-| service-wireframes-prototyping | getSubService/wireframes-prototyping.json | 0 | case-card 9, cta-band 1 |
-| service-wordpress | getSubService/wordpress.json | 0 | case-card 9, cta-band 1 |
+| service-website-redesign | getSubService/website-redesign.json | 0 | cta-band 1 |
+| service-wireframes-prototyping | getSubService/wireframes-prototyping.json | 0 | cta-band 1 |
+| service-wordpress | getSubService/wordpress.json | 0 | cta-band 1 |
 | services | listServices/default.json | 0 | — |
 | terms | getLegalPage/terms.json | 2 | home-crumb 1, legal-toc 2, numbered-heading 14 |
 | thank-you | (none) | 9 | — |

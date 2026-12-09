@@ -120,6 +120,29 @@ const RAISED: { topic: string; text: string }[] = [
     topic: 'Thank-you page',
     text: 'The /contact/thank-you page has no fixture and no endpoint: its copy is not in the contract (section 5). Decide whether it is CMS content (add it to `ContactPage`) or fixed web-app copy.',
   },
+  {
+    topic: 'Enquiry spam protection',
+    text: 'The contact and inline enquiry forms show a spam-protection check ("Spam-protection check (provider to be confirmed)"), but `EnquiryRequest` has `additionalProperties: false` and no token field, so the website cannot send a challenge token. Adding a required request field after v1 ships is a breaking change, so decide the provider and the field name (for example `captchaToken`) before v1.',
+  },
+];
+
+/** Contract notes for the C and W phase engineers: no product decision needed, but act on them. */
+const PHASE_NOTES: { phase: string; topic: string; text: string }[] = [
+  {
+    phase: 'C, W',
+    topic: 'HTTP caching headers',
+    text: 'The PRD says the CMS sends `ETag` and `Cache-Control: private, max-age=0` on reads, but no operation declares `ETag` or `Cache-Control` response headers or a `304 Not Modified` response. Declare them in the spec (and fixtures, if a 304 is tested) before the CMS implements conditional requests, or the contract tests cannot cover them.',
+  },
+  {
+    phase: 'C',
+    topic: 'Duplicated schemas kept in step by hand',
+    text: 'OpenAPI 3.0.3 cannot put `nullable` beside a `$ref`, so three pairs repeat a shape: `MediaNullable`/`Media`, `NavLinkNullable`/`NavLink` and `CtaBandOverride`/`Settings.footer.cta`. A change to one must be made to the other in the same PR; nothing checks it yet.',
+  },
+  {
+    phase: 'W',
+    topic: 'Preview response union',
+    text: '`getPreview` returns a `oneOf` of 8 page schemas with no `discriminator`. The generated type is a plain union and the Zod schema tries each member, so the web preview route must pick the schema from the `{type}` path parameter it requested rather than infer it from the body.',
+  },
 ];
 
 // ---------------------------------------------------------------------------------------------
@@ -443,6 +466,7 @@ export function buildReport(): { md: string; counts: Record<string, number> } {
   const counts = {
     decisions: RULINGS.filter((r) => r.question).length + RAISED.length,
     recordedRulings: RULINGS.filter((r) => !r.question).length,
+    phaseNotes: PHASE_NOTES.length,
     unmappedFields: unmappedRows.length,
     cmsNoneFields: none.length,
     untaggedFields: open.length,
@@ -468,6 +492,7 @@ export function buildReport(): { md: string; counts: Record<string, number> } {
       [
         ['1. Decisions needed from the product owner', String(counts.decisions)],
         ['1. Recorded gaps from controller rulings', String(counts.recordedRulings)],
+        ['1. Notes for the C and W phases', String(counts.phaseNotes)],
         ['2. CMS screen fields not covered by the spec', String(counts.unmappedFields)],
         ['3. Website content with no CMS field (`x-cms: none`)', String(counts.cmsNoneFields)],
         ['3. Untagged website fields no CMS field sets', String(counts.untaggedFields)],
@@ -493,6 +518,10 @@ export function buildReport(): { md: string; counts: Record<string, number> } {
   L.push('### Recorded gaps from controller rulings');
   L.push('');
   L.push(table(['Ruling', 'Topic', 'Gap and reason'], RULINGS.filter((r) => !r.question).map((r) => [r.task, r.topic, r.text])));
+  L.push('');
+  L.push('### Notes for the C and W phases');
+  L.push('');
+  L.push(table(['Phase', 'Topic', 'Note'], PHASE_NOTES.map((n) => [n.phase, n.topic, n.text])));
   L.push('');
 
   L.push('## 2. CMS screen fields not covered by the spec');
