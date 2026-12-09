@@ -1,12 +1,10 @@
-@import "tailwindcss";
+/*
+ * Tailwind's utility engine only: no default theme and no Preflight.
+ * The theme is the spec (tokens.css + theme.css); the base is the reference's own (base.css).
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/utilities.css" layer(utilities);
+
 @import "./styles/tokens.css";
 @import "./styles/theme.css";
-
-body {
-  margin: 0;
-  background: var(--color-surface-page);
-  color: var(--color-text-primary);
-  font-family: var(--font-family-body);
-  font-size: var(--font-size-body);
-  line-height: var(--line-height-body);
-}
+@import "./styles/base.css";

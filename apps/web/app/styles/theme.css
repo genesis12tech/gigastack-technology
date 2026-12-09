@@ -4,11 +4,23 @@
  * `reference` stops Tailwind emitting these as :root variables (the tokens use the same names, so an
  * emitted `--color-primary: var(--color-primary)` would refer to itself); `inline` makes utilities read
  * the token directly. Every value here is a token: never put a literal colour, size, radius or shadow here.
- * Tailwind's default palette, spacing, type scale, radii, shadows and breakpoints are removed on purpose.
+ * globals.css does not load Tailwind's default theme; --*: initial below keeps it out even if it is ever imported.
  */
 @theme inline reference {
+  --*: initial;
+
+  /* Defaults the utilities need, from the spec: transition, transition-colors, animate-spin. */
+  --default-transition-duration: var(--duration-fast);
+  --default-transition-timing-function: ease;
+  --animate-spin: spin var(--duration-spin) linear infinite;
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
   /* Colours: every solid --color-* token. Gradients are utilities below, not colours. */
-  --color-*: initial;
   --color-primary: var(--color-primary);
   --color-primary-hover: var(--color-primary-hover);
   --color-primary-subtle: var(--color-primary-subtle);
@@ -67,17 +79,14 @@
   --color-header-hover: var(--color-header-hover);
 
   /* Type: families, weights, sizes (with line heights) and their mobile sizes. */
-  --font-*: initial;
   --font-display: var(--font-family-display);
   --font-body: var(--font-family-body);
 
-  --font-weight-*: initial;
   --font-weight-regular: var(--font-weight-regular);
   --font-weight-medium: var(--font-weight-medium);
   --font-weight-semibold: var(--font-weight-semibold);
   --font-weight-bold: var(--font-weight-bold);
 
-  --text-*: initial;
   --text-display: var(--font-size-display);
   --text-display--line-height: var(--line-height-display);
   --text-display-mobile: var(--font-size-display-mobile);
@@ -103,16 +112,13 @@
   --text-caption: var(--font-size-caption);
   --text-stat: var(--font-size-stat);
 
-  --leading-*: initial;
   --leading-body: var(--line-height-body);
   --leading-small: var(--line-height-small);
   --leading-tight: var(--line-height-tight);
 
-  --tracking-*: initial;
   --tracking-eyebrow: var(--letter-spacing-eyebrow);
 
   /* Spacing: p-4 = var(--space-4). Only the reference steps exist, plus zero (p-0, inset-0). */
-  --spacing-*: initial;
   --spacing-0: 0px;
   --spacing-1: var(--space-1);
   --spacing-2: var(--space-2);
@@ -129,26 +135,22 @@
   --spacing-28: var(--space-28);
 
   /* Widths: max-w-content is the 1200 container; the others are reference measures. */
-  --container-*: initial;
   --container-content: var(--container-max);
   --container-section-head: var(--width-section-head);
   --container-reading: var(--width-reading);
 
-  --radius-*: initial;
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius-md);
   --radius-lg: var(--radius-lg);
   --radius-xl: var(--radius-xl);
   --radius-pill: var(--radius-pill);
 
-  --shadow-*: initial;
   --shadow-card: var(--shadow-card);
   --shadow-raised: var(--shadow-raised);
   --shadow-frame: var(--shadow-frame);
   --shadow-focus: var(--focus-ring);
 
   /* Breakpoints: the widths the reference switches at (max-md: = max-width 767.98px). */
-  --breakpoint-*: initial;
   --breakpoint-sm: 480px;
   --breakpoint-md: 768px;
   --breakpoint-lg: 900px;

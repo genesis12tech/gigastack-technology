@@ -54,7 +54,9 @@ describe("theme.css (Tailwind v4 mapping)", () => {
     const compiler = await compile(read("../globals.css"), {
       base: path.join(here, ".."),
       loadStylesheet: async (id, base) => {
-        const file = id === "tailwindcss" ? path.join(twDir, "index.css") : path.resolve(base, id);
+        const file = id.startsWith("tailwindcss/")
+          ? path.join(twDir, id.slice("tailwindcss/".length))
+          : path.resolve(base, id);
         return { path: file, base: path.dirname(file), content: readFileSync(file, "utf8") };
       },
     });
@@ -92,11 +94,34 @@ describe("theme.css (Tailwind v4 mapping)", () => {
     expect(text).toContain("color: transparent");
   });
 
-  it("removes Tailwind's default palette, spacing and type scale", () => {
-    const defaults = ["bg-red-500", "text-xl", "rounded-2xl", "shadow-md", "font-sans", "p-7", "max-w-7xl"];
+  it("loads none of Tailwind's default theme", () => {
+    const defaults = [
+      "bg-red-500", "text-zinc-900", "text-xl", "rounded-2xl", "shadow-md", "font-sans", "font-mono",
+      "p-7", "max-w-7xl", "blur-md", "ease-in", "drop-shadow-md", "inset-shadow-sm", "text-shadow-md",
+      "animate-bounce", "aspect-video", "perspective-near", "tracking-wide", "leading-loose",
+    ];
     const css = build(defaults);
     for (const name of defaults) expect(css, name).not.toContain(`.${name} {`);
     expect(build([])).toBe(css);
+    expect(css).not.toMatch(/--color-(red|zinc|slate)-/);
+  });
+
+  it("replaces Preflight with the reference base rules", () => {
+    const css = build([]);
+    expect(css).not.toContain("-webkit-text-size-adjust");
+    expect(css).not.toContain("::file-selector-button");
+    expect(css).toMatch(/@layer base \{[\s\S]*\* \{\s*box-sizing: border-box;/);
+    expect(css).toMatch(/h1, h2, h3, h4, p \{\s*margin: 0;/);
+    expect(css).toContain("scroll-padding-top: calc(var(--header-height) + var(--space-4))");
+    expect(css).toMatch(/@media \(prefers-reduced-motion:reduce\) \{\s*html \{\s*scroll-behavior: auto;/);
+  });
+
+  it("takes transition and spin defaults from the spec tokens", () => {
+    const css = build(["transition", "transition-colors", "animate-spin"]);
+    expect(rule(css, ".transition-colors")).toContain("var(--duration-fast)");
+    expect(rule(css, ".transition")).toContain("var(--duration-fast)");
+    expect(rule(css, ".animate-spin")).toContain("animation: spin var(--duration-spin) linear infinite");
+    expect(css).toMatch(/@keyframes spin \{\s*to \{\s*transform: rotate\(360deg\);/);
   });
 
   it("maps spacing to the --space tokens", () => {
