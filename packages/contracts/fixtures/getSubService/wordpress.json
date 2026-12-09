@@ -318,7 +318,32 @@
         "label": "All case studies",
         "href": "/case-studies"
       },
-      "caseStudy": "accounting-firm"
+      "caseStudy": {
+        "slug": "accounting-firm",
+        "href": "/case-studies/accounting-firm",
+        "sampleLabel": "Sample case study — replaced by approved work",
+        "eyebrow": "Professional services · Web Design + Development",
+        "title": "A clearer website for a 40-person accounting firm",
+        "summary": "Rebuilt service pages around the questions clients actually ask, added a three-field enquiry form and moved the site to a fast, editable CMS.",
+        "image": {
+          "url": "/images/a10e1287419a17a5.jpg",
+          "height": 751,
+          "width": 1200,
+          "alt": "Laptop and phone showing a calm professional-services website on an office desk",
+          "srcset": []
+        },
+        "stats": [
+          {
+            "value": "2.1×",
+            "label": "enquiries per month, first quarter after launch"
+          },
+          {
+            "value": "1.4 s",
+            "label": "mobile load time, down from 5.8 s"
+          }
+        ],
+        "linkLabel": "Read the case study"
+      }
     },
     {
       "type": "faq",

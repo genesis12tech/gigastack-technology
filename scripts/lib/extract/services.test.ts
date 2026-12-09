@@ -142,9 +142,13 @@ function strings(x: unknown, out: string[] = []): string[] {
 const set = (x: unknown) => new Set(strings(x).flatMap((v) => [v, ...v.split('\n\n')]));
 const norm = (t: string) => t.replace(/[ \t\n\r\f]+/g, ' ').trim();
 
-/** Case-study card strings by slug, from the resolved cards in the home and pillar fixtures. */
+/** Case-study card strings by slug, from the resolved cards in the home, pillar and sub-service fixtures. */
 function caseCards(): Map<string, Set<string>> {
-  const cards = [...extractPage('home').featuredCaseStudies, ...Object.values(services).flatMap((s) => (s.work ? [s.work.caseStudy] : []))];
+  const cards = [
+    ...extractPage('home').featuredCaseStudies,
+    ...Object.values(services).flatMap((s) => (s.work ? [s.work.caseStudy] : [])),
+    ...Object.values(subServices).flatMap((s) => s.sections.flatMap((x) => (x.type === 'work' ? [x.caseStudy] : []))),
+  ];
   return new Map(cards.map((c) => [c.slug, set(c)]));
 }
 
@@ -270,4 +274,39 @@ test('the CTA band override heading has no length limit (61 chars on ui-visual-d
   const s = subServices['ui-visual-design-system'];
   assert.equal(s.ctaBand?.heading.length, 61);
   assert.deepEqual(validateFixture(spec(), 'getSubService/ui-visual-design-system.json', s).errors, []);
+});
+
+test('sub-service work section holds the full case-study card from its own page (cms)', () => {
+  const work = subServices.cms.sections.find((x) => x.type === 'work');
+  assert.ok(work && work.type === 'work');
+  const { image, ...card } = work.caseStudy;
+  assert.deepEqual(card, {
+    slug: 'accounting-firm',
+    href: '/case-studies/accounting-firm',
+    sampleLabel: 'Sample case study — replaced by approved work',
+    eyebrow: 'Professional services · Web Design + Development',
+    title: 'A clearer website for a 40-person accounting firm',
+    summary:
+      'Rebuilt service pages around the questions clients actually ask, added a three-field enquiry form and moved the site to a fast, editable CMS.',
+    stats: [
+      { value: '2.1×', label: 'enquiries per month, first quarter after launch' },
+      { value: '1.4 s', label: 'mobile load time, down from 5.8 s' },
+    ],
+    linkLabel: 'Read the case study',
+  });
+  assert.equal(image.alt, 'Laptop and phone showing a calm professional-services website on an office desk');
+  assert.match(image.url, /^\/images\/[^/]+\.\w+$/);
+  assert.ok(existsSync(new URL(image.url.replace(/^\/images\//, ''), IMAGES)), image.url);
+  // Every sub-service work section carries a card that validates as CaseStudyCard.
+  let n = 0;
+  for (const s of Object.values(subServices)) {
+    for (const x of s.sections) {
+      if (x.type !== 'work') continue;
+      n++;
+      assert.deepEqual(validateFixture(spec(), `getSubService/${s.slug}.json`, s).errors, [], s.slug);
+      assert.equal(typeof x.caseStudy.title, 'string', s.slug);
+      assert.equal(x.caseStudy.stats.length, 2, s.slug);
+    }
+  }
+  assert.ok(n >= 10, `only ${n} sub-service work sections`);
 });

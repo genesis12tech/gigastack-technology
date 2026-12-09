@@ -172,9 +172,12 @@ test('case-study and insight references resolve to detail fixtures', () => {
         if (typeof y === 'string' && caseKey.test(k) && cs.has(y)) resolved++;
         if (typeof y === 'string' && caseKey.test(k) && !cs.has(y)) bad.push(`${f} ${p}: unknown case study ${y}`);
         if (typeof y === 'string' && insKey.test(k) && !ins.has(y)) bad.push(`${f} ${p}: unknown insight ${y}`);
+        // A resolved card (pillar work, sub-service work section): its slug must be a getCaseStudy key.
         if (y && typeof y === 'object' && !Array.isArray(y) && caseKey.test(k)) {
-          const s = (y as { slug?: string }).slug;
-          if (s && !cs.has(s)) bad.push(`${f} ${p}.slug: unknown case study ${s}`);
+          const s = (y as { slug?: unknown }).slug;
+          if (typeof s !== 'string') bad.push(`${f} ${p}: case-study card has no slug`);
+          else if (!cs.has(s)) bad.push(`${f} ${p}.slug: unknown case study ${s}`);
+          else resolved++;
         }
         walk(y, p);
       }

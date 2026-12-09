@@ -318,7 +318,32 @@
         "label": "All case studies",
         "href": "/case-studies"
       },
-      "caseStudy": "d2c-skincare"
+      "caseStudy": {
+        "slug": "d2c-skincare",
+        "href": "/case-studies/d2c-skincare",
+        "sampleLabel": "Sample case study — replaced by approved work",
+        "eyebrow": "E-commerce · Digital Marketing",
+        "title": "Fewer drop-offs at checkout for a D2C skincare brand",
+        "summary": "Audited the funnel, fixed three checkout blockers and tested new product-page layouts.",
+        "image": {
+          "url": "/images/6b405a353ef2a4b7.jpg",
+          "height": 751,
+          "width": 1200,
+          "alt": "Phone showing a skincare product page beside bottles on a stone surface",
+          "srcset": []
+        },
+        "stats": [
+          {
+            "value": "+27%",
+            "label": "checkout completion over 8 weeks"
+          },
+          {
+            "value": "−1.9 s",
+            "label": "product page load time"
+          }
+        ],
+        "linkLabel": "Read the case study"
+      }
     },
     {
       "type": "faq",

@@ -98,7 +98,7 @@ export type SubServiceSection =
   | ({ type: 'engagement'; anchor: string } & Head & {
       items: { title: string; bestFor: string; points: string[]; buttonLabel: string }[];
     })
-  | ({ type: 'work'; anchor: string } & Head & { link: Link | null; caseStudy: string })
+  | ({ type: 'work'; anchor: string } & Head & { link: Link | null; caseStudy: CaseStudyCard })
   | ({ type: 'faq'; anchor: string } & Head & { buttonLabel: string | null; items: Faq[] })
   | ({ type: 'related'; anchor: string } & Head & {
       link: Link | null;
@@ -361,7 +361,7 @@ function section(el: Element, ed: Document): SubServiceSection {
     };
   }
   if (id === 'work') {
-    return { type: 'work', anchor: id, ...head(el), link: headLink(el), caseStudy: slugOf(one(el, '.case-row a.link').getAttribute('href')!) };
+    return { type: 'work', anchor: id, ...head(el), link: headLink(el), caseStudy: caseStudyCard(one(el, '.case-row')) };
   }
   if (id === 'faq') {
     const btn = el.querySelector('.faq-split .stack a');

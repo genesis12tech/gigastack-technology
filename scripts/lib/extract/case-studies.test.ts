@@ -80,9 +80,13 @@ test('card stats are the first two results; every result is verified by the clie
   for (const c of all) for (const r of c.results) assert.deepEqual([r.verified, r.source], [true, 'client']);
 });
 
-test('summaries agree with the case-study cards on home and the pillar pages', () => {
-  const { services } = extractServices();
-  const cards = [...extractPage('home').featuredCaseStudies, ...Object.values(services).flatMap((s) => (s.work ? [s.work.caseStudy] : []))];
+test('summaries agree with the case-study cards on home, the pillar pages and the sub-service pages', () => {
+  const { services, subServices } = extractServices();
+  const cards = [
+    ...extractPage('home').featuredCaseStudies,
+    ...Object.values(services).flatMap((s) => (s.work ? [s.work.caseStudy] : [])),
+    ...Object.values(subServices).flatMap((s) => s.sections.flatMap((x) => (x.type === 'work' ? [x.caseStudy] : []))),
+  ];
   assert.ok(cards.length >= 4);
   for (const card of cards) {
     const s = list.items.find((x) => x.slug === card.slug);

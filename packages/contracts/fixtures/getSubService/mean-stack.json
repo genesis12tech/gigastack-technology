@@ -318,7 +318,32 @@
         "label": "All case studies",
         "href": "/case-studies"
       },
-      "caseStudy": "logistics-saas"
+      "caseStudy": {
+        "slug": "logistics-saas",
+        "href": "/case-studies/logistics-saas",
+        "sampleLabel": "Sample case study — replaced by approved work",
+        "eyebrow": "B2B SaaS · Development + Digital Marketing",
+        "title": "A launch site and demo funnel for a logistics SaaS",
+        "summary": "Shipped a product site in six weeks, connected demo requests to the CRM and ran a 90-day search pilot on high-intent keywords.",
+        "image": {
+          "url": "/images/25713c6149f81304.jpg",
+          "height": 751,
+          "width": 1200,
+          "alt": "Laptop showing a SaaS product site with a pricing layout, warehouse in the background",
+          "srcset": []
+        },
+        "stats": [
+          {
+            "value": "38",
+            "label": "qualified demo requests in the first 90 days"
+          },
+          {
+            "value": "6 wks",
+            "label": "from kickoff to launch"
+          }
+        ],
+        "linkLabel": "Read the case study"
+      }
     },
     {
       "type": "faq",

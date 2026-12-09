@@ -25,7 +25,7 @@ properties:
   link:
     $ref: ./NavLinkNullable.yaml
   caseStudy:
-    type: string
-    pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
-    description: Case study slug.
+    allOf:
+      - $ref: ./CaseStudyCard.yaml
+    description: The selected case study card (its slug is the CMS selection), resolved from the published case study.
     x-cms: Selected work / Case study
