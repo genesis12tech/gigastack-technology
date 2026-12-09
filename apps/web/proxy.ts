@@ -3,6 +3,7 @@ import { isInternal, MAINTENANCE_PATH, maintenanceResponse } from "@/lib/proxy/m
 import { isPreview, PREVIEW_COOKIE, previewModeId } from "@/lib/proxy/preview";
 import { matchRedirect } from "@/lib/proxy/redirects";
 import { proxyState } from "@/lib/proxy/state";
+import { cmsOrigin, contentSecurityPolicy } from "@/lib/security";
 
 /** A path no route serves: rewriting to it gets Next's own 404 (the prerendered /_not-found answers 200). */
 const NOT_A_PAGE = "/_gigastack-technology/not-a-page";
@@ -12,23 +13,29 @@ const NOT_A_PAGE = "/_gigastack-technology/not-a-page";
  * - Maintenance mode (FR-W10): every page answers 503 with the maintenance page (lib/proxy/maintenance),
  *   except for CMS users previewing in draft mode (lib/proxy/preview). /maintenance is otherwise a 404.
  * - Redirects from GET /redirects (FR-W11), 301 or 302.
+ * - The Content-Security-Policy (NFR-07) on every answer, with the custom scripts' hosts from Settings.
  * /api (the CMS revalidate webhook), Next's assets and the site's images never come here (see config).
  */
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   if (pathname === MAINTENANCE_PATH && isInternal(request)) return NextResponse.next();
 
-  const { maintenance, redirects } = await proxyState();
+  const { maintenance, redirects, scriptOrigins } = await proxyState();
+  const csp = contentSecurityPolicy({ dev: process.env.NODE_ENV !== "production", cmsOrigin: cmsOrigin(), scriptOrigins });
+  const withCsp = (res: NextResponse) => {
+    res.headers.set("Content-Security-Policy", csp);
+    return res;
+  };
 
   if (maintenance.enabled && !isPreview(request.cookies.get(PREVIEW_COOKIE)?.value, previewModeId())) {
-    return maintenanceResponse(request, maintenance.message);
+    return withCsp(await maintenanceResponse(request, maintenance.message));
   }
-  if (pathname === MAINTENANCE_PATH) return NextResponse.rewrite(new URL(NOT_A_PAGE, request.url));
+  if (pathname === MAINTENANCE_PATH) return withCsp(NextResponse.rewrite(new URL(NOT_A_PAGE, request.url)));
 
   const match = matchRedirect(redirects, pathname, search);
-  if (match) return NextResponse.redirect(new URL(match.to, request.url), match.status);
+  if (match) return withCsp(NextResponse.redirect(new URL(match.to, request.url), match.status));
 
-  return NextResponse.next();
+  return withCsp(NextResponse.next());
 }
 
 export const config = {
