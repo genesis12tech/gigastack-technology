@@ -278,6 +278,7 @@
       "items": [
         {
           "title": "Fixed-scope project",
+          "icon": "clip",
           "bestFor": "Best when requirements are clear.",
           "points": [
             "Agreed scope and milestones",
@@ -288,6 +289,7 @@
         },
         {
           "title": "Dedicated developer",
+          "icon": "users2",
           "bestFor": "Best for ongoing product work.",
           "points": [
             "Full-time or part-time developer",
@@ -298,6 +300,7 @@
         },
         {
           "title": "Support & maintenance",
+          "icon": "lifebuoy",
           "bestFor": "Best for live sites and applications.",
           "points": [
             "Security and dependency updates",
@@ -343,7 +346,8 @@
           }
         ],
         "linkLabel": "Read the case study"
-      }
+      },
+      "flipped": true
     },
     {
       "type": "faq",
@@ -388,30 +392,35 @@
       "items": [
         {
           "name": "PHP Framework",
+          "icon": "code",
           "line": "Laravel and other proven PHP frameworks.",
           "href": "/services/web-development/php-framework",
           "linkLabel": null
         },
         {
           "name": "MERN Stack",
+          "icon": "atom",
           "line": "Fast, interactive web apps built with React.",
           "href": "/services/web-development/mern-stack",
           "linkLabel": null
         },
         {
           "name": "E-Commerce",
+          "icon": "cart",
           "line": "Online stores that sell, not just list.",
           "href": "/services/web-development/e-commerce",
           "linkLabel": null
         },
         {
           "name": "WordPress",
+          "icon": "globe2",
           "line": "WordPress sites your team can update — without breaking them.",
           "href": "/services/web-development/wordpress",
           "linkLabel": null
         },
         {
           "name": "CMS",
+          "icon": "layout",
           "line": "A CMS built around how your team publishes.",
           "href": "/services/web-development/cms",
           "linkLabel": null

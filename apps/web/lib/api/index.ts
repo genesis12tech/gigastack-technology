@@ -6,7 +6,7 @@ import {
   type GetPageData, type GetServiceData,
 } from "@gigastack/api-client";
 import { cacheLife, cacheTag } from "next/cache";
-import { cmsReadClient } from "./client";
+import { cmsReadClient, mockExample } from "./client";
 import { parse, parseOrNull } from "./read";
 import { tagsFor } from "./tags";
 
@@ -41,14 +41,14 @@ export async function getNavigation() {
 export async function getPage(key: PageKey) {
   "use cache";
   cache(tagsFor.getPage(key));
-  return parse(`pages/${key}`, await sdk().getPage({ path: { key } }), zGetPageResponse);
+  return parse(`pages/${key}`, await sdk().getPage({ path: { key }, ...mockExample(key) }), zGetPageResponse);
 }
 
 /** null while the legal page is a draft or unknown. */
 export async function getLegalPage(slug: string) {
   "use cache";
   cache(tagsFor.getLegalPage(slug));
-  return parseOrNull(`legal/${slug}`, await sdk().getLegalPage({ path: { slug } }), zGetLegalPageResponse);
+  return parseOrNull(`legal/${slug}`, await sdk().getLegalPage({ path: { slug }, ...mockExample(slug) }), zGetLegalPageResponse);
 }
 
 export async function listServices() {
@@ -57,10 +57,11 @@ export async function listServices() {
   return parse("services", await sdk().listServices(), zListServicesResponse);
 }
 
+/** null while the pillar service is unpublished or unknown. */
 export async function getService(pillar: Pillar) {
   "use cache";
   cache(tagsFor.getService(pillar));
-  return parse(`services/${pillar}`, await sdk().getService({ path: { pillar } }), zGetServiceResponse);
+  return parseOrNull(`services/${pillar}`, await sdk().getService({ path: { pillar }, ...mockExample(pillar) }), zGetServiceResponse);
 }
 
 /** null while the sub-service is a draft or unknown. Tagged by slug, as the contract defines. */
@@ -69,7 +70,7 @@ export async function getSubService(pillar: Pillar, slug: string) {
   cache(tagsFor.getSubService(slug));
   return parseOrNull(
     `services/${pillar}/${slug}`,
-    await sdk().getSubService({ path: { pillar, slug } }),
+    await sdk().getSubService({ path: { pillar, slug }, ...mockExample(slug) }),
     zGetSubServiceResponse,
   );
 }
@@ -84,7 +85,7 @@ export async function listCaseStudies() {
 export async function getCaseStudy(slug: string) {
   "use cache";
   cache(tagsFor.getCaseStudy(slug));
-  return parseOrNull(`case-studies/${slug}`, await sdk().getCaseStudy({ path: { slug } }), zGetCaseStudyResponse);
+  return parseOrNull(`case-studies/${slug}`, await sdk().getCaseStudy({ path: { slug }, ...mockExample(slug) }), zGetCaseStudyResponse);
 }
 
 export async function listInsights() {
@@ -97,7 +98,7 @@ export async function listInsights() {
 export async function getInsight(slug: string) {
   "use cache";
   cache(tagsFor.getInsight(slug));
-  return parseOrNull(`insights/${slug}`, await sdk().getInsight({ path: { slug } }), zGetInsightResponse);
+  return parseOrNull(`insights/${slug}`, await sdk().getInsight({ path: { slug }, ...mockExample(slug) }), zGetInsightResponse);
 }
 
 export async function listRedirects() {

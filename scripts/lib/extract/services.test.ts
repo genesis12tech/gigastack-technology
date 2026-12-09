@@ -256,6 +256,33 @@ test('every pillar core tile has an icon key, matched by its SVG drawing', () =>
   assert.equal(services['web-design'].core.type === 'features' && services['web-design'].core.items[0].icon, 'sitemap');
 });
 
+test('pillar, engagement, related and About value cards carry their badge icon keys (W3)', () => {
+  for (const s of Object.values(services)) {
+    for (const i of s.whatYouGet) assert.notEqual(i.icon, null, `${s.slug} what you get: ${i.title}`);
+    for (const i of s.subServiceCards) assert.notEqual(i.icon, null, `${s.slug} card: ${i.name}`);
+    assert.ok(s.engagement.type === 'engagement' && s.related.type === 'related');
+    for (const i of s.engagement.items) assert.notEqual(i.icon, null, `${s.slug} engagement: ${i.title}`);
+    for (const i of s.related.items) assert.notEqual(i.icon, null, `${s.slug} related: ${i.name}`);
+  }
+  const wd = services['web-development'];
+  assert.deepEqual(wd.subServiceCards.map((c) => c.icon), ['listcheck', 'layers2', 'atom', 'cart', 'globe2', 'layout']);
+  assert.ok(wd.engagement.type === 'engagement');
+  assert.deepEqual(wd.engagement.items.map((i) => i.icon), ['clip', 'users2', 'lifebuoy']);
+  const about = extractPage('about');
+  assert.deepEqual(about.values.items.map((i) => i.icon), ['lightbulb', 'shield', 'award', 'heart', 'trendingup']);
+  assert.deepEqual(about.commitments.items.map((i) => i.icon), [null, null, null]);
+});
+
+test('case rows keep the reference .is-flipped: web-development, mean-stack and mern-stack only (W3)', () => {
+  const pillars = Object.values(services).filter((s) => s.work?.flipped).map((s) => s.slug);
+  assert.deepEqual(pillars, ['web-development']);
+  const subs = Object.values(subServices)
+    .filter((s) => s.sections.some((x) => x.type === 'work' && x.flipped))
+    .map((s) => s.slug)
+    .sort();
+  assert.deepEqual(subs, ['mean-stack', 'mern-stack']);
+});
+
 test('hub SEO uses the shared Seo: the 80-char title is null (Settings default), the description is kept', () => {
   assert.equal(list.hub.seo.metaTitle, null);
   assert.equal(list.hub.seo.metaDescription, loadPage('gigastack-technology-services.html').querySelector('head meta[name=description]')!.getAttribute('content'));

@@ -86,42 +86,49 @@
   "subServiceCards": [
     {
       "name": "Hybrid App Development",
+      "icon": "layers",
       "line": "Ionic and Capacitor apps that reuse your web code and skills.",
       "href": "/services/mobile-app-development/hybrid-app-development",
       "linkLabel": "Explore Hybrid App Development"
     },
     {
       "name": "Swift",
+      "icon": "smartphone",
       "line": "Native iPhone and iPad apps in Swift and SwiftUI.",
       "href": "/services/mobile-app-development/swift-app-development",
       "linkLabel": "Explore Swift"
     },
     {
       "name": "React Native",
+      "icon": "atom",
       "line": "Native screens on iOS and Android from one React codebase.",
       "href": "/services/mobile-app-development/react-native-app-development",
       "linkLabel": "Explore React Native"
     },
     {
       "name": "Kotlin",
+      "icon": "smartphone",
       "line": "Native Android apps in Kotlin and Jetpack Compose.",
       "href": "/services/mobile-app-development/kotlin-app-development",
       "linkLabel": "Explore Kotlin"
     },
     {
       "name": "Flutter",
+      "icon": "sparkles",
       "line": "Custom, on-brand apps for iOS, Android and web.",
       "href": "/services/mobile-app-development/flutter-app-development",
       "linkLabel": "Explore Flutter"
     },
     {
       "name": "Java",
+      "icon": "code",
       "line": "Maintenance and modernisation for Java Android apps.",
       "href": "/services/mobile-app-development/java-app-development",
       "linkLabel": "Explore Java"
     },
     {
       "name": "Native App Development",
+      "icon": "cpu",
       "line": "Separate Swift and Kotlin apps for the best performance.",
       "href": "/services/mobile-app-development/native-app-development",
       "linkLabel": "Explore Native App Development"
@@ -209,6 +216,7 @@
     "items": [
       {
         "title": "Fixed-scope release",
+        "icon": "clip",
         "bestFor": "Best for a new app or a defined first version.",
         "points": [
           "Agreed scope and milestones",
@@ -219,6 +227,7 @@
       },
       {
         "title": "Dedicated app team",
+        "icon": "users2",
         "bestFor": "Best for products that ship every few weeks.",
         "points": [
           "Developers, QA and design as needed",
@@ -229,6 +238,7 @@
       },
       {
         "title": "App care plan",
+        "icon": "lifebuoy",
         "bestFor": "Best for a live app that must keep working.",
         "points": [
           "Updates for each new iOS and Android",
@@ -367,18 +377,21 @@
     "items": [
       {
         "name": "Web Development",
+        "icon": "code",
         "line": "APIs, admin panels and websites that work with your app.",
         "href": "/services/web-development",
         "linkLabel": "Explore service"
       },
       {
         "name": "Web Design",
+        "icon": "pencilruler",
         "line": "Product design and design systems shared across app and web.",
         "href": "/services/web-design",
         "linkLabel": "Explore service"
       },
       {
         "name": "Digital Marketing",
+        "icon": "chart",
         "line": "App store optimisation and campaigns that bring in users.",
         "href": "/services/digital-marketing",
         "linkLabel": "Explore service"
@@ -412,18 +425,22 @@
   "whatYouGet": [
     {
       "title": "Native iOS & Android",
+      "icon": "smartphone",
       "line": "Swift, Kotlin and Java when performance and device features matter."
     },
     {
       "title": "Cross-platform builds",
+      "icon": "layers",
       "line": "React Native, Flutter or hybrid — one codebase for both stores."
     },
     {
       "title": "App store release",
+      "icon": "store",
       "line": "Store listings, review and launch handled for you."
     },
     {
       "title": "Care after launch",
+      "icon": "lifebuoy",
       "line": "Updates for new OS versions, fixes and usage analytics."
     }
   ],

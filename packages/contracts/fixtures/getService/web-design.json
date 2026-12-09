@@ -86,30 +86,35 @@
   "subServiceCards": [
     {
       "name": "UX research & site map",
+      "icon": "sitemap",
       "line": "Buyer questions, analytics and interviews turned into a page plan.",
       "href": "/services/web-design/ux-research-site-map",
       "linkLabel": "Explore UX research"
     },
     {
       "name": "Wireframes & prototyping",
+      "icon": "layout",
       "line": "Clickable wireframes that settle structure and content before visual design.",
       "href": "/services/web-design/wireframes-prototyping",
       "linkLabel": "Explore wireframes"
     },
     {
       "name": "UI & visual design system",
+      "icon": "palette",
       "line": "Colours, type and components your team can reuse on every page.",
       "href": "/services/web-design/ui-visual-design-system",
       "linkLabel": "Explore design systems"
     },
     {
       "name": "Landing page design",
+      "icon": "target",
       "line": "Single-goal pages for campaigns and launches, built to convert.",
       "href": "/services/web-design/landing-page-design",
       "linkLabel": "Explore landing pages"
     },
     {
       "name": "Website redesign",
+      "icon": "refresh",
       "line": "A clearer site that keeps what works — rankings, content and recognition.",
       "href": "/services/web-design/website-redesign",
       "linkLabel": "Explore redesigns"
@@ -189,7 +194,8 @@
         }
       ],
       "linkLabel": "Read the case study"
-    }
+    },
+    "flipped": false
   },
   "process": {
     "type": "process",
@@ -233,6 +239,7 @@
     "items": [
       {
         "title": "Fixed-scope project",
+        "icon": "clip",
         "bestFor": "Best for a new site or a full redesign.",
         "points": [
           "Delivered as the Launch offer",
@@ -243,6 +250,7 @@
       },
       {
         "title": "Dedicated designer",
+        "icon": "users2",
         "bestFor": "Best for ongoing product or marketing work.",
         "points": [
           "Full-time or part-time designer",
@@ -253,6 +261,7 @@
       },
       {
         "title": "Design support plan",
+        "icon": "lifebuoy",
         "bestFor": "Best for a live site that keeps growing.",
         "points": [
           "New pages and landing pages each month",
@@ -391,18 +400,21 @@
     "items": [
       {
         "name": "Web Development",
+        "icon": "code",
         "line": "Fast, secure sites and applications built from your designs — and yours to own.",
         "href": "/services/web-development",
         "linkLabel": "Explore service"
       },
       {
         "name": "Branding",
+        "icon": "pentool",
         "line": "Strategy, identity and a custom logo that make you easy to remember.",
         "href": "/services/branding",
         "linkLabel": "Explore service"
       },
       {
         "name": "Digital Marketing",
+        "icon": "chart",
         "line": "Search, content and paid campaigns measured in qualified enquiries.",
         "href": "/services/digital-marketing",
         "linkLabel": "Explore service"
@@ -436,18 +448,22 @@
   "whatYouGet": [
     {
       "title": "Site map & page plan",
+      "icon": "sitemap",
       "line": "Every page has one job and one clear next step."
     },
     {
       "title": "Wireframes you can click",
+      "icon": "layout",
       "line": "Agree structure and content before any visual design."
     },
     {
       "title": "Visual design system",
+      "icon": "palette",
       "line": "Colours, type and components your team can reuse."
     },
     {
       "title": "Proof built in",
+      "icon": "clip",
       "line": "Case studies, numbers and logos placed where doubts appear."
     }
   ],

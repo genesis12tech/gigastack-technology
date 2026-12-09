@@ -86,36 +86,42 @@
   "subServiceCards": [
     {
       "name": "PHP Framework",
+      "icon": "listcheck",
       "line": "Laravel and other proven PHP frameworks for custom applications, APIs and admin systems.",
       "href": "/services/web-development/php-framework",
       "linkLabel": "Explore PHP Framework"
     },
     {
       "name": "MEAN Stack",
+      "icon": "layers2",
       "line": "MongoDB, Express, Angular and Node.js for data-rich, single-page business applications.",
       "href": "/services/web-development/mean-stack",
       "linkLabel": "Explore MEAN Stack"
     },
     {
       "name": "MERN Stack",
+      "icon": "atom",
       "line": "MongoDB, Express, React and Node.js for fast, interactive web apps and dashboards.",
       "href": "/services/web-development/mern-stack",
       "linkLabel": "Explore MERN Stack"
     },
     {
       "name": "E-Commerce",
+      "icon": "cart",
       "line": "Online stores with clear product pages, a checkout that converts and order management.",
       "href": "/services/web-development/e-commerce",
       "linkLabel": "Explore E-Commerce"
     },
     {
       "name": "WordPress",
+      "icon": "globe2",
       "line": "Custom WordPress themes and plugins your team can edit — without a page builder’s bloat.",
       "href": "/services/web-development/wordpress",
       "linkLabel": "Explore WordPress"
     },
     {
       "name": "CMS",
+      "icon": "layout",
       "line": "Structured content models on Laravel or a headless CMS, so every page is easy to update.",
       "href": "/services/web-development/cms",
       "linkLabel": "Explore CMS"
@@ -195,7 +201,8 @@
         }
       ],
       "linkLabel": "Read the case study"
-    }
+    },
+    "flipped": true
   },
   "process": {
     "type": "process",
@@ -239,6 +246,7 @@
     "items": [
       {
         "title": "Fixed-scope build",
+        "icon": "clip",
         "bestFor": "Best for a new site or a full rebuild.",
         "points": [
           "Delivered as the Launch offer",
@@ -249,6 +257,7 @@
       },
       {
         "title": "Dedicated developer",
+        "icon": "users2",
         "bestFor": "Best for ongoing product or site work.",
         "points": [
           "Full-time or part-time developer",
@@ -259,6 +268,7 @@
       },
       {
         "title": "Care & support plan",
+        "icon": "lifebuoy",
         "bestFor": "Best for a live site after launch.",
         "points": [
           "Monthly framework and CMS updates",
@@ -397,18 +407,21 @@
     "items": [
       {
         "name": "Web Design",
+        "icon": "pencilruler",
         "line": "Websites people understand in seconds — structure, copy and design that earn the enquiry.",
         "href": "/services/web-design",
         "linkLabel": "Explore service"
       },
       {
         "name": "Digital Marketing",
+        "icon": "chart",
         "line": "Search, content and paid campaigns measured in qualified enquiries.",
         "href": "/services/digital-marketing",
         "linkLabel": "Explore service"
       },
       {
         "name": "Mobile App Development",
+        "icon": "smartphone",
         "line": "iOS and Android apps, native or cross-platform, built to fit your product.",
         "href": "/services/mobile-app-development",
         "linkLabel": "Explore service"
@@ -442,18 +455,22 @@
   "whatYouGet": [
     {
       "title": "Responsive build",
+      "icon": "devices",
       "line": "Pages that work on every screen from 320 px up."
     },
     {
       "title": "Editable CMS",
+      "icon": "pen",
       "line": "Your team updates text, images and SEO without a developer."
     },
     {
       "title": "Enquiry form that never lies",
+      "icon": "inboxcheck",
       "line": "Leads are saved before anyone sees “success”."
     },
     {
       "title": "Speed & accessibility checks",
+      "icon": "gauge",
       "line": "Mobile Lighthouse 90+ target and WCAG 2.2 AA tests."
     }
   ],

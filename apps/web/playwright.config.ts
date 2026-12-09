@@ -23,6 +23,8 @@ export default defineConfig({
     { name: "styleguide", testMatch: /styleguide\.spec\.ts/, dependencies: ["reference"] },
     // e2e/shell/*.spec.ts other than its reference.spec.ts.
     { name: "shell", testMatch: /shell[\\/](?!reference\.)[^\\/]+\.spec\.ts$/, dependencies: ["reference"] },
+    // e2e/pages/*.spec.ts (W3) other than its reference.spec.ts.
+    { name: "pages", testMatch: /pages[\\/](?!reference\.)[^\\/]+\.spec\.ts$/, dependencies: ["reference"] },
   ],
   webServer: [
     {
@@ -36,7 +38,7 @@ export default defineConfig({
       // /styleguide is dev-only.
       command: `pnpm exec next dev --port ${PORT}`,
       url: `http://localhost:${PORT}/styleguide`,
-      env: { CMS_API_URL: MOCK, CMS_API_READ_TOKEN: "mock" },
+      env: { CMS_API_URL: MOCK, CMS_API_READ_TOKEN: "mock", CMS_API_MOCK: "1" },
       reuseExistingServer: !process.env.CI,
       timeout: 180_000,
     },

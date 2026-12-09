@@ -3,6 +3,7 @@
 import { isDeepStrictEqual } from 'node:util';
 import { CMS_DIR, loadPage, media, txt, txtOrNull, type Media } from './dom.ts';
 import { hrefFor, routeFor } from './navigation.ts';
+import { badgeIcon } from './services.ts';
 import { extractSettings } from './settings.ts';
 
 export type PageKey = 'home' | 'about' | 'contact';
@@ -27,7 +28,7 @@ export type SectionHero = {
 };
 export type SectionHead = { eyebrow: string | null; heading: string; intro: string | null; link: Link | null };
 type ProcessStep = { number: string; title: string; text: string };
-type Cards = { head: SectionHead; items: { title: string; text: string }[] };
+type Cards = { head: SectionHead; items: { title: string; icon: string | null; text: string }[] };
 type CaseStudyCard = {
   slug: string;
   href: string;
@@ -154,7 +155,7 @@ const steps = (root: Element): ProcessStep[] =>
 
 const cards = (section: Element): Cards => ({
   head: sectionHead(section),
-  items: all(section, 'article').map((a) => ({ title: txt(one(a, 'h3')), text: txt(one(a, 'p')) })),
+  items: all(section, 'article').map((a) => ({ title: txt(one(a, 'h3')), icon: badgeIcon(a), text: txt(one(a, 'p')) })),
 });
 
 /** Whether the reference page shows the "Before the footer" band. */

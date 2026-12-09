@@ -7,7 +7,7 @@ const cacheTag = vi.fn();
 vi.mock("next/cache", () => ({ cacheLife, cacheTag }));
 
 const sdk = { getSettings: vi.fn(), getLegalPage: vi.fn(), getSubService: vi.fn() };
-vi.mock("./client", () => ({ cmsReadClient: () => ({ sdk }) }));
+vi.mock("./client", () => ({ cmsReadClient: () => ({ sdk }), mockExample: () => ({}) }));
 
 const api = await import("./index");
 

@@ -10,7 +10,7 @@ For the product owner and the CMS (C) and web (W) phase engineers. A gap is a fi
 | 1. Recorded gaps from controller rulings | 8 |
 | 1. Notes for the C and W phases | 3 |
 | 2. CMS screen fields not covered by the spec | 21 |
-| 3. Website content with no CMS field (`x-cms: none`) | 41 |
+| 3. Website content with no CMS field (`x-cms: none`) | 48 |
 | 3. Untagged website fields no CMS field sets | 64 |
 | 4. Limit mismatches: ruled differences | 5 |
 | 4. Limit mismatches: defects | 3 |
@@ -100,7 +100,7 @@ Ruling (a) asked for the list-screen filters to map to the list schemas’ filte
 
 ## 3. Website content with no CMS field
 
-The contract holds this content because the website renders it (reference wins). No CMS screen edits it. Per ruling T5 the CMS phase either adds editor fields or treats it as seeded-only (decision 2). 41 fields are tagged `x-cms: none`:
+The contract holds this content because the website renders it (reference wins). No CMS screen edits it. Per ruling T5 the CMS phase either adds editor fields or treats it as seeded-only (decision 2). 48 fields are tagged `x-cms: none`:
 
 | Schema | Fields (`x-cms: none`) |
 | --- | --- |
@@ -111,10 +111,14 @@ The contract holds this content because the website renders it (reference wins).
 | Insight | `name`, `breadcrumb`, `publishedOn`, `author`, `labels` |
 | InsightSummary | `publishedOn`, `linkLabel` |
 | InsightsHub | `(whole schema)` |
-| Service | `breadcrumb`, `eyebrow`, `buttons`, `notes`, `sectionHeads`, `subServiceCards`, `servicesHelp`, `offerCard`, `stats`, `handoverQuote`, `work`, `process`, `engagement`, `stack`, `core`, `related` |
+| SectionCards | `items[].icon` |
+| Service | `breadcrumb`, `eyebrow`, `buttons`, `notes`, `sectionHeads`, `subServiceCards`, `subServiceCards[].icon`, `servicesHelp`, `offerCard`, `stats`, `handoverQuote`, `work`, `work.flipped`, `process`, `engagement`, `stack`, `core`, `related`, `whatYouGet[].icon` |
 | ServicesHub | `(whole schema)` |
 | Settings | `seo.notFound.buttons`, `seo.notFound.link` |
 | SubService | `breadcrumb` |
+| SubServiceSectionEngagement | `items[].icon` |
+| SubServiceSectionRelated | `items[].icon` |
+| SubServiceSectionWork | `flipped` |
 
 ### Untagged website fields no CMS field sets
 

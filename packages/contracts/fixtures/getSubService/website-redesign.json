@@ -278,6 +278,7 @@
       "items": [
         {
           "title": "Fixed-scope project",
+          "icon": "clip",
           "bestFor": "Best for a defined piece of design work.",
           "points": [
             "Agreed scope and milestones",
@@ -288,6 +289,7 @@
         },
         {
           "title": "Dedicated designer",
+          "icon": "users2",
           "bestFor": "Best for ongoing product or marketing work.",
           "points": [
             "Full-time or part-time designer",
@@ -298,6 +300,7 @@
         },
         {
           "title": "Design support plan",
+          "icon": "lifebuoy",
           "bestFor": "Best for a live site that keeps growing.",
           "points": [
             "New pages and landing pages each month",
@@ -343,7 +346,8 @@
           }
         ],
         "linkLabel": "Read the case study"
-      }
+      },
+      "flipped": false
     },
     {
       "type": "faq",
@@ -388,30 +392,35 @@
       "items": [
         {
           "name": "Web Development",
+          "icon": "code",
           "line": "We build what we design.",
           "href": "/services/web-development",
           "linkLabel": null
         },
         {
           "name": "UX research & site map",
+          "icon": "sitemap",
           "line": "Know what buyers need before you design a page.",
           "href": "/services/web-design/ux-research-site-map",
           "linkLabel": null
         },
         {
           "name": "Wireframes & prototyping",
+          "icon": "layout",
           "line": "Agree the structure before anything is designed.",
           "href": "/services/web-design/wireframes-prototyping",
           "linkLabel": null
         },
         {
           "name": "UI & visual design system",
+          "icon": "palette",
           "line": "A design system that keeps every page consistent.",
           "href": "/services/web-design/ui-visual-design-system",
           "linkLabel": null
         },
         {
           "name": "Landing page design",
+          "icon": "target",
           "line": "Landing pages with one goal and one next step.",
           "href": "/services/web-design/landing-page-design",
           "linkLabel": null

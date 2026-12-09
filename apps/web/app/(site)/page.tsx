@@ -1,20 +1,29 @@
-import { Container, Section } from "@/components/ui";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Home } from "@/components/sections/home";
 import { CtaBand } from "@/components/shell/cta-band";
-import { getSettings } from "@/lib/api";
+import { getPage, getSettings } from "@/lib/api";
+import { pageMetadata } from "@/lib/metadata";
 import { ctaBand } from "@/lib/shell";
 
-// Placeholder until W3 ports the home page from reference/website. The CTA band is the home page's
-// (section#contact), shown here so the shell gate can compare it.
-export default async function Home() {
-  const settings = await getSettings();
-  const band = ctaBand(settings.footer.cta, { path: "/" });
+async function load() {
+  const [page, settings] = await Promise.all([getPage("home"), getSettings()]);
+  return { page: page.key === "home" ? page : null, settings };
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { page, settings } = await load();
+  return page ? pageMetadata(page.seo, settings) : {};
+}
+
+/** reference/website home. The CTA band is the page's last section (section#contact). */
+export default async function HomeRoute() {
+  const { page, settings } = await load();
+  if (!page) notFound();
+  const band = ctaBand(settings.footer.cta, { path: "/", showCtaBand: page.showCtaBand, ctaBand: page.ctaBand });
   return (
     <>
-      <Section>
-        <Container>
-          <h1 className="type-h1">Gigastack Technology</h1>
-        </Container>
-      </Section>
+      <Home page={page} homepage={settings.homepage} />
       {band && <CtaBand copy={band} id="contact" />}
     </>
   );

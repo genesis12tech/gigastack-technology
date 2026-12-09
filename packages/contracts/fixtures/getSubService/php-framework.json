@@ -278,6 +278,7 @@
       "items": [
         {
           "title": "Fixed-scope project",
+          "icon": "clip",
           "bestFor": "Best when requirements are clear.",
           "points": [
             "Agreed scope and milestones",
@@ -288,6 +289,7 @@
         },
         {
           "title": "Dedicated developer",
+          "icon": "users2",
           "bestFor": "Best for ongoing product work.",
           "points": [
             "Full-time or part-time developer",
@@ -298,6 +300,7 @@
         },
         {
           "title": "Support & maintenance",
+          "icon": "lifebuoy",
           "bestFor": "Best for live applications.",
           "points": [
             "Security and framework updates",
@@ -343,7 +346,8 @@
           }
         ],
         "linkLabel": "Read the case study"
-      }
+      },
+      "flipped": false
     },
     {
       "type": "faq",

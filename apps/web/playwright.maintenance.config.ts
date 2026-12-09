@@ -32,7 +32,7 @@ export default defineConfig({
     {
       command: `pnpm exec next build && pnpm exec next start --port ${PORT}`,
       url: `http://localhost:${PORT}/favicon.ico`,
-      env: { CMS_API_URL: STUB, CMS_API_READ_TOKEN: "mock" },
+      env: { CMS_API_URL: STUB, CMS_API_READ_TOKEN: "mock", CMS_API_MOCK: "1" },
       reuseExistingServer: false,
       timeout: 600_000,
     },

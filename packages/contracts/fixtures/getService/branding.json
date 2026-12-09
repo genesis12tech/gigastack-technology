@@ -86,24 +86,28 @@
   "subServiceCards": [
     {
       "name": "Brand Strategy",
+      "icon": "compass",
       "line": "Positioning, research, audiences and messaging — the thinking before design.",
       "href": "/services/branding/brand-strategy",
       "linkLabel": "Explore Brand Strategy"
     },
     {
       "name": "Brand Identity",
+      "icon": "palette",
       "line": "Logo suite, colour, type, imagery and brand guidelines as one system.",
       "href": "/services/branding/brand-identity",
       "linkLabel": "Explore Brand Identity"
     },
     {
       "name": "Custom Logo Design",
+      "icon": "pentool",
       "line": "Original concepts, refined with you, with every version and file.",
       "href": "/services/branding/custom-logo-design",
       "linkLabel": "Explore Custom Logo Design"
     },
     {
       "name": "Rebrand Solutions",
+      "icon": "refresh",
       "line": "Evaluate, refresh or rebuild — and roll out without losing recognition.",
       "href": "/services/branding/rebrand-solutions",
       "linkLabel": "Explore Rebrand Solutions"
@@ -191,6 +195,7 @@
     "items": [
       {
         "title": "Fixed-scope project",
+        "icon": "clip",
         "bestFor": "Best for a new brand or a full rebrand.",
         "points": [
           "Agreed scope and milestones",
@@ -201,6 +206,7 @@
       },
       {
         "title": "Brand refresh",
+        "icon": "palette",
         "bestFor": "Best when the brand needs updating, not replacing.",
         "points": [
           "Evaluation of what to keep",
@@ -211,6 +217,7 @@
       },
       {
         "title": "Ongoing brand support",
+        "icon": "lifebuoy",
         "bestFor": "Best for growing teams that create a lot.",
         "points": [
           "New templates and assets monthly",
@@ -349,18 +356,21 @@
     "items": [
       {
         "name": "Web Design",
+        "icon": "pencilruler",
         "line": "Websites people understand in seconds — designed in your new identity.",
         "href": "/services/web-design",
         "linkLabel": "Explore service"
       },
       {
         "name": "Digital Marketing",
+        "icon": "chart",
         "line": "Search, content and paid campaigns that put the brand to work.",
         "href": "/services/digital-marketing",
         "linkLabel": "Explore service"
       },
       {
         "name": "Web Development",
+        "icon": "code",
         "line": "Fast, secure sites built from your brand and design system.",
         "href": "/services/web-development",
         "linkLabel": "Explore service"
@@ -394,18 +404,22 @@
   "whatYouGet": [
     {
       "title": "A clear position",
+      "icon": "compass",
       "line": "Who you serve and why you are the better choice."
     },
     {
       "title": "A complete identity",
+      "icon": "palette",
       "line": "Logo, colour, type and imagery that work together."
     },
     {
       "title": "Brand guidelines",
+      "icon": "file",
       "line": "Rules any designer, supplier or new hire can follow."
     },
     {
       "title": "Files you own",
+      "icon": "key",
       "line": "Every file and right, handed over in your name."
     }
   ],
