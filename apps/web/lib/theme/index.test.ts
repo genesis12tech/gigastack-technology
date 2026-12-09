@@ -13,9 +13,9 @@ vi.mock("@/lib/fonts", () => ({
   }),
 }));
 
-const { getThemeCss } = await import("./index");
+const { getTheme } = await import("./index");
 
-describe("getThemeCss", () => {
+describe("getTheme", () => {
   beforeEach(() => {
     getSettings.mockReset();
     cacheLife.mockReset();
@@ -23,21 +23,26 @@ describe("getThemeCss", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
   });
 
-  it("builds the theme from published settings, using their fonts", async () => {
+  it("builds the theme from published settings, using their fonts and dark-mode policy", async () => {
     const settings = structuredClone(fixture);
     settings.theme.tokens.light["--color-primary"] = "#123456";
     settings.theme.fonts.heading = "Poppins";
+    settings.brand.darkMode = "light";
     getSettings.mockResolvedValue(settings);
-    const css = await getThemeCss();
+    const { css, darkMode } = await getTheme();
+    expect(darkMode).toBe("light");
     expect(css).toContain("--color-primary:#123456");
     expect(css).toContain("--font-family-display:'Poppins'");
     expect(cacheTag).toHaveBeenCalledWith("settings");
     expect(cacheLife).toHaveBeenCalledWith("max");
   });
 
-  it("falls back to packages/tokens and the default fonts when the API fails", async () => {
+  it("falls back to packages/tokens, the default fonts and the reference toggle when the API fails", async () => {
     getSettings.mockRejectedValue(new Error("ECONNREFUSED"));
-    expect(await getThemeCss()).toBe(":root{--font-family-display:'Sora';--font-family-body:'Manrope'}");
+    expect(await getTheme()).toEqual({
+      css: ":root{--font-family-display:'Sora';--font-family-body:'Manrope'}",
+      darkMode: "toggle",
+    });
     expect(console.error).toHaveBeenCalledOnce();
     expect(cacheTag).toHaveBeenCalledWith("settings");
     expect(cacheLife).toHaveBeenCalledWith("minutes");

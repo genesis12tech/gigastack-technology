@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { getThemeCss } from "@/lib/theme";
+import { ThemeProvider } from "next-themes";
+import { getTheme } from "@/lib/theme";
+import { themeProviderProps } from "@/lib/theme/dark-mode";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -8,15 +10,19 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  // Published theme (Settings.theme) over the packages/tokens defaults in globals.css.
-  const themeCss = await getThemeCss();
+  // Published theme (Settings.theme) over the packages/tokens defaults in globals.css, and the
+  // Settings.brand.darkMode policy (FR-W03, FR-W04).
+  const theme = await getTheme();
 
   return (
-    <html lang="en">
+    // next-themes sets data-theme before hydration.
+    <html lang="en" suppressHydrationWarning>
       <head>
-        <style id="theme" dangerouslySetInnerHTML={{ __html: themeCss }} />
+        <style id="theme" dangerouslySetInnerHTML={{ __html: theme.css }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <ThemeProvider {...themeProviderProps(theme.darkMode)}>{children}</ThemeProvider>
+      </body>
     </html>
   );
 }
