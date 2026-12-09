@@ -4,6 +4,7 @@ import webDesign from "@gigastack/contracts/fixtures/getService/web-design.json"
 import landing from "@gigastack/contracts/fixtures/getSubService/landing-page-design.json";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { pageMetadata } from "@/lib/metadata";
+import { ogCard } from "@/lib/seo/og";
 
 // W3 routes: generateStaticParams lists what the API publishes; unknown slugs and a sub-service under the
 // wrong pillar are notFound(); metadata comes from the page's Seo through Settings.
@@ -40,7 +41,7 @@ describe("/services/[pillar]", () => {
 
   it("takes its metadata from the pillar's Seo", async () => {
     expect(await pillarRoute.generateMetadata(params({ pillar: "web-design" }))).toEqual(
-      pageMetadata(webDesign.seo, settings as never, { path: webDesign.href }),
+      pageMetadata(webDesign.seo, settings as never, { path: webDesign.href, og: ogCard("service", ["web-design"], webDesign.headline) }),
     );
   });
 });

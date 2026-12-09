@@ -4,6 +4,7 @@ import { CaseStudyArticle } from "@/components/sections/case-studies";
 import { CtaBand } from "@/components/shell/cta-band";
 import { getCaseStudy, getSettings, listCaseStudies } from "@/lib/api";
 import { pageMetadata } from "@/lib/metadata";
+import { ogCard } from "@/lib/seo/og";
 import { ctaBand } from "@/lib/shell";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -17,7 +18,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const [study, settings] = await Promise.all([getCaseStudy(slug), getSettings()]);
-  return study ? pageMetadata(study.seo, settings, { path: study.href }) : {};
+  return study ? pageMetadata(study.seo, settings, { path: study.href, og: ogCard("case-study", [study.slug], study.title) }) : {};
 }
 
 /** reference/website case-study-<slug>. */

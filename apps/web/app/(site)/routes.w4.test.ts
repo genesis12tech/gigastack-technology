@@ -6,6 +6,7 @@ import formFixes from "@gigastack/contracts/fixtures/getInsight/enquiry-form-fix
 import contact from "@gigastack/contracts/fixtures/getPage/contact.json";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { pageMetadata } from "@/lib/metadata";
+import { ogCard } from "@/lib/seo/og";
 
 // W4 routes: generateStaticParams lists what the API publishes; unknown slugs are notFound(); metadata
 // comes from the page's Seo through Settings.
@@ -59,7 +60,7 @@ describe("/case-studies/[slug]", async () => {
   it("renders a published case study with metadata from its Seo", async () => {
     await expect(detail.default(params({ slug: "accounting-firm" }))).resolves.toBeTruthy();
     expect(await detail.generateMetadata(params({ slug: "accounting-firm" }))).toEqual(
-      pageMetadata(accounting.seo, settings as never, { path: accounting.href }),
+      pageMetadata(accounting.seo, settings as never, { path: accounting.href, og: ogCard("case-study", ["accounting-firm"], accounting.title) }),
     );
   });
 });
@@ -91,7 +92,12 @@ describe("/insights/[slug]", async () => {
   it("renders a published article with metadata from its Seo", async () => {
     await expect(detail.default(params({ slug: "enquiry-form-fixes" }))).resolves.toBeTruthy();
     expect(await detail.generateMetadata(params({ slug: "enquiry-form-fixes" }))).toEqual(
-      pageMetadata(formFixes.seo, settings as never, { path: formFixes.href, type: "article", publishedTime: formFixes.publishedOn }),
+      pageMetadata(formFixes.seo, settings as never, {
+        path: formFixes.href,
+        type: "article",
+        publishedTime: formFixes.publishedOn,
+        og: ogCard("insight", ["enquiry-form-fixes"], formFixes.title),
+      }),
     );
   });
 });

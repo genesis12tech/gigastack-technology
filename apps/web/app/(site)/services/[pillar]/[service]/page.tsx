@@ -4,6 +4,7 @@ import { SubServicePage } from "@/components/sections/sub-service";
 import { CtaBand } from "@/components/shell/cta-band";
 import { getPage, getSettings, getSubService, listServices } from "@/lib/api";
 import { pageMetadata } from "@/lib/metadata";
+import { ogCard } from "@/lib/seo/og";
 import { ctaBand } from "@/lib/shell";
 
 type Props = { params: Promise<{ pillar: string; service: string }> };
@@ -23,7 +24,7 @@ async function load(pillar: string, slug: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { pillar, service } = await params;
   const [page, settings] = await Promise.all([load(pillar, service), getSettings()]);
-  return page ? pageMetadata(page.seo, settings, { path: page.href }) : {};
+  return page ? pageMetadata(page.seo, settings, { path: page.href, og: ogCard("sub-service", [page.pillar, page.slug], page.hero.headline) }) : {};
 }
 
 /** reference/website service-<sub-service>, in one of three layouts. */
