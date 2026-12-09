@@ -2,7 +2,7 @@ import type { Media, NavLink, ProcessStep, SectionHead as SectionHeadData, Secti
 import { ArrowRight, Check } from "lucide-react";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
-import { Breadcrumbs, Button, type Crumb, Eyebrow, ICON_STROKE, iconSize } from "@/components/ui";
+import { Breadcrumbs, Button, Card, type Crumb, Eyebrow, ICON_STROKE, iconSize } from "@/components/ui";
 import { splitHighlight } from "@/lib/shell";
 import { cn } from "@/lib/utils";
 
@@ -117,6 +117,31 @@ export function IconBadge({ children, className }: { children: ReactNode; classN
     >
       {children}
     </div>
+  );
+}
+
+/**
+ * Reference .card.empty-state: a centred card with an icon badge, a heading, a muted line and its
+ * actions, shown when a list has nothing published.
+ */
+export function EmptyState({
+  icon,
+  heading,
+  text,
+  children,
+}: {
+  icon: ReactNode;
+  heading: string;
+  text: string | null;
+  children?: ReactNode;
+}) {
+  return (
+    <Card className="flex flex-col items-center text-center gap-4 py-16 px-8 max-md:py-10 max-md:px-4">
+      <IconBadge>{icon}</IconBadge>
+      <h2 className="type-h3">{heading}</h2>
+      {text && <p className="text-text-secondary max-w-section-head">{text}</p>}
+      {children}
+    </Card>
   );
 }
 

@@ -69,16 +69,32 @@ export function ServicePillarGrid({ cards }: { cards: ServiceCard[] }) {
 }
 
 /** Reference .case-row: image beside the story, alternate rows flipped from 900px. */
-export function CaseRow({ card, flipped = false }: { card: CaseStudyCard; flipped?: boolean }) {
+export function CaseRow({
+  card,
+  flipped = false,
+  anchor,
+  priority = false,
+}: {
+  card: CaseStudyCard;
+  flipped?: boolean;
+  /** The case-study list's article id (reference article.case-row#<slug>, labelled by its title). */
+  anchor?: string;
+  priority?: boolean;
+}) {
+  const Root = anchor ? "article" : "div";
   return (
-    <div
+    <Root
+      id={anchor}
+      aria-labelledby={anchor ? `${anchor}-t` : undefined}
       className={cn(
         "grid grid-cols-2 gap-16 items-center py-10 border-0 border-t-(length:--border-width) border-solid border-border-subtle",
         "max-lg:grid-cols-[minmax(0,1fr)] max-lg:gap-6 max-md:py-8",
+        anchor && "scroll-mt-[calc(var(--header-height)_+_var(--space-6))]",
       )}
     >
       <CmsImage
         media={card.image}
+        priority={priority}
         sizes="(max-width: 899.98px) 100vw, 568px"
         className={cn("aspect-[16/10]", flipped && "lg:order-2")}
       />
@@ -89,7 +105,9 @@ export function CaseRow({ card, flipped = false }: { card: CaseStudyCard; flippe
             {card.eyebrow}
           </span>
         )}
-        <h3 className="type-h3">{card.title}</h3>
+        <h3 id={anchor ? `${anchor}-t` : undefined} className="type-h3">
+          {card.title}
+        </h3>
         <p className="text-text-secondary">{card.summary}</p>
         {card.stats.length > 0 && (
           <Stats>
@@ -100,7 +118,7 @@ export function CaseRow({ card, flipped = false }: { card: CaseStudyCard; flippe
         )}
         <TextLink href={card.href}>{card.linkLabel}</TextLink>
       </div>
-    </div>
+    </Root>
   );
 }
 
