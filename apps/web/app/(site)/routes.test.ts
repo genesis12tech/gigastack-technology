@@ -5,6 +5,7 @@ import landing from "@gigastack/contracts/fixtures/getSubService/landing-page-de
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { pageMetadata } from "@/lib/metadata";
 import { ogCard } from "@/lib/seo/og";
+import { jsonLdTypes } from "@/test/json-ld-types";
 
 // W3 routes: generateStaticParams lists what the API publishes; unknown slugs and a sub-service under the
 // wrong pillar are notFound(); metadata comes from the page's Seo through Settings.
@@ -43,6 +44,18 @@ describe("/services/[pillar]", () => {
     expect(await pillarRoute.generateMetadata(params({ pillar: "web-design" }))).toEqual(
       pageMetadata(webDesign.seo, settings as never, { path: webDesign.href, og: ogCard("service", ["web-design"], webDesign.headline) }),
     );
+  });
+});
+
+describe("JSON-LD on the service routes", () => {
+  it("describes a pillar as a Service with its breadcrumb and FAQs", async () => {
+    const tree = await pillarRoute.default(params({ pillar: "web-design" }));
+    expect(jsonLdTypes(tree).sort()).toEqual(["BreadcrumbList", "FAQPage", "Service"]);
+  });
+
+  it("describes a sub-service as a Service with its breadcrumb and FAQs", async () => {
+    const tree = await serviceRoute.default(params({ pillar: "web-design", service: "landing-page-design" }));
+    expect(jsonLdTypes(tree).sort()).toEqual(["BreadcrumbList", "FAQPage", "Service"]);
   });
 });
 

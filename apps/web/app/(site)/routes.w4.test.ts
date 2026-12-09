@@ -7,6 +7,7 @@ import contact from "@gigastack/contracts/fixtures/getPage/contact.json";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { pageMetadata } from "@/lib/metadata";
 import { ogCard } from "@/lib/seo/og";
+import { jsonLdTypes } from "@/test/json-ld-types";
 
 // W4 routes: generateStaticParams lists what the API publishes; unknown slugs are notFound(); metadata
 // comes from the page's Seo through Settings.
@@ -42,6 +43,23 @@ describe("/case-studies", async () => {
 
   it("takes its metadata from the hub's Seo", async () => {
     expect(await hub.generateMetadata()).toEqual(pageMetadata(caseStudies.hub.seo, settings as never, { path: "/case-studies" }));
+  });
+});
+
+describe("JSON-LD on the W4 routes", async () => {
+  const csHub = await import("./case-studies/page");
+  const csDetail = await import("./case-studies/[slug]/page");
+  const inHub = await import("./insights/page");
+  const inDetail = await import("./insights/[slug]/page");
+
+  it("gives the hubs and case studies their breadcrumb", async () => {
+    expect(jsonLdTypes(await csHub.default())).toEqual(["BreadcrumbList"]);
+    expect(jsonLdTypes(await inHub.default())).toEqual(["BreadcrumbList"]);
+    expect(jsonLdTypes(await csDetail.default(params({ slug: "accounting-firm" })))).toEqual(["BreadcrumbList"]);
+  });
+
+  it("describes an insight as an Article with its breadcrumb", async () => {
+    expect(jsonLdTypes(await inDetail.default(params({ slug: "enquiry-form-fixes" }))).sort()).toEqual(["Article", "BreadcrumbList"]);
   });
 });
 

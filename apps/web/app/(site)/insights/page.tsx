@@ -5,6 +5,9 @@ import { getSettings, listInsights } from "@/lib/api";
 import { TOPIC_LABELS } from "@/lib/insight-topics";
 import { pageMetadata } from "@/lib/metadata";
 import { ctaBand } from "@/lib/shell";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbNode } from "@/lib/seo/json-ld";
+import { siteUrl } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [list, settings] = await Promise.all([listInsights(), getSettings()]);
@@ -20,6 +23,7 @@ export default async function InsightsRoute() {
     <>
       <InsightsHubPage list={list} labels={TOPIC_LABELS} />
       {band && <CtaBand copy={band} id="contact" />}
+      <JsonLd data={breadcrumbNode(hub.breadcrumb, { name: hub.title, path: "/insights" }, siteUrl())} />
     </>
   );
 }

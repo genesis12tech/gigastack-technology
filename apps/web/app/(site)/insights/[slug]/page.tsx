@@ -7,6 +7,9 @@ import { TOPIC_LABELS } from "@/lib/insight-topics";
 import { pageMetadata } from "@/lib/metadata";
 import { ogCard } from "@/lib/seo/og";
 import { ctaBand } from "@/lib/shell";
+import { JsonLd } from "@/components/seo/json-ld";
+import { articleNode, breadcrumbNode } from "@/lib/seo/json-ld";
+import { siteUrl } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -37,6 +40,8 @@ export default async function InsightRoute({ params }: Props) {
     <>
       <InsightArticle insight={insight} labels={TOPIC_LABELS} />
       {band && <CtaBand copy={band} id="contact" />}
+      <JsonLd data={articleNode(insight, siteUrl())} />
+      <JsonLd data={breadcrumbNode(insight.breadcrumb, { name: insight.name, path: insight.href }, siteUrl())} />
     </>
   );
 }

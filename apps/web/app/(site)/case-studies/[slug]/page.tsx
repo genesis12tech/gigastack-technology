@@ -6,6 +6,9 @@ import { getCaseStudy, getSettings, listCaseStudies } from "@/lib/api";
 import { pageMetadata } from "@/lib/metadata";
 import { ogCard } from "@/lib/seo/og";
 import { ctaBand } from "@/lib/shell";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbNode } from "@/lib/seo/json-ld";
+import { siteUrl } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -31,6 +34,7 @@ export default async function CaseStudyRoute({ params }: Props) {
     <>
       <CaseStudyArticle study={study} />
       {band && <CtaBand copy={band} id="contact" />}
+      <JsonLd data={breadcrumbNode(study.breadcrumb, { name: study.name, path: study.href }, siteUrl())} />
     </>
   );
 }

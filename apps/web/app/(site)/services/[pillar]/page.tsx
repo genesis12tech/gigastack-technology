@@ -6,6 +6,9 @@ import { getService, getSettings, listServices } from "@/lib/api";
 import { pageMetadata } from "@/lib/metadata";
 import { ogCard } from "@/lib/seo/og";
 import { ctaBand } from "@/lib/shell";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbNode, faqNode, serviceNode } from "@/lib/seo/json-ld";
+import { siteUrl } from "@/lib/site";
 
 type Props = { params: Promise<{ pillar: string }> };
 
@@ -31,6 +34,9 @@ export default async function PillarRoute({ params }: Props) {
     <>
       <Pillar service={service} />
       {band && <CtaBand copy={band} id="contact" />}
+      <JsonLd data={serviceNode(service, siteUrl())} />
+      <JsonLd data={breadcrumbNode(service.breadcrumb, { name: service.name, path: service.href }, siteUrl())} />
+      <JsonLd data={faqNode(service.faqs)} />
     </>
   );
 }

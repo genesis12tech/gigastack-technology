@@ -6,6 +6,9 @@ import { getPage, getSettings, getSubService, listServices } from "@/lib/api";
 import { pageMetadata } from "@/lib/metadata";
 import { ogCard } from "@/lib/seo/og";
 import { ctaBand } from "@/lib/shell";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbNode, faqNode, serviceNode, subServiceFaqs } from "@/lib/seo/json-ld";
+import { siteUrl } from "@/lib/site";
 
 type Props = { params: Promise<{ pillar: string; service: string }> };
 
@@ -40,6 +43,9 @@ export default async function SubServiceRoute({ params }: Props) {
     <>
       <SubServicePage page={page} contact={contact} settings={settings} />
       {band && <CtaBand copy={band} id="contact" />}
+      <JsonLd data={serviceNode(page, siteUrl())} />
+      <JsonLd data={breadcrumbNode(page.breadcrumb, { name: page.name, path: page.href }, siteUrl())} />
+      <JsonLd data={faqNode(subServiceFaqs(page))} />
     </>
   );
 }

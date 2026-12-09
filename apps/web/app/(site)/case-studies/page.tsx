@@ -4,6 +4,9 @@ import { CtaBand } from "@/components/shell/cta-band";
 import { getSettings, listCaseStudies } from "@/lib/api";
 import { pageMetadata } from "@/lib/metadata";
 import { ctaBand } from "@/lib/shell";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbNode } from "@/lib/seo/json-ld";
+import { siteUrl } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [list, settings] = await Promise.all([listCaseStudies(), getSettings()]);
@@ -19,6 +22,7 @@ export default async function CaseStudiesRoute() {
     <>
       <CaseStudiesHubPage list={list} />
       {band && <CtaBand copy={band} id="contact" />}
+      <JsonLd data={breadcrumbNode(hub.breadcrumb, { name: hub.title, path: "/case-studies" }, siteUrl())} />
     </>
   );
 }
