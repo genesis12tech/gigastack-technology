@@ -5,6 +5,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const cacheLife = vi.fn();
 const cacheTag = vi.fn();
 vi.mock("next/cache", () => ({ cacheLife, cacheTag }));
+// Outside draft mode every getter serves the published, cached read (lib/api/preview.ts).
+vi.mock("next/headers", () => ({ draftMode: async () => ({ isEnabled: false }), cookies: async () => { throw new Error("cookies() outside draft mode"); } }));
 
 const sdk = { getSettings: vi.fn(), getLegalPage: vi.fn(), getSubService: vi.fn() };
 vi.mock("./client", () => ({ cmsReadClient: () => ({ sdk }), mockExample: () => ({}) }));
