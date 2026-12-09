@@ -1,4 +1,6 @@
 import type { ContactPage, Settings, SubServiceSectionEnquiry } from "@gigastack/api-client";
+
+type ContactNextStep = { title: string; text: string | null };
 import type { ReactNode } from "react";
 import { MailIcon, PhoneIcon, WhatsAppIcon } from "@/components/shell/icons";
 import { Eyebrow, iconSize } from "@/components/ui";
@@ -34,19 +36,71 @@ export function EnquiryForm({
   );
 }
 
-type Channel = { href: string; Icon: (props: React.SVGProps<SVGSVGElement>) => ReactNode; label: string; value: string };
+export type Channel = { href: string; Icon: (props: React.SVGProps<SVGSVGElement>) => ReactNode; label: string; value: string; external?: boolean };
 
 /** "Prefer to talk directly?": Settings contact channels with the Contact page's labels. */
-function channels(contact: ContactPage["directContact"], settings: Settings): Channel[] {
+export function channels(contact: ContactPage["directContact"], settings: Settings): Channel[] {
   const { email, phone, whatsapp } = settings.contact.channels;
   return contact.channels.flatMap((c): Channel[] => {
     if (c.kind === "email" && email) return [{ href: `mailto:${email}`, Icon: MailIcon, label: c.label, value: c.text ?? email }];
     if (c.kind === "phone" && phone) return [{ href: phoneHref(phone), Icon: PhoneIcon, label: c.label, value: c.text ?? phone }];
     if (c.kind === "whatsapp" && whatsapp) {
-      return [{ href: whatsappHref(whatsapp), Icon: WhatsAppIcon, label: c.label, value: c.text ?? whatsapp }];
+      return [{ href: whatsappHref(whatsapp), Icon: WhatsAppIcon, label: c.label, value: c.text ?? whatsapp, external: true }];
     }
     return [];
   });
+}
+
+/** Reference .steps: numbered dots beside each step's title and, when it has one, its muted line. */
+export function NextSteps({ steps, className }: { steps: ContactNextStep[]; className?: string }) {
+  return (
+    <ol className={cn("flex flex-col gap-5 list-none m-0 p-0", className)}>
+      {steps.map((step, i) => (
+        <li key={i} className="grid grid-cols-[var(--size-step-dot)_1fr] gap-4">
+          <StepDot>{i + 1}</StepDot>
+          <span>
+            <strong>{step.title}</strong>
+            {step.text && (
+              <>
+                <br />
+                <span className="text-text-secondary text-small">{step.text}</span>
+              </>
+            )}
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** Reference .channels: one .channel card per direct contact route. */
+export function DirectChannels({ list, className }: { list: Channel[]; className?: string }) {
+  return (
+    <div className={cn("flex flex-col gap-3", className)}>
+      {list.map(({ href, Icon, label, value, external }) => (
+        <a
+          key={href}
+          href={href}
+          {...(external ? { target: "_blank", rel: "noopener" } : {})}
+          className={cn(
+            "flex items-center gap-4 p-4 rounded-lg bg-surface-card text-inherit no-underline",
+            "border-(length:--border-width) border-solid border-border-subtle",
+            "transition-[border-color,box-shadow] hover:border-primary-border hover:shadow-raised",
+            "focus-visible:outline-none focus-visible:shadow-focus",
+          )}
+        >
+          <IconBadge className="size-(--size-icon-badge-sm)">
+            <Icon className={iconSize.md} />
+          </IconBadge>
+          <span>
+            <span className="text-(length:--font-size-caption) text-text-secondary">{label}</span>
+            <br />
+            <span className="font-semibold">{value}</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  );
 }
 
 /**
@@ -82,44 +136,11 @@ export function EnquirySection({
           </h2>
           {section.intro && <p className="m-0 text-body-lg text-text-secondary max-lg:order-1">{section.intro}</p>}
           <h3 className="type-h4 max-lg:order-3">{contact.nextSteps.heading}</h3>
-          <ol className="flex flex-col gap-5 list-none m-0 p-0 max-lg:order-3 max-lg:mb-4">
-            {contact.nextSteps.steps.map((step, i) => (
-              <li key={i} className="grid grid-cols-[var(--size-step-dot)_1fr] gap-4">
-                <StepDot>{i + 1}</StepDot>
-                <span>
-                  <strong>{step.title}</strong>
-                  <br />
-                  <span className="text-text-secondary text-small">{step.text}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
+          <NextSteps steps={contact.nextSteps.steps} className="max-lg:order-3 max-lg:mb-4" />
           {list.length > 0 && (
             <>
               <h3 className="type-h4 max-lg:order-3">{contact.directContact.heading}</h3>
-              <div className="flex flex-col gap-3 max-lg:order-3">
-                {list.map(({ href, Icon, label, value }) => (
-                  <a
-                    key={href}
-                    href={href}
-                    className={cn(
-                      "flex items-center gap-4 p-4 rounded-lg bg-surface-card text-inherit no-underline",
-                      "border-(length:--border-width) border-solid border-border-subtle",
-                      "transition-[border-color,box-shadow] hover:border-primary-border hover:shadow-raised",
-                      "focus-visible:outline-none focus-visible:shadow-focus",
-                    )}
-                  >
-                    <IconBadge className="size-(--size-icon-badge-sm)">
-                      <Icon className={iconSize.md} />
-                    </IconBadge>
-                    <span>
-                      <span className="text-(length:--font-size-caption) text-text-secondary">{label}</span>
-                      <br />
-                      <span className="font-semibold">{value}</span>
-                    </span>
-                  </a>
-                ))}
-              </div>
+              <DirectChannels list={list} className="max-lg:order-3" />
             </>
           )}
         </div>

@@ -3,6 +3,7 @@ import caseStudies from "@gigastack/contracts/fixtures/listCaseStudies/default.j
 import accounting from "@gigastack/contracts/fixtures/getCaseStudy/accounting-firm.json";
 import insights from "@gigastack/contracts/fixtures/listInsights/default.json";
 import formFixes from "@gigastack/contracts/fixtures/getInsight/enquiry-form-fixes.json";
+import contact from "@gigastack/contracts/fixtures/getPage/contact.json";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -24,6 +25,7 @@ const api = {
   getCaseStudy: vi.fn(async (slug: string) => (slug === "accounting-firm" ? accounting : null)),
   listInsights: vi.fn(async () => insights),
   getInsight: vi.fn(async (slug: string) => (slug === "enquiry-form-fixes" ? formFixes : null)),
+  getPage: vi.fn(async () => contact),
 };
 vi.mock("@/lib/api", () => api);
 
@@ -91,5 +93,31 @@ describe("/insights/[slug]", async () => {
     expect(await detail.generateMetadata(params({ slug: "enquiry-form-fixes" }))).toEqual(
       pageMetadata(formFixes.seo, settings as never),
     );
+  });
+});
+
+describe("/contact", async () => {
+  const route = await import("./contact/page");
+
+  it("renders the contact page", async () => {
+    await expect(route.default()).resolves.toBeTruthy();
+  });
+
+  it("takes its metadata from the contact page's Seo", async () => {
+    expect(await route.generateMetadata()).toEqual(pageMetadata(contact.seo, settings as never));
+  });
+});
+
+describe("/contact/thank-you", async () => {
+  const route = await import("./contact/thank-you/page");
+
+  it("renders the thank-you page", async () => {
+    await expect(route.default()).resolves.toBeTruthy();
+  });
+
+  it("is noindex, follow", async () => {
+    const meta = await route.generateMetadata();
+    expect(meta).toEqual(pageMetadata(contact.thankYou.seo, settings as never));
+    expect(meta.robots).toEqual({ index: false, follow: true });
   });
 });
