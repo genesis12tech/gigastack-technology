@@ -3,6 +3,8 @@ import { defineConfig, devices } from "@playwright/test";
 const PORT = 3000;
 /** The Prism mock serving the contract fixtures (pnpm contracts:mock): the shell needs /settings and /navigation. */
 const MOCK = "http://localhost:4010";
+/** e2e/support/cms-stub.ts in front of the mock: answers POST /enquiries and Turnstile's siteverify (W4). */
+const STUB = "http://localhost:4012";
 
 /**
  * e2e and visual diff (apps/web/CLAUDE.md). The `reference` project screenshots specimens built from
@@ -25,6 +27,9 @@ export default defineConfig({
     { name: "shell", testMatch: /shell[\\/](?!reference\.)[^\\/]+\.spec\.ts$/, dependencies: ["reference"] },
     // e2e/pages/*.spec.ts (W3) other than its reference.spec.ts.
     { name: "pages", testMatch: /pages[\\/](?!reference\.)[^\\/]+\.spec\.ts$/, dependencies: ["reference"] },
+    // e2e/contact/*.spec.ts (W4): the enquiry form against the CMS stub.
+    { name: "contact-warm", testMatch: /contact[\\/]warm\.setup\.ts$/, fullyParallel: false },
+    { name: "contact", testMatch: /contact[\\/].+\.spec\.ts$/, dependencies: ["contact-warm"] },
   ],
   webServer: [
     {
@@ -35,10 +40,24 @@ export default defineConfig({
       timeout: 120_000,
     },
     {
+      command: `node e2e/support/cms-stub.ts 4012 ${MOCK}`,
+      url: `${STUB}/__enquiries`,
+      reuseExistingServer: !process.env.CI,
+      timeout: 30_000,
+    },
+    {
       // /styleguide is dev-only.
       command: `pnpm exec next dev --port ${PORT}`,
       url: `http://localhost:${PORT}/styleguide`,
-      env: { CMS_API_URL: MOCK, CMS_API_READ_TOKEN: "mock", CMS_API_MOCK: "1" },
+      env: {
+        CMS_API_URL: STUB,
+        CMS_API_READ_TOKEN: "mock",
+        CMS_API_ENQUIRY_TOKEN: "mock",
+        CMS_API_MOCK: "1",
+        NEXT_PUBLIC_TURNSTILE_SITE_KEY: "e2e-site",
+        TURNSTILE_SECRET_KEY: "e2e",
+        TURNSTILE_VERIFY_URL: `${STUB}/turnstile/siteverify`,
+      },
       reuseExistingServer: !process.env.CI,
       timeout: 180_000,
     },

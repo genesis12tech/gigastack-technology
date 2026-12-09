@@ -128,6 +128,18 @@ describe("EnquiryFormClient: sending", () => {
     expect(input.values).toMatchObject({ name: request.name, email: request.email, service: request.service });
   });
 
+  it("makes the idempotency key when sending, never while rendering (prerender-safe)", async () => {
+    const uuid = vi.spyOn(crypto, "randomUUID");
+    sendEnquiry.mockReturnValue(new Promise(() => {}));
+    mount();
+    expect(uuid).not.toHaveBeenCalled();
+    fillValid();
+    submit();
+    await waitFor(() => expect(sendEnquiry).toHaveBeenCalled());
+    expect(uuid).toHaveBeenCalledTimes(1);
+    uuid.mockRestore();
+  });
+
   it("locks the form while sending and keeps the page-open notice visible", async () => {
     sendEnquiry.mockReturnValue(new Promise(() => {}));
     mount();

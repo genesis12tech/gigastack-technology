@@ -166,7 +166,9 @@ export function EnquiryFormClient({
     shouldFocusError: false,
   });
 
-  const [key] = useState(newKey);
+  // One key for every attempt from this form, made on the first send: a render-time UUID would be
+  // fixed into the prerendered page.
+  const key = useRef<string | null>(null);
   const [busy, setBusy] = useState(false);
   const busyRef = useRef(false);
   const [notice, setNotice] = useState<Notice | null>(null);
@@ -216,7 +218,7 @@ export function EnquiryFormClient({
         values,
         website: honeypotRef.current?.value ?? "",
         turnstileToken: token.current,
-        idempotencyKey: key,
+        idempotencyKey: (key.current ??= newKey()),
         sourcePage,
       });
     } catch (error) {

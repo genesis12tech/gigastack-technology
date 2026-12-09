@@ -1,5 +1,6 @@
 import path from "node:path";
 import type { BrowserContext, Locator, Page } from "@playwright/test";
+import { fakeTurnstile } from "../contact/turnstile-fake";
 
 /**
  * The W2 visual gate: header and footer (plus the CTA band, cookie notice, mega menu and drawer) at
@@ -29,8 +30,13 @@ export const SHOTS: Shot[] = WIDTHS.flatMap((width) =>
   ),
 );
 
-/** A visitor who has already answered the cookie notice, in the reference (localStorage) or the app (gs_consent). */
+/**
+ * A visitor who has already answered the cookie notice, in the reference (localStorage) or the app
+ * (gs_consent). The context also gets the stand-in Turnstile (W4): the e2e dev server has a site key, and
+ * no run should reach Cloudflare. A spec that routes its own fakeTurnstile afterwards takes precedence.
+ */
 export async function answerCookieNotice(context: BrowserContext, baseURL?: string): Promise<void> {
+  await fakeTurnstile(context);
   await context.addInitScript(() => {
     try {
       localStorage.setItem("gigastack-technology-cookie-consent", "rejected");
