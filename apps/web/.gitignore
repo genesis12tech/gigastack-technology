@@ -47,3 +47,6 @@ next-env.d.ts
 
 # playwright (regenerated every run)
 /e2e/__screenshots__/
+
+# Lighthouse CI results (pnpm lighthouse, W5)
+/.lighthouseci
