@@ -7,7 +7,8 @@
     "./openapi.yaml": "./dist/openapi.yaml",
     "./openapi.json": "./dist/openapi.json",
     "./fixtures/*": "./fixtures/*",
-    "./website.json": "./dist/website.json"
+    "./website.json": "./dist/website.json",
+    "./fixtures-website/*": "./fixtures-website/*"
   },
   "scripts": {
     "build": "redocly bundle openapi/openapi.yaml -o dist/openapi.yaml && redocly bundle openapi/openapi.yaml -o dist/openapi.json && redocly bundle openapi/website.yaml -o dist/website.json",
