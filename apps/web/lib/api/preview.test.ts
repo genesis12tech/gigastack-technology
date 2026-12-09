@@ -9,7 +9,8 @@ const jar = new Map<string, string>();
 const draft = { isEnabled: false, enable: vi.fn(() => { draft.isEnabled = true; }), disable: vi.fn(() => { draft.isEnabled = false; }) };
 const cookieStore = {
   get: vi.fn((name: string) => (jar.has(name) ? { name, value: jar.get(name)! } : undefined)),
-  set: vi.fn((name: string, value: string, options?: { maxAge?: number }) => void jar.set(name, value) ?? options),
+  // The third argument is the cookie options the route passes; the test reads them from mock.calls.
+  set: vi.fn((...[name, value]: [name: string, value: string, options?: { maxAge?: number }]) => void jar.set(name, value)),
   delete: vi.fn((name: string) => void jar.delete(name)),
 };
 vi.mock("next/headers", () => ({ draftMode: async () => draft, cookies: async () => cookieStore }));
