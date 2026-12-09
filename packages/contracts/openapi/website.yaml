@@ -1,0 +1,168 @@
+openapi: 3.0.3
+info:
+  title: Gigastack Technology website endpoints
+  version: 1.0.0
+  description: |
+    The two endpoints apps/web serves for apps/cms (docs/prd.md, API rules "Revalidation" and "Preview").
+    Part of the contract between the apps, alongside openapi.yaml (the CMS API). Fixtures live in
+    packages/contracts/fixtures-website/<operationId>/ and are checked by `pnpm contracts:validate`.
+  license:
+    name: Proprietary
+    url: https://gigastacktechnology.in
+
+servers:
+  - url: https://gigastacktechnology.in
+    description: Production website
+  - url: http://localhost:3000
+    description: Local Next.js (apps/web)
+
+tags:
+  - name: cache
+    description: Revalidation webhook called by the CMS on publish, unpublish or settings change.
+  - name: preview
+    description: Draft mode for the CMS Preview button.
+
+paths:
+  /api/revalidate:
+    post:
+      operationId: revalidateTags
+      tags: [cache]
+      summary: Revalidate cached pages by tag
+      description: |
+        Called right after a publish, unpublish or settings change, with a queued retry on failure
+        (FR-A05, NFR-11). Every cached read also carries `all`, so `all` clears everything
+        ("Clear cache"). Tags take effect immediately: the next visit renders fresh content.
+      security:
+        - revalidateSecret: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RevalidateRequest'
+      responses:
+        '200':
+          description: The tags were revalidated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RevalidateResponse'
+        '400':
+          description: The body is not JSON or the tags are invalid. Nothing was revalidated.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ./components/schemas/Problem.yaml
+        '401':
+          description: Missing or wrong x-revalidate-secret. Nothing was revalidated.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ./components/schemas/Problem.yaml
+
+  /api/draft:
+    get:
+      operationId: enableDraft
+      tags: [preview]
+      summary: Open a draft in Next.js draft mode
+      description: |
+        The CMS Preview button opens this URL in a new tab with the same `type`, `id`, `expires` and
+        `signature` as its signed GET /preview/{type}/{id} URL (openapi.yaml, getPreview). The website
+        does not hold the signing key: it calls getPreview with these values, and a 200 is the check.
+        It then turns on draft mode, stores the previewed item in the httpOnly `gs_preview` cookie and
+        redirects to the item's page. Only that item shows its draft; every other page stays published.
+      security: []
+      parameters:
+        - name: type
+          in: query
+          required: true
+          schema:
+            type: string
+            enum: [page, legal, service, sub-service, case-study, insight]
+        - name: id
+          in: query
+          required: true
+          description: ULID of the item in the CMS.
+          schema:
+            type: string
+            pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        - name: expires
+          in: query
+          required: true
+          description: Expiry of the signed URL, unix seconds.
+          schema:
+            type: integer
+        - name: signature
+          in: query
+          required: true
+          schema:
+            type: string
+            minLength: 1
+      responses:
+        '307':
+          description: Draft mode is on; redirects to the item's page.
+          headers:
+            Location:
+              schema:
+                type: string
+        '400':
+          description: A parameter is missing or malformed.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ./components/schemas/Problem.yaml
+        '401':
+          description: The CMS refused the signature (invalid or expired) or the item does not exist.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ./components/schemas/Problem.yaml
+
+  /api/draft/disable:
+    get:
+      operationId: disableDraft
+      tags: [preview]
+      summary: Leave draft mode
+      security: []
+      responses:
+        '307':
+          description: Draft mode and gs_preview are cleared; redirects to /.
+          headers:
+            Location:
+              schema:
+                type: string
+
+components:
+  securitySchemes:
+    revalidateSecret:
+      type: apiKey
+      in: header
+      name: x-revalidate-secret
+      description: Shared secret (REVALIDATE_SECRET on both apps).
+  schemas:
+    RevalidateRequest:
+      type: object
+      additionalProperties: false
+      required: [tags]
+      properties:
+        tags:
+          type: array
+          minItems: 1
+          maxItems: 100
+          description: Cache tags as openapi.yaml's x-cache-tags name them, plus `all`.
+          items:
+            type: string
+            pattern: ^(all|settings|navigation|services|case-studies|insights|redirects|sitemap|(page|legal|service|sub-service|case-study|insight):[a-z0-9-]{1,80})$
+    RevalidateResponse:
+      type: object
+      additionalProperties: false
+      required: [revalidated, now]
+      properties:
+        revalidated:
+          type: array
+          description: The tags revalidated, without duplicates. `all` alone when the request named it.
+          items:
+            type: string
+        now:
+          type: string
+          format: date-time

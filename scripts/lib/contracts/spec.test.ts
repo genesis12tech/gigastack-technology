@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { fixtureTarget, missingOperations, schemaFor, validateFixture } from './spec.ts';
+import { fileURLToPath } from 'node:url';
+import { fixtureTarget, loadSpec, missingOperations, schemaFor, validateFixture } from './spec.ts';
 
 const json = (schema: object) => ({ content: { 'application/json': { schema } } });
 
@@ -162,4 +163,33 @@ test('a response that is a $ref to components.responses resolves (shared Problem
   };
   assert.equal(validateFixture(refSpec, 'createX/422.json', { status: 422 }).ok, true);
   assert.equal(validateFixture(refSpec, 'createX/422.json', { status: 'no' }).ok, false);
+});
+
+// W5: the website's own endpoints (packages/contracts/openapi/website.yaml, bundled to dist/website.json).
+const websiteSpec = () => loadSpec(fileURLToPath(new URL('../../../packages/contracts/dist/website.json', import.meta.url)));
+
+test('website spec: a revalidate request needs 1–100 known tags', () => {
+  const spec = websiteSpec();
+  assert.equal(validateFixture(spec, 'revalidateTags/request.json', { tags: ['page:home', 'settings', 'all'] }).ok, true);
+  assert.equal(validateFixture(spec, 'revalidateTags/request.json', { tags: [] }).ok, false);
+  assert.equal(validateFixture(spec, 'revalidateTags/request.json', {}).ok, false);
+  assert.equal(validateFixture(spec, 'revalidateTags/request.json', { tags: ['page:../x'] }).ok, false);
+  assert.equal(validateFixture(spec, 'revalidateTags/request.json', { tags: ['unknown'] }).ok, false);
+  assert.equal(validateFixture(spec, 'revalidateTags/request.json', { tags: Array.from({ length: 101 }, () => 'all') }).ok, false);
+});
+
+test('website spec: revalidate answers 200, 400 and 401; draft answers 400 and 401', () => {
+  const spec = websiteSpec();
+  assert.equal(validateFixture(spec, 'revalidateTags/200.json', { revalidated: ['all'], now: '2026-12-10T10:00:00Z' }).ok, true);
+  for (const id of ['revalidateTags/400.json', 'revalidateTags/401.json', 'enableDraft/400.json', 'enableDraft/401.json']) {
+    assert.equal(validateFixture(spec, id, { type: 'about:blank', title: 'x', status: 400, errors: {} }).ok, true, id);
+  }
+});
+
+test('missingOperations only asks for a fixture where the operation has a 200 or 201 response', () => {
+  const redirectOnly = {
+    openapi: '3.0.3',
+    paths: { '/go': { get: { operationId: 'go', responses: { '307': { description: 'redirect' } } } } },
+  };
+  assert.deepEqual(missingOperations(redirectOnly, []), []);
 });

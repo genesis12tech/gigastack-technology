@@ -1,0 +1,7 @@
+{
+  "type": "about:blank",
+  "title": "Invalid revalidate request",
+  "status": 400,
+  "detail": "tags must list 1 to 100 known cache tags.",
+  "errors": { "tags": ["Unknown tag: page:../x"] }
+}
