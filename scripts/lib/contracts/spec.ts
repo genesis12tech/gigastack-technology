@@ -131,7 +131,9 @@ export function missingOperations(spec: Spec, rels: string[]): string[] {
     const t = fixtureTarget(rel);
     if (t.kind === 'response' && (t.status === '200' || t.status === '201')) covered.add(t.operationId);
   }
+  // An operation that never answers 200 or 201 (a redirect, say) has no body to fix.
   return operations(spec)
+    .filter((o) => o.op.responses?.['200'] || o.op.responses?.['201'])
     .map((o) => o.operationId)
     .filter((id) => !covered.has(id));
 }

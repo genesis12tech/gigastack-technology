@@ -20,3 +20,15 @@
   defaults to Cloudflare siteverify; e2e points it at the stub).
 - Keep every aria attribute, label, skip link and focus style from reference/website.
 - Tests: Vitest units, Playwright e2e + visual diff (<1%) at 1440/768/390, light and dark, axe clean.
+- SEO, preview and performance (W5): SITE_URL (canonical origin, default https://gigastacktechnology.in),
+  SITE_ENV (production allows indexing and sends HSTS; anything else is noindex), REVALIDATE_SECRET
+  (server-only, x-revalidate-secret on POST /api/revalidate). The CMS previews through GET /api/draft with
+  its signed URL; draft mode reaches only the previewed item (gs_preview cookie). Read cookies() or
+  headers() only behind draftMode().isEnabled, so pages stay prerendered.
+- app/(site)/layout.tsx exports instant = false: without it a revalidated settings, navigation or all tag
+  makes every route with params bail out (NEXT_STATIC_GEN_BAILOUT) and render empty. Keep it.
+- Custom scripts from Settings.integrations.scripts run as written; a script marked data-consent="analytics"
+  or "marketing" waits for that consent. The CSP is built per request in proxy.ts from those origins.
+- Budgets (NFR-01, NFR-09): pnpm lighthouse checks /, a pillar, a sub-service and /contact (mobile, median
+  of 3); pnpm analyze opens the bundle analyzer. Keep code that is not needed for first paint out of the
+  first load (next/dynamic), as the GA4/GTM loaders and the mobile drawer are.

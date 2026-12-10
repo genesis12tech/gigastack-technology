@@ -6,6 +6,8 @@ import formFixes from "@gigastack/contracts/fixtures/getInsight/enquiry-form-fix
 import contact from "@gigastack/contracts/fixtures/getPage/contact.json";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { pageMetadata } from "@/lib/metadata";
+import { ogCard } from "@/lib/seo/og";
+import { jsonLdTypes } from "@/test/json-ld-types";
 
 // W4 routes: generateStaticParams lists what the API publishes; unknown slugs are notFound(); metadata
 // comes from the page's Seo through Settings.
@@ -40,7 +42,24 @@ describe("/case-studies", async () => {
   });
 
   it("takes its metadata from the hub's Seo", async () => {
-    expect(await hub.generateMetadata()).toEqual(pageMetadata(caseStudies.hub.seo, settings as never));
+    expect(await hub.generateMetadata()).toEqual(pageMetadata(caseStudies.hub.seo, settings as never, { path: "/case-studies" }));
+  });
+});
+
+describe("JSON-LD on the W4 routes", async () => {
+  const csHub = await import("./case-studies/page");
+  const csDetail = await import("./case-studies/[slug]/page");
+  const inHub = await import("./insights/page");
+  const inDetail = await import("./insights/[slug]/page");
+
+  it("gives the hubs and case studies their breadcrumb", async () => {
+    expect(jsonLdTypes(await csHub.default())).toEqual(["BreadcrumbList"]);
+    expect(jsonLdTypes(await inHub.default())).toEqual(["BreadcrumbList"]);
+    expect(jsonLdTypes(await csDetail.default(params({ slug: "accounting-firm" })))).toEqual(["BreadcrumbList"]);
+  });
+
+  it("describes an insight as an Article with its breadcrumb", async () => {
+    expect(jsonLdTypes(await inDetail.default(params({ slug: "enquiry-form-fixes" }))).sort()).toEqual(["Article", "BreadcrumbList"]);
   });
 });
 
@@ -59,7 +78,7 @@ describe("/case-studies/[slug]", async () => {
   it("renders a published case study with metadata from its Seo", async () => {
     await expect(detail.default(params({ slug: "accounting-firm" }))).resolves.toBeTruthy();
     expect(await detail.generateMetadata(params({ slug: "accounting-firm" }))).toEqual(
-      pageMetadata(accounting.seo, settings as never),
+      pageMetadata(accounting.seo, settings as never, { path: accounting.href, og: ogCard("case-study", ["accounting-firm"], accounting.title) }),
     );
   });
 });
@@ -72,7 +91,7 @@ describe("/insights", async () => {
   });
 
   it("takes its metadata from the hub's Seo", async () => {
-    expect(await hub.generateMetadata()).toEqual(pageMetadata(insights.hub.seo, settings as never));
+    expect(await hub.generateMetadata()).toEqual(pageMetadata(insights.hub.seo, settings as never, { path: "/insights" }));
   });
 });
 
@@ -91,7 +110,12 @@ describe("/insights/[slug]", async () => {
   it("renders a published article with metadata from its Seo", async () => {
     await expect(detail.default(params({ slug: "enquiry-form-fixes" }))).resolves.toBeTruthy();
     expect(await detail.generateMetadata(params({ slug: "enquiry-form-fixes" }))).toEqual(
-      pageMetadata(formFixes.seo, settings as never),
+      pageMetadata(formFixes.seo, settings as never, {
+        path: formFixes.href,
+        type: "article",
+        publishedTime: formFixes.publishedOn,
+        og: ogCard("insight", ["enquiry-form-fixes"], formFixes.title),
+      }),
     );
   });
 });
@@ -104,7 +128,7 @@ describe("/contact", async () => {
   });
 
   it("takes its metadata from the contact page's Seo", async () => {
-    expect(await route.generateMetadata()).toEqual(pageMetadata(contact.seo, settings as never));
+    expect(await route.generateMetadata()).toEqual(pageMetadata(contact.seo, settings as never, { path: "/contact" }));
   });
 });
 
@@ -117,7 +141,7 @@ describe("/contact/thank-you", async () => {
 
   it("is noindex, follow", async () => {
     const meta = await route.generateMetadata();
-    expect(meta).toEqual(pageMetadata(contact.thankYou.seo, settings as never));
+    expect(meta).toEqual(pageMetadata(contact.thankYou.seo, settings as never, { path: "/contact/thank-you" }));
     expect(meta.robots).toEqual({ index: false, follow: true });
   });
 });

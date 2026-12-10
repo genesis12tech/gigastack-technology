@@ -1,0 +1,7 @@
+{
+  "type": "about:blank",
+  "title": "Invalid preview link",
+  "status": 400,
+  "detail": "type, id, expires and signature are required.",
+  "errors": { "id": ["Required."] }
+}

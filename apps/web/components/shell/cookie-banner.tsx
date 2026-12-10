@@ -1,7 +1,7 @@
 "use client";
 
 import type { Settings } from "@gigastack/api-client";
-import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
@@ -10,6 +10,10 @@ import {
   allowedTags, CONSENT_EVENT, CONSENT_REOPEN_EVENT, consentCookie, decide, readConsent, type Consent,
 } from "@/lib/consent";
 import { cn } from "@/lib/utils";
+
+// Loaded only once a tag is allowed, so @next/third-parties stays off every first load (NFR-01).
+const GoogleAnalytics = dynamic(() => import("@next/third-parties/google").then((m) => m.GoogleAnalytics), { ssr: false });
+const GoogleTagManager = dynamic(() => import("@next/third-parties/google").then((m) => m.GoogleTagManager), { ssr: false });
 
 /**
  * Reference .cookie-notice (FR-W08): shown until the visitor chooses, and again from the footer's

@@ -12,7 +12,11 @@ import { forgetTags, remember, RETRY_MS, TTL_MS } from "./tag-cache";
 
 type PreviewModule = typeof previewModule;
 
-const state = vi.hoisted(() => ({ maintenance: { enabled: false, message: null as string | null }, redirects: [] as { from: string; to: string; type: 301 | 302 }[] }));
+const state = vi.hoisted(() => ({
+  maintenance: { enabled: false, message: null as string | null },
+  redirects: [] as { from: string; to: string; type: 301 | 302 }[],
+  scriptOrigins: [] as string[],
+}));
 const preview = vi.hoisted(() => ({ id: null as string | null }));
 vi.mock("./state", () => ({ proxyState: async () => state }));
 // The proxy's view of the build's preview id; the manifest reader itself is tested through importActual.
@@ -199,6 +203,17 @@ describe("proxy", () => {
     expect((await proxy(request("/", { cookie: "__prerender_bypass=guess" }))).status).toBe(503);
     preview.id = null; // next dev: no bypass
     expect((await proxy(request("/", { cookie: "__prerender_bypass=build-id" }))).status).toBe(503);
+  });
+
+  it("sends the CSP, with the custom scripts' hosts, on every answer: maintenance, redirect, rewrite and page", async () => {
+    const { proxy } = await import("@/proxy");
+    state.scriptOrigins = ["https://cdn.example"];
+    const csp = (res: Response) => res.headers.get("content-security-policy") ?? "";
+    expect(csp(await proxy(request("/about")))).toMatch(/script-src [^;]*https:\/\/cdn\.example/);
+    expect(csp(await proxy(request("/our-services")))).toContain("default-src 'self'");
+    expect(csp(await proxy(request("/maintenance")))).toContain("default-src 'self'");
+    state.maintenance.enabled = true;
+    expect(csp(await proxy(request("/")))).toContain("frame-ancestors 'none'");
   });
 
   it("redirects, and answers 404 for /maintenance while maintenance is off", async () => {

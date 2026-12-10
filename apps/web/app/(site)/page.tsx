@@ -4,6 +4,7 @@ import { Home } from "@/components/sections/home";
 import { CtaBand } from "@/components/shell/cta-band";
 import { getPage, getSettings } from "@/lib/api";
 import { pageMetadata } from "@/lib/metadata";
+import { ogCard } from "@/lib/seo/og";
 import { ctaBand } from "@/lib/shell";
 
 async function load() {
@@ -13,7 +14,7 @@ async function load() {
 
 export async function generateMetadata(): Promise<Metadata> {
   const { page, settings } = await load();
-  return page ? pageMetadata(page.seo, settings) : {};
+  return page ? pageMetadata(page.seo, settings, { path: "/", og: ogCard("home", [], page.hero.headline) }) : {};
 }
 
 /** reference/website home. The CTA band is the page's last section (section#contact). */

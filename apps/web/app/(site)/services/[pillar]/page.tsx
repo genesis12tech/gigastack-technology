@@ -4,7 +4,11 @@ import { Pillar } from "@/components/sections/pillar";
 import { CtaBand } from "@/components/shell/cta-band";
 import { getService, getSettings, listServices } from "@/lib/api";
 import { pageMetadata } from "@/lib/metadata";
+import { ogCard } from "@/lib/seo/og";
 import { ctaBand } from "@/lib/shell";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbNode, faqNode, serviceNode } from "@/lib/seo/json-ld";
+import { siteUrl } from "@/lib/site";
 
 type Props = { params: Promise<{ pillar: string }> };
 
@@ -17,7 +21,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { pillar } = await params;
   const [service, settings] = await Promise.all([getService(pillar), getSettings()]);
-  return service ? pageMetadata(service.seo, settings) : {};
+  return service ? pageMetadata(service.seo, settings, { path: service.href, og: ogCard("service", [service.slug], service.headline) }) : {};
 }
 
 /** reference/website service-<pillar>. An unknown or unpublished pillar is a 404. */
@@ -30,6 +34,9 @@ export default async function PillarRoute({ params }: Props) {
     <>
       <Pillar service={service} />
       {band && <CtaBand copy={band} id="contact" />}
+      <JsonLd data={serviceNode(service, siteUrl())} />
+      <JsonLd data={breadcrumbNode(service.breadcrumb, { name: service.name, path: service.href }, siteUrl())} />
+      <JsonLd data={faqNode(service.faqs)} />
     </>
   );
 }

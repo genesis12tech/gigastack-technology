@@ -6,12 +6,14 @@
   "exports": {
     "./openapi.yaml": "./dist/openapi.yaml",
     "./openapi.json": "./dist/openapi.json",
-    "./fixtures/*": "./fixtures/*"
+    "./fixtures/*": "./fixtures/*",
+    "./website.json": "./dist/website.json",
+    "./fixtures-website/*": "./fixtures-website/*"
   },
   "scripts": {
-    "build": "redocly bundle openapi/openapi.yaml -o dist/openapi.yaml && redocly bundle openapi/openapi.yaml -o dist/openapi.json",
+    "build": "redocly bundle openapi/openapi.yaml -o dist/openapi.yaml && redocly bundle openapi/openapi.yaml -o dist/openapi.json && redocly bundle openapi/website.yaml -o dist/website.json",
     "bundle": "pnpm build",
-    "lint": "redocly lint openapi/openapi.yaml",
+    "lint": "redocly lint openapi/openapi.yaml openapi/website.yaml",
     "mock:spec": "pnpm build && node ../../scripts/contracts-mock-spec.ts",
     "mock": "pnpm mock:spec && prism mock dist/openapi.mock.json --port 4010"
   },

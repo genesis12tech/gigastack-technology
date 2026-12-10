@@ -5,7 +5,11 @@ import { CtaBand } from "@/components/shell/cta-band";
 import { getInsight, getSettings, listInsights } from "@/lib/api";
 import { TOPIC_LABELS } from "@/lib/insight-topics";
 import { pageMetadata } from "@/lib/metadata";
+import { ogCard } from "@/lib/seo/og";
 import { ctaBand } from "@/lib/shell";
+import { JsonLd } from "@/components/seo/json-ld";
+import { articleNode, breadcrumbNode } from "@/lib/seo/json-ld";
+import { siteUrl } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -18,7 +22,12 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const [insight, settings] = await Promise.all([getInsight(slug), getSettings()]);
-  return insight ? pageMetadata(insight.seo, settings) : {};
+  return insight ? pageMetadata(insight.seo, settings, {
+    path: insight.href,
+    type: "article",
+    publishedTime: insight.publishedOn,
+    og: ogCard("insight", [insight.slug], insight.title),
+  }) : {};
 }
 
 /** reference/website insight-<slug>. */
@@ -31,6 +40,8 @@ export default async function InsightRoute({ params }: Props) {
     <>
       <InsightArticle insight={insight} labels={TOPIC_LABELS} />
       {band && <CtaBand copy={band} id="contact" />}
+      <JsonLd data={articleNode(insight, siteUrl())} />
+      <JsonLd data={breadcrumbNode(insight.breadcrumb, { name: insight.name, path: insight.href }, siteUrl())} />
     </>
   );
 }

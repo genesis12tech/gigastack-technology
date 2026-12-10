@@ -4,7 +4,11 @@ import { SubServicePage } from "@/components/sections/sub-service";
 import { CtaBand } from "@/components/shell/cta-band";
 import { getPage, getSettings, getSubService, listServices } from "@/lib/api";
 import { pageMetadata } from "@/lib/metadata";
+import { ogCard } from "@/lib/seo/og";
 import { ctaBand } from "@/lib/shell";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbNode, faqNode, serviceNode, subServiceFaqs } from "@/lib/seo/json-ld";
+import { siteUrl } from "@/lib/site";
 
 type Props = { params: Promise<{ pillar: string; service: string }> };
 
@@ -23,7 +27,7 @@ async function load(pillar: string, slug: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { pillar, service } = await params;
   const [page, settings] = await Promise.all([load(pillar, service), getSettings()]);
-  return page ? pageMetadata(page.seo, settings) : {};
+  return page ? pageMetadata(page.seo, settings, { path: page.href, og: ogCard("sub-service", [page.pillar, page.slug], page.hero.headline) }) : {};
 }
 
 /** reference/website service-<sub-service>, in one of three layouts. */
@@ -39,6 +43,9 @@ export default async function SubServiceRoute({ params }: Props) {
     <>
       <SubServicePage page={page} contact={contact} settings={settings} />
       {band && <CtaBand copy={band} id="contact" />}
+      <JsonLd data={serviceNode(page, siteUrl())} />
+      <JsonLd data={breadcrumbNode(page.breadcrumb, { name: page.name, path: page.href }, siteUrl())} />
+      <JsonLd data={faqNode(subServiceFaqs(page))} />
     </>
   );
 }

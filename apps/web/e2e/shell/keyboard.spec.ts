@@ -78,11 +78,17 @@ test.describe("phone", () => {
     await settle(page);
 
     const open = page.getByRole("button", { name: "Open menu" });
+    await expect(open).toHaveAttribute("aria-haspopup", "dialog");
+    await expect(open).toHaveAttribute("aria-expanded", "false");
     await open.focus();
     await page.keyboard.press("Enter");
     const drawer = page.getByRole("dialog", { name: "Menu" });
     await expect(drawer).toBeVisible();
     await expect(page.getByRole("button", { name: "Close menu" })).toBeFocused();
+    // The page behind the open drawer is aria-hidden, so the trigger is read by its label here.
+    const trigger = page.locator("button[aria-label=\"Open menu\"]");
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    expect(await drawer.getAttribute("id")).toBe(await trigger.getAttribute("aria-controls"));
 
     // Shift+Tab from the first control wraps to the last (focus stays in the drawer).
     await page.keyboard.press("Shift+Tab");
@@ -102,6 +108,7 @@ test.describe("phone", () => {
     await page.keyboard.press("Escape");
     await expect(drawer).toBeHidden();
     await expect(open).toBeFocused();
+    await expect(open).toHaveAttribute("aria-expanded", "false");
   });
 });
 
