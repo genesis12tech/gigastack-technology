@@ -9,4 +9,10 @@ return [
 
     'fixtures_path' => env('CMS_FIXTURES_PATH', base_path('../../packages/contracts/fixtures')),
 
+    /*
+    | The public website, for the top bar's "View website" link.
+    */
+
+    'website_url' => env('CMS_WEBSITE_URL', 'https://gigastacktechnology.in'),
+
 ];

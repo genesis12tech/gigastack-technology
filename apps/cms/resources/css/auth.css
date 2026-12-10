@@ -1,0 +1,60 @@
+/* Sign-in screen (S15), copied verbatim from reference/cms/gigastack-technology-sign-in.html.
+   Its own entry point: the reference styles this page on its own (body min-width, 40px logo). */
+@import "./tokens-sign-in.css";
+@import "./base.css";
+
+/* sign in (S15) */
+:root{--auth-bg:url("/images/cms/auth-bg.webp")}
+body{min-width:0}
+.auth{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-height:max(100vh,var(--frame-desktop-min-height))}
+.auth-panel{background:#141421 var(--auth-bg) right bottom/cover no-repeat;color:var(--color-text-inverse);padding:var(--space-16);display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-8);position:relative;overflow:hidden}
+.auth-panel::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--color-gradient-brand)}
+.auth-panel p{color:var(--color-text-inverse-muted);margin:0}
+.auth-panel .stack p{display:flex;align-items:center;gap:var(--space-2);font-size:var(--font-size-body)}
+.auth-panel .h2{color:var(--color-text-inverse)}
+.logo-chip{display:inline-block;align-self:flex-start}
+.logo-chip .logo{height:40px;width:auto;display:block}
+.accent-on-dark{color:var(--color-accent);font-weight:var(--font-weight-semibold)}
+.auth-main{display:flex;align-items:center;justify-content:center;background:var(--color-surface-card);padding:var(--space-16);transition:background-color var(--duration-fast)}
+.auth-form{width:100%;max-width:400px;display:flex;flex-direction:column;gap:var(--space-5)}
+.auth-form .h2{margin:0}
+.field{display:flex;flex-direction:column;gap:var(--space-2)}
+.label{font-size:var(--font-size-small);line-height:var(--line-height-body);font-weight:var(--font-weight-semibold)}
+.input{position:relative;height:var(--control-height);border:var(--border-width-control) solid var(--color-border-control);border-radius:var(--radius-md);background:var(--color-surface-card);padding:0 var(--space-4);display:flex;align-items:center;gap:var(--space-3);font-size:var(--font-size-body);color:var(--color-text-primary);transition:border-color var(--duration-fast),box-shadow var(--duration-fast),background-color var(--duration-fast)}
+.input:hover{border-color:var(--color-text-secondary)}
+.input:focus-within{border-color:var(--color-primary);box-shadow:var(--focus-ring)}
+.input input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font:inherit;color:inherit;padding:0;margin:0}
+.input input[type=password]{letter-spacing:.12em}
+.input.is-readonly{background:var(--color-surface-sunken);border-color:var(--color-border-subtle)}
+.input.is-readonly input{cursor:not-allowed}
+.input.is-error{border-color:var(--color-error-text);background:var(--color-error-tint)}
+.btn-ghost{background:transparent;color:var(--color-text-secondary);padding:0;height:auto;border:0;border-radius:var(--radius-sm);width:28px;height:28px;margin-right:calc(-1 * var(--space-1))}
+.btn-ghost:hover{color:var(--color-text-primary);background:var(--color-surface-sunken)}
+.btn-ghost .eye-off{display:none}
+.btn-ghost[aria-pressed="true"] .eye{display:none}
+.btn-ghost[aria-pressed="true"] .eye-off{display:block}
+.btn-primary{background:var(--color-primary);color:var(--color-text-on-primary)}
+.btn-primary:hover{background:var(--color-primary-hover)}
+.btn-primary:active{background:var(--color-primary-strong)}
+.btn-block{width:100%}
+.btn[disabled].btn-primary{opacity:var(--opacity-disabled);cursor:not-allowed}
+.btn[disabled].btn-primary:hover{background:var(--color-primary)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spinner{animation:spin 1s linear infinite}
+@media (prefers-reduced-motion:reduce){.spinner{animation:none}}
+.hint{font-size:var(--font-size-caption);line-height:var(--line-height-body);color:var(--color-text-secondary);display:flex;gap:var(--space-1);align-items:center}
+.hint.is-warning{color:var(--color-warning-text);font-weight:var(--font-weight-semibold)}
+.hint[hidden],.alert[hidden],.error-text[hidden]{display:none}
+.error-text{font-size:var(--font-size-small);line-height:var(--line-height-body);color:var(--color-error-text);display:flex;gap:var(--space-2);align-items:center;font-weight:var(--font-weight-medium)}
+.alert{display:flex;gap:var(--space-3);padding:var(--space-4);border-radius:var(--radius-md);border:var(--border-width) solid;font-size:var(--font-size-small);line-height:var(--line-height-body)}
+.alert:focus{outline:none;box-shadow:var(--focus-ring)}
+.alert-error{background:var(--color-error-tint);border-color:var(--color-error-border);color:var(--color-error-text)}
+.alert-success{background:var(--color-success-tint);border-color:var(--color-success-border);color:var(--color-success-text)}
+.alert-body{display:flex;flex-direction:column;gap:var(--space-1);flex:1}
+.auth-form .small{margin:0}
+.theme-corner{position:fixed;top:var(--space-4);right:var(--space-4)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* CMS addition: the submit button's idle and busy labels (Livewire swaps them) keep the reference gap. */
+.btn-label{display:inline-flex;align-items:center;gap:var(--space-2)}
