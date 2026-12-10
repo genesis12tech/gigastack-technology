@@ -9,5 +9,7 @@ parameters:
         - config/
         - database/
         - routes/
+        # Test stand-ins for screens not built yet, so traits they use (ConfirmsPassword) are analysed.
+        - tests/Support/
         - ../../scripts/lib/
     tmpDir: storage/framework/cache/phpstan
