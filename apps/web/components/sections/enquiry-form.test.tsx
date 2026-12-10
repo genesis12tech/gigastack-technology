@@ -259,13 +259,20 @@ describe("EnquiryFormClient: answers", () => {
 
   it("asks for a fresh spam check when the check did not pass", async () => {
     sendEnquiry.mockResolvedValue({ status: "verification-failed" });
+    // Hold the fresh token, so the failed state is checked before the new check passes (no timing race).
+    turnstileReset.mockImplementation(() => {});
     mount();
     fillValid();
     submit();
     await waitFor(() => expect(alertBox().textContent).toContain("The verification check did not pass. Please try again."));
     expect(alertBox().textContent).toContain("A fresh check has been loaded below.");
     expect(turnstileReset).toHaveBeenCalled();
-    expect(document.getElementById("captcha")?.getAttribute("data-failed")).toBe("true");
+    const captcha = () => document.getElementById("captcha")?.getAttribute("data-failed");
+    expect(captcha()).toBe("true");
+
+    // The fresh check passing clears the failed state.
+    act(() => latestOnSuccess?.("tok-fresh"));
+    expect(captcha()).toBeNull();
   });
 
   it("explains a lost connection as a status, with a safe retry", async () => {
