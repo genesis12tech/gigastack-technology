@@ -60,8 +60,51 @@ it('copies the base styles from the reference dashboard verbatim', function () {
     );
 });
 
+it('copies every component rule verbatim from a reference CMS screen', function () {
+    $reference = implode("\n", array_map(
+        fn (string $path): string => str_replace("\r\n", "\n", (string) file_get_contents($path)),
+        glob(dirname(__DIR__, 4).'/reference/cms/gigastack-technology-*.html') ?: [],
+    ));
+    [$copied] = explode('/* ---- CMS additions, not in the reference ---- */', cmsCss('components.css'));
+    $rules = array_filter(explode("\n", (string) preg_replace('#/\*.*?\*/#s', '', $copied)), fn (string $line): bool => trim($line) !== '');
+
+    expect($rules)->toHaveCount(163);
+
+    foreach ($rules as $rule) {
+        // An @media or @supports line holds one rule; the reference writes the at-rule around it.
+        $inner = preg_match('#^@(media|supports)[^{]*\{(.*)\}$#', $rule, $m) === 1 ? $m[2] : $rule;
+
+        expect(str_contains($reference, $inner))->toBeTrue("Not in any reference screen: {$rule}");
+    }
+});
+
 it('copies the CMS shell styles from the reference dashboard verbatim', function () {
     expect(cmsCss('shell.css'))->toContain(
         referenceCss('dashboard', '/* ========== CMS shell ========== */', '/* end side-sub */')."\n/* end side-sub */"
     );
+});
+
+it('styles every class the component library puts in its markup', function () {
+    $css = implode("\n", array_map(
+        fn (string $file): string => (string) file_get_contents(__DIR__.'/../../resources/css/'.$file),
+        ['tokens.css', 'base.css', 'shell.css', 'components.css'],
+    ));
+    $views = implode("\n", array_map(
+        fn (string $path): string => (string) file_get_contents($path),
+        glob(__DIR__.'/../../resources/views/components/ui/*.blade.php') ?: [],
+    ));
+
+    // Static class attributes only: x-bind:class holds Alpine expressions; a name built from {{ }} is checked by its own test.
+    preg_match_all('/(?<![:\w-])class="([^"]*)"/', $views, $matches);
+    $classes = collect($matches[1])
+        ->flatMap(fn (string $value): array => preg_split('/\s+/', (string) preg_replace('/\{\{.*?\}\}|@\w+\s*\(.*?\)/', ' ', $value)) ?: [])
+        ->filter(fn (string $class): bool => (bool) preg_match('/^[a-z][a-z0-9-]*[a-z0-9]$/', $class))
+        // Script hooks the reference uses without styling them.
+        ->reject(fn (string $class): bool => in_array($class, ['count-num', 'repeat-name'], true))
+        ->unique()
+        ->values();
+
+    expect($classes)->not->toBeEmpty();
+    $classes->each(fn (string $class) => expect(preg_match('/\.'.preg_quote($class, '/').'(?![\w-])/', $css))
+        ->toBe(1, "No rule styles .{$class}"));
 });

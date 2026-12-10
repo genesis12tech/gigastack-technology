@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\SignOutController;
 use App\Http\Controllers\Preferences\UpdateThemeController;
 use App\Http\Middleware\EnsureUserIsEnabled;
 use App\Livewire\Auth\SignIn;
+use App\Livewire\Dev\ComponentGallery;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -22,4 +23,9 @@ Route::middleware(['auth', EnsureUserIsEnabled::class])->group(function (): void
     Route::patch('/preferences/theme', UpdateThemeController::class)->name('preferences.theme');
 
     Route::post('/sign-out', SignOutController::class)->name('sign-out');
+
+    // The component library in every state, for review and the browser tests. Never in production.
+    if (app()->environment('local', 'testing')) {
+        Route::livewire('/dev/components', ComponentGallery::class)->name('dev.components');
+    }
 });

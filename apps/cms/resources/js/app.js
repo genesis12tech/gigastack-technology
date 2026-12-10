@@ -99,3 +99,71 @@ document.querySelectorAll('.side-group').forEach((group) => {
         sync();
     });
 });
+
+/*
+| Alpine pieces of the component library (resources/views/components/ui). Livewire bundles Alpine and starts
+| it on DOMContentLoaded, after this module has run, so registering on alpine:init is in time.
+*/
+function registerComponents(Alpine) {
+    /* <x-ui.toast>: 4 s, or 6 s when it offers Undo, as the reference does. */
+    Alpine.data('cmsToast', (initial) => ({
+        visible: false,
+        message: '',
+        error: false,
+        undo: null,
+        timer: null,
+        init() {
+            if (initial) {
+                this.$nextTick(() => this.show(initial));
+            }
+        },
+        show(detail) {
+            const options = Array.isArray(detail) ? detail[0] ?? {} : detail ?? {};
+            clearTimeout(this.timer);
+            this.message = options.message ?? '';
+            this.error = Boolean(options.error);
+            this.undo = options.undo ?? null;
+            this.visible = true;
+            this.timer = setTimeout(() => this.hide(), this.undo ? 6000 : 4000);
+        },
+        hide() {
+            clearTimeout(this.timer);
+            this.visible = false;
+            this.undo = null;
+        },
+        runUndo() {
+            const undo = this.undo;
+            this.hide();
+            if (!undo) {
+                return;
+            }
+            const [event, params] = typeof undo === 'string' ? [undo, {}] : [undo.event, undo.params ?? {}];
+            if (window.Livewire) {
+                window.Livewire.dispatch(event, params);
+            } else {
+                window.dispatchEvent(new CustomEvent(event, { detail: params }));
+            }
+        },
+    }));
+
+    /* <x-ui.tabs>: arrow keys select the next tab (automatic activation), Home and End the ends. */
+    Alpine.data('cmsTabs', (id, names, selected) => ({
+        id,
+        names,
+        active: selected,
+        select(name) {
+            this.active = name;
+            this.$nextTick(() => document.getElementById(`${this.id}-tab-${name}`)?.focus());
+        },
+        move(step) {
+            const index = this.names.indexOf(this.active);
+            this.select(this.names[(index + step + this.names.length) % this.names.length]);
+        },
+    }));
+}
+
+if (window.Alpine) {
+    registerComponents(window.Alpine);
+} else {
+    document.addEventListener('alpine:init', () => registerComponents(window.Alpine));
+}
