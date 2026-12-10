@@ -29,6 +29,7 @@ describe("contentSecurityPolicy", () => {
     expect(csp.get("style-src")).toEqual(["'self'", "'unsafe-inline'"]);
     expect(csp.get("img-src")).toEqual([
       "'self'", "data:", "blob:", "https://www.google-analytics.com", "https://www.googletagmanager.com", "https://www.facebook.com", "https://cms.gigastacktechnology.in",
+      "https://cdn.example",
     ]);
     expect(csp.get("font-src")).toEqual(["'self'"]);
     expect(csp.get("connect-src")).toEqual([
@@ -60,5 +61,16 @@ describe("scriptOrigins", () => {
     ).toEqual(["https://a.example", "https://c.example"]);
     expect(scriptOrigins(null)).toEqual([]);
     expect(scriptOrigins("<p>no scripts</p>")).toEqual([]);
+  });
+
+  it("adds the https hosts an inline loader names, as vendor snippets inject their script from code", () => {
+    const hotjar =
+      "<script>(function(h,o,t,j,a,r){h.hj=h.hj||function(){};a=o.getElementsByTagName(\"head\")[0];" +
+      "r=o.createElement(\"script\");r.async=1;r.src=t+h._hjSettings.hjid+j;a.appendChild(r);})" +
+      "(window,document,\"https://static.hotjar.com/c/hotjar-\",\".js?sv=\");</script>";
+    const clarity = "<script>t.src=\"https://www.clarity.ms/tag/\"+i;</script>";
+    expect(scriptOrigins(hotjar + clarity)).toEqual(["https://static.hotjar.com", "https://www.clarity.ms"]);
+    // Only script text counts: a link in the page markup or an http host allows nothing.
+    expect(scriptOrigins("<a href=\"https://elsewhere.example/\">x</a><script>x=\"http://plain.example/a.js\"</script>")).toEqual([]);
   });
 });

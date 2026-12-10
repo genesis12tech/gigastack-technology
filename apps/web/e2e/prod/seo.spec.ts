@@ -43,6 +43,15 @@ test("the five templates point og:image at their card", async ({ page }) => {
   }
 });
 
+test("a card is revalidated, not cached as immutable, so it follows a CMS edit", async ({ request }) => {
+  const res = await request.get("/og/insight/enquiry-form-fixes");
+  expect(res.status()).toBe(200);
+  expect(res.headers()["content-type"]).toBe("image/png");
+  const cacheControl = res.headers()["cache-control"] ?? "";
+  expect(cacheControl).not.toContain("immutable");
+  expect(cacheControl).toMatch(/\bmax-age=0\b/);
+});
+
 test("the thank-you page is noindex", async ({ page }) => {
   await page.goto("/contact/thank-you");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
