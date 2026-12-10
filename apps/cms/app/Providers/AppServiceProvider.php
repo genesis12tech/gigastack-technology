@@ -8,9 +8,25 @@ use App\Domain\Content\Models\LegalPage;
 use App\Domain\Content\Models\Page;
 use App\Domain\Content\Models\Service;
 use App\Domain\Content\Models\SubService;
+use App\Domain\Content\Policies\CaseStudyPolicy;
+use App\Domain\Content\Policies\InsightPolicy;
+use App\Domain\Content\Policies\LegalPagePolicy;
+use App\Domain\Content\Policies\PagePolicy;
+use App\Domain\Content\Policies\ServicePolicy;
+use App\Domain\Content\Policies\SubServicePolicy;
+use App\Domain\Identity\Policies\UserPolicy;
+use App\Domain\Leads\Models\Lead;
+use App\Domain\Leads\Models\LeadNote;
+use App\Domain\Leads\Policies\LeadNotePolicy;
+use App\Domain\Leads\Policies\LeadPolicy;
+use App\Domain\Media\Models\MediaAsset;
+use App\Domain\Media\Policies\MediaAssetPolicy;
+use App\Domain\Settings\Models\SiteSettingsVersion;
+use App\Domain\Settings\Policies\SiteSettingsPolicy;
 use App\Http\Middleware\EnsureUserIsEnabled;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Livewire\Livewire;
 
@@ -31,6 +47,23 @@ class AppServiceProvider extends ServiceProvider
     {
         // Livewire update requests run these again, so a user disabled mid-session is signed out there too.
         Livewire::addPersistentMiddleware([EnsureUserIsEnabled::class]);
+
+        // Policies live in their domain areas, where Laravel does not look for them.
+        foreach ([
+            Page::class => PagePolicy::class,
+            LegalPage::class => LegalPagePolicy::class,
+            Service::class => ServicePolicy::class,
+            SubService::class => SubServicePolicy::class,
+            CaseStudy::class => CaseStudyPolicy::class,
+            Insight::class => InsightPolicy::class,
+            MediaAsset::class => MediaAssetPolicy::class,
+            Lead::class => LeadPolicy::class,
+            LeadNote::class => LeadNotePolicy::class,
+            User::class => UserPolicy::class,
+            SiteSettingsVersion::class => SiteSettingsPolicy::class,
+        ] as $model => $policy) {
+            Gate::policy($model, $policy);
+        }
 
         /*
          * Polymorphic columns (content_revisions, media_usages, Sanctum tokens) store these aliases, not

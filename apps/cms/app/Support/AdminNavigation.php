@@ -2,17 +2,22 @@
 
 namespace App\Support;
 
+use App\Domain\Content\Models\CaseStudy;
+use App\Domain\Content\Models\Insight;
+use App\Domain\Content\Models\Page;
 use App\Domain\Content\Models\Service;
-use App\Domain\Identity\Enums\Role;
+use App\Domain\Leads\Models\Lead;
+use App\Domain\Media\Models\MediaAsset;
+use App\Domain\Settings\Models\SiteSettingsVersion;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
 /**
  * The admin sidebar from reference/cms: its sections, items, order, icons and sub-items.
  *
- * Who sees what follows the role descriptions on the reference user form, until C2 step 4 moves it
- * to Policies: Administrator everything, Content Editor the Content section (dashboard-content-editor),
- * Lead Manager the dashboard and leads. An item whose screen is not built yet links to "#".
+ * Who sees what is asked of the Policies (App\Domain\Identity\Enums\Area): Administrator everything,
+ * Content Editor the Content section (dashboard-content-editor), Lead Manager the dashboard and leads. An
+ * item whose screen is not built yet links to "#".
  *
  * @phpstan-type SubItem array{label: string, href: string, active: bool, locked: bool}
  * @phpstan-type Item array{label: string, icon: string, href: string, active: bool, group: string|null, children: list<SubItem>}
@@ -45,25 +50,22 @@ final class AdminNavigation
      */
     public function sections(User $user): array
     {
-        $role = $user->cmsRole();
-        $edits = in_array($role, [Role::Administrator, Role::ContentEditor], true);
-        $leads = in_array($role, [Role::Administrator, Role::LeadManager], true);
-        $admin = $role === Role::Administrator;
+        $can = fn (string $model): bool => $user->can('viewAny', $model);
 
         $sections = [
             ['label' => 'Content', 'items' => array_values(array_filter([
                 $this->item('Dashboard', 'layout-dashboard', 'dashboard', 'dashboard'),
-                $edits ? $this->item('Pages', 'file-text', 'pages.index', 'pages.*') : null,
-                $edits ? $this->item('Services', 'layers', 'services.index', 'services.*', 'services', $this->services()) : null,
-                $edits ? $this->item('Case Studies', 'briefcase', 'case-studies.index', 'case-studies.*') : null,
-                $edits ? $this->item('Insights', 'newspaper', 'insights.index', 'insights.*') : null,
-                $edits ? $this->item('Media', 'image', 'media.index', 'media.*') : null,
+                $can(Page::class) ? $this->item('Pages', 'file-text', 'pages.index', 'pages.*') : null,
+                $can(Service::class) ? $this->item('Services', 'layers', 'services.index', 'services.*', 'services', $this->services()) : null,
+                $can(CaseStudy::class) ? $this->item('Case Studies', 'briefcase', 'case-studies.index', 'case-studies.*') : null,
+                $can(Insight::class) ? $this->item('Insights', 'newspaper', 'insights.index', 'insights.*') : null,
+                $can(MediaAsset::class) ? $this->item('Media', 'image', 'media.index', 'media.*') : null,
             ]))],
-            ['label' => 'Operations', 'items' => $leads ? [$this->item('Leads', 'inbox', 'leads.index', 'leads.*')] : []],
-            ['label' => 'Administration', 'items' => $admin ? [
-                $this->item('Users & Roles', 'users', 'users.index', 'users.*'),
-                $this->item('Site Settings', 'settings', 'settings.edit', 'settings.*', 'settings', $this->settingsTabs()),
-            ] : []],
+            ['label' => 'Operations', 'items' => $can(Lead::class) ? [$this->item('Leads', 'inbox', 'leads.index', 'leads.*')] : []],
+            ['label' => 'Administration', 'items' => array_values(array_filter([
+                $can(User::class) ? $this->item('Users & Roles', 'users', 'users.index', 'users.*') : null,
+                $can(SiteSettingsVersion::class) ? $this->item('Site Settings', 'settings', 'settings.edit', 'settings.*', 'settings', $this->settingsTabs()) : null,
+            ]))],
         ];
 
         return array_values(array_filter($sections, fn (array $section): bool => $section['items'] !== []));
