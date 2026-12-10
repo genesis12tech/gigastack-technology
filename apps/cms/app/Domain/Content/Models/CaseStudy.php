@@ -2,17 +2,15 @@
 
 namespace App\Domain\Content\Models;
 
+use App\Domain\Content\Data\CaseStudyData;
 use App\Domain\Content\Enums\ContentStatus;
-use App\Domain\Publishing\Models\ContentRevision;
-use App\Models\User;
+use App\Domain\Publishing\HasDraftAndPublished;
 use Database\Factories\CaseStudyFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 /**
  * A case study (FR-C06), optionally tagged as a sample.
@@ -26,7 +24,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 class CaseStudy extends Model
 {
     /** @use HasFactory<CaseStudyFactory> */
-    use HasFactory, HasUlids;
+    use HasDraftAndPublished, HasFactory, HasUlids;
 
     /**
      * @return array<string, string>
@@ -34,27 +32,12 @@ class CaseStudy extends Model
     protected function casts(): array
     {
         return [
-            'status' => ContentStatus::class,
-            'draft' => 'array',
-            'published' => 'array',
-            'published_at' => 'datetime',
             'is_sample' => 'boolean',
         ];
     }
 
-    /**
-     * @return BelongsTo<User, $this>
-     */
-    public function publishedBy(): BelongsTo
+    public function payloadClass(): string
     {
-        return $this->belongsTo(User::class, 'published_by');
-    }
-
-    /**
-     * @return MorphMany<ContentRevision, $this>
-     */
-    public function revisions(): MorphMany
-    {
-        return $this->morphMany(ContentRevision::class, 'revisionable')->orderBy('revision');
+        return CaseStudyData::class;
     }
 }

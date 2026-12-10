@@ -14,7 +14,8 @@ PRD: docs/prd.md. Requirement IDs (FR-W, FR-C, FR-A, NFR) are referenced in comm
 
 ## Tooling
 - pnpm workspaces + Turborepo. Root commands: pnpm dev, pnpm build, pnpm test, pnpm lint, pnpm typecheck.
-- pnpm contracts:lint, pnpm contracts:mock (Prism on :4010), pnpm api-client:gen.
+- pnpm contracts:lint, pnpm contracts:mock (Prism on :4010), pnpm api-client:gen, pnpm cms:data (CMS laravel-data
+  classes from the contract; generated, never edited by hand).
 - Local DB: MySQL 8.4 via docker compose up -d mysql.
 
 ## Databases

@@ -62,6 +62,16 @@ jobs:
             exit 1
           fi
 
+      - name: Regenerate the CMS Data classes and fail on drift
+        run: |
+          pnpm cms:data
+          changes="$(git status --porcelain -- apps/cms/app/Domain/Content/Data)"
+          if [ -n "$changes" ]; then
+            echo "apps/cms/app/Domain/Content/Data drifted from the contract. Run pnpm cms:data and commit:"
+            echo "$changes"
+            exit 1
+          fi
+
       - name: Generate client
         run: |
           pnpm contracts:bundle

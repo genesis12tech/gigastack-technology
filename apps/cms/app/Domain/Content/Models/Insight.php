@@ -2,18 +2,16 @@
 
 namespace App\Domain\Content\Models;
 
+use App\Domain\Content\Data\InsightData;
 use App\Domain\Content\Enums\ContentStatus;
 use App\Domain\Content\Enums\InsightTopic;
-use App\Domain\Publishing\Models\ContentRevision;
-use App\Models\User;
+use App\Domain\Publishing\HasDraftAndPublished;
 use Database\Factories\InsightFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 /**
  * An insight article (FR-C07).
@@ -27,7 +25,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 class Insight extends Model
 {
     /** @use HasFactory<InsightFactory> */
-    use HasFactory, HasUlids;
+    use HasDraftAndPublished, HasFactory, HasUlids;
 
     /**
      * @return array<string, string>
@@ -35,27 +33,12 @@ class Insight extends Model
     protected function casts(): array
     {
         return [
-            'status' => ContentStatus::class,
-            'draft' => 'array',
-            'published' => 'array',
-            'published_at' => 'datetime',
             'topic' => InsightTopic::class,
         ];
     }
 
-    /**
-     * @return BelongsTo<User, $this>
-     */
-    public function publishedBy(): BelongsTo
+    public function payloadClass(): string
     {
-        return $this->belongsTo(User::class, 'published_by');
-    }
-
-    /**
-     * @return MorphMany<ContentRevision, $this>
-     */
-    public function revisions(): MorphMany
-    {
-        return $this->morphMany(ContentRevision::class, 'revisionable')->orderBy('revision');
+        return InsightData::class;
     }
 }
