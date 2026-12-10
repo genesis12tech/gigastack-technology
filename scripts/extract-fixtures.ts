@@ -4,9 +4,7 @@
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { parseTokens } from './lib/extract/tokens.ts';
-import { WEBSITE_DIR } from './lib/extract/dom.ts';
-import { extractSettings } from './lib/extract/settings.ts';
+import { extractSettings, referenceTokens } from './lib/extract/settings.ts';
 import { extractNavigation } from './lib/extract/navigation.ts';
 import { extractMisc } from './lib/extract/misc.ts';
 import { extractPage } from './lib/extract/pages.ts';
@@ -149,7 +147,7 @@ export function runAll(opts: { fixtures?: URL; tokens?: URL } = {}): { written: 
   const produced: string[] = [];
   const note = (rel: string, changed: boolean) => (changed ? written : unchanged).push(rel);
 
-  const tokens = parseTokens(readFileSync(new URL('gigastack-technology-home.html', WEBSITE_DIR), 'utf8'));
+  const tokens = referenceTokens();
   note('packages/tokens/tokens.json', write(opts.tokens ?? TOKENS, tokens));
 
   for (const { run } of extractors) {

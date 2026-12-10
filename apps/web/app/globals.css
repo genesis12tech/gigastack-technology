@@ -1,26 +1,10 @@
-@import "tailwindcss";
+/*
+ * Tailwind's utility engine only: no default theme and no Preflight.
+ * The theme is the spec (tokens.css + theme.css); the base is the reference's own (base.css).
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/utilities.css" layer(utilities);
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+@import "./styles/tokens.css";
+@import "./styles/theme.css";
+@import "./styles/base.css";

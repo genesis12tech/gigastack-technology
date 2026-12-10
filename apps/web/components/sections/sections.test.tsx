@@ -1,0 +1,157 @@
+// @vitest-environment jsdom
+import { readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
+import type {
+  AboutPage, ContactPage, HomePage, LegalPage, ListServicesResponse, Service, Settings, SubService, SubServiceSection,
+} from "@gigastack/api-client";
+import spec from "@gigastack/contracts/openapi.json";
+import type { ReactElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { ENQUIRY_FIELDS, HONEYPOT_FIELD } from "@/lib/enquiry-form";
+import { About } from "./about";
+import { Home } from "./home";
+import { ICON_NODES } from "./icon-nodes";
+import { LegalArticle } from "./legal";
+import { Pillar } from "./pillar";
+import { ServicesHubPage } from "./services-hub";
+import { ctaHrefFor, SubServicePage } from "./sub-service";
+
+// W3: every fixture (the mock's content) renders through its page component, from the API shapes only.
+
+const FIXTURES = path.join(import.meta.dirname, "..", "..", "..", "..", "packages", "contracts", "fixtures");
+const read = <T,>(dir: string, file: string) => JSON.parse(readFileSync(path.join(FIXTURES, dir, file), "utf8")) as T;
+const all = <T,>(dir: string) =>
+  readdirSync(path.join(FIXTURES, dir))
+    .filter((f) => f.endsWith(".json") && f !== "404.json")
+    .map((f) => read<T>(dir, f));
+
+const settings = read<Settings>("getSettings", "default.json");
+const contact = read<ContactPage>("getPage", "contact.json");
+const services = read<ListServicesResponse>("listServices", "default.json");
+const pillars = all<Service>("getService");
+const subServices = all<SubService>("getSubService");
+
+const render = (el: ReactElement) => {
+  const template = document.createElement("template");
+  template.innerHTML = renderToStaticMarkup(el);
+  return template.content;
+};
+
+/** One <h1>, holding the page's headline; every in-page id unique. */
+function expectPage(content: DocumentFragment, headline: string) {
+  const h1s = content.querySelectorAll("h1");
+  expect(h1s).toHaveLength(1);
+  expect(h1s[0]!.textContent).toContain(headline.replace(/\s+/g, " ").trim().slice(0, 20));
+  const ids = [...content.querySelectorAll("[id]")].map((el) => el.id);
+  expect(new Set(ids).size, `duplicate ids: ${ids.filter((id, i) => ids.indexOf(id) !== i).join(", ")}`).toBe(ids.length);
+}
+
+describe("page components render every fixture", () => {
+  it("home", () => {
+    const page = read<HomePage>("getPage", "home.json");
+    expectPage(render(<Home page={page} homepage={settings.homepage} />), page.hero.headline);
+  });
+
+  it("about", () => {
+    const page = read<AboutPage>("getPage", "about.json");
+    expectPage(render(<About page={page} />), page.hero.headline);
+  });
+
+  it("the services hub", () => {
+    const content = render(<ServicesHubPage hub={services.hub} pillars={services.items} />);
+    expectPage(content, services.hub.hero.headline);
+  });
+
+  it.each(pillars.map((p) => [p.slug, p] as const))("pillar %s", (_, service) => {
+    expectPage(render(<Pillar service={service} />), service.headline);
+  });
+
+  it.each(subServices.map((s) => [s.slug, s] as const))("sub-service %s", (_, page) => {
+    const content = render(<SubServicePage page={page} contact={contact} settings={settings} />);
+    expectPage(content, page.hero.headline);
+    // Every section with an anchor is reachable by it.
+    for (const section of page.sections) if (section.anchor) expect(content.getElementById(section.anchor), section.type).not.toBeNull();
+  });
+
+  it.each(["privacy-policy", "terms"])("legal %s", (slug) => {
+    const page = read<LegalPage>("getLegalPage", `${slug}.json`);
+    expectPage(render(<LegalArticle page={page} settings={settings} />), page.title);
+  });
+});
+
+describe("sub-service sections", () => {
+  const schemas = (spec as unknown as { components: { schemas: Record<string, { oneOf?: { $ref: string }[] }> } }).components.schemas;
+  const types = schemas.SubServiceSection!.oneOf!.map((ref) => {
+    const name = ref.$ref.split("/").pop()!;
+    const type = (schemas[name] as unknown as { properties: { type: { enum: string[] } } }).properties.type.enum;
+    return type[0]!;
+  });
+
+  it("every section type in the contract appears in a fixture and renders a section", () => {
+    const seen = new Set(subServices.flatMap((s) => s.sections.map((x) => x.type)));
+    expect([...seen].sort()).toEqual([...types].sort());
+    for (const type of types) {
+      const page = subServices.find((s) => s.sections.some((x) => x.type === type))!;
+      const only: SubService = { ...page, sections: page.sections.filter((x) => x.type === type) as SubServiceSection[] };
+      const content = render(<SubServicePage page={only} contact={contact} settings={settings} />);
+      expect(content.querySelectorAll("main section, section").length, type).toBeGreaterThan(1);
+    }
+  });
+
+  it("buttons lead to the page's own enquiry form when it has one, else to /contact", () => {
+    for (const page of subServices) {
+      const enquiry = page.sections.find((s) => s.type === "enquiry");
+      expect(ctaHrefFor(page)).toBe(enquiry ? `#${enquiry.anchor}` : "/contact");
+    }
+  });
+
+  it("the article layout lists every section in the On this page rail (no reference page; adapted fixture)", () => {
+    const base = subServices.find((s) => s.slug === "cms")!;
+    const page: SubService = { ...base, layout: "article" };
+    const content = render(<SubServicePage page={page} contact={contact} settings={settings} />);
+    const rail = content.querySelector('nav[aria-label="On this page"]');
+    expect(rail).not.toBeNull();
+    expect([...rail!.querySelectorAll("a")].map((a) => a.textContent)).toEqual(page.sections.map((s) => s.heading));
+    for (const a of rail!.querySelectorAll("a")) expect(content.querySelector(a.getAttribute("href")!)).not.toBeNull();
+  });
+
+  it("the enquiry form carries the contract's fields, the honeypot and the hidden source page", () => {
+    const page = subServices.find((s) => s.sections.some((x) => x.type === "enquiry"))!;
+    const content = render(<SubServicePage page={page} contact={contact} settings={settings} />);
+    const form = content.querySelector("form#enquiry")!;
+    expect(form).not.toBeNull();
+    const names = [...form.querySelectorAll("input[name],select[name],textarea[name]")].map((el) => el.getAttribute("name"));
+    for (const field of ENQUIRY_FIELDS) expect(names, field.name).toContain(field.name);
+    expect(names).toContain(HONEYPOT_FIELD);
+    expect(form.querySelector<HTMLInputElement>('input[type="hidden"][name="sourcePage"]')?.value).toBe(page.href);
+    for (const field of ENQUIRY_FIELDS.filter((f) => f.required)) {
+      expect(form.querySelector(`[name="${field.name}"]`)?.hasAttribute("required"), field.name).toBe(true);
+    }
+  });
+});
+
+describe("icons", () => {
+  /** Every `icon` value anywhere in the fixtures. */
+  function icons(value: unknown, out = new Set<string>()): Set<string> {
+    if (Array.isArray(value)) for (const v of value) icons(v, out);
+    else if (value && typeof value === "object") {
+      for (const [key, v] of Object.entries(value)) {
+        if (key === "icon" && typeof v === "string") out.add(v);
+        else icons(v, out);
+      }
+    }
+    return out;
+  }
+
+  it("every fixture icon key has a drawing", () => {
+    const keys = new Set<string>();
+    for (const dir of readdirSync(FIXTURES).filter((d) => !d.startsWith("."))) {
+      for (const file of readdirSync(path.join(FIXTURES, dir)).filter((f) => f.endsWith(".json"))) {
+        icons(read(dir, file), keys);
+      }
+    }
+    expect(keys.size).toBeGreaterThan(0);
+    expect([...keys].filter((key) => !(key in ICON_NODES))).toEqual([]);
+  });
+});

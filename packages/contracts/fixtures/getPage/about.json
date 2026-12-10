@@ -34,22 +34,27 @@
     "items": [
       {
         "title": "Innovation",
+        "icon": "lightbulb",
         "text": "We choose tools and ideas that solve the problem in front of us."
       },
       {
         "title": "Integrity",
+        "icon": "shield",
         "text": "Clear scope, honest reporting and no hidden work."
       },
       {
         "title": "Excellence",
+        "icon": "award",
         "text": "Every page is checked for speed, accessibility and every form path."
       },
       {
         "title": "Customer success",
+        "icon": "heart",
         "text": "We judge our work by the enquiries and results it brings you."
       },
       {
         "title": "Continuous growth",
+        "icon": "trendingup",
         "text": "We measure, learn and improve after launch."
       }
     ]
@@ -104,14 +109,17 @@
     "items": [
       {
         "title": "Listening before creating",
+        "icon": null,
         "text": "We start with a working session on your goals and users."
       },
       {
         "title": "Understanding before recommending",
+        "icon": null,
         "text": "Scope and milestones are agreed before any design begins."
       },
       {
         "title": "Relationships beyond launch",
+        "icon": null,
         "text": "We stay to measure, support and improve what we built."
       }
     ]

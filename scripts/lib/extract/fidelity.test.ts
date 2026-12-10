@@ -118,7 +118,7 @@ const referencePages = readdirSync(fileURLToPath(WEBSITE))
   .filter((f) => !['gigastack-technology-services.html'].includes(f));
 
 test('every h1/h2 in <main> of the covered pages is a verbatim fixture value', () => {
-  assert.equal(referencePages.length, 6 + 5 + 27, 'home, about, contact, privacy, terms, 404 + 5 pillars + 27 sub-services');
+  assert.equal(referencePages.length, 7 + 5 + 27, 'home, about, contact, thank-you, privacy, terms, 404 + 5 pillars + 27 sub-services');
   const missing: string[] = [];
   const usedPages = new Set<string>();
   const used = new Set<(typeof HEADING_ALLOWLIST)[number]>();

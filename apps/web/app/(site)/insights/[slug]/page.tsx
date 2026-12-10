@@ -1,0 +1,36 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { InsightArticle } from "@/components/sections/insights";
+import { CtaBand } from "@/components/shell/cta-band";
+import { getInsight, getSettings, listInsights } from "@/lib/api";
+import { TOPIC_LABELS } from "@/lib/insight-topics";
+import { pageMetadata } from "@/lib/metadata";
+import { ctaBand } from "@/lib/shell";
+
+type Props = { params: Promise<{ slug: string }> };
+
+/** Every published article (GET /insights, newest first). */
+export async function generateStaticParams() {
+  const { items } = await listInsights();
+  return items.map((item) => ({ slug: item.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const [insight, settings] = await Promise.all([getInsight(slug), getSettings()]);
+  return insight ? pageMetadata(insight.seo, settings) : {};
+}
+
+/** reference/website insight-<slug>. */
+export default async function InsightRoute({ params }: Props) {
+  const { slug } = await params;
+  const [insight, settings] = await Promise.all([getInsight(slug), getSettings()]);
+  if (!insight) notFound();
+  const band = ctaBand(settings.footer.cta, { path: insight.href, showCtaBand: insight.showCtaBand, ctaBand: insight.ctaBand });
+  return (
+    <>
+      <InsightArticle insight={insight} labels={TOPIC_LABELS} />
+      {band && <CtaBand copy={band} id="contact" />}
+    </>
+  );
+}

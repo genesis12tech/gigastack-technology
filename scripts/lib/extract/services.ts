@@ -55,7 +55,7 @@ export type Service = {
   buttons: Link[];
   notes: string[];
   sectionHeads: Record<'whatYouGet' | 'services' | 'soundFamiliar' | 'offer' | 'results' | 'handover' | 'faq', SectionHead>;
-  subServiceCards: { name: string; line: string; href: string; linkLabel: string }[];
+  subServiceCards: { name: string; icon: string | null; line: string; href: string; linkLabel: string }[];
   servicesHelp: { style: string; heading: string; text: string | null; button: Link } | null;
   offerCard: {
     tag: string;
@@ -66,7 +66,7 @@ export type Service = {
   };
   stats: { value: string; label: string }[];
   handoverQuote: string | null;
-  work: { head: SectionHead; caseStudy: CaseStudyCard } | null;
+  work: { head: SectionHead; caseStudy: CaseStudyCard; flipped: boolean } | null;
   process: SubServiceSection;
   engagement: SubServiceSection;
   stack: SubServiceSection;
@@ -81,7 +81,7 @@ export type Service = {
   handover: string | null;
   relatedCaseStudy: string | null;
   featuredImage: Media;
-  whatYouGet: { title: string; line: string }[];
+  whatYouGet: { title: string; icon: string | null; line: string }[];
   faqs: Faq[];
   subServices: SubServiceSummary[];
   showCtaBand: boolean;
@@ -96,13 +96,13 @@ export type SubServiceSection =
   | ({ type: 'features'; anchor: string } & Head & { items: IconItem[] })
   | ({ type: 'standards'; anchor: string | null } & Head & { items: { figure: string; label: string }[] })
   | ({ type: 'engagement'; anchor: string } & Head & {
-      items: { title: string; bestFor: string; points: string[]; buttonLabel: string }[];
+      items: { title: string; icon: string | null; bestFor: string; points: string[]; buttonLabel: string }[];
     })
-  | ({ type: 'work'; anchor: string } & Head & { link: Link | null; caseStudy: CaseStudyCard })
+  | ({ type: 'work'; anchor: string } & Head & { link: Link | null; caseStudy: CaseStudyCard; flipped: boolean })
   | ({ type: 'faq'; anchor: string } & Head & { buttonLabel: string | null; items: Faq[] })
   | ({ type: 'related'; anchor: string } & Head & {
       link: Link | null;
-      items: { name: string; line: string; href: string; linkLabel: string | null }[];
+      items: { name: string; icon: string | null; line: string; href: string; linkLabel: string | null }[];
     })
   | ({ type: 'outcomes'; anchor: string } & Head & { items: string[] })
   | ({ type: 'offer'; anchor: string } & Head & {
@@ -272,6 +272,43 @@ function iconRegistry(): Map<string, Map<string, number>> {
 }
 
 /**
+ * Drawings that no CMS icon select offers yet, named here (W3: the pillar, engagement, related and
+ * About value cards). Each is told apart by a fragment of its svgKey; the CMS phase adds them to its
+ * icon select. `layers2` and `globe2` are older drawings of `layers` and `globe`, both used on the site.
+ */
+const NEW_ICONS: [key: string, fragment: string][] = [
+  ['award', 'd=m15.477 12.89'],
+  ['globe2', 'd=M12 2a15.3 15.3 0 0 1 4 10'],
+  ['heart', 'd=M19 14c1.49-1.46'],
+  ['layers2', 'd=M12 2 2 7l10 5 10-5-10-5Z'],
+  ['lifebuoy', 'd=m4.93 4.93 4.24 4.24'],
+  ['lightbulb', 'd=M15 14c.2-1'],
+  ['listcheck', 'd=m15 15 2 2 4-4'],
+  ['mail', 'd=m22 7-8.97 5.7'],
+  ['pencilruler', 'd=M13 7 8.7 2.7'],
+  ['trendingup', 'points=22 7 13.5 15.5 8.5 10.5 2 17'],
+];
+
+/**
+ * The icon key for a drawing: the key CMS editors most often gave it (ties go to the alphabetically
+ * first key), else its NEW_ICONS name. An unknown drawing throws.
+ */
+export function iconKey(svg: Element, what: string): string {
+  const k = svgKey(svg);
+  const uses = [...(iconRegistry().get(k) ?? new Map<string, number>())];
+  const known = uses.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0];
+  const key = known ?? NEW_ICONS.find(([, fragment]) => k.includes(fragment))?.[0];
+  if (!key) throw new Error(`No known icon key for ${what}`);
+  return key;
+}
+
+/** The key of a card's .icon-badge drawing, or null when the card has no badge. */
+export function badgeIcon(card: Element): string | null {
+  const svg = card.querySelector('.icon-badge svg');
+  return svg ? iconKey(svg, `the card "${txt(one(card, 'h3, strong'))}"`) : null;
+}
+
+/**
  * Icon keys for a page's tiles. When the CMS editor has icon selects, the counts must match (by
  * position). A pillar editor has none, so each tile's SVG is looked up among drawings whose key is
  * known; an unknown drawing throws.
@@ -282,13 +319,7 @@ function icons(ed: Document, prefix: string, tiles: Element[]): string[] {
     if (keys.length !== tiles.length) throw new Error(`${tiles.length} ${prefix} tiles but ${keys.length} CMS icons`);
     return keys;
   }
-  return tiles.map((t) => {
-    // Most used key for this drawing; ties go to the alphabetically first key.
-    const uses = [...(iconRegistry().get(svgKey(one(t, '.icon-badge svg'))) ?? new Map<string, number>())];
-    const k = uses.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0];
-    if (!k) throw new Error(`No known icon key for the ${prefix} tile "${txt(one(t, 'h3, strong'))}"`);
-    return k;
-  });
+  return tiles.map((t) => iconKey(one(t, '.icon-badge svg'), `the ${prefix} tile "${txt(one(t, 'h3, strong'))}"`));
 }
 
 function selected(ed: Document, id: string): Element | null {
@@ -354,6 +385,7 @@ function section(el: Element, ed: Document): SubServiceSection {
       ...head(el),
       items: all(el, 'article').map((a) => ({
         title: txt(one(a, 'h3')),
+        icon: badgeIcon(a),
         bestFor: txt(one(a, 'p')),
         points: all(a, 'li').map(txt),
         buttonLabel: txt(one(a, 'a')),
@@ -361,7 +393,8 @@ function section(el: Element, ed: Document): SubServiceSection {
     };
   }
   if (id === 'work') {
-    return { type: 'work', anchor: id, ...head(el), link: headLink(el), caseStudy: caseStudyCard(one(el, '.case-row')) };
+    const row = one(el, '.case-row');
+    return { type: 'work', anchor: id, ...head(el), link: headLink(el), caseStudy: caseStudyCard(row), flipped: row.classList.contains('is-flipped') };
   }
   if (id === 'faq') {
     const btn = el.querySelector('.faq-split .stack a');
@@ -378,6 +411,7 @@ function section(el: Element, ed: Document): SubServiceSection {
         const a = c.matches('a') ? c : one(c, 'a');
         return {
           name: txt(one(c, 'h3, strong')),
+          icon: badgeIcon(c),
           line: txt(one(c, 'p, .small.muted')),
           href: hrefFor(a.getAttribute('href')!),
           linkLabel: c.matches('a') ? null : txt(a),
@@ -525,7 +559,7 @@ function service(slug: string, children: SubServiceSummary[]): Service {
     },
     subServiceCards: all(grid, 'article:not(.card-help)').map((a) => {
       const l = one(a, 'a');
-      return { name: txt(one(a, 'h3')), line: txt(one(a, 'p')), href: hrefFor(l.getAttribute('href')!), linkLabel: txt(l) };
+      return { name: txt(one(a, 'h3')), icon: badgeIcon(a), line: txt(one(a, 'p')), href: hrefFor(l.getAttribute('href')!), linkLabel: txt(l) };
     }),
     servicesHelp: help
       ? {
@@ -544,7 +578,13 @@ function service(slug: string, children: SubServiceSummary[]): Service {
     },
     stats: all(sec('measuring-results'), '.stats > div').map((d) => ({ value: txt(one(d, '.stat-num')), label: txt(one(d, '.stat-label')) })),
     handoverQuote: txtOrNull(doc.querySelector('#handover blockquote')),
-    work: workEl ? { head: sectionHead(workEl), caseStudy: caseStudyCard(one(workEl, '.case-row')) } : null,
+    work: workEl
+      ? {
+          head: sectionHead(workEl),
+          caseStudy: caseStudyCard(one(workEl, '.case-row')),
+          flipped: one(workEl, '.case-row').classList.contains('is-flipped'),
+        }
+      : null,
     process: section(sec('process'), ed),
     engagement: section(sec('engagement'), ed),
     stack: section(sec('stack'), ed),
@@ -560,7 +600,7 @@ function service(slug: string, children: SubServiceSummary[]): Service {
     handover: handover.length ? handover.join('\n\n') : null,
     relatedCaseStudy: work ? slugOf(work.getAttribute('href')!) : null,
     featuredImage: media(one(heroEl, 'img.media-hero')),
-    whatYouGet: all(doc, '#what-you-get article').map((a) => ({ title: txt(one(a, 'h3')), line: txt(one(a, 'p')) })),
+    whatYouGet: all(doc, '#what-you-get article').map((a) => ({ title: txt(one(a, 'h3')), icon: badgeIcon(a), line: txt(one(a, 'p')) })),
     faqs: faqItems(one(doc, '#faq')),
     subServices: children,
     showCtaBand: showCtaBand(doc),

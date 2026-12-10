@@ -15,6 +15,26 @@ const about = extractPage('about');
 const contact = extractPage('contact');
 const h1 = (file: string) => txt(loadPage(file).querySelector('main h1'));
 
+test('contact carries the thank-you page copy, noindex', () => {
+  const ty = contact.thankYou;
+  assert.equal(ty.heading, 'Your enquiry was received');
+  assert.equal(ty.thanks, 'Thanks. Your project details are saved with us.');
+  assert.equal(ty.thanksNamed, 'Thanks, {name}. Your project details are saved with us.');
+  assert.equal(ty.referenceTemplate, 'Reference: {reference}');
+  assert.equal(ty.nextSteps.heading, 'What happens next');
+  assert.deepEqual(ty.nextSteps.steps, [
+    { title: 'A senior team member reads your enquiry', text: null },
+    { title: 'We reply by email with next steps', text: 'Usually a few questions or a time for a short call.' },
+    { title: 'We agree scope before any work starts', text: null },
+  ]);
+  assert.deepEqual(ty.button, { label: 'Explore our services', href: '/services' });
+  assert.deepEqual(ty.link, { label: 'See case studies', href: '/case-studies' });
+  assert.equal(ty.seo.metaTitle, 'Enquiry received');
+  assert.equal(ty.seo.noindex, true);
+  const spec = loadSpec(DIST);
+  assert.deepEqual(validateFixture(spec, 'getPage/contact.json', contact).errors, []);
+});
+
 test('home has exactly 3 insights and at most 2 featured case studies', () => {
   assert.equal(home.insights.length, 3);
   assert.ok(home.featuredCaseStudies.length <= 2);
@@ -93,10 +113,11 @@ test('insight cards carry an ISO date and read time', () => {
   );
 });
 
-test('fixtureFor maps the three page files and nothing else', () => {
+test('fixtureFor maps the three page files and the thank-you page, nothing else', () => {
   assert.equal(fixtureFor('gigastack-technology-home.html'), 'getPage/home.json');
   assert.equal(fixtureFor('gigastack-technology-about.html'), 'getPage/about.json');
   assert.equal(fixtureFor('gigastack-technology-contact.html'), 'getPage/contact.json');
+  assert.equal(fixtureFor('gigastack-technology-thank-you.html'), 'getPage/contact.json');
   assert.equal(fixtureFor('gigastack-technology-terms.html'), null);
   assert.equal(fixtureFor('gigastack-technology-services.html'), null);
 });

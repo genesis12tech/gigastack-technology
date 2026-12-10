@@ -5,7 +5,8 @@
   "description": "OpenAPI 3.0.3 spec and fixtures: the only contract between apps/web and apps/cms.",
   "exports": {
     "./openapi.yaml": "./dist/openapi.yaml",
-    "./openapi.json": "./dist/openapi.json"
+    "./openapi.json": "./dist/openapi.json",
+    "./fixtures/*": "./fixtures/*"
   },
   "scripts": {
     "build": "redocly bundle openapi/openapi.yaml -o dist/openapi.yaml && redocly bundle openapi/openapi.yaml -o dist/openapi.json",

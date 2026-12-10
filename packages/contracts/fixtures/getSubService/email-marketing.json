@@ -247,24 +247,28 @@
       "items": [
         {
           "name": "SEO and AI Optimization",
+          "icon": "search",
           "line": "Be found in search — and in AI answers.",
           "href": "/services/digital-marketing/seo-ai-optimization",
           "linkLabel": "Learn more"
         },
         {
           "name": "PPC Management",
+          "icon": "mouse",
           "line": "Paid campaigns with a clear stop rule.",
           "href": "/services/digital-marketing/ppc-management",
           "linkLabel": "Learn more"
         },
         {
           "name": "Social Media Marketing",
+          "icon": "message",
           "line": "Social media that brings enquiries, not just likes.",
           "href": "/services/digital-marketing/social-media-marketing",
           "linkLabel": "Learn more"
         },
         {
           "name": "Content Marketing",
+          "icon": "pen",
           "line": "Content that answers the questions buyers ask.",
           "href": "/services/digital-marketing/content-marketing",
           "linkLabel": "Learn more"

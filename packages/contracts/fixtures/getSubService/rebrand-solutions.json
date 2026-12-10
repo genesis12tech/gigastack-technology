@@ -247,18 +247,21 @@
       "items": [
         {
           "name": "Brand Strategy",
+          "icon": "compass",
           "line": "Know what you stand for — and who it’s for.",
           "href": "/services/branding/brand-strategy",
           "linkLabel": "Learn more"
         },
         {
           "name": "Brand Identity",
+          "icon": "palette",
           "line": "A visual identity that looks like you everywhere.",
           "href": "/services/branding/brand-identity",
           "linkLabel": "Learn more"
         },
         {
           "name": "Custom Logo Design",
+          "icon": "pentool",
           "line": "An original logo, made for your business.",
           "href": "/services/branding/custom-logo-design",
           "linkLabel": "Learn more"

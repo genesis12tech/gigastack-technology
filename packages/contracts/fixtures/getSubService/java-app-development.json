@@ -278,6 +278,7 @@
       "items": [
         {
           "title": "Fixed-scope release",
+          "icon": "clip",
           "bestFor": "Best for a new app or a defined first version.",
           "points": [
             "Agreed scope and milestones",
@@ -288,6 +289,7 @@
         },
         {
           "title": "Dedicated app team",
+          "icon": "users2",
           "bestFor": "Best for products that ship every few weeks.",
           "points": [
             "Developers, QA and design as needed",
@@ -298,6 +300,7 @@
         },
         {
           "title": "App care plan",
+          "icon": "lifebuoy",
           "bestFor": "Best for a live app that must keep working.",
           "points": [
             "Updates for each new iOS and Android",
@@ -351,36 +354,42 @@
       "items": [
         {
           "name": "Hybrid App Development",
+          "icon": "layers",
           "line": "One app for iOS and Android, built from your web skills.",
           "href": "/services/mobile-app-development/hybrid-app-development",
           "linkLabel": null
         },
         {
           "name": "Swift",
+          "icon": "smartphone",
           "line": "iPhone and iPad apps built the way Apple intends.",
           "href": "/services/mobile-app-development/swift-app-development",
           "linkLabel": null
         },
         {
           "name": "React Native",
+          "icon": "atom",
           "line": "Native apps for iOS and Android from one React codebase.",
           "href": "/services/mobile-app-development/react-native-app-development",
           "linkLabel": null
         },
         {
           "name": "Kotlin",
+          "icon": "smartphone",
           "line": "Android apps that feel at home on every Android phone.",
           "href": "/services/mobile-app-development/kotlin-app-development",
           "linkLabel": null
         },
         {
           "name": "Flutter",
+          "icon": "sparkles",
           "line": "One codebase, pixel-perfect on every screen.",
           "href": "/services/mobile-app-development/flutter-app-development",
           "linkLabel": null
         },
         {
           "name": "Native App Development",
+          "icon": "cpu",
           "line": "Separate iOS and Android apps for the best possible experience.",
           "href": "/services/mobile-app-development/native-app-development",
           "linkLabel": null

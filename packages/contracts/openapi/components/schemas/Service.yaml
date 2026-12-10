@@ -83,11 +83,17 @@ properties:
     items:
       type: object
       additionalProperties: false
-      required: [name, line, href, linkLabel]
+      required: [name, icon, line, href, linkLabel]
       properties:
         name:
           type: string
           minLength: 1
+        icon:
+          type: string
+          nullable: true
+          pattern: ^[a-z0-9]+$
+          description: Icon key from the icon vocabulary (as ServiceIconItem.icon); null shows no icon.
+          x-cms: none
         line:
           type: string
           minLength: 1
@@ -175,12 +181,16 @@ properties:
     description: The related work section (shown when relatedCaseStudy is set), with the resolved card.
     x-cms: none
     additionalProperties: false
-    required: [head, caseStudy]
+    required: [head, caseStudy, flipped]
     properties:
       head:
         $ref: ./SectionHead.yaml
       caseStudy:
         $ref: ./CaseStudyCard.yaml
+      flipped:
+        type: boolean
+        description: The image sits on the right of the story from 900 px (reference .case-row.is-flipped).
+        x-cms: none
   process:
     allOf:
       - $ref: ./SubServiceSectionProcess.yaml
@@ -255,11 +265,17 @@ properties:
     items:
       type: object
       additionalProperties: false
-      required: [title, line]
+      required: [title, icon, line]
       properties:
         title:
           type: string
           minLength: 1
+        icon:
+          type: string
+          nullable: true
+          pattern: ^[a-z0-9]+$
+          description: Icon key from the icon vocabulary (as ServiceIconItem.icon); null shows no icon.
+          x-cms: none
         line:
           type: string
           minLength: 1

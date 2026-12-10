@@ -1,0 +1,35 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Pillar } from "@/components/sections/pillar";
+import { CtaBand } from "@/components/shell/cta-band";
+import { getService, getSettings, listServices } from "@/lib/api";
+import { pageMetadata } from "@/lib/metadata";
+import { ctaBand } from "@/lib/shell";
+
+type Props = { params: Promise<{ pillar: string }> };
+
+/** The published pillars (GET /services, menu order). */
+export async function generateStaticParams() {
+  const { items } = await listServices();
+  return items.map((item) => ({ pillar: item.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { pillar } = await params;
+  const [service, settings] = await Promise.all([getService(pillar), getSettings()]);
+  return service ? pageMetadata(service.seo, settings) : {};
+}
+
+/** reference/website service-<pillar>. An unknown or unpublished pillar is a 404. */
+export default async function PillarRoute({ params }: Props) {
+  const { pillar } = await params;
+  const [service, settings] = await Promise.all([getService(pillar), getSettings()]);
+  if (!service) notFound();
+  const band = ctaBand(settings.footer.cta, { path: service.href, showCtaBand: service.showCtaBand, ctaBand: service.ctaBand });
+  return (
+    <>
+      <Pillar service={service} />
+      {band && <CtaBand copy={band} id="contact" />}
+    </>
+  );
+}

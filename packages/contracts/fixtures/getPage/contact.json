@@ -56,6 +56,44 @@
     "submitLabel": "Send enquiry",
     "keepOpenText": "Please keep this page open."
   },
+  "thankYou": {
+    "heading": "Your enquiry was received",
+    "thanks": "Thanks. Your project details are saved with us.",
+    "thanksNamed": "Thanks, {name}. Your project details are saved with us.",
+    "referenceTemplate": "Reference: {reference}",
+    "nextSteps": {
+      "heading": "What happens next",
+      "steps": [
+        {
+          "title": "A senior team member reads your enquiry",
+          "text": null
+        },
+        {
+          "title": "We reply by email with next steps",
+          "text": "Usually a few questions or a time for a short call."
+        },
+        {
+          "title": "We agree scope before any work starts",
+          "text": null
+        }
+      ]
+    },
+    "button": {
+      "label": "Explore our services",
+      "href": "/services"
+    },
+    "link": {
+      "label": "See case studies",
+      "href": "/case-studies"
+    },
+    "seo": {
+      "metaTitle": "Enquiry received",
+      "metaDescription": "Your enquiry was received.",
+      "canonicalUrl": null,
+      "socialImage": null,
+      "noindex": true
+    }
+  },
   "showCtaBand": false,
   "ctaBand": null,
   "seo": {

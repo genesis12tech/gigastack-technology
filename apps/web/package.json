@@ -9,10 +9,14 @@
     "start": "next start --port 3000",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --passWithNoTests",
+    "test:e2e": "playwright test && playwright test -c playwright.maintenance.config.ts && playwright test -c playwright.empty.config.ts",
+    "check:prerender": "node scripts/check-prerender.ts",
+    "tokens:css":"node scripts/generate-tokens-css.ts"
   },
   "dependencies": {
     "@gigastack/api-client": "workspace:*",
+    "@gigastack/tokens": "workspace:*",
     "@hookform/resolvers": "^7.0.12",
     "@marsidev/react-turnstile": "^1.6.4",
     "@next/third-parties": "16.5.1",
@@ -33,6 +37,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@gigastack/config": "workspace:*",
+    "@gigastack/contracts": "workspace:*",
     "@lhci/cli": "^0.16.1",
     "@playwright/test": "^1.65.2",
     "@testing-library/react": "^16.3.3",

@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "app/styles/theme.css"
+        ],
+        "createdAt": "2026-12-09T06:30:23.222Z",
+        "reason": "approved design: reference/website defines --color-gradient-text and the gradient text helper; CLAUDE.md forbids redesigning the reference"
+      }
+    ]
+  }
+}

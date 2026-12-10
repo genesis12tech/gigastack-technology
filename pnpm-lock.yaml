@@ -243,6 +243,9 @@ importers:
       '@gigastack/api-client':
         specifier: workspace:*
         version: link:../../packages/api-client
+      '@gigastack/tokens':
+        specifier: workspace:*
+        version: link:../../packages/tokens
       '@hookform/resolvers':
         specifier: ^7.0.12
         version: 7.0.12(ajv-formats@3.0.1(ajv@8.20.0))(ajv@8.20.0)(fp-ts@2.16.11)(io-ts@2.2.22(fp-ts@2.16.11))(react-hook-form@7.93.0(@types/react@19.3.3)(react@19.3.1))(zod@4.6.7)
@@ -298,6 +301,9 @@ importers:
       '@gigastack/config':
         specifier: workspace:*
         version: link:../../packages/config
+      '@gigastack/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
       '@lhci/cli':
         specifier: ^0.16.1
         version: 0.16.1(@types/node@22.20.7)(ajv@8.20.0)(supports-color@11.0.0)

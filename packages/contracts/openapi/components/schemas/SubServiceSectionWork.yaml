@@ -2,7 +2,7 @@ type: object
 description: |
   "Selected work". Shown only when the CMS "Case study" select is not "None — section hidden"; the card is resolved from the published case study.
 additionalProperties: false
-required: [type, anchor, eyebrow, heading, intro, link, caseStudy]
+required: [type, anchor, eyebrow, heading, intro, link, caseStudy, flipped]
 properties:
   type:
     type: string
@@ -29,3 +29,7 @@ properties:
       - $ref: ./CaseStudyCard.yaml
     description: The selected case study card (its slug is the CMS selection), resolved from the published case study.
     x-cms: Selected work / Case study
+  flipped:
+    type: boolean
+    description: The image sits on the right of the story from 900 px (reference .case-row.is-flipped).
+    x-cms: none

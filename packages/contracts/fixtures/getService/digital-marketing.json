@@ -86,30 +86,35 @@
   "subServiceCards": [
     {
       "name": "SEO and AI Optimization",
+      "icon": "search",
       "line": "Technical fixes and pages that search engines and AI assistants can quote.",
       "href": "/services/digital-marketing/seo-ai-optimization",
       "linkLabel": "Explore SEO and AI Optimization"
     },
     {
       "name": "PPC Management",
+      "icon": "mouse",
       "line": "Google and social ads run as small tests, with a clear stop rule.",
       "href": "/services/digital-marketing/ppc-management",
       "linkLabel": "Explore PPC Management"
     },
     {
       "name": "Email Marketing",
+      "icon": "mail",
       "line": "Permission-based lists and automated follow-up that run on their own.",
       "href": "/services/digital-marketing/email-marketing",
       "linkLabel": "Explore Email Marketing"
     },
     {
       "name": "Social Media Marketing",
+      "icon": "message",
       "line": "A focused presence on the platforms your buyers actually use.",
       "href": "/services/digital-marketing/social-media-marketing",
       "linkLabel": "Explore Social Media Marketing"
     },
     {
       "name": "Content Marketing",
+      "icon": "pen",
       "line": "Articles, guides and service pages that answer buyer questions.",
       "href": "/services/digital-marketing/content-marketing",
       "linkLabel": "Explore Content Marketing"
@@ -189,7 +194,8 @@
         }
       ],
       "linkLabel": "Read the case study"
-    }
+    },
+    "flipped": false
   },
   "process": {
     "type": "process",
@@ -233,6 +239,7 @@
     "items": [
       {
         "title": "90-day pilot",
+        "icon": "clip",
         "bestFor": "Best for proving which channels work.",
         "points": [
           "Delivered as the Grow offer",
@@ -243,6 +250,7 @@
       },
       {
         "title": "Monthly retainer",
+        "icon": "refresh",
         "bestFor": "Best after a pilot that worked.",
         "points": [
           "Channels that earned their place",
@@ -253,6 +261,7 @@
       },
       {
         "title": "Specialist support",
+        "icon": "users2",
         "bestFor": "Best when your team runs marketing.",
         "points": [
           "Audits, set-up or a single channel",
@@ -391,18 +400,21 @@
     "items": [
       {
         "name": "Web Design",
+        "icon": "pencilruler",
         "line": "Websites people understand in seconds — so the traffic you pay for turns into enquiries.",
         "href": "/services/web-design",
         "linkLabel": "Explore service"
       },
       {
         "name": "Web Development",
+        "icon": "code",
         "line": "Fast, secure sites with tracking and landing pages built in.",
         "href": "/services/web-development",
         "linkLabel": "Explore service"
       },
       {
         "name": "Branding",
+        "icon": "pentool",
         "line": "Strategy, identity and messaging that make campaigns easier to recognise.",
         "href": "/services/branding",
         "linkLabel": "Explore service"
@@ -436,18 +448,22 @@
   "whatYouGet": [
     {
       "title": "Tracking you can trust",
+      "icon": "chart",
       "line": "Every enquiry tagged with its source before we spend."
     },
     {
       "title": "Search & content plan",
+      "icon": "search",
       "line": "High-intent keywords mapped to pages that convert."
     },
     {
       "title": "Paid tests",
+      "icon": "split",
       "line": "Small, time-boxed campaigns with a clear stop rule."
     },
     {
       "title": "Monthly report",
+      "icon": "file",
       "line": "Qualified enquiries and cost per lead, in plain language."
     }
   ],

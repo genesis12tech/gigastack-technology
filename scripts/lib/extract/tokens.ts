@@ -83,3 +83,67 @@ export function parseTokens(html: string): Tokens {
 
   return { light, dark, scale };
 }
+
+/**
+ * Tokens for values the references write in component rules instead of :root (W2 shell: the floating
+ * buttons come from the reference/cms Site settings preview, the menu and skip link from reference/website).
+ * Each names the rule it is read from and the key it follows in tokens.json. A rule or value that
+ * disappears from the reference fails the extract instead of keeping a stale number.
+ */
+type ComponentToken = {
+  name: string;
+  group: 'light' | 'scale';
+  after: string;
+  source: 'website' | 'cms';
+  selector: string;
+  property: string;
+  /** Pulls the token out of the declared value (first group); the whole value when absent. */
+  pick?: RegExp;
+};
+
+export const COMPONENT_TOKENS: readonly ComponentToken[] = [
+  { name: '--color-whatsapp', group: 'light', after: '--color-text-on-accent', source: 'cms', selector: '.pv-fab.wa', property: 'background' },
+  { name: '--color-text-on-whatsapp', group: 'light', after: '--color-whatsapp', source: 'cms', selector: '.pv-fab.wa', property: 'color' },
+  { name: '--space-0-5', group: 'scale', after: '--letter-spacing-eyebrow', source: 'website', selector: '.mega-list', property: 'gap' },
+  { name: '--space-2-5', group: 'scale', after: '--space-2', source: 'cms', selector: '.pv-float-btns', property: 'gap' },
+  { name: '--size-fab', group: 'scale', after: '--size-touch', source: 'cms', selector: '.pv-fab', property: 'width' },
+  { name: '--size-bullet', group: 'scale', after: '--size-fab', source: 'website', selector: '.mega-list a::before', property: 'width' },
+  { name: '--offset-reveal', group: 'scale', after: '--size-bullet', source: 'website', selector: '.mega', property: 'transform', pick: /translateY\(-(\d+px)\)/ },
+  { name: '--offset-offscreen', group: 'scale', after: '--offset-reveal', source: 'website', selector: '.skip-link', property: 'top', pick: /^-(\d+px)$/ },
+];
+
+/** #fff → #FFFFFF, as the :root colours are written. */
+const hex = (v: string) =>
+  /^#[0-9a-f]{3}$/i.test(v) ? `#${[...v.slice(1)].map((c) => c + c).join('')}`.toUpperCase() : /^#[0-9a-f]{6}$/i.test(v) ? v.toUpperCase() : v;
+
+const styleText = (html: string) =>
+  [...new JSDOM(html).window.document.querySelectorAll('style')].map((s) => s.textContent ?? '').join('\n');
+
+/** Inserts `value` under `name` right after `after`, keeping the other keys in order. */
+function insertAfter(map: Record<string, string>, after: string, name: string, value: string): Record<string, string> {
+  if (!(after in map)) throw new Error(`Token ${name}: anchor ${after} is missing`);
+  const out: Record<string, string> = {};
+  for (const [k, v] of Object.entries(map)) {
+    if (k === name) continue;
+    out[k] = v;
+    if (k === after) out[name] = value;
+  }
+  return out;
+}
+
+export function withComponentTokens(tokens: Tokens, pages: { website: string; cms: string }): Tokens {
+  const css = { website: styleText(pages.website), cms: styleText(pages.cms) };
+  const escaped = (s: string) => new RegExp(s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  let { light, scale } = tokens;
+  for (const t of COMPONENT_TOKENS) {
+    const declared = blocks(css[t.source], escaped(t.selector))
+      .flatMap((body) => declarations(`;${body}`.replace(/;\s*([a-z-]+)\s*:/g, ';--$1:')))
+      .find(([k]) => k === `--${t.property}`)?.[1];
+    if (declared === undefined) throw new Error(`Token ${t.name}: no ${t.property} in ${t.selector} (reference/${t.source})`);
+    const value = t.pick ? t.pick.exec(declared)?.[1] : declared;
+    if (!value) throw new Error(`Token ${t.name}: ${t.selector} ${t.property} "${declared}" does not match ${t.pick}`);
+    if (t.group === 'light') light = insertAfter(light, t.after, t.name, hex(value));
+    else scale = insertAfter(scale, t.after, t.name, value);
+  }
+  return { ...tokens, light, scale };
+}

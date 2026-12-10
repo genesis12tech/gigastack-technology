@@ -1,0 +1,44 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { SubServicePage } from "@/components/sections/sub-service";
+import { CtaBand } from "@/components/shell/cta-band";
+import { getPage, getSettings, getSubService, listServices } from "@/lib/api";
+import { pageMetadata } from "@/lib/metadata";
+import { ctaBand } from "@/lib/shell";
+
+type Props = { params: Promise<{ pillar: string; service: string }> };
+
+/** Every published sub-service under its pillar (GET /services, menu order). */
+export async function generateStaticParams() {
+  const { items } = await listServices();
+  return items.flatMap((pillar) => pillar.subServices.map((sub) => ({ pillar: pillar.slug, service: sub.slug })));
+}
+
+/** The sub-service, or null when it is unknown, a draft, or filed under another pillar. */
+async function load(pillar: string, slug: string) {
+  const page = await getSubService(pillar, slug);
+  return page && page.pillar === pillar ? page : null;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { pillar, service } = await params;
+  const [page, settings] = await Promise.all([load(pillar, service), getSettings()]);
+  return page ? pageMetadata(page.seo, settings) : {};
+}
+
+/** reference/website service-<sub-service>, in one of three layouts. */
+export default async function SubServiceRoute({ params }: Props) {
+  const { pillar, service } = await params;
+  const [page, settings] = await Promise.all([load(pillar, service), getSettings()]);
+  if (!page) notFound();
+  // The enquiry section shares its steps, channels and form copy with the Contact page.
+  const contactPage = page.sections.some((s) => s.type === "enquiry") ? await getPage("contact") : null;
+  const contact = contactPage?.key === "contact" ? contactPage : null;
+  const band = ctaBand(settings.footer.cta, { path: page.href, showCtaBand: page.showCtaBand, ctaBand: page.ctaBand });
+  return (
+    <>
+      <SubServicePage page={page} contact={contact} settings={settings} />
+      {band && <CtaBand copy={band} id="contact" />}
+    </>
+  );
+}
