@@ -1,0 +1,90 @@
+<?php
+
+use App\Domain\Identity\Enums\Role;
+use App\Models\User;
+use Database\Seeders\RoleSeeder;
+use Illuminate\Routing\Route as RouteDefinition;
+use Illuminate\Support\Facades\Route;
+
+/**
+ * The C2 gate: every CMS route, for a guest, each role and a disabled user. A route added without an entry
+ * here fails the first test, so each phase states who may open what (NFR-05: Policies on every route).
+ *
+ * Each entry: [method, uri, request data, [actor => [status, redirect or null]]].
+ */
+const ACTORS = ['guest', 'administrator', 'content_editor', 'lead_manager', 'disabled'];
+
+/**
+ * @return array<string, array{0: string, 1: string, 2: array<string, mixed>, 3: array<string, array{0: int, 1: string|null}>}>
+ */
+function routeMatrix(): array
+{
+    $signedIn = fn (int $status, ?string $to = null): array => [
+        'guest' => [302, '/sign-in'],
+        'administrator' => [$status, $to],
+        'content_editor' => [$status, $to],
+        'lead_manager' => [$status, $to],
+        'disabled' => [302, '/sign-in'],
+    ];
+
+    return [
+        'GET sign-in' => ['GET', '/sign-in', [], [
+            'guest' => [200, null],
+            'administrator' => [302, '/'],
+            'content_editor' => [302, '/'],
+            'lead_manager' => [302, '/'],
+            'disabled' => [302, '/'],
+        ]],
+        'GET /' => ['GET', '/', [], $signedIn(200)],
+        'PATCH preferences/theme' => ['PATCH', '/preferences/theme', ['theme' => 'dark'], $signedIn(204)],
+        'POST sign-out' => ['POST', '/sign-out', [], $signedIn(302, '/sign-in')],
+        'GET dev/components' => ['GET', '/dev/components', [], $signedIn(200)],
+    ];
+}
+
+/**
+ * Routes that come with packages, not with the CMS.
+ */
+function isPackageRoute(RouteDefinition $route): bool
+{
+    return (bool) preg_match('#^(livewire-[^/]+/|_boost/|sanctum/|storage/|up$|api/)#', $route->uri());
+}
+
+beforeEach(function () {
+    $this->seed(RoleSeeder::class);
+});
+
+function actor(string $name): ?User
+{
+    return match ($name) {
+        'guest' => null,
+        'disabled' => tap(User::factory()->create(['disabled_at' => now()]), fn (User $user) => $user->assignRole(Role::Administrator->value)),
+        default => tap(User::factory()->create(), fn (User $user) => $user->assignRole($name)),
+    };
+}
+
+it('has an entry for every CMS route', function () {
+    $routes = collect(Route::getRoutes()->getRoutes())
+        ->reject(fn (RouteDefinition $route) => isPackageRoute($route))
+        ->map(fn (RouteDefinition $route) => collect($route->methods())->reject(fn (string $method) => $method === 'HEAD')->first().' '.$route->uri())
+        ->sort()->values()->all();
+
+    expect($routes)->toEqualCanonicalizing(array_keys(routeMatrix()));
+});
+
+it('answers each actor as the matrix says', function (string $route, string $actor) {
+    [$method, $uri, $data, $expected] = routeMatrix()[$route];
+    [$status, $location] = $expected[$actor];
+
+    $user = actor($actor);
+    if ($user !== null) {
+        $this->actingAs($user);
+    }
+
+    $response = $this->call($method, $uri, $data);
+
+    $response->assertStatus($status);
+    if ($location !== null) {
+        $response->assertRedirect($location);
+    }
+})->with(array_keys(routeMatrix()))->with(ACTORS);

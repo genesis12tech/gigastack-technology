@@ -6,6 +6,7 @@ use App\Domain\Content\Models\CaseStudy;
 use App\Domain\Content\Models\Insight;
 use App\Domain\Content\Models\Page;
 use App\Domain\Content\Models\Service;
+use App\Domain\Leads\Enums\LeadStatus;
 use App\Domain\Leads\Models\Lead;
 use App\Domain\Media\Models\MediaAsset;
 use App\Domain\Settings\Models\SiteSettingsVersion;
@@ -20,7 +21,7 @@ use Illuminate\Support\Facades\Route;
  * item whose screen is not built yet links to "#".
  *
  * @phpstan-type SubItem array{label: string, href: string, active: bool, locked: bool}
- * @phpstan-type Item array{label: string, icon: string, href: string, active: bool, group: string|null, children: list<SubItem>}
+ * @phpstan-type Item array{label: string, icon: string, href: string, active: bool, group: string|null, children: list<SubItem>, count: int}
  * @phpstan-type Section array{label: string, items: list<Item>}
  */
 final class AdminNavigation
@@ -61,7 +62,7 @@ final class AdminNavigation
                 $can(Insight::class) ? $this->item('Insights', 'newspaper', 'insights.index', 'insights.*') : null,
                 $can(MediaAsset::class) ? $this->item('Media', 'image', 'media.index', 'media.*') : null,
             ]))],
-            ['label' => 'Operations', 'items' => $can(Lead::class) ? [$this->item('Leads', 'inbox', 'leads.index', 'leads.*')] : []],
+            ['label' => 'Operations', 'items' => $can(Lead::class) ? [[...$this->item('Leads', 'inbox', 'leads.index', 'leads.*'), 'count' => Lead::query()->where('status', LeadStatus::New)->count()]] : []],
             ['label' => 'Administration', 'items' => array_values(array_filter([
                 $can(User::class) ? $this->item('Users & Roles', 'users', 'users.index', 'users.*') : null,
                 $can(SiteSettingsVersion::class) ? $this->item('Site Settings', 'settings', 'settings.edit', 'settings.*', 'settings', $this->settingsTabs()) : null,
@@ -84,6 +85,7 @@ final class AdminNavigation
             'active' => request()->routeIs($activePattern),
             'group' => $group,
             'children' => $children,
+            'count' => 0,
         ];
     }
 
