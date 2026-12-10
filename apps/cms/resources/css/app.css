@@ -1,6 +1,122 @@
-@import 'tailwindcss';
+/*
+| The admin stylesheet. The reference CSS (tokens, base, shell) is copied verbatim and stays unlayered, so
+| it always wins over Tailwind's layered output. Tailwind's Preflight is left out: the reference screens
+| carry their own base styles and Preflight would change them.
+*/
+@layer theme, base, components, utilities;
 
-/* Admin tokens are copied verbatim from reference/cms into tokens.css in phase C2. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@import "./tokens.css";
+@import "./base.css";
+@import "./shell.css";
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+
+/*
+| Tailwind utilities read the reference tokens. `inline` makes each utility use var(--token) directly and
+| `reference` stops Tailwind emitting the variables itself, so each value lives only in tokens.css and
+| [data-theme="dark"] switches it. Tailwind's own palette is
+| removed so only the reference colours exist. Spacing needs no mapping: Tailwind's 4px step is the
+| reference's 4px base (p-4 = --space-4 = 16px).
+*/
+@theme inline reference {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-black: #000;
+
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-subtle: var(--color-primary-subtle);
+  --color-primary-soft: var(--color-primary-soft);
+  --color-primary-strong: var(--color-primary-strong);
+  --color-primary-border: var(--color-primary-border);
+  --color-accent: var(--color-accent);
+  --color-accent-soft: var(--color-accent-soft);
+  --color-accent-ring: var(--color-accent-ring);
+  --color-secondary: var(--color-secondary);
+  --color-secondary-text: var(--color-secondary-text);
+  --color-secondary-subtle: var(--color-secondary-subtle);
+
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-on-primary: var(--color-text-on-primary);
+  --color-text-inverse: var(--color-text-inverse);
+  --color-text-inverse-muted: var(--color-text-inverse-muted);
+  --color-text-on-accent: var(--color-text-on-accent);
+
+  --color-surface-page: var(--color-surface-page);
+  --color-surface-card: var(--color-surface-card);
+  --color-surface-sunken: var(--color-surface-sunken);
+  --color-surface-inverse: var(--color-surface-inverse);
+  --color-border-control: var(--color-border-control);
+  --color-border-subtle: var(--color-border-subtle);
+  --color-border-strong: var(--color-border-strong);
+  --color-overlay-row-hover: var(--color-overlay-row-hover);
+  --color-scrim: var(--color-scrim);
+
+  --color-success-text: var(--color-success-text);
+  --color-success-tint: var(--color-success-tint);
+  --color-success-border: var(--color-success-border);
+  --color-warning-text: var(--color-warning-text);
+  --color-warning-tint: var(--color-warning-tint);
+  --color-warning-border: var(--color-warning-border);
+  --color-error-text: var(--color-error-text);
+  --color-error-tint: var(--color-error-tint);
+  --color-error-border: var(--color-error-border);
+  --color-info-text: var(--color-info-text);
+  --color-info-tint: var(--color-info-tint);
+  --color-info-border: var(--color-info-border);
+
+  --color-sidebar-bg: var(--color-sidebar-bg);
+  --color-sidebar-text: var(--color-sidebar-text);
+  --color-sidebar-muted: var(--color-sidebar-muted);
+  --color-sidebar-border: var(--color-sidebar-border);
+  --color-sidebar-hover: var(--color-sidebar-hover);
+  --color-sidebar-active-bg: var(--color-sidebar-active-bg);
+  --color-sidebar-active-text: var(--color-sidebar-active-text);
+  --color-sidebar-card: var(--color-sidebar-card);
+
+  --font-*: initial;
+  --font-display: var(--font-family-display);
+  --font-body: var(--font-family-body);
+  --font-weight-regular: var(--font-weight-regular);
+  --font-weight-medium: var(--font-weight-medium);
+  --font-weight-semibold: var(--font-weight-semibold);
+  --font-weight-bold: var(--font-weight-bold);
+
+  --text-*: initial;
+  --text-h2: var(--font-size-h2);
+  --text-h2--line-height: var(--line-height-h2);
+  --text-h3: var(--font-size-h3);
+  --text-h3--line-height: var(--line-height-h3);
+  --text-h4: var(--font-size-h4);
+  --text-h4--line-height: var(--line-height-h4);
+  --text-body: var(--font-size-body);
+  --text-body--line-height: var(--line-height-body);
+  --text-small: var(--font-size-small);
+  --text-small--line-height: var(--line-height-body);
+  --text-caption: var(--font-size-caption);
+  --text-caption--line-height: var(--line-height-body);
+
+  --radius-*: initial;
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-pill: var(--radius-pill);
+
+  --shadow-*: initial;
+  --shadow-card: var(--shadow-card);
+  --shadow-raised: var(--shadow-raised);
+  --shadow-frame: var(--shadow-frame);
+}
+
+/*
+| CMS additions, not in the reference. Sign out is a POST form (CSRF), not a link, so its button is reset
+| to look exactly like the reference's "Sign out" link.
+*/
+.topbar-form{display:contents}
+button.link{background:none;border:0;padding:0;margin:0;font:inherit;font-weight:var(--font-weight-semibold);cursor:pointer}

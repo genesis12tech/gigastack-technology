@@ -71,5 +71,6 @@ it('signs in and opens the dashboard', function () {
         ->type('#password', 'correct-horse-battery')
         ->press('Sign in securely')
         ->assertPathIs('/')
-        ->assertSee('Signed in');
+        ->assertSee('Gigastack Technology CMS')
+        ->assertSee('choose where to start.');
 });

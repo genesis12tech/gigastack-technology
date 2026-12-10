@@ -1,4 +1,6 @@
-/* Copied verbatim from reference/cms (every screen carries the same tokens). Do not edit by hand. */
+/* Copied verbatim from reference/cms. Every screen carries the same token block, each with only the tokens it
+   uses: this is media-dialog-empty's block (the fullest) plus the five declarations it lacks, from the screens
+   noted. tests/Unit/ReferenceCssTest.php checks every screen's tokens are here unchanged. Do not edit by hand. */
 /* ==========================================================
    Gigastack Technology Design System — tokens (Signature Spectrum)
    Source: 08-final-ui/final-ui.html :root + build/theme.css
@@ -36,10 +38,13 @@
   --frame-desktop:1440px; --frame-desktop-min-height:1024px;
   --sidebar-width:248px; --height-topbar:64px;
   --control-height:48px; --control-height-sm:40px;
-  --opacity-disabled:0.45;
+  --width-search-max:360px; --width-select-min:180px; --height-status:26px; --opacity-disabled:0.45;
+  --size-checkbox:22px; --width-modal:640px; --rule-height:3px; --color-scrim:rgba(20,20,33,0.4); --shadow-frame:0 24px 64px rgba(20,20,33,0.18); --textarea-min:132px; --height-chip:32px; --width-editor-panel:360px;
   --icon-sm:16px; --icon-md:20px; --icon-lg:24px;
   --size-icon-badge:56px; --size-icon-badge-sm:44px; --size-avatar:32px; --size-count:22px;
   --logo-lockup-height-compact:32px;
+  /* declared only on the screens that use them: export-csv (dot), list-empty (section head), export-csv + toasts (icon-xl, toast) */
+  --dot-size:8px; --icon-xl:32px; --width-toast:360px; --width-section-head:640px;
   /* radius */
   --radius-sm:6px; --radius-md:8px; --radius-lg:12px; --radius-xl:16px; --radius-pill:999px;
   /* elevation */
@@ -47,7 +52,7 @@
   --shadow-raised:0 1px 2px rgba(20,20,33,0.06),0 12px 32px rgba(20,20,33,0.08);
   --focus-ring:0 0 0 3px #FEC2DA;
   --border-width:1px; --border-width-control:1.5px;
-  --duration-fast:150ms;
+  --duration-fast:150ms; --duration-spin:1s;
   /* dark primitives */
   --dark-surface-page:#121218; --dark-surface-card:#1B1B24; --dark-surface-sunken:#24242F; --dark-surface-inverse:#0B0B14;
   --dark-text-primary:#ECEDF3; --dark-text-secondary:#A9ACBA; --dark-text-on-primary:#141421;
@@ -61,10 +66,16 @@
 }
 [data-theme="dark"]{
   color-scheme:dark;
+  --color-scrim:rgba(0,0,0,0.6); --shadow-frame:0 24px 64px rgba(0,0,0,0.6);
   --color-surface-page:var(--dark-surface-page); --color-surface-card:var(--dark-surface-card); --color-surface-sunken:var(--dark-surface-sunken); --color-surface-inverse:var(--dark-surface-inverse);
   --color-text-primary:var(--dark-text-primary); --color-text-secondary:var(--dark-text-secondary); --color-text-on-primary:var(--dark-text-on-primary);
   --color-primary:var(--dark-primary); --color-primary-hover:var(--dark-primary-hover); --color-primary-strong:var(--dark-primary-strong); --color-primary-subtle:var(--dark-primary-subtle); --color-primary-soft:var(--dark-primary-soft); --color-primary-border:var(--dark-primary-border);
   --color-border-subtle:var(--dark-border-subtle); --color-border-strong:var(--dark-border-strong); --color-border-control:var(--dark-border-control);
   --shadow-card:var(--dark-shadow-card); --shadow-raised:var(--dark-shadow-raised);
+  --color-success-text:#6CE9A6; --color-success-tint:#0F2A1E; --color-success-border:#1F6B45;
+  --color-warning-text:#FEC84B; --color-warning-tint:#2E2410; --color-warning-border:#7A5A12;
+  --color-error-text:#FDA29B; --color-error-tint:#2E1513; --color-error-border:#8A2A22;
+  --color-info-text:#84CAFF; --color-info-tint:#10213A; --color-info-border:#2A5A9A;
+  --color-overlay-row-hover:var(--dark-primary-subtle);
 }
 [data-theme="light"]{color-scheme:light}

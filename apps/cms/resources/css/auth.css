@@ -1,6 +1,6 @@
 /* Sign-in screen (S15), copied verbatim from reference/cms/gigastack-technology-sign-in.html.
    Its own entry point: the reference styles this page on its own (body min-width, 40px logo). */
-@import "./tokens.css";
+@import "./tokens-sign-in.css";
 @import "./base.css";
 
 /* sign in (S15) */
