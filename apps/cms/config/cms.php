@@ -15,4 +15,18 @@ return [
 
     'website_url' => env('CMS_WEBSITE_URL', 'https://gigastacktechnology.in'),
 
+    /*
+    | Shared with the website (REVALIDATE_SECRET on both apps): sent as x-revalidate-secret to
+    | {website}/api/revalidate after a publish, unpublish or settings change.
+    */
+
+    'revalidate_secret' => env('REVALIDATE_SECRET'),
+
+    /*
+    | Signs the 10-minute Preview links (/preview/{type}/{id}). Only the CMS holds it; the website asks
+    | the CMS to check a signature. Falls back to APP_KEY.
+    */
+
+    'preview_key' => env('CMS_PREVIEW_KEY'),
+
 ];

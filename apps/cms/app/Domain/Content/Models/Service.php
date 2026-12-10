@@ -50,4 +50,25 @@ class Service extends Model implements Publishable
     {
         return ServiceData::class;
     }
+
+    public function websitePath(): string
+    {
+        return '/services/'.$this->slug;
+    }
+
+    /**
+     * Services appear in the hub list and the header navigation.
+     */
+    public function cacheTags(): array
+    {
+        return ['service:'.$this->slug, 'services', 'navigation', 'sitemap'];
+    }
+
+    /**
+     * The list title follows the payload's name.
+     */
+    public function draftColumns(array $payload): array
+    {
+        return is_string($payload['name'] ?? null) ? ['title' => $payload['name']] : [];
+    }
 }
