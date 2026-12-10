@@ -1,0 +1,142 @@
+<?php
+
+use App\Domain\Content\Enums\ContentStatus;
+use App\Domain\Content\Enums\SubServiceLayout;
+use App\Domain\Content\Models\CaseStudy;
+use App\Domain\Content\Models\Insight;
+use App\Domain\Content\Models\LegalPage;
+use App\Domain\Content\Models\Page;
+use App\Domain\Content\Models\Service;
+use App\Domain\Content\Models\SubService;
+use App\Domain\Identity\Enums\Role;
+use App\Domain\Publishing\Models\ContentRevision;
+use App\Domain\Publishing\Models\Redirect;
+use App\Domain\Settings\Models\SiteSettingsVersion;
+use App\Models\User;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Hash;
+
+/**
+ * C1 step 4: db:seed starts the CMS with the live content from packages/contracts/fixtures (case
+ * studies flagged sample, legal pages Draft), the three roles and three users whose passwords are
+ * printed once.
+ */
+function seedFixture(string $path): array
+{
+    return json_decode((string) file_get_contents(dirname(__DIR__, 5).'/packages/contracts/fixtures/'.$path), true, flags: JSON_THROW_ON_ERROR);
+}
+
+function runSeed(): string
+{
+    Artisan::call('db:seed', ['--no-interaction' => true]);
+
+    return Artisan::output();
+}
+
+it('seeds the expected number of rows per model', function () {
+    runSeed();
+
+    expect(Page::count())->toBe(6)
+        ->and(LegalPage::count())->toBe(2)
+        ->and(Service::count())->toBe(5)
+        ->and(SubService::count())->toBe(27)
+        ->and(CaseStudy::count())->toBe(3)
+        ->and(Insight::count())->toBe(3)
+        ->and(Redirect::count())->toBe(2)
+        ->and(SiteSettingsVersion::count())->toBe(1)
+        ->and(ContentRevision::count())->toBe(44)
+        ->and(User::count())->toBe(3)
+        ->and(Spatie\Permission\Models\Role::count())->toBe(3);
+});
+
+it('publishes the live content exactly as the fixtures hold it', function () {
+    runSeed();
+
+    expect(Page::firstWhere('key', 'home')->published)->toEqual(seedFixture('getPage/home.json'))
+        ->and(Page::firstWhere('key', 'insights-hub')->published)->toEqual(seedFixture('listInsights/default.json')['hub'])
+        ->and(Service::firstWhere('slug', 'branding')->published)->toEqual(seedFixture('getService/branding.json'))
+        ->and(SubService::firstWhere('slug', 'wordpress')->published)->toEqual(seedFixture('getSubService/wordpress.json'))
+        ->and(Insight::firstWhere('slug', 'mobile-performance')->published)->toEqual(seedFixture('getInsight/mobile-performance.json'))
+        ->and(Page::query()->publishedOnly()->count())->toBe(6)
+        ->and(Service::query()->publishedOnly()->count())->toBe(5)
+        ->and(SubService::query()->publishedOnly()->count())->toBe(27)
+        ->and(Insight::query()->publishedOnly()->count())->toBe(3);
+});
+
+it('keeps menu order, sub-service parents and layouts from the fixtures', function () {
+    runSeed();
+
+    $order = collect(seedFixture('listServices/default.json')['items'])->pluck('slug')->all();
+    $branding = Service::firstWhere('slug', 'branding');
+    $brandingSubs = collect(seedFixture('getService/branding.json')['subServices'])->pluck('slug')->all();
+
+    expect(Service::orderBy('position')->pluck('slug')->all())->toBe($order)
+        ->and($branding->subServices()->pluck('slug')->all())->toBe($brandingSubs)
+        ->and(SubService::firstWhere('slug', 'wordpress')->service->slug)->toBe('web-development')
+        ->and(SubService::firstWhere('slug', 'wordpress')->layout)->toBe(SubServiceLayout::from(seedFixture('getSubService/wordpress.json')['layout']))
+        ->and(Service::firstWhere('slug', 'branding')->title)->toBe('Branding');
+});
+
+it('flags the case studies as samples and leaves the legal pages in Draft', function () {
+    runSeed();
+
+    expect(CaseStudy::where('is_sample', true)->count())->toBe(3)
+        ->and(LegalPage::where('status', ContentStatus::Draft)->whereNull('published')->count())->toBe(2)
+        ->and(LegalPage::firstWhere('slug', 'terms')->draft)->toEqual(seedFixture('getLegalPage/terms.json'))
+        ->and(LegalPage::firstWhere('slug', 'terms')->revisions()->count())->toBe(0);
+});
+
+it('seeds the redirects and the settings as version 1', function () {
+    runSeed();
+
+    expect(Redirect::orderBy('from_path')->get(['from_path', 'to_path', 'type'])->toArray())->toBe([
+        ['from_path' => '/blog', 'to_path' => '/insights', 'type' => 301],
+        ['from_path' => '/our-services', 'to_path' => '/services', 'type' => 301],
+    ])
+        ->and(SiteSettingsVersion::first()->version)->toBe(1)
+        ->and(SiteSettingsVersion::first()->data)->toEqual(seedFixture('getSettings/default.json'));
+});
+
+it('creates the three roles, with manage code for the Administrator only', function () {
+    runSeed();
+
+    expect(Spatie\Permission\Models\Role::pluck('name')->sort()->values()->all())
+        ->toBe(collect(Role::cases())->map->value->sort()->values()->all())
+        ->and(Spatie\Permission\Models\Role::findByName(Role::Administrator->value)->hasPermissionTo('manage code'))->toBeTrue()
+        ->and(Spatie\Permission\Models\Role::findByName(Role::ContentEditor->value)->hasPermissionTo('manage code'))->toBeFalse();
+});
+
+it('creates one user per role and prints each password once, which then signs in', function () {
+    $output = runSeed();
+
+    $users = [
+        'stephanie@gigastacktechnology.in' => Role::Administrator,
+        'neha@gigastacktechnology.in' => Role::LeadManager,
+        'priya@gigastacktechnology.in' => Role::ContentEditor,
+    ];
+    foreach ($users as $email => $role) {
+        $user = User::firstWhere('email', $email);
+        expect($user->hasRole($role->value))->toBeTrue()
+            ->and(preg_match('/'.preg_quote($email, '/').'\s*\|\s*'.preg_quote($role->label(), '/').'\s*\|\s*(\S{20})\s*\|/', $output, $m))->toBe(1)
+            ->and(Hash::check($m[1], $user->password))->toBeTrue()
+            ->and($user->password)->not->toBe($m[1]);
+    }
+    expect(Page::firstWhere('key', 'home')->publishedBy->email)->toBe('stephanie@gigastacktechnology.in');
+});
+
+it('changes nothing and prints no password when run again', function () {
+    runSeed();
+    $page = Page::firstWhere('key', 'home');
+    $page->draft = ['edited' => true];
+    $page->save();
+    $hash = User::firstWhere('email', 'neha@gigastacktechnology.in')->password;
+
+    $output = runSeed();
+
+    expect(Page::count())->toBe(6)
+        ->and(ContentRevision::count())->toBe(44)
+        ->and(User::count())->toBe(3)
+        ->and($page->fresh()->draft)->toBe(['edited' => true])
+        ->and(User::firstWhere('email', 'neha@gigastacktechnology.in')->password)->toBe($hash)
+        ->and($output)->not->toContain('neha@gigastacktechnology.in');
+});

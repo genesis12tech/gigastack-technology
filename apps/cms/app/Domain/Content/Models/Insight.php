@@ -6,6 +6,7 @@ use App\Domain\Content\Data\InsightData;
 use App\Domain\Content\Enums\ContentStatus;
 use App\Domain\Content\Enums\InsightTopic;
 use App\Domain\Publishing\HasDraftAndPublished;
+use App\Domain\Publishing\Publishable;
 use Database\Factories\InsightFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
@@ -22,7 +23,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 #[Fillable(['slug', 'title', 'topic', 'status', 'draft', 'published', 'published_at', 'published_by'])]
 #[UseFactory(InsightFactory::class)]
-class Insight extends Model
+class Insight extends Model implements Publishable
 {
     /** @use HasFactory<InsightFactory> */
     use HasDraftAndPublished, HasFactory, HasUlids;

@@ -5,6 +5,7 @@ namespace App\Domain\Content\Models;
 use App\Domain\Content\Data\ServiceData;
 use App\Domain\Content\Enums\ContentStatus;
 use App\Domain\Publishing\HasDraftAndPublished;
+use App\Domain\Publishing\Publishable;
 use Database\Factories\ServiceFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
@@ -22,7 +23,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 #[Fillable(['slug', 'title', 'position', 'status', 'draft', 'published', 'published_at', 'published_by'])]
 #[UseFactory(ServiceFactory::class)]
-class Service extends Model
+class Service extends Model implements Publishable
 {
     /** @use HasFactory<ServiceFactory> */
     use HasDraftAndPublished, HasFactory, HasUlids;

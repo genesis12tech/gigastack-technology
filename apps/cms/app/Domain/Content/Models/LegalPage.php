@@ -5,6 +5,7 @@ namespace App\Domain\Content\Models;
 use App\Domain\Content\Data\LegalPageData;
 use App\Domain\Content\Enums\ContentStatus;
 use App\Domain\Publishing\HasDraftAndPublished;
+use App\Domain\Publishing\Publishable;
 use Database\Factories\LegalPageFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
@@ -21,7 +22,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 #[Fillable(['slug', 'title', 'status', 'draft', 'published', 'published_at', 'published_by'])]
 #[UseFactory(LegalPageFactory::class)]
-class LegalPage extends Model
+class LegalPage extends Model implements Publishable
 {
     /** @use HasFactory<LegalPageFactory> */
     use HasDraftAndPublished, HasFactory, HasUlids;

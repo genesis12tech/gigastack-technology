@@ -6,6 +6,7 @@ use App\Domain\Content\Data\SubServiceData;
 use App\Domain\Content\Enums\ContentStatus;
 use App\Domain\Content\Enums\SubServiceLayout;
 use App\Domain\Publishing\HasDraftAndPublished;
+use App\Domain\Publishing\Publishable;
 use Database\Factories\SubServiceFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
@@ -23,7 +24,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 #[Fillable(['service_id', 'slug', 'title', 'layout', 'position', 'status', 'draft', 'published', 'published_at', 'published_by'])]
 #[UseFactory(SubServiceFactory::class)]
-class SubService extends Model
+class SubService extends Model implements Publishable
 {
     /** @use HasFactory<SubServiceFactory> */
     use HasDraftAndPublished, HasFactory, HasUlids;

@@ -5,6 +5,7 @@ namespace App\Domain\Content\Models;
 use App\Domain\Content\Data\CaseStudyData;
 use App\Domain\Content\Enums\ContentStatus;
 use App\Domain\Publishing\HasDraftAndPublished;
+use App\Domain\Publishing\Publishable;
 use Database\Factories\CaseStudyFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
@@ -21,7 +22,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 #[Fillable(['slug', 'title', 'is_sample', 'status', 'draft', 'published', 'published_at', 'published_by'])]
 #[UseFactory(CaseStudyFactory::class)]
-class CaseStudy extends Model
+class CaseStudy extends Model implements Publishable
 {
     /** @use HasFactory<CaseStudyFactory> */
     use HasDraftAndPublished, HasFactory, HasUlids;

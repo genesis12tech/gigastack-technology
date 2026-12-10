@@ -10,6 +10,7 @@ use App\Domain\Content\Data\InsightsHubData;
 use App\Domain\Content\Data\ServicesHubData;
 use App\Domain\Content\Enums\ContentStatus;
 use App\Domain\Publishing\HasDraftAndPublished;
+use App\Domain\Publishing\Publishable;
 use Database\Factories\PageFactory;
 use DomainException;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -30,7 +31,7 @@ use Spatie\LaravelData\Data;
  */
 #[Fillable(['key', 'status', 'draft', 'published', 'published_at', 'published_by'])]
 #[UseFactory(PageFactory::class)]
-class Page extends Model
+class Page extends Model implements Publishable
 {
     /** @use HasFactory<PageFactory> */
     use HasDraftAndPublished, HasFactory, HasUlids;
