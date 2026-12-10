@@ -3,6 +3,8 @@
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
+require_once __DIR__.'/Support/Fixtures.php';
+
 /*
 | Feature, Contract and Browser tests boot the application and run against MySQL 8.4 locally,
 | and against MySQL 8.4 and the pinned MariaDB in CI (NFR-12).
@@ -11,3 +13,9 @@ use Tests\TestCase;
 pest()->extend(TestCase::class)
     ->use(RefreshDatabase::class)
     ->in('Feature', 'Contract', 'Browser');
+
+/*
+| Database tests change the schema itself (migrations down and up). DDL commits implicitly in MySQL
+| and MariaDB, so they cannot run inside RefreshDatabase's transaction; each leaves the schema migrated.
+*/
+pest()->extend(TestCase::class)->in('Database');

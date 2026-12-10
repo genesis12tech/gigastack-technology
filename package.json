@@ -21,6 +21,7 @@
     "contracts:validate": "pnpm contracts:bundle && node scripts/contracts-validate.ts",
     "contracts:gaps": "pnpm contracts:bundle && node scripts/contract-gaps.ts",
     "api-client:gen": "pnpm --filter @gigastack/api-client gen",
+    "cms:data": "pnpm contracts:bundle && node scripts/generate-cms-data.ts",
     "audit:website": "node scripts/audit-website.ts",
     "audit:cms": "php scripts/audit-cms.php",
     "test:scripts": "pnpm contracts:bundle && node --test \"scripts/**/*.test.ts\""

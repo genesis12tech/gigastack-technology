@@ -2,6 +2,14 @@
 
 namespace App\Providers;
 
+use App\Domain\Content\Models\CaseStudy;
+use App\Domain\Content\Models\Insight;
+use App\Domain\Content\Models\LegalPage;
+use App\Domain\Content\Models\Page;
+use App\Domain\Content\Models\Service;
+use App\Domain\Content\Models\SubService;
+use App\Models\User;
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +27,18 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        /*
+         * Polymorphic columns (content_revisions, media_usages, Sanctum tokens) store these aliases, not
+         * class names. The content aliases are the website's preview types.
+         */
+        Relation::enforceMorphMap([
+            'user' => User::class,
+            'page' => Page::class,
+            'legal' => LegalPage::class,
+            'service' => Service::class,
+            'sub-service' => SubService::class,
+            'case-study' => CaseStudy::class,
+            'insight' => Insight::class,
+        ]);
     }
 }
