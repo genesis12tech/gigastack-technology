@@ -21,11 +21,6 @@ use Illuminate\Support\Facades\Hash;
  * studies flagged sample, legal pages Draft), the three roles and three users whose passwords are
  * printed once.
  */
-function seedFixture(string $path): array
-{
-    return json_decode((string) file_get_contents(dirname(__DIR__, 5).'/packages/contracts/fixtures/'.$path), true, flags: JSON_THROW_ON_ERROR);
-}
-
 function runSeed(): string
 {
     Artisan::call('db:seed', ['--no-interaction' => true]);
@@ -52,11 +47,11 @@ it('seeds the expected number of rows per model', function () {
 it('publishes the live content exactly as the fixtures hold it', function () {
     runSeed();
 
-    expect(Page::firstWhere('key', 'home')->published)->toEqual(seedFixture('getPage/home.json'))
-        ->and(Page::firstWhere('key', 'insights-hub')->published)->toEqual(seedFixture('listInsights/default.json')['hub'])
-        ->and(Service::firstWhere('slug', 'branding')->published)->toEqual(seedFixture('getService/branding.json'))
-        ->and(SubService::firstWhere('slug', 'wordpress')->published)->toEqual(seedFixture('getSubService/wordpress.json'))
-        ->and(Insight::firstWhere('slug', 'mobile-performance')->published)->toEqual(seedFixture('getInsight/mobile-performance.json'))
+    expect(Page::firstWhere('key', 'home')->published)->toEqual(contractFixture('getPage/home.json'))
+        ->and(Page::firstWhere('key', 'insights-hub')->published)->toEqual(contractFixture('listInsights/default.json')['hub'])
+        ->and(Service::firstWhere('slug', 'branding')->published)->toEqual(contractFixture('getService/branding.json'))
+        ->and(SubService::firstWhere('slug', 'wordpress')->published)->toEqual(contractFixture('getSubService/wordpress.json'))
+        ->and(Insight::firstWhere('slug', 'mobile-performance')->published)->toEqual(contractFixture('getInsight/mobile-performance.json'))
         ->and(Page::query()->publishedOnly()->count())->toBe(6)
         ->and(Service::query()->publishedOnly()->count())->toBe(5)
         ->and(SubService::query()->publishedOnly()->count())->toBe(27)
@@ -66,14 +61,14 @@ it('publishes the live content exactly as the fixtures hold it', function () {
 it('keeps menu order, sub-service parents and layouts from the fixtures', function () {
     runSeed();
 
-    $order = collect(seedFixture('listServices/default.json')['items'])->pluck('slug')->all();
+    $order = collect(contractFixture('listServices/default.json')['items'])->pluck('slug')->all();
     $branding = Service::firstWhere('slug', 'branding');
-    $brandingSubs = collect(seedFixture('getService/branding.json')['subServices'])->pluck('slug')->all();
+    $brandingSubs = collect(contractFixture('getService/branding.json')['subServices'])->pluck('slug')->all();
 
     expect(Service::orderBy('position')->pluck('slug')->all())->toBe($order)
         ->and($branding->subServices()->pluck('slug')->all())->toBe($brandingSubs)
         ->and(SubService::firstWhere('slug', 'wordpress')->service->slug)->toBe('web-development')
-        ->and(SubService::firstWhere('slug', 'wordpress')->layout)->toBe(SubServiceLayout::from(seedFixture('getSubService/wordpress.json')['layout']))
+        ->and(SubService::firstWhere('slug', 'wordpress')->layout)->toBe(SubServiceLayout::from(contractFixture('getSubService/wordpress.json')['layout']))
         ->and(Service::firstWhere('slug', 'branding')->title)->toBe('Branding');
 });
 
@@ -82,7 +77,7 @@ it('flags the case studies as samples and leaves the legal pages in Draft', func
 
     expect(CaseStudy::where('is_sample', true)->count())->toBe(3)
         ->and(LegalPage::where('status', ContentStatus::Draft)->whereNull('published')->count())->toBe(2)
-        ->and(LegalPage::firstWhere('slug', 'terms')->draft)->toEqual(seedFixture('getLegalPage/terms.json'))
+        ->and(LegalPage::firstWhere('slug', 'terms')->draft)->toEqual(contractFixture('getLegalPage/terms.json'))
         ->and(LegalPage::firstWhere('slug', 'terms')->revisions()->count())->toBe(0);
 });
 
@@ -94,7 +89,7 @@ it('seeds the redirects and the settings as version 1', function () {
         ['from_path' => '/our-services', 'to_path' => '/services', 'type' => 301],
     ])
         ->and(SiteSettingsVersion::first()->version)->toBe(1)
-        ->and(SiteSettingsVersion::first()->data)->toEqual(seedFixture('getSettings/default.json'));
+        ->and(SiteSettingsVersion::first()->data)->toEqual(contractFixture('getSettings/default.json'));
 });
 
 it('creates the three roles, with manage code for the Administrator only', function () {

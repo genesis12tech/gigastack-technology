@@ -11,14 +11,9 @@ use Illuminate\Validation\ValidationException;
  * PublishContent: the one writer of `published`. It validates the draft against the contract, copies
  * it to published and appends a numbered content revision.
  */
-function publishFixture(string $path): array
-{
-    return json_decode((string) file_get_contents(dirname(__DIR__, 5).'/packages/contracts/fixtures/'.$path), true, flags: JSON_THROW_ON_ERROR);
-}
-
 it('copies the draft to published and records who published it and when', function () {
     $user = User::factory()->create();
-    $content = publishFixture('getInsight/service-pages.json');
+    $content = contractFixture('getInsight/service-pages.json');
     $insight = Insight::factory()->create(['draft' => $content]);
 
     app(PublishContent::class)->handle($insight, $user);
@@ -32,7 +27,7 @@ it('copies the draft to published and records who published it and when', functi
 
 it('appends a revision for every publish, numbered from 1', function () {
     $user = User::factory()->create();
-    $content = publishFixture('getInsight/service-pages.json');
+    $content = contractFixture('getInsight/service-pages.json');
     $insight = Insight::factory()->create(['draft' => $content]);
 
     app(PublishContent::class)->handle($insight, $user);
@@ -47,7 +42,7 @@ it('appends a revision for every publish, numbered from 1', function () {
 });
 
 it('refuses a draft the contract rejects, and leaves the item as it was', function () {
-    $content = publishFixture('getCaseStudy/d2c-skincare.json');
+    $content = contractFixture('getCaseStudy/d2c-skincare.json');
     $content['results'][0]['verified'] = false;
     $case = CaseStudy::factory()->create(['draft' => $content]);
 

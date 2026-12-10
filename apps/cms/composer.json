@@ -60,6 +60,10 @@
             "@php artisan config:clear --ansi @no_additional_args",
             "@php artisan test"
         ],
+        "test:mariadb": [
+            "@putenv DB_CONNECTION=mariadb",
+            "@test"
+        ],
         "lint": "pint --parallel . ../../scripts",
         "lint:check": "pint --parallel --test . ../../scripts",
         "types:check": "phpstan analyse --memory-limit=1G",
@@ -92,5 +96,8 @@
         }
     },
     "minimum-stability": "stable",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "scripts-descriptions": {
+        "test:mariadb": "Run the suite against the local MariaDB container (DB_MARIADB_PORT, default compose port 3307)."
+    }
 }

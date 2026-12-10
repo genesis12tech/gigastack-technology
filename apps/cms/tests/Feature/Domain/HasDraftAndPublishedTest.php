@@ -24,17 +24,12 @@ use App\Models\User;
  * C1: HasDraftAndPublished. Every publishable model keeps its draft and published payloads as JSON
  * arrays and reads them back as the contract's Data class for that model (pages by key).
  */
-function payload(string $path): array
-{
-    return json_decode((string) file_get_contents(dirname(__DIR__, 5).'/packages/contracts/fixtures/'.$path), true, flags: JSON_THROW_ON_ERROR);
-}
-
 it('is used by every publishable content model', function (string $class) {
     expect(class_uses_recursive($class))->toContain(HasDraftAndPublished::class);
 })->with([Page::class, LegalPage::class, Service::class, SubService::class, CaseStudy::class, Insight::class]);
 
 it('reads :dataset as its Data class', function (Closure $make, string $path, ?string $key, string $data) {
-    $content = $key === null ? payload($path) : payload($path)[$key];
+    $content = $key === null ? contractFixture($path) : contractFixture($path)[$key];
     $model = $make($content);
 
     expect($model->payloadClass())->toBe($data)
@@ -59,7 +54,7 @@ it('refuses a page key it has no payload for', function () {
 });
 
 it('fills the draft from a Data object as a plain JSON array', function () {
-    $content = payload('getInsight/mobile-performance.json');
+    $content = contractFixture('getInsight/mobile-performance.json');
     $insight = Insight::factory()->create();
 
     $insight->fillDraft(InsightData::from($content))->save();
@@ -71,12 +66,12 @@ it('fills the draft from a Data object as a plain JSON array', function () {
 it('refuses a draft of another model\'s payload', function () {
     $page = Page::factory()->make(['key' => 'home']);
 
-    expect(fn () => $page->fillDraft(ContactPageData::from(payload('getPage/contact.json'))))
+    expect(fn () => $page->fillDraft(ContactPageData::from(contractFixture('getPage/contact.json'))))
         ->toThrow(InvalidArgumentException::class, HomePageData::class);
 });
 
 it('has no published payload until it is published', function () {
-    $content = payload('getCaseStudy/d2c-skincare.json');
+    $content = contractFixture('getCaseStudy/d2c-skincare.json');
     $draft = CaseStudy::factory()->create(['draft' => $content]);
     $live = CaseStudy::factory()->published(User::factory()->create())->create(['draft' => $content, 'published' => $content]);
 

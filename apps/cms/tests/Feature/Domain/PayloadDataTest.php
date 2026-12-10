@@ -1,16 +1,13 @@
 <?php
 
 use App\Domain\Content\Data\AboutPageData;
-use App\Domain\Content\Data\CaseStudiesHubData;
 use App\Domain\Content\Data\CaseStudyData;
 use App\Domain\Content\Data\ContentBlockHeadingData;
 use App\Domain\Content\Data\HomePageData;
 use App\Domain\Content\Data\InsightData;
-use App\Domain\Content\Data\InsightsHubData;
 use App\Domain\Content\Data\LegalPageData;
 use App\Domain\Content\Data\PageData;
 use App\Domain\Content\Data\ServiceData;
-use App\Domain\Content\Data\ServicesHubData;
 use App\Domain\Content\Data\SubServiceData;
 use App\Domain\Content\Data\SubServiceSectionOfferData;
 use App\Domain\Content\Enums\InsightTopic;
@@ -25,40 +22,6 @@ use Spatie\LaravelData\Data;
  * fixture validates and round-trips through its Data class unchanged; the contract's limits reject
  * what the screens reject.
  */
-function contractFixture(string $path): array
-{
-    return json_decode((string) file_get_contents(dirname(__DIR__, 5).'/packages/contracts/fixtures/'.$path), true, flags: JSON_THROW_ON_ERROR);
-}
-
-/**
- * @return array<string, array{class-string<Data>, string, string|null}>
- */
-function contentFixtures(): array
-{
-    $roots = [
-        'getPage' => PageData::class,
-        'getLegalPage' => LegalPageData::class,
-        'getService' => ServiceData::class,
-        'getSubService' => SubServiceData::class,
-        'getCaseStudy' => CaseStudyData::class,
-        'getInsight' => InsightData::class,
-    ];
-    $cases = [];
-    foreach ($roots as $operation => $class) {
-        foreach (glob(dirname(__DIR__, 5)."/packages/contracts/fixtures/{$operation}/*.json") as $file) {
-            if (str_starts_with(basename($file), '4')) {
-                continue;
-            }
-            $cases["{$operation}/".basename($file)] = [$class, "{$operation}/".basename($file), null];
-        }
-    }
-    $cases['listServices hub'] = [ServicesHubData::class, 'listServices/default.json', 'hub'];
-    $cases['listCaseStudies hub'] = [CaseStudiesHubData::class, 'listCaseStudies/default.json', 'hub'];
-    $cases['listInsights hub'] = [InsightsHubData::class, 'listInsights/default.json', 'hub'];
-
-    return $cases;
-}
-
 dataset('content fixtures', contentFixtures());
 
 it('covers every content fixture', function () {

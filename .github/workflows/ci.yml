@@ -223,5 +223,8 @@ jobs:
       - name: Static analysis
         run: composer types:check
 
-      - name: Tests (unit, feature, contract)
+      - name: Tests (unit, feature, database, contract)
         run: php artisan test
+
+      - name: Seed from the contract fixtures (migrate:fresh --seed)
+        run: php artisan migrate:fresh --seed --force
