@@ -25,7 +25,10 @@ jobs:
           node-version-file: .nvmrc
 
       - name: Enable pnpm
-        run: corepack enable
+        # Node 22's bundled corepack cannot launch pnpm 12; use the current corepack.
+        run: |
+          npm install --global corepack@latest
+          corepack enable
 
       - name: Install
         run: pnpm install --frozen-lockfile
@@ -88,7 +91,10 @@ jobs:
           node-version-file: .nvmrc
 
       - name: Enable pnpm
-        run: corepack enable
+        # Node 22's bundled corepack cannot launch pnpm 12; use the current corepack.
+        run: |
+          npm install --global corepack@latest
+          corepack enable
 
       - name: Install
         run: pnpm install --frozen-lockfile
@@ -180,7 +186,10 @@ jobs:
           node-version-file: .nvmrc
 
       - name: Enable pnpm
-        run: corepack enable
+        # Node 22's bundled corepack cannot launch pnpm 12; use the current corepack.
+        run: |
+          npm install --global corepack@latest
+          corepack enable
 
       - name: Install PHP dependencies
         run: composer install --no-interaction --prefer-dist
