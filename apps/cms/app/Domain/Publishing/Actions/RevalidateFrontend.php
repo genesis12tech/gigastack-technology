@@ -9,7 +9,8 @@ use Throwable;
 /**
  * Tells the website to refresh cache tags (contract: website.yaml revalidateTags) once the response has
  * been sent, so the editor never waits on it. Tags from one request go together; if the website does
- * not answer, a queued job retries with backoff (NFR-11).
+ * not answer, a queued job retries with backoff (NFR-11). With no REVALIDATE_SECRET (local work, seeding)
+ * the website is not called.
  */
 final class RevalidateFrontend
 {
@@ -23,6 +24,10 @@ final class RevalidateFrontend
      */
     public function afterResponse(array $tags): void
     {
+        if (! self::enabled()) {
+            return;
+        }
+
         $this->pending = array_values(array_unique([...$this->pending, ...$tags]));
 
         if (! $this->scheduled) {
@@ -47,6 +52,11 @@ final class RevalidateFrontend
             report($e);
             RetryRevalidation::dispatch($tags);
         }
+    }
+
+    public static function enabled(): bool
+    {
+        return (string) config('cms.revalidate_secret') !== '';
     }
 
     /**

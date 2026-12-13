@@ -189,3 +189,16 @@ describe('revalidation failure', function () {
         Http::assertSentCount(2);
     });
 });
+
+describe('revalidation off', function () {
+    it('does not call the website when no revalidation secret is set (local and seeding)', function () {
+        config(['cms.revalidate_secret' => null]);
+        Http::fake();
+        $page = Page::factory()->create(['key' => 'about', 'draft' => contractFixture('getPage/about.json')]);
+
+        app(PublishContent::class)->handle($page, $this->user);
+        afterResponse();
+
+        Http::assertNothingSent();
+    });
+});
