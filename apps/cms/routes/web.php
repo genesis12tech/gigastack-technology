@@ -1,9 +1,15 @@
 <?php
 
 use App\Http\Controllers\Auth\SignOutController;
+use App\Http\Controllers\Content\PreviewController;
 use App\Http\Controllers\Preferences\UpdateThemeController;
 use App\Http\Middleware\EnsureUserIsEnabled;
 use App\Livewire\Auth\SignIn;
+use App\Livewire\Content\AboutEditor;
+use App\Livewire\Content\ContactEditor;
+use App\Livewire\Content\HomepageEditor;
+use App\Livewire\Content\LegalEditor;
+use App\Livewire\Content\PagesList;
 use App\Livewire\Dev\ComponentGallery;
 use Illuminate\Support\Facades\Route;
 
@@ -23,6 +29,16 @@ Route::middleware(['auth', EnsureUserIsEnabled::class])->group(function (): void
     Route::patch('/preferences/theme', UpdateThemeController::class)->name('preferences.theme');
 
     Route::post('/sign-out', SignOutController::class)->name('sign-out');
+
+    // Pages (FR-C03, FR-C04). Each editor authorises its page through the content Policies.
+    Route::livewire('/pages', PagesList::class)->name('pages.index');
+    Route::livewire('/pages/home', HomepageEditor::class)->name('pages.home');
+    Route::livewire('/pages/about', AboutEditor::class)->name('pages.about');
+    Route::livewire('/pages/contact', ContactEditor::class)->name('pages.contact');
+    Route::livewire('/pages/legal/{legal:slug}', LegalEditor::class)->name('pages.legal');
+
+    // An editor's Preview: a fresh signed link to the website's draft mode.
+    Route::get('/content/{type}/{id}/preview', PreviewController::class)->name('content.preview');
 
     // The component library in every state, for review and the browser tests. Never in production.
     if (app()->environment('local', 'testing')) {

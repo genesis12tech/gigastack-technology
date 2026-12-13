@@ -58,7 +58,7 @@ it('shows a Lead Manager the Leads card only', function () {
 it('renders each card as the reference does', function () {
     $this->actingAs(dashboardUser(Role::Administrator))->get('/')
         ->assertSee(cardStart('file-text'), false)
-        ->assertSee('</svg></span></div><h2 class="h4">Pages</h2><p><span class="kpi-num">0</span> <span class="small muted">pages</span></p><a class="link" href="#">Open <svg', false)
+        ->assertSee('</svg></span></div><h2 class="h4">Pages</h2><p><span class="kpi-num">0</span> <span class="small muted">pages</span></p><a class="link" href="'.route('pages.index').'">Open <svg', false)
         ->assertSee('class="icon-sm arrow lucide lucide-arrow-right"', false);
 });
 
