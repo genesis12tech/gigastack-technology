@@ -174,3 +174,12 @@ describe('controls given their own name', function () {
             ->assertSee('name="title" required', false);
     });
 });
+
+describe('attribute escaping', function () {
+    it('escapes a passed-down value once, so an apostrophe or a Livewire call survives', function () {
+        $this->blade('<x-ui.field for="h" label="Highlighted phrase"><x-ui.input :value="$value" /></x-ui.field><x-ui.button wire:click="removeItem(\'hero.buttons\', {{ 1 }})">Remove</x-ui.button>', ['value' => "Let's talk it through."])
+            ->assertSee('value="Let&#039;s talk it through."', false)
+            ->assertSee('wire:click="removeItem(&#039;hero.buttons&#039;, 1)"', false)
+            ->assertDontSee('&amp;#039;', false);
+    });
+});

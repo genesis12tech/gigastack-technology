@@ -1,0 +1,465 @@
+<?php
+
+namespace App\Livewire\Content;
+
+use App\Domain\Content\Enums\ContentStatus;
+use App\Domain\Publishing\Actions\PublishContent;
+use App\Domain\Publishing\Actions\SaveDraft;
+use App\Domain\Publishing\Actions\UnpublishContent;
+use App\Domain\Publishing\Publishable;
+use App\Models\User;
+use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\MessageBag;
+use Illuminate\Validation\ValidationException;
+use Livewire\Component;
+use Throwable;
+
+/**
+ * The editor bar and its states (reference/cms page-editor-*): Save draft, Preview, Publish and, while
+ * published, Unpublish. Save checks the editor's required fields; Publish also checks the publish rules and
+ * the whole contract payload. A check that fails lists every field in a summary that takes focus; a save
+ * the server could not finish keeps the input and offers Retry. Each editor maps its fields to the payload.
+ *
+ * Field rules: payload key (`*` for a repeater index) => label (`:n` is the item number) and, per rule, the
+ * inline message and the summary phrase: ['label' => 'Hero headline', 'rules' => ['required' => ['Add a
+ * hero headline.', 'add a headline']]].
+ *
+ * @phpstan-type FieldRules array<string, array{label: string, rules: array<string, array{0: string, 1: string}>}>
+ */
+abstract class ContentEditor extends Component
+{
+    /**
+     * The payload as the fields show it.
+     *
+     * @var array<string, mixed>
+     */
+    public array $form = [];
+
+    /** The save note: "saved", "published" or "unpublished", then the time. */
+    public string $savedLabel = 'saved';
+
+    public string $savedAt = '';
+
+    /** The last save failed on the server; the input stays and Retry is offered. */
+    public bool $failed = false;
+
+    abstract public function item(): Model&Publishable;
+
+    /**
+     * What the confirm dialogs call this item: "Publish this page?".
+     */
+    abstract public function noun(): string;
+
+    /**
+     * Where Back goes, and its label (reference: "Pages").
+     *
+     * @return array{label: string, href: string}
+     */
+    abstract public function back(): array;
+
+    /**
+     * The editor heading.
+     */
+    abstract public function heading(): string;
+
+    /**
+     * The fields shown from a payload.
+     *
+     * @param  array<string, mixed>  $payload
+     * @return array<string, mixed>
+     */
+    abstract protected function toForm(array $payload): array;
+
+    /**
+     * The payload saved from the fields (the stored draft is kept for anything the editor does not show).
+     *
+     * @param  array<string, mixed>  $draft
+     * @return array<string, mixed>
+     */
+    abstract protected function toPayload(array $draft): array;
+
+    /**
+     * Checked on Save draft and Publish.
+     *
+     * @return FieldRules
+     */
+    abstract protected function fields(): array;
+
+    /**
+     * Checked on Publish only.
+     *
+     * @return FieldRules
+     */
+    protected function publishFields(): array
+    {
+        return [];
+    }
+
+    protected function loadForm(): void
+    {
+        $item = $this->item();
+        /** @var array<string, mixed> $draft */
+        $draft = $item->getAttribute('draft');
+        $this->form = $this->toForm($draft);
+        $updated = $item->getAttribute('updated_at');
+        $this->savedLabel = 'saved';
+        $this->savedAt = $updated instanceof Carbon ? $this->clock($updated) : '';
+    }
+
+    public function save(SaveDraft $save): void
+    {
+        $this->authorize('update', $this->item());
+
+        if ($this->check($this->fields()) && $this->store($save)) {
+            $this->noteSaved('saved');
+            $this->dispatch('toast', message: 'Draft saved');
+        }
+    }
+
+    /**
+     * Retry after a server failure: the same save, with the same input.
+     */
+    public function retry(SaveDraft $save): void
+    {
+        $this->save($save);
+    }
+
+    /**
+     * Publish asks first (S29), once the fields pass.
+     */
+    public function requestPublish(): void
+    {
+        $this->authorize('publish', $this->item());
+
+        if ($this->check([...$this->fields(), ...$this->publishFields()])) {
+            $this->dispatch('open-confirm', name: 'publish');
+        }
+    }
+
+    public function publish(SaveDraft $save, PublishContent $publish): void
+    {
+        $item = $this->item();
+        $this->authorize('publish', $item);
+
+        if (! $this->check([...$this->fields(), ...$this->publishFields()]) || ! $this->store($save)) {
+            return;
+        }
+
+        try {
+            $publish->handle($item, $this->user());
+        } catch (ValidationException $e) {
+            $this->showErrors($this->formErrors($e->errors()));
+
+            return;
+        } catch (Throwable $e) {
+            report($e);
+            $this->failed = true;
+
+            return;
+        }
+
+        $this->noteSaved('published');
+        $this->dispatch('toast', message: 'Published. It will appear on the website within a minute.');
+    }
+
+    public function unpublish(UnpublishContent $unpublish): void
+    {
+        $item = $this->item();
+        $this->authorize('unpublish', $item);
+
+        try {
+            $unpublish->handle($item, $this->user());
+        } catch (Throwable $e) {
+            report($e);
+            $this->failed = true;
+
+            return;
+        }
+
+        $this->noteSaved('unpublished');
+        $this->dispatch('toast', message: 'Unpublished. Its link now shows ‘page not found’.');
+    }
+
+    public function isPublished(): bool
+    {
+        return $this->item()->getAttribute('status') === ContentStatus::Published;
+    }
+
+    /**
+     * The validation summary: each failing field, linked to its input, in form order.
+     *
+     * @return list<array{id: string, text: string}>
+     */
+    public function summary(): array
+    {
+        $rules = [...$this->fields(), ...$this->publishFields()];
+        $items = [];
+
+        foreach ($this->getErrorBag()->keys() as $key) {
+            $path = (string) preg_replace('/^form\./', '', $key);
+            [$label, $phrase] = $this->describe($rules, $path, (string) $this->getErrorBag()->first($key));
+            $items[] = ['id' => self::fieldId($path), 'text' => $label.' — '.$phrase];
+        }
+
+        return $items;
+    }
+
+    /**
+     * The input id for a payload key: hero.headline -> f-hero-headline.
+     */
+    public static function fieldId(string $path): string
+    {
+        return 'f-'.str_replace(['.', '_'], '-', $path);
+    }
+
+    /**
+     * Move a repeater item (wire:sort): the item at index $from goes to $position.
+     */
+    public function reorder(string $path, int|string $from, int $position): void
+    {
+        /** @var list<mixed> $items */
+        $items = array_values((array) data_get($this->form, $path, []));
+        $from = (int) $from;
+
+        if (! array_key_exists($from, $items)) {
+            return;
+        }
+
+        $moved = array_splice($items, $from, 1);
+        array_splice($items, max(0, min($position, count($items))), 0, $moved);
+        data_set($this->form, $path, $items);
+    }
+
+    /**
+     * Remove a repeater item.
+     */
+    public function removeItem(string $path, int $index): void
+    {
+        /** @var list<mixed> $items */
+        $items = array_values((array) data_get($this->form, $path, []));
+        unset($items[$index]);
+        data_set($this->form, $path, array_values($items));
+        $this->resetErrorBag();
+    }
+
+    /**
+     * Select or deselect a chip (homepage featured content); at most $max stay selected.
+     */
+    public function toggleChip(string $path, string $value, int $max): void
+    {
+        /** @var list<string> $selected */
+        $selected = array_values((array) data_get($this->form, $path, []));
+
+        if (in_array($value, $selected, true)) {
+            $selected = array_values(array_diff($selected, [$value]));
+        } elseif (count($selected) < $max) {
+            $selected[] = $value;
+        }
+
+        data_set($this->form, $path, $selected);
+    }
+
+    /**
+     * Add an empty repeater item.
+     *
+     * @param  array<string, mixed>  $blank
+     */
+    protected function appendItem(string $path, array $blank): void
+    {
+        /** @var list<mixed> $items */
+        $items = array_values((array) data_get($this->form, $path, []));
+        $items[] = $blank;
+        data_set($this->form, $path, $items);
+    }
+
+    /**
+     * The SEO panel's rules (S13): 60 and 160 characters.
+     *
+     * @return FieldRules
+     */
+    protected function seoFields(): array
+    {
+        return [
+            'seo.metaTitle' => ['label' => 'Meta title', 'rules' => ['nullable' => ['', ''], 'max:60' => ['Keep the meta title to 60 characters or fewer.', 'keep it to 60 characters']]],
+            'seo.metaDescription' => ['label' => 'Meta description', 'rules' => ['nullable' => ['', ''], 'max:160' => ['Keep the meta description to 160 characters or fewer.', 'keep it to 160 characters']]],
+            'seo.canonicalUrl' => ['label' => 'Canonical URL', 'rules' => ['nullable' => ['', ''], 'url' => ['Enter a full address starting with https://.', 'enter a full address']]],
+        ];
+    }
+
+    /**
+     * The fields laid over the stored draft: objects merge key by key (so anything the editor does not show
+     * is kept), lists come from the fields in their new order, and blank text is null.
+     */
+    protected function mergePayload(mixed $draft, mixed $form): mixed
+    {
+        if (is_array($form)) {
+            if (array_is_list($form) && $form !== []) {
+                return array_map(fn (mixed $item, int $index): mixed => $this->mergePayload(null, $item), $form, array_keys($form));
+            }
+            if ($form === []) {
+                return is_array($draft) && ! array_is_list($draft) ? $draft : [];
+            }
+
+            $merged = is_array($draft) && ! array_is_list($draft) ? $draft : [];
+            foreach ($form as $key => $value) {
+                $merged[$key] = $this->mergePayload(is_array($draft) ? ($draft[$key] ?? null) : null, $value);
+            }
+
+            return $merged;
+        }
+
+        return is_string($form) ? $this->blankToNull($form) : $form;
+    }
+
+    protected function blankToNull(mixed $value): ?string
+    {
+        $value = is_scalar($value) ? trim((string) $value) : '';
+
+        return $value === '' ? null : $value;
+    }
+
+    public function render(): View
+    {
+        $view = view($this->editorView(), ['summary' => $this->summary()]);
+        $title = $this->pageTitle();
+
+        return $title !== null ? $view->title($title) : $view;
+    }
+
+    /**
+     * @return view-string
+     */
+    abstract protected function editorView(): string;
+
+    /**
+     * The browser tab title, for an editor whose title depends on its item; others set #[Title].
+     */
+    protected function pageTitle(): ?string
+    {
+        return null;
+    }
+
+    /**
+     * @param  FieldRules  $fields
+     */
+    private function check(array $fields): bool
+    {
+        $this->resetErrorBag();
+        $rules = $messages = [];
+
+        foreach ($fields as $path => $field) {
+            foreach ($field['rules'] as $rule => [$message]) {
+                $rules['form.'.$path][] = $rule;
+                $messages['form.'.$path.'.'.strtok($rule, ':')] = $message;
+            }
+        }
+
+        $validator = Validator::make(['form' => $this->form], $rules, $messages);
+
+        if ($validator->fails()) {
+            $this->showErrors($validator->errors());
+
+            return false;
+        }
+
+        return true;
+    }
+
+    private function showErrors(MessageBag $errors): void
+    {
+        $this->setErrorBag($errors);
+        $this->dispatch('editor-invalid');
+    }
+
+    /**
+     * Contract errors from Publish, under the fields' names.
+     *
+     * @param  array<string, array<int, string>>  $errors
+     */
+    private function formErrors(array $errors): MessageBag
+    {
+        $bag = new MessageBag;
+        foreach ($errors as $key => $messages) {
+            foreach ($messages as $message) {
+                $bag->add('form.'.$key, $message);
+            }
+        }
+
+        return $bag;
+    }
+
+    /**
+     * The summary label and phrase for a failing payload key.
+     *
+     * @param  FieldRules  $rules
+     * @return array{0: string, 1: string}
+     */
+    private function describe(array $rules, string $path, string $message): array
+    {
+        foreach ($rules as $pattern => $field) {
+            $regex = '/^'.str_replace('\*', '(\d+)', preg_quote($pattern, '/')).'$/';
+            if (preg_match($regex, $path, $match) === 1) {
+                $label = isset($match[1]) ? str_replace(':n', (string) ((int) $match[1] + 1), $field['label']) : $field['label'];
+                foreach ($field['rules'] as [$inline, $phrase]) {
+                    if ($inline === $message) {
+                        return [$label, $phrase];
+                    }
+                }
+
+                return [$label, lcfirst(rtrim($message, '.'))];
+            }
+        }
+
+        return [ucfirst(str_replace(['.', '_'], ' ', (string) preg_replace('/(?<!^)[A-Z]/', ' $0', $path))), lcfirst(rtrim($message, '.'))];
+    }
+
+    private function store(SaveDraft $save): bool
+    {
+        $this->failed = false;
+        $item = $this->item();
+
+        try {
+            /** @var array<string, mixed> $draft */
+            $draft = $item->getAttribute('draft');
+            $save->handle($item, $this->toPayload($draft));
+        } catch (Throwable $e) {
+            report($e);
+            $this->failed = true;
+
+            return false;
+        }
+
+        return true;
+    }
+
+    private function noteSaved(string $label): void
+    {
+        $this->savedLabel = $label;
+        $this->savedAt = $this->clock(now());
+        $this->dispatch('editor-saved');
+    }
+
+    private function clock(Carbon $time): string
+    {
+        return $time->copy()->setTimezone((string) config('app.display_timezone'))->format('H:i');
+    }
+
+    private function user(): User
+    {
+        $user = auth()->user();
+
+        return $user instanceof User ? $user : throw new \LogicException('The editor needs a signed-in user.');
+    }
+
+    /**
+     * A value from the form, for the views.
+     */
+    public function value(string $path): mixed
+    {
+        return Arr::get($this->form, $path);
+    }
+}
