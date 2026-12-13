@@ -68,6 +68,22 @@ trait HasDraftAndPublished
         return $this;
     }
 
+    public function previewType(): string
+    {
+        return $this->getMorphClass();
+    }
+
+    /**
+     * The list title follows the payload's title.
+     *
+     * @param  array<string, mixed>  $payload
+     * @return array<string, mixed>
+     */
+    public function draftColumns(array $payload): array
+    {
+        return is_string($payload['title'] ?? null) ? ['title' => $payload['title']] : [];
+    }
+
     public function isPublished(): bool
     {
         return $this->status === ContentStatus::Published && $this->published !== null;

@@ -1,0 +1,39 @@
+/*
+| Editor and list styles (pages list, page editor states, legal editor, SEO panel, the service editor's
+| "+ N more" toggle), copied verbatim from reference/cms by the rule union over those screens. Do not edit by hand.
+*/
+.filters{display:flex;gap:var(--space-3);align-items:center;padding:var(--space-4);border-bottom:var(--border-width) solid var(--color-border-subtle)}
+.filters .search-field{flex:1;max-width:var(--width-search-max)}
+.filters .link{font-size:var(--font-size-body);background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
+.title-cell{display:flex;flex-direction:column;gap:var(--space-1)}
+.source{color:var(--color-text-secondary);font-family:var(--font-family-body)}
+.editor-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:var(--space-4);padding:var(--space-4) var(--space-8);background:var(--color-surface-card);border-bottom:var(--border-width) solid var(--color-border-subtle);font-size:var(--font-size-small);line-height:var(--line-height-body);transition:background-color var(--duration-fast),border-color var(--duration-fast)}
+.editor-head .link{font-size:var(--font-size-body)}
+.editor-title{display:flex;flex-direction:column;gap:var(--space-1);flex:1}
+.editor-title-row{display:flex;align-items:center;gap:var(--space-3)}
+.save-meta{display:inline-flex;align-items:center;gap:var(--space-2);font-size:var(--font-size-caption);color:var(--color-text-secondary)}
+.save-meta.is-dirty{color:var(--color-warning-text)}
+.editor-grid{display:grid;grid-template-columns:minmax(0,1fr) var(--width-editor-panel);gap:var(--space-6);align-items:start}
+.editor-main{display:flex;flex-direction:column;gap:var(--space-6)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.chip{display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--height-chip);padding:var(--space-1) var(--space-3);border-radius:var(--radius-pill);border:var(--border-width) solid var(--color-border-subtle);background:var(--color-surface-card);font:inherit;font-size:var(--font-size-small);line-height:var(--line-height-body);font-weight:var(--font-weight-medium);color:var(--color-text-primary);white-space:nowrap;cursor:pointer;transition:background-color var(--duration-fast),border-color var(--duration-fast),color var(--duration-fast)}
+.chip:hover{border-color:var(--color-primary-border)}
+.chip:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.chip .icon-sm{color:var(--color-text-secondary)}
+.chip:not(.is-selected) .icon-sm{display:none}
+.chip.is-selected{background:var(--color-primary-soft);border-color:var(--color-primary-border);color:var(--color-primary-hover);font-weight:var(--font-weight-semibold)}
+.chip.is-selected .icon-sm{color:var(--color-primary-hover)}
+.chips-hint{font-size:var(--font-size-caption);line-height:var(--line-height-body);color:var(--color-warning-text)}
+.side-panel{display:flex;flex-direction:column;gap:var(--space-6)}
+.panel{padding:var(--space-6);display:flex;flex-direction:column;gap:var(--space-4)}
+.media{display:block;width:100%;object-fit:cover;border-radius:var(--radius-lg);background:var(--color-surface-sunken)}
+.media-wide{aspect-ratio:16/10}
+.media-video{aspect-ratio:16/9}
+.seo-preview{padding:var(--space-4);border:var(--border-width) solid var(--color-border-subtle);border-radius:var(--radius-md);background:var(--color-surface-page);display:flex;flex-direction:column;gap:var(--space-1)}
+.seo-url{font-size:var(--font-size-caption);line-height:var(--line-height-body);color:var(--color-secondary-text)}
+[data-theme="dark"] .seo-url{color:#5FD8FC}
+.seo-title{color:var(--color-info-text);font-weight:var(--font-weight-semibold)}
+.seo-desc{font-size:var(--font-size-small);line-height:var(--line-height-body);color:var(--color-text-secondary)}
+.more-toggle{align-self:flex-start;background:none;border:0;padding:0;font-family:inherit;cursor:pointer;border-radius:var(--radius-sm);transition:color var(--duration-fast)}
+.more-toggle:hover{color:var(--color-primary);text-decoration:underline}
+.more-toggle:focus-visible{outline:none;box-shadow:var(--focus-ring)}

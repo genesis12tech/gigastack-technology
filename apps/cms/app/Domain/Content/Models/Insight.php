@@ -42,4 +42,17 @@ class Insight extends Model implements Publishable
     {
         return InsightData::class;
     }
+
+    public function websitePath(): string
+    {
+        return '/insights/'.$this->slug;
+    }
+
+    /**
+     * Insights can be featured on the homepage.
+     */
+    public function cacheTags(): array
+    {
+        return ['insight:'.$this->slug, 'insights', 'page:home', 'sitemap'];
+    }
 }

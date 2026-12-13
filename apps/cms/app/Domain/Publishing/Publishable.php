@@ -23,4 +23,31 @@ interface Publishable
      * @return MorphMany<ContentRevision, covariant Model>
      */
     public function revisions(): MorphMany;
+
+    public function isPublished(): bool;
+
+    /**
+     * The type in Preview links and cache tags (the morph alias: page, legal, service, …).
+     */
+    public function previewType(): string;
+
+    /**
+     * The item's address on the website, e.g. /insights/writing-service-pages.
+     */
+    public function websitePath(): string;
+
+    /**
+     * The website cache tags to refresh when this item is published or unpublished (contract: x-cache-tags).
+     *
+     * @return list<string>
+     */
+    public function cacheTags(): array;
+
+    /**
+     * Columns that follow the payload (list titles), set on every save.
+     *
+     * @param  array<string, mixed>  $payload
+     * @return array<string, mixed>
+     */
+    public function draftColumns(array $payload): array;
 }

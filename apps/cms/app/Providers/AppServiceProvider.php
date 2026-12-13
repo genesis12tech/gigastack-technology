@@ -21,6 +21,7 @@ use App\Domain\Leads\Policies\LeadNotePolicy;
 use App\Domain\Leads\Policies\LeadPolicy;
 use App\Domain\Media\Models\MediaAsset;
 use App\Domain\Media\Policies\MediaAssetPolicy;
+use App\Domain\Publishing\Actions\RevalidateFrontend;
 use App\Domain\Settings\Models\SiteSettingsVersion;
 use App\Domain\Settings\Policies\SiteSettingsPolicy;
 use App\Http\Middleware\EnsureUserIsEnabled;
@@ -37,7 +38,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // One per request, so everything published in it goes to the website in one call after the response.
+        $this->app->singleton(RevalidateFrontend::class);
     }
 
     /**

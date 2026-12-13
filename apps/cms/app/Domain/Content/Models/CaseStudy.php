@@ -41,4 +41,17 @@ class CaseStudy extends Model implements Publishable
     {
         return CaseStudyData::class;
     }
+
+    public function websitePath(): string
+    {
+        return '/case-studies/'.$this->slug;
+    }
+
+    /**
+     * Case studies can be featured on the homepage.
+     */
+    public function cacheTags(): array
+    {
+        return ['case-study:'.$this->slug, 'case-studies', 'page:home', 'sitemap'];
+    }
 }

@@ -87,7 +87,7 @@ it('copies the CMS shell styles from the reference dashboard verbatim', function
 it('styles every class the component library puts in its markup', function () {
     $css = implode("\n", array_map(
         fn (string $file): string => (string) file_get_contents(__DIR__.'/../../resources/css/'.$file),
-        ['tokens.css', 'base.css', 'shell.css', 'components.css'],
+        ['tokens.css', 'base.css', 'shell.css', 'components.css', 'editor.css'],
     ));
     $views = implode("\n", array_map(
         fn (string $path): string => (string) file_get_contents($path),

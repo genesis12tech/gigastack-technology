@@ -1,5 +1,7 @@
 <?php
 
+use App\Domain\Content\Models\LegalPage;
+use App\Domain\Content\Models\Page;
 use App\Domain\Identity\Enums\Role;
 use App\Models\User;
 use Database\Seeders\RoleSeeder;
@@ -14,6 +16,9 @@ use Illuminate\Support\Facades\Route;
  */
 const ACTORS = ['guest', 'administrator', 'content_editor', 'lead_manager', 'disabled'];
 
+/** The homepage's id, so the Preview route has a fixed address. */
+const MATRIX_HOME_ID = '01JF8Z5Q9W0000000000000001';
+
 /**
  * @return array<string, array{0: string, 1: string, 2: array<string, mixed>, 3: array<string, array{0: int, 1: string|null}>}>
  */
@@ -26,6 +31,7 @@ function routeMatrix(): array
         'lead_manager' => [$status, $to],
         'disabled' => [302, '/sign-in'],
     ];
+    $content = fn (int $status): array => [...$signedIn($status), 'lead_manager' => [403, null]];
 
     return [
         'GET sign-in' => ['GET', '/sign-in', [], [
@@ -39,6 +45,14 @@ function routeMatrix(): array
         'PATCH preferences/theme' => ['PATCH', '/preferences/theme', ['theme' => 'dark'], $signedIn(204)],
         'POST sign-out' => ['POST', '/sign-out', [], $signedIn(302, '/sign-in')],
         'GET dev/components' => ['GET', '/dev/components', [], $signedIn(200)],
+        // C3: pages are for content work; a Lead Manager gets the Access restricted screen.
+        'GET pages' => ['GET', '/pages', [], $content(200)],
+        'GET pages/home' => ['GET', '/pages/home', [], $content(200)],
+        'GET pages/about' => ['GET', '/pages/about', [], $content(200)],
+        'GET pages/contact' => ['GET', '/pages/contact', [], $content(200)],
+        'GET pages/legal/{legal}' => ['GET', '/pages/legal/privacy-policy', [], $content(200)],
+        // Preview redirects to the website's draft mode with a fresh signed link.
+        'GET content/{type}/{id}/preview' => ['GET', '/content/page/'.MATRIX_HOME_ID.'/preview', [], $content(302)],
     ];
 }
 
@@ -52,6 +66,15 @@ function isPackageRoute(RouteDefinition $route): bool
 
 beforeEach(function () {
     $this->seed(RoleSeeder::class);
+
+    foreach (['home', 'about', 'contact'] as $key) {
+        Page::factory()->create([
+            'key' => $key,
+            'draft' => contractFixture("getPage/{$key}.json"),
+            ...($key === 'home' ? ['id' => MATRIX_HOME_ID] : []),
+        ]);
+    }
+    LegalPage::factory()->create(['slug' => 'privacy-policy', 'draft' => contractFixture('getLegalPage/privacy-policy.json')]);
 });
 
 function actor(string $name): ?User
