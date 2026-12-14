@@ -52,3 +52,10 @@
 
 /* reference/cms service-editor-* (sub-service screens): letter-tile grids and section heads with a note */
 .form-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}.field-group-head:has(p){flex-direction:column;align-items:flex-start;gap:var(--space-1)}@media (max-width:899.98px){.form-grid-3{grid-template-columns:1fr}}
+
+/* reference/cms case-study-editor-*: the gallery */
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-6)}
+.gallery-item{display:block;padding:0;border:0;background:none;border-radius:var(--radius-lg);cursor:pointer;transition:opacity var(--duration-fast)}
+.gallery-item:hover{opacity:.85}
+.gallery-item:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.media-gallery{aspect-ratio:4/3}

@@ -338,6 +338,24 @@ abstract class ContentEditor extends Component
     /**
      * The browser tab title, for an editor whose title depends on its item; others set #[Title].
      */
+    /**
+     * Errors the field rules cannot express (an unknown service name), checked with them on every save.
+     *
+     * @return array<string, string> payload key => message
+     */
+    protected function checkForm(): array
+    {
+        return [];
+    }
+
+    /**
+     * The validation summary's heading.
+     */
+    public function summaryTitle(int $count): string
+    {
+        return 'Check '.$count.' '.str('field')->plural($count).' before saving.';
+    }
+
     protected function pageTitle(): ?string
     {
         return null;
@@ -358,7 +376,12 @@ abstract class ContentEditor extends Component
             }
         }
 
-        $validator = Validator::make(['form' => $this->form], $rules, $messages);
+        $validator = Validator::make(['form' => $this->form], $rules, $messages)
+            ->after(function (\Illuminate\Validation\Validator $validator): void {
+                foreach ($this->checkForm() as $path => $message) {
+                    $validator->errors()->add('form.'.$path, $message);
+                }
+            });
 
         if ($validator->fails()) {
             $this->showErrors($validator->errors());

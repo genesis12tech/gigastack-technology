@@ -6,6 +6,8 @@ use App\Http\Controllers\Preferences\UpdateThemeController;
 use App\Http\Middleware\EnsureUserIsEnabled;
 use App\Livewire\Auth\SignIn;
 use App\Livewire\Content\AboutEditor;
+use App\Livewire\Content\CaseStudiesList;
+use App\Livewire\Content\CaseStudyEditor;
 use App\Livewire\Content\ContactEditor;
 use App\Livewire\Content\HomepageEditor;
 use App\Livewire\Content\LegalEditor;
@@ -44,6 +46,10 @@ Route::middleware(['auth', EnsureUserIsEnabled::class])->group(function (): void
     Route::livewire('/services', ServicesList::class)->name('services.index');
     Route::livewire('/services/{service:slug}', ServiceEditor::class)->name('services.edit');
     Route::livewire('/services/{service:slug}/{subService:slug}', SubServiceEditor::class)->scopeBindings()->name('services.sub-services.edit');
+
+    // Case studies (FR-C06): samples until approved work is supplied; unverified results cannot publish.
+    Route::livewire('/case-studies', CaseStudiesList::class)->name('case-studies.index');
+    Route::livewire('/case-studies/{caseStudy:slug}', CaseStudyEditor::class)->name('case-studies.edit');
 
     // An editor's Preview: a fresh signed link to the website's draft mode.
     Route::get('/content/{type}/{id}/preview', PreviewController::class)->name('content.preview');

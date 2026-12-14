@@ -30,7 +30,7 @@
 <div class="alert alert-error" id="save-error" role="alert"><x-icon name="circle-alert" /><div class="alert-body"><strong>Could not save. Retry safely — nothing was published.</strong><x-ui.button variant="secondary" size="sm" icon="refresh-cw" id="retry" wire:click="retry" wire:loading.attr="disabled" wire:target="{{ $busy }}">Retry</x-ui.button></div></div>
 @endif
 @if ($summary !== [])
-<div class="alert alert-error" id="error-summary" role="alert" tabindex="-1"><x-icon name="circle-alert" /><div class="alert-body"><strong id="error-title">Check {{ count($summary) }} {{ Str::plural('field', count($summary)) }} before saving.</strong><ul id="error-list">@foreach ($summary as $error)<li><a href="#{{ $error['id'] }}" x-on:click.prevent="const field = document.getElementById(@js($error['id'])); if (field) { field.scrollIntoView({ block: 'center', behavior: 'smooth' }); field.focus({ preventScroll: true }) }">{{ $error['text'] }}</a></li>@endforeach</ul></div></div>
+<div class="alert alert-error" id="error-summary" role="alert" tabindex="-1"><x-icon name="circle-alert" /><div class="alert-body"><strong id="error-title">{{ $editor->summaryTitle(count($summary)) }}</strong><ul id="error-list">@foreach ($summary as $error)<li><a href="#{{ $error['id'] }}" x-on:click.prevent="const field = document.getElementById(@js($error['id'])); if (field) { field.scrollIntoView({ block: 'center', behavior: 'smooth' }); field.focus({ preventScroll: true }) }">{{ $error['text'] }}</a></li>@endforeach</ul></div></div>
 @endif
 {{ $notice ?? '' }}
 {{ $slot }}

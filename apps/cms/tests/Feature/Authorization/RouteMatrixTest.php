@@ -1,5 +1,6 @@
 <?php
 
+use App\Domain\Content\Models\CaseStudy;
 use App\Domain\Content\Models\LegalPage;
 use App\Domain\Content\Models\Page;
 use App\Domain\Content\Models\Service;
@@ -59,6 +60,8 @@ function routeMatrix(): array
         'GET services' => ['GET', '/services', [], $content(200)],
         'GET services/{service}' => ['GET', '/services/web-design', [], $content(200)],
         'GET services/{service}/{subService}' => ['GET', '/services/web-design/landing-page-design', [], $content(200)],
+        'GET case-studies' => ['GET', '/case-studies', [], $content(200)],
+        'GET case-studies/{caseStudy}' => ['GET', '/case-studies/accounting-firm', [], $content(200)],
     ];
 }
 
@@ -83,6 +86,7 @@ beforeEach(function () {
     LegalPage::factory()->create(['slug' => 'privacy-policy', 'draft' => contractFixture('getLegalPage/privacy-policy.json')]);
     $service = Service::factory()->create(['slug' => 'web-design', 'title' => 'Web Design', 'draft' => contractFixture('getService/web-design.json')]);
     SubService::factory()->for($service)->create(['slug' => 'landing-page-design', 'title' => 'Landing page design', 'draft' => contractFixture('getSubService/landing-page-design.json')]);
+    CaseStudy::factory()->create(['slug' => 'accounting-firm', 'title' => 'Accounting firm', 'draft' => contractFixture('getCaseStudy/accounting-firm.json')]);
 });
 
 function actor(string $name): ?User

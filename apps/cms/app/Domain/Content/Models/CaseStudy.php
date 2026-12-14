@@ -48,6 +48,17 @@ class CaseStudy extends Model implements Publishable
     }
 
     /**
+     * The list title and sample flag follow the payload.
+     */
+    public function draftColumns(array $payload): array
+    {
+        return [
+            ...(is_string($payload['title'] ?? null) ? ['title' => $payload['title']] : []),
+            ...(is_bool($payload['sample'] ?? null) ? ['is_sample' => $payload['sample']] : []),
+        ];
+    }
+
+    /**
      * Case studies can be featured on the homepage.
      */
     public function cacheTags(): array
