@@ -27,6 +27,36 @@ trait SplitsHighlight
     }
 
     /**
+     * The service, sub-service and case-study screens mark where the phrase sits with "…", because it can
+     * be mid-headline: "Websites that are fast, secure and yours to own." shows as "Websites that are … and
+     * yours to own." beside "fast, secure".
+     */
+    protected function withEllipsis(string $headline, ?string $highlight): string
+    {
+        $highlight = trim((string) $highlight);
+        $at = $highlight === '' ? false : strpos($headline, $highlight);
+
+        return $at === false ? $headline : substr_replace($headline, '…', $at, strlen($highlight));
+    }
+
+    /**
+     * The whole headline from the field and its phrase: the phrase takes the place of "…", or goes at the end
+     * when the "…" was removed.
+     */
+    protected function fromEllipsis(string $field, ?string $highlight): string
+    {
+        $field = trim($field);
+        $highlight = trim((string) $highlight);
+        $at = strpos($field, '…');
+
+        if ($highlight === '' || $at === false) {
+            return $this->withHighlight($field, $highlight);
+        }
+
+        return substr_replace($field, $highlight, $at, strlen('…'));
+    }
+
+    /**
      * The hero and CTA band as the fields show them.
      *
      * @param  array<string, mixed>  $payload

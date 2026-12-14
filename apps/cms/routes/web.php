@@ -10,6 +10,8 @@ use App\Livewire\Content\ContactEditor;
 use App\Livewire\Content\HomepageEditor;
 use App\Livewire\Content\LegalEditor;
 use App\Livewire\Content\PagesList;
+use App\Livewire\Content\ServiceEditor;
+use App\Livewire\Content\ServicesList;
 use App\Livewire\Dev\ComponentGallery;
 use Illuminate\Support\Facades\Route;
 
@@ -36,6 +38,10 @@ Route::middleware(['auth', EnsureUserIsEnabled::class])->group(function (): void
     Route::livewire('/pages/about', AboutEditor::class)->name('pages.about');
     Route::livewire('/pages/contact', ContactEditor::class)->name('pages.contact');
     Route::livewire('/pages/legal/{legal:slug}', LegalEditor::class)->name('pages.legal');
+
+    // Services (FR-C05): the five services with their sub-services nested under them.
+    Route::livewire('/services', ServicesList::class)->name('services.index');
+    Route::livewire('/services/{service:slug}', ServiceEditor::class)->name('services.edit');
 
     // An editor's Preview: a fresh signed link to the website's draft mode.
     Route::get('/content/{type}/{id}/preview', PreviewController::class)->name('content.preview');

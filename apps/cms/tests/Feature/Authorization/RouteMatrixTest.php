@@ -2,6 +2,7 @@
 
 use App\Domain\Content\Models\LegalPage;
 use App\Domain\Content\Models\Page;
+use App\Domain\Content\Models\Service;
 use App\Domain\Identity\Enums\Role;
 use App\Models\User;
 use Database\Seeders\RoleSeeder;
@@ -53,6 +54,9 @@ function routeMatrix(): array
         'GET pages/legal/{legal}' => ['GET', '/pages/legal/privacy-policy', [], $content(200)],
         // Preview redirects to the website's draft mode with a fresh signed link.
         'GET content/{type}/{id}/preview' => ['GET', '/content/page/'.MATRIX_HOME_ID.'/preview', [], $content(302)],
+        // C4: services are content work too.
+        'GET services' => ['GET', '/services', [], $content(200)],
+        'GET services/{service}' => ['GET', '/services/web-design', [], $content(200)],
     ];
 }
 
@@ -75,6 +79,7 @@ beforeEach(function () {
         ]);
     }
     LegalPage::factory()->create(['slug' => 'privacy-policy', 'draft' => contractFixture('getLegalPage/privacy-policy.json')]);
+    Service::factory()->create(['slug' => 'web-design', 'title' => 'Web Design', 'draft' => contractFixture('getService/web-design.json')]);
 });
 
 function actor(string $name): ?User

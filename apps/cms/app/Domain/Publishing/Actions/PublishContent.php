@@ -3,7 +3,7 @@
 namespace App\Domain\Publishing\Actions;
 
 use App\Domain\Content\Enums\ContentStatus;
-use App\Domain\Publishing\Models\Redirect;
+use App\Domain\Content\Models\Service;
 use App\Domain\Publishing\Publishable;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
@@ -14,11 +14,16 @@ use Illuminate\Validation\ValidationException;
  * Publishes an item's draft: the only writer of `published`. The draft must validate against the
  * contract payload (so unverified case-study results cannot go live); published becomes a copy of it,
  * a numbered content revision is appended and the publish is logged. A changed published address gets
- * a 301 from the old one. The website refreshes the item after the response.
+ * a 301 from the old one; a service that moves takes its sub-services and the addresses stored in other
+ * payloads with it (MoveServiceAddress). The website refreshes the item after the response.
  */
 final class PublishContent
 {
-    public function __construct(private readonly RevalidateFrontend $revalidate) {}
+    public function __construct(
+        private readonly RevalidateFrontend $revalidate,
+        private readonly RecordRedirect $redirect,
+        private readonly MoveServiceAddress $moveService,
+    ) {}
 
     /**
      * @throws ValidationException
@@ -32,7 +37,8 @@ final class PublishContent
         $oldPath = $item->isPublished() ? $item->websitePath() : null;
         $oldTags = $item->isPublished() ? $item->cacheTags() : [];
 
-        $moved = DB::transaction(function () use ($item, $by, $draft, $oldPath): bool {
+        /** @var list<string> $movedTags */
+        $movedTags = DB::transaction(function () use ($item, $by, $draft, $oldPath): array {
             $revision = (int) $item->revisions()->max('revision') + 1;
 
             $item->forceFill([
@@ -52,28 +58,19 @@ final class PublishContent
 
             $newPath = $item->websitePath();
             $moved = $oldPath !== null && $oldPath !== $newPath;
+            $tags = [];
             if ($moved) {
-                $this->redirect($oldPath, $newPath);
+                $this->redirect->handle($oldPath, $newPath);
+                $tags = ['redirects', ...($item instanceof Service ? $this->moveService->handle($item, $oldPath, $newPath, $by) : [])];
             }
 
             activity()->performedOn($item)->causedBy($by)->event('published')
                 ->withProperties(['revision' => $revision, ...($moved ? ['from' => $oldPath, 'to' => $newPath] : [])])
                 ->log('Published');
 
-            return $moved;
+            return $tags;
         });
 
-        $this->revalidate->afterResponse(array_values(array_unique([...$oldTags, ...$item->cacheTags(), ...($moved ? ['redirects'] : [])])));
-    }
-
-    /**
-     * A 301 from the old address. Redirects that pointed at the old address now point at the new one (no
-     * chains), and one from the new address is dropped (no loops).
-     */
-    private function redirect(string $from, string $to): void
-    {
-        Redirect::query()->where('to_path', $from)->update(['to_path' => $to]);
-        Redirect::query()->where('from_path', $to)->delete();
-        Redirect::query()->updateOrCreate(['from_path' => $from], ['to_path' => $to, 'type' => 301]);
+        $this->revalidate->afterResponse(array_values(array_unique([...$oldTags, ...$item->cacheTags(), ...$movedTags])));
     }
 }
