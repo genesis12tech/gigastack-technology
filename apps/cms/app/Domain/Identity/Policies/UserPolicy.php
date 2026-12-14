@@ -7,7 +7,7 @@ use App\Models\User;
 use Illuminate\Auth\Access\Response;
 
 /**
- * Users & Roles: Administrators only, and nobody disables their own account.
+ * Users & Roles: Administrators only, and nobody disables their own account or changes their own role.
  */
 final class UserPolicy
 {
@@ -33,7 +33,7 @@ final class UserPolicy
 
     public function changeRole(User $user, User $other): Response
     {
-        return Area::Administration->authorize($user);
+        return $user->is($other) ? Response::deny('You can’t change your own role.') : Area::Administration->authorize($user);
     }
 
     public function disable(User $user, User $other): Response

@@ -7,7 +7,7 @@
     $when = fn ($time) => $time?->copy()->setTimezone($tz)->format('j M Y, H:i');
     $orDash = fn (?string $value) => $value === null || trim($value) === '' ? '—' : $value;
 @endphp
-<main class="cms-body">
+<div>
   <div class="cms-stack">
     <a class="link back-link" href="{{ route('leads.index') }}" wire:navigate><x-icon name="arrow-left" class="icon-sm" /> Leads</a>
     <div class="page-head"><div class="stack"><span class="eyebrow">Operations</span><div class="inline-actions"><h1 class="h2">{{ $lead->reference }} · {{ $lead->name }}</h1><span id="badge"><x-ui.status :status="$lead->status" /></span></div></div></div>
@@ -31,4 +31,4 @@
       </section>
     </div>
   </div>
-</main>
+</div>

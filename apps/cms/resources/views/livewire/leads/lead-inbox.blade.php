@@ -3,7 +3,7 @@
 | the table shows skeleton rows while a filter change loads.
 --}}
 @php $tz = (string) config('app.display_timezone'); @endphp
-<main class="cms-body">
+<div>
   <div class="page-head">
     <div class="stack">
       <span class="eyebrow">Operations</span>
@@ -46,4 +46,4 @@
     @endif
   </div>
   @if ($hasLeads)@include('livewire.leads.export-dialog')@endif
-</main>
+</div>

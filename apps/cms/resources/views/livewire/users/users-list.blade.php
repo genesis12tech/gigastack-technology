@@ -1,5 +1,5 @@
 {{-- reference/cms users-list (FR-C14). --}}
-<main class="cms-body">
+<div>
   <div class="page-head">
     <div class="stack">
       <span class="eyebrow">Administration</span>
@@ -28,4 +28,4 @@
     @endif
     <x-ui.pagination :paginator="$users" :noun="$users->total() === 1 ? 'user' : 'users'" />
   </div>
-</main>
+</div>
