@@ -270,11 +270,13 @@ describe('homepage editor', function () {
         expect(array_column($this->page->fresh()->draft['hero']['buttons'], 'label'))->toBe(['See how we work', 'Discuss a Project']);
     });
 
-    it('keeps the image and offers Change image once the media library arrives', function () {
+    it('keeps the image and offers Change image, which opens the Add media dialog', function () {
         Livewire::test(HomepageEditor::class)
             ->assertSee('Featured image')
             ->assertSeeHtml('src="'.rtrim((string) config('cms.website_url'), '/').'/images/314eaf1d00099111.jpg"')
-            ->assertSee('The media library arrives in a later update.')
+            ->assertSee('Change image')
+            ->assertSeeHtml('x-on:click="'.e("\$dispatch('media-dialog-open', { path: 'hero.image' })").'"')
+            ->assertDontSee('The media library arrives in a later update.')
             ->set('form.hero.image.alt', '')
             ->call('save')
             ->assertSee('Featured image alt text — add alt text');

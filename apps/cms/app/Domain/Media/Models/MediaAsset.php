@@ -85,6 +85,18 @@ class MediaAsset extends Model implements HasMedia
     }
 
     /**
+     * A small copy for library tiles: the 480 px WebP once it is made, else the original.
+     */
+    public function thumbnailUrl(): string
+    {
+        $file = $this->original();
+
+        return $file !== null && $this->width > self::WIDTHS[0] && $file->hasGeneratedConversion('w'.self::WIDTHS[0])
+            ? $file->getUrl('w'.self::WIDTHS[0])
+            : $this->url();
+    }
+
+    /**
      * The contract's Media object (#/components/schemas/Media). srcset lists the WebP sizes already
      * made that are narrower than the original, smallest first.
      *

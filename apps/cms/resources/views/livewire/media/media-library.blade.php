@@ -35,7 +35,7 @@
 @if ($assets->isNotEmpty())
         <div class="media-grid" id="grid">
 @foreach ($assets as $asset)
-          <button type="button" class="card media-tile{{ $selected === $asset->id ? ' is-selected' : '' }}" aria-pressed="{{ $selected === $asset->id ? 'true' : 'false' }}" wire:key="tile-{{ $asset->id }}" wire:click="select('{{ $asset->id }}')"><span class="tile-check" aria-hidden="true"><span class="checkbox"><x-icon name="check" class="icon-sm" /></span></span><img class="media" src="{{ $asset->original()?->getUrl(\App\Domain\Media\Models\MediaAsset::WIDTHS[0] < $asset->width && $asset->original()?->hasGeneratedConversion('w480') ? 'w480' : '') }}" alt="" loading="lazy"><span class="media-tile-body"><span class="media-name">{{ $asset->original_name }}</span><span>{{ \App\Livewire\Media\MediaLibrary::size($asset->size_bytes) }} · {{ \App\Livewire\Media\MediaLibrary::use($asset) }}</span></span></button>
+          <button type="button" class="card media-tile{{ $selected === $asset->id ? ' is-selected' : '' }}" aria-pressed="{{ $selected === $asset->id ? 'true' : 'false' }}" wire:key="tile-{{ $asset->id }}" wire:click="select('{{ $asset->id }}')"><span class="tile-check" aria-hidden="true"><span class="checkbox"><x-icon name="check" class="icon-sm" /></span></span><img class="media" src="{{ $asset->thumbnailUrl() }}" alt="" loading="lazy"><span class="media-tile-body"><span class="media-name">{{ $asset->original_name }}</span><span>{{ \App\Livewire\Media\MediaLibrary::size($asset->size_bytes) }} · {{ \App\Livewire\Media\MediaLibrary::use($asset) }}</span></span></button>
 @endforeach
         </div>
 @else
