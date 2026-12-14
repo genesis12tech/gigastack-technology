@@ -300,3 +300,19 @@ it('lists the activity newest first', function () {
     Livewire::test(UserEditor::class, ['user' => $this->neha])
         ->assertSeeInOrder(['Accepted invite and set password', 'Invited as Lead Manager by Stephanie']);
 });
+
+it('checks the form again when a held change runs after the password', function () {
+    cmsUser('Priya Ghosh', Role::ContentEditor);
+
+    Livewire::test(UserEditor::class, ['user' => $this->neha])
+        ->set('role', 'content_editor')->call('save')
+        ->set('email', 'priya@gigastacktechnology.in')->set('name', '')
+        ->call('confirmRole')->assertDispatched('open-reauth')
+        ->set('confirmablePassword', 'correct-horse-battery')->call('confirmPassword')
+        ->assertHasErrors(['email', 'name']);
+
+    $neha = $this->neha->fresh();
+    expect($neha->email)->toBe('neha@gigastacktechnology.in')
+        ->and($neha->name)->toBe('Neha Das')
+        ->and($neha->cmsRole())->toBe(Role::LeadManager);
+});

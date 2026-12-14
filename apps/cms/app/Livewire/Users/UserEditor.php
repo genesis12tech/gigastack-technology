@@ -84,22 +84,8 @@ class UserEditor extends Component
 
         $this->authorize('update', $this->editing());
         $this->problems = [];
-        $this->resetErrorBag();
 
-        $data = Validator::make(
-            ['name' => trim($this->name), 'email' => mb_strtolower(trim($this->email)), 'role' => $this->role],
-            [
-                'name' => ['required', 'string', 'max:255'],
-                'email' => ['required', 'string', 'max:255', 'email', Rule::unique('users', 'email')->ignore($this->editing()->getKey())],
-                'role' => ['required', Rule::enum(Role::class)],
-            ],
-            self::MESSAGES,
-        );
-
-        if ($data->fails()) {
-            $this->setErrorBag($data->errors());
-            $this->dispatch('user-invalid');
-
+        if (! $this->formIsValid()) {
             return;
         }
 
@@ -209,6 +195,11 @@ class UserEditor extends Component
     {
         $this->authorize('update', $this->editing());
 
+        // The form can change while the dialogs are open: check it again.
+        if (! $this->formIsValid()) {
+            return;
+        }
+
         $role = Role::from($this->role);
         $roleChanged = $role !== $this->editing()->cmsRole();
         $enabledChanged = $this->enabled !== ($this->editing()->disabled_at === null);
@@ -251,22 +242,8 @@ class UserEditor extends Component
     private function saveInvite(): void
     {
         $this->authorize('create', User::class);
-        $this->resetErrorBag();
 
-        $data = Validator::make(
-            ['name' => trim($this->name), 'email' => mb_strtolower(trim($this->email)), 'role' => $this->role],
-            [
-                'name' => ['required', 'string', 'max:255'],
-                'email' => ['required', 'string', 'max:255', 'email', Rule::unique('users', 'email')->where(fn ($query) => $query->where(fn ($taken) => $taken->whereNull('invited_at')->orWhereNotNull('invite_accepted_at')))],
-                'role' => ['required', Rule::enum(Role::class)],
-            ],
-            self::MESSAGES,
-        );
-
-        if ($data->fails()) {
-            $this->setErrorBag($data->errors());
-            $this->dispatch('user-invalid');
-
+        if (! $this->formIsValid()) {
             return;
         }
 
@@ -280,12 +257,48 @@ class UserEditor extends Component
     {
         $this->authorize('create', User::class);
 
+        if (! $this->formIsValid()) {
+            return;
+        }
+
         /** @var User $by */
         $by = auth()->user();
         $user = app(InviteUser::class)->handle($this->name, $this->email, Role::from($this->role), $by);
 
         session()->flash('toast', ['message' => 'Invite sent to '.$user->email]);
         $this->redirectRoute('users.edit', $user, navigate: true);
+    }
+
+    /**
+     * The reference field checks, with the messages and summary on failure. Add user may reuse the email of
+     * someone invited but not signed up yet (a re-invite); editing may keep the user's own.
+     */
+    private function formIsValid(): bool
+    {
+        $this->resetErrorBag();
+        $unique = Rule::unique('users', 'email');
+        $unique = $this->user === null
+            ? $unique->where(fn ($query) => $query->where(fn ($taken) => $taken->whereNull('invited_at')->orWhereNotNull('invite_accepted_at')))
+            : $unique->ignore($this->user->getKey());
+
+        $data = Validator::make(
+            ['name' => trim($this->name), 'email' => mb_strtolower(trim($this->email)), 'role' => $this->role],
+            [
+                'name' => ['required', 'string', 'max:255'],
+                'email' => ['required', 'string', 'max:255', 'email', $unique],
+                'role' => ['required', Rule::enum(Role::class)],
+            ],
+            self::MESSAGES,
+        );
+
+        if ($data->fails()) {
+            $this->setErrorBag($data->errors());
+            $this->dispatch('user-invalid');
+
+            return false;
+        }
+
+        return true;
     }
 
     private function editing(): User

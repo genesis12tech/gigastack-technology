@@ -4,6 +4,7 @@ namespace App\Domain\Identity\Actions;
 
 use App\Domain\Identity\Enums\Role;
 use App\Domain\Identity\LastAdministrator;
+use App\Domain\Identity\Notifications\InviteNotification;
 use App\Models\User;
 use DomainException;
 use Illuminate\Support\Facades\DB;
@@ -13,7 +14,7 @@ use Illuminate\Support\Facades\DB;
  * Administrator always stays enabled (the enabled Administrators are locked while that is checked, so two
  * Administrators removing each other at once cannot both succeed). Removed access applies now: disabling,
  * or a role change away from Administrator, signs the user out everywhere. A new email address is
- * unverified until the link sent to it is followed. Each change is recorded with who made it.
+ * unverified until the link sent to it is followed; for someone not signed up yet, the invite moves to it. Each change is recorded with who made it.
  */
 final class UpdateUser
 {
@@ -24,7 +25,7 @@ final class UpdateUser
         $name = trim($name);
         $email = mb_strtolower(trim($email));
 
-        $emailChanged = DB::transaction(function () use ($user, $name, $email, $role, $enabled, $by): bool {
+        $send = DB::transaction(function () use ($user, $name, $email, $role, $enabled, $by): ?string {
             /** @var User $current */
             $current = User::query()->whereKey($user->getKey())->lockForUpdate()->firstOrFail();
             $from = $current->cmsRole();
@@ -46,12 +47,15 @@ final class UpdateUser
             }
 
             $emailChanged = $current->email !== $email;
+            $reinvite = $emailChanged && $current->invitePending();
             $detailsChanged = $emailChanged || $current->name !== $name;
 
             $current->forceFill([
                 'name' => $name,
                 'email' => $email,
                 'email_verified_at' => $emailChanged ? null : $current->email_verified_at,
+                // A pending invite moves to the new address: a new version voids the link sent to the old one.
+                'invited_at' => $reinvite ? max(now()->startOfSecond(), $current->invited_at?->copy()->addSecond() ?? now()->startOfSecond()) : $current->invited_at,
                 'disabled_at' => $enabled ? null : ($current->disabled_at ?? now()),
             ])->save();
 
@@ -65,20 +69,26 @@ final class UpdateUser
             }
 
             if ($detailsChanged) {
-                $this->log($current, $by, 'updated', 'Details updated by '.$by->name.($emailChanged ? ' · verification sent to the new email' : ''));
+                $this->log($current, $by, 'updated', 'Details updated by '.$by->name.match (true) {
+                    $reinvite => ' · invite sent to the new email',
+                    $emailChanged => ' · verification sent to the new email',
+                    default => '',
+                });
             }
 
             if (($enabledChanged && ! $enabled) || ($roleChanged && $role !== Role::Administrator)) {
                 $this->signOut->handle($current);
             }
 
-            return $emailChanged;
+            return $reinvite ? 'invite' : ($emailChanged ? 'verify' : null);
         });
 
         $user->refresh();
         $user->unsetRelation('roles');
 
-        if ($emailChanged) {
+        if ($send === 'invite') {
+            $user->notify(new InviteNotification(InviteUser::link($user), $by->name, $role));
+        } elseif ($send === 'verify') {
             $user->sendEmailVerificationNotification();
         }
     }
@@ -96,7 +106,9 @@ final class UpdateUser
 
     private static function otherEnabledAdministrators(User $user, bool $lock = false): int
     {
-        $query = User::role(Role::Administrator->value)->whereNull('disabled_at')->whereKeyNot($user->getKey());
+        // Someone invited but not signed up yet cannot sign in, so they do not count.
+        $query = User::role(Role::Administrator->value)->whereNull('disabled_at')->whereKeyNot($user->getKey())
+            ->where(fn ($signedUp) => $signedUp->whereNull('invited_at')->orWhereNotNull('invite_accepted_at'));
 
         return $lock ? $query->lockForUpdate()->count() : $query->count();
     }

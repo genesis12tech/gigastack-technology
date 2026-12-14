@@ -2,8 +2,10 @@
 
 use App\Domain\Identity\Actions\AcceptInvite;
 use App\Domain\Identity\Actions\InviteUser;
+use App\Domain\Identity\Actions\UpdateUser;
 use App\Domain\Identity\Enums\Role;
 use App\Domain\Identity\InvalidInvite;
+use App\Domain\Identity\LastAdministrator;
 use App\Domain\Identity\Notifications\InviteNotification;
 use App\Livewire\Auth\SetPassword;
 use App\Livewire\Users\UserEditor;
@@ -12,6 +14,7 @@ use App\Models\User;
 use App\Support\UserActivity;
 use Database\Seeders\RoleSeeder;
 use Database\Seeders\UserSeeder;
+use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
 use Livewire\Livewire;
@@ -235,4 +238,42 @@ it('signs the path, so the link works on whichever host serves the CMS', functio
     auth()->logout();
 
     $this->get('http://cms.example.test'.$path)->assertOk()->assertSee('New password');
+});
+
+it('voids the old link and invites the new address when a pending invitee’s email changes', function () {
+    $arjun = app(InviteUser::class)->handle('Arjun Rao', 'arjun@gmial.com', Role::Administrator, $this->admin);
+    $old = inviteLink($arjun);
+    Notification::fake();
+
+    app(UpdateUser::class)->handle($arjun->fresh(), 'Arjun Rao', 'arjun@gmail.com', Role::Administrator, true, $this->admin);
+
+    auth()->logout();
+    $this->get(str_replace(url('/'), '', $old))->assertSee('This link has expired. Ask an Administrator to send a new invite.');
+    Notification::assertNotSentTo($arjun->fresh(), VerifyEmail::class);
+    $this->get(str_replace(url('/'), '', inviteLink($arjun->fresh())))->assertSee('New password');
+    expect(UserActivity::for($arjun)[0]['text'])->toBe('Details updated by Stephanie · invite sent to the new email');
+});
+
+it('does not count a pending invitee as an enabled Administrator', function () {
+    $pending = app(InviteUser::class)->handle('Arjun Rao', 'arjun@example.com', Role::Administrator, $this->admin);
+    $neha = tap(User::factory()->create(), fn (User $user) => $user->assignRole(Role::LeadManager->value));
+
+    expect(UpdateUser::wouldLeaveNoAdministrator($this->admin, Role::Administrator, false))->toBeTrue()
+        ->and(fn () => app(UpdateUser::class)->handle($this->admin, 'Stephanie', $this->admin->email, Role::Administrator, false, $neha))
+        ->toThrow(LastAdministrator::class);
+    expect($pending->fresh()->cmsRole())->toBe(Role::Administrator);
+});
+
+it('checks the form again when the invite is sent after the password', function () {
+    User::factory()->create(['email' => 'priya@gigastacktechnology.in']);
+
+    Livewire::test(UserEditor::class)
+        ->set('name', 'Arjun Rao')->set('email', 'arjun@example.com')
+        ->call('save')->assertDispatched('open-reauth')
+        ->set('email', 'priya@gigastacktechnology.in')->set('role', 'superuser')
+        ->set('confirmablePassword', 'correct-horse-battery')->call('confirmPassword')
+        ->assertHasErrors(['email', 'role'])
+        ->assertNoRedirect();
+
+    expect(User::where('email', 'arjun@example.com')->exists())->toBeFalse();
 });
