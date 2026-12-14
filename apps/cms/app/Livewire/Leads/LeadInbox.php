@@ -68,8 +68,14 @@ class LeadInbox extends Component
     {
         $this->authorize('viewAny', Lead::class);
 
+        $filters = $this->filters();
+        $leads = $filters->apply(Lead::query())->paginate(self::PER_PAGE);
+
         return view('livewire.leads.lead-inbox', [
-            'leads' => $this->filters()->apply(Lead::query())->paginate(self::PER_PAGE),
+            'leads' => $leads,
+            'exportCount' => $leads->total(),
+            'exportChips' => $filters->chips(),
+            'exportUrl' => route('leads.export', $filters->toQuery()),
             'hasLeads' => Lead::query()->exists(),
             'cards' => $this->cards(),
             'statuses' => ['' => 'All statuses', ...LeadStatus::options()],

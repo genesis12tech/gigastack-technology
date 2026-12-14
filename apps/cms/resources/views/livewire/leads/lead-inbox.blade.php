@@ -45,4 +45,5 @@
       </div>
     @endif
   </div>
+  @if ($hasLeads)@include('livewire.leads.export-dialog')@endif
 </main>

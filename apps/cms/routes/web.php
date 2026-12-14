@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\SignOutController;
 use App\Http\Controllers\Content\PreviewController;
+use App\Http\Controllers\Leads\ExportLeadsController;
 use App\Http\Controllers\Preferences\UpdateThemeController;
 use App\Http\Middleware\EnsureUserIsEnabled;
 use App\Livewire\Auth\SignIn;
@@ -69,6 +70,7 @@ Route::middleware(['auth', EnsureUserIsEnabled::class])->group(function (): void
 
     // Leads (FR-C12, FR-C13): Administrators and Lead Managers, through LeadPolicy.
     Route::livewire('/leads', LeadInbox::class)->name('leads.index');
+    Route::get('/leads/export', ExportLeadsController::class)->name('leads.export');
     Route::livewire('/leads/{lead:reference}', LeadDetail::class)->name('leads.show');
 
     // An editor's Preview: a fresh signed link to the website's draft mode.

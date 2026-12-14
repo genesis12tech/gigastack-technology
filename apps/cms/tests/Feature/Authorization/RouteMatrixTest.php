@@ -75,6 +75,7 @@ function routeMatrix(): array
         'GET media' => ['GET', '/media', [], $content(200)],
 
         'GET leads' => ['GET', '/leads', [], $leads(200)],
+        'GET leads/export' => ['GET', '/leads/export', [], $leads(200)],
         'GET leads/{lead}' => ['GET', '/leads/LD-0148', [], $leads(200)],
     ];
 }
