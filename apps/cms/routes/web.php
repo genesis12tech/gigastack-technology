@@ -18,6 +18,7 @@ use App\Livewire\Content\ServiceEditor;
 use App\Livewire\Content\ServicesList;
 use App\Livewire\Content\SubServiceEditor;
 use App\Livewire\Dev\ComponentGallery;
+use App\Livewire\Leads\LeadInbox;
 use App\Livewire\Media\MediaLibrary;
 use Illuminate\Support\Facades\Route;
 
@@ -64,6 +65,9 @@ Route::middleware(['auth', EnsureUserIsEnabled::class])->group(function (): void
 
     // Media (FR-C08): the library; images are chosen in editors through the Add media dialog.
     Route::livewire('/media', MediaLibrary::class)->name('media.index');
+
+    // Leads (FR-C12, FR-C13): Administrators and Lead Managers, through LeadPolicy.
+    Route::livewire('/leads', LeadInbox::class)->name('leads.index');
 
     // An editor's Preview: a fresh signed link to the website's draft mode.
     Route::get('/content/{type}/{id}/preview', PreviewController::class)->name('content.preview');

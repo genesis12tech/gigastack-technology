@@ -36,6 +36,7 @@ function routeMatrix(): array
         'disabled' => [302, '/sign-in'],
     ];
     $content = fn (int $status): array => [...$signedIn($status), 'lead_manager' => [403, null]];
+    $leads = fn (int $status): array => [...$signedIn($status), 'content_editor' => [403, null]];
 
     return [
         'GET sign-in' => ['GET', '/sign-in', [], [
@@ -71,6 +72,8 @@ function routeMatrix(): array
         'GET insights/{insight}' => ['GET', '/insights/enquiry-form-fixes', [], $content(200)],
         // C5: the media library.
         'GET media' => ['GET', '/media', [], $content(200)],
+
+        'GET leads' => ['GET', '/leads', [], $leads(200)],
     ];
 }
 
