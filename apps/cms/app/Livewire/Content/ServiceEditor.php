@@ -6,6 +6,7 @@ use App\Domain\Content\Enums\OfferTier;
 use App\Domain\Content\Models\CaseStudy;
 use App\Domain\Content\Models\Service;
 use App\Domain\Content\Models\SubService;
+use App\Domain\Content\NewContentTemplate;
 use App\Domain\Publishing\Actions\MoveContentAddress;
 use App\Domain\Publishing\Actions\PublishContent;
 use App\Domain\Publishing\Actions\SaveDraft;
@@ -32,10 +33,10 @@ class ServiceEditor extends ContentEditor
 
     public Service $service;
 
-    public function mount(Service $service): void
+    public function mount(?Service $service = null): void
     {
-        $this->service = $service;
-        $this->authorize('update', $service);
+        $this->service = $service ?? new Service;
+        $this->service->exists ? $this->authorize('update', $this->service) : $this->authorize('create', Service::class);
         $this->loadForm();
     }
 
@@ -59,15 +60,38 @@ class ServiceEditor extends ContentEditor
         return ['label' => 'Services', 'href' => route('services.index')];
     }
 
+    public function namePath(): string
+    {
+        return 'name';
+    }
+
+    public function editUrl(): string
+    {
+        return route('services.edit', ['service' => $this->service->slug]);
+    }
+
+    /**
+     * A new service starts with one What you get item and one FAQ, as the reference does.
+     */
+    protected function blankDraft(): array
+    {
+        return [
+            ...NewContentTemplate::for(Service::class),
+            'whatYouGet' => [['title' => '', 'icon' => null, 'line' => '']],
+            'faqs' => [['question' => '', 'answer' => '']],
+        ];
+    }
+
     /**
      * Publishing a new slug moves the editor's own address too.
      */
     public function publish(SaveDraft $save, PublishContent $publish): void
     {
+        $existed = $this->service->exists;
         $slug = $this->service->slug;
         parent::publish($save, $publish);
 
-        if ($this->service->slug !== $slug) {
+        if ($existed && $this->service->slug !== $slug) {
             $this->redirectRoute('services.edit', ['service' => $this->service->slug]);
         }
     }
@@ -105,7 +129,7 @@ class ServiceEditor extends ContentEditor
      */
     public function offerOptions(): array
     {
-        return OfferTier::options();
+        return $this->service->exists ? OfferTier::options() : ['' => 'Choose an offer', ...OfferTier::options()];
     }
 
     /**
@@ -142,18 +166,24 @@ class ServiceEditor extends ContentEditor
 
         $from = '/services/'.($draft['slug'] ?? $this->service->slug);
         $to = '/services/'.$payload['slug'];
-        if ($from !== $to) {
+        if ($from !== $to && $this->service->exists) {
             /** @var array<string, mixed> $payload */
             $payload = MoveContentAddress::moveAddresses($payload, $from, $to);
         }
         $payload['href'] = $to;
+
+        // Every service's hero eyebrow is "Service · {name}"; it follows the name unless written otherwise.
+        $eyebrow = (string) ($draft['eyebrow'] ?? '');
+        if ($eyebrow === '' || $eyebrow === 'Service · '.($draft['name'] ?? '')) {
+            $payload['eyebrow'] = 'Service · '.$payload['name'];
+        }
 
         return $payload;
     }
 
     protected function fields(): array
     {
-        $taken = Service::query()->whereKeyNot($this->service->getKey())->pluck('slug')->all();
+        $taken = [...Service::query()->whereKeyNot($this->service->getKey())->pluck('slug')->all(), 'new'];
 
         return [
             'name' => ['label' => 'Name', 'rules' => ['required' => ['Add a name.', 'add a name']]],
@@ -176,6 +206,7 @@ class ServiceEditor extends ContentEditor
         return [
             'headline' => ['label' => 'Hero headline', 'rules' => ['required' => ['Add a hero headline.', 'add a headline']]],
             'lead' => ['label' => 'Lead', 'rules' => ['required' => ['Add the lead.', 'add the lead']]],
+            'offer' => ['label' => 'Offer', 'rules' => ['required' => ['Choose an offer.', 'choose an offer']]],
             'whatYouGet' => ['label' => 'What you get', 'rules' => ['min:4' => ['Add at least 4 items.', 'add at least 4 items'], 'max:6' => ['Keep it to 6 items.', 'keep it to 6 items']]],
             'whatYouGet.*.title' => ['label' => 'Item :n title', 'rules' => ['required' => ['Add a title.', 'add a title']]],
             'whatYouGet.*.line' => ['label' => 'Item :n line', 'rules' => ['required' => ['Add the line.', 'add the line']]],

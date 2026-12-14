@@ -4,6 +4,7 @@ namespace App\Livewire\Content;
 
 use App\Domain\Content\Models\CaseStudy;
 use App\Domain\Content\Models\Service;
+use App\Domain\Content\NewContentTemplate;
 use App\Domain\Publishing\Actions\PublishContent;
 use App\Domain\Publishing\Actions\SaveDraft;
 use App\Domain\Publishing\Publishable;
@@ -24,10 +25,10 @@ class CaseStudyEditor extends ContentEditor
 {
     public CaseStudy $caseStudy;
 
-    public function mount(CaseStudy $caseStudy): void
+    public function mount(?CaseStudy $caseStudy = null): void
     {
-        $this->caseStudy = $caseStudy;
-        $this->authorize('update', $caseStudy);
+        $this->caseStudy = $caseStudy ?? new CaseStudy;
+        $this->caseStudy->exists ? $this->authorize('update', $this->caseStudy) : $this->authorize('create', CaseStudy::class);
         $this->loadForm();
     }
 
@@ -46,6 +47,25 @@ class CaseStudyEditor extends ContentEditor
         return (string) ($this->caseStudy->draft['title'] ?? $this->caseStudy->title);
     }
 
+    public function editUrl(): string
+    {
+        return route('case-studies.edit', ['caseStudy' => $this->caseStudy->slug]);
+    }
+
+    public function newNotice(): array
+    {
+        return [
+            'title' => 'New case studies save as Draft until you publish them.',
+            'hint' => 'Publish unlocks once the required fields are filled and every result is verified by the client.',
+            'ready' => 'All required fields are filled. Every result must be verified by the client before it publishes.',
+        ];
+    }
+
+    protected function blankDraft(): array
+    {
+        return NewContentTemplate::for(CaseStudy::class);
+    }
+
     public function back(): array
     {
         return ['label' => 'Case Studies', 'href' => route('case-studies.index')];
@@ -56,10 +76,11 @@ class CaseStudyEditor extends ContentEditor
      */
     public function publish(SaveDraft $save, PublishContent $publish): void
     {
+        $existed = $this->caseStudy->exists;
         $slug = $this->caseStudy->slug;
         parent::publish($save, $publish);
 
-        if ($this->caseStudy->slug !== $slug) {
+        if ($existed && $this->caseStudy->slug !== $slug) {
             $this->redirectRoute('case-studies.edit', ['caseStudy' => $this->caseStudy->slug]);
         }
     }
@@ -99,6 +120,7 @@ class CaseStudyEditor extends ContentEditor
         $payload = $this->mergePayload($draft, $form);
         $payload['services'] = $form['services'];
         $payload['href'] = '/case-studies/'.$payload['slug'];
+        $payload['name'] ??= $payload['title'];
 
         return $payload;
     }
@@ -158,14 +180,14 @@ class CaseStudyEditor extends ContentEditor
 
     protected function fields(): array
     {
-        $taken = CaseStudy::query()->whereKeyNot($this->caseStudy->getKey())->pluck('slug')->all();
+        $taken = [...CaseStudy::query()->whereKeyNot($this->caseStudy->getKey())->pluck('slug')->all(), 'new'];
 
         return [
             'title' => ['label' => 'Title', 'rules' => ['required' => ['Add a title.', 'add a title']]],
             'slug' => ['label' => 'Slug', 'rules' => [
                 'required' => ['Add a slug.', 'add a slug'],
                 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/' => ['Use lowercase letters, numbers and hyphens only.', 'use lowercase letters, numbers and hyphens'],
-                ...($taken !== [] ? ['not_in:'.implode(',', $taken) => ['Another case study already uses this slug.', 'choose another slug']] : []),
+                'not_in:'.implode(',', $taken) => ['Another case study already uses this slug.', 'choose another slug'],
             ]],
             'servicesUsed' => ['label' => 'Services used', 'rules' => []],
             'results.*.value' => ['label' => 'Result :n value', 'rules' => []],

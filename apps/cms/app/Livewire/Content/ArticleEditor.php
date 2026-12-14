@@ -6,6 +6,7 @@ use App\Domain\Content\Enums\InsightTopic;
 use App\Domain\Content\Models\Insight;
 use App\Domain\Content\Models\Page;
 use App\Domain\Content\Models\Service;
+use App\Domain\Content\NewContentTemplate;
 use App\Domain\Content\ReadTime;
 use App\Domain\Publishing\Actions\PublishContent;
 use App\Domain\Publishing\Actions\SaveDraft;
@@ -36,10 +37,10 @@ class ArticleEditor extends ContentEditor
 
     public Insight $insight;
 
-    public function mount(Insight $insight): void
+    public function mount(?Insight $insight = null): void
     {
-        $this->insight = $insight;
-        $this->authorize('update', $insight);
+        $this->insight = $insight ?? new Insight;
+        $this->insight->exists ? $this->authorize('update', $this->insight) : $this->authorize('create', Insight::class);
         $this->loadForm();
     }
 
@@ -58,6 +59,16 @@ class ArticleEditor extends ContentEditor
         return (string) ($this->insight->draft['title'] ?? $this->insight->title);
     }
 
+    public function editUrl(): string
+    {
+        return route('insights.edit', ['insight' => $this->insight->slug]);
+    }
+
+    protected function blankDraft(): array
+    {
+        return NewContentTemplate::for(Insight::class);
+    }
+
     public function back(): array
     {
         return ['label' => 'Insights', 'href' => route('insights.index')];
@@ -68,10 +79,11 @@ class ArticleEditor extends ContentEditor
      */
     public function publish(SaveDraft $save, PublishContent $publish): void
     {
+        $existed = $this->insight->exists;
         $slug = $this->insight->slug;
         parent::publish($save, $publish);
 
-        if ($this->insight->slug !== $slug) {
+        if ($existed && $this->insight->slug !== $slug) {
             $this->redirectRoute('insights.edit', ['insight' => $this->insight->slug]);
         }
     }
@@ -88,7 +100,7 @@ class ArticleEditor extends ContentEditor
      */
     public function readTime(): string
     {
-        return (int) ($this->insight->draft['readTimeMinutes'] ?? 0).' min read';
+        return $this->insight->exists ? (int) ($this->insight->draft['readTimeMinutes'] ?? 0).' min read' : '';
     }
 
     /**
@@ -96,7 +108,7 @@ class ArticleEditor extends ContentEditor
      */
     public function topicOptions(): array
     {
-        return InsightTopic::options();
+        return $this->insight->exists ? InsightTopic::options() : ['' => 'Choose a topic', ...InsightTopic::options()];
     }
 
     /**
@@ -134,6 +146,7 @@ class ArticleEditor extends ContentEditor
         $payload['readTimeMinutes'] = ReadTime::minutes($form['blocks']);
         $payload['relatedService'] = $this->relatedService($slug, $draft['relatedService'] ?? null);
         $payload['href'] = '/insights/'.$payload['slug'];
+        $payload['name'] ??= $payload['title'];
 
         return $payload;
     }
@@ -187,16 +200,16 @@ class ArticleEditor extends ContentEditor
 
     protected function fields(): array
     {
-        $taken = Insight::query()->whereKeyNot($this->insight->getKey())->pluck('slug')->all();
+        $taken = [...Insight::query()->whereKeyNot($this->insight->getKey())->pluck('slug')->all(), 'new'];
 
         return [
             'title' => ['label' => 'Title', 'rules' => ['required' => ['Add a title.', 'add a title']]],
             'slug' => ['label' => 'Slug', 'rules' => [
                 'required' => ['Add a slug.', 'add a slug'],
                 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/' => ['Use lowercase letters, numbers and hyphens only.', 'use lowercase letters, numbers and hyphens'],
-                ...($taken !== [] ? ['not_in:'.implode(',', $taken) => ['Another article already uses this slug.', 'choose another slug']] : []),
+                'not_in:'.implode(',', $taken) => ['Another article already uses this slug.', 'choose another slug'],
             ]],
-            'topic' => ['label' => 'Topic', 'rules' => ['in:'.implode(',', array_keys(InsightTopic::options())) => ['Choose a topic.', 'choose a topic']]],
+            'topic' => ['label' => 'Topic', 'rules' => ['required' => ['Choose a topic.', 'choose a topic'], 'in:'.implode(',', array_keys(InsightTopic::options())) => ['Choose a topic.', 'choose a topic']]],
             'relatedServiceSlug' => ['label' => 'Related service', 'rules' => ['in:'.implode(',', array_keys($this->serviceOptions())) => ['Choose a service.', 'choose a service']]],
             'featuredImage.alt' => ['label' => 'Featured image alt text', 'rules' => ['required_with:form.featuredImage.url' => ['Describe the image for people who can’t see it.', 'add alt text']]],
             ...$this->seoFields(),

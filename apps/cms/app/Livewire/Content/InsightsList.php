@@ -26,7 +26,7 @@ class InsightsList extends ItemsList
             'heading' => 'Insights',
             'intro' => 'Articles shown on the website.',
             'empty' => 'No articles match these filters.',
-            'add' => null,
+            'add' => ['label' => 'Add new article', 'href' => route('insights.create')],
         ];
     }
 

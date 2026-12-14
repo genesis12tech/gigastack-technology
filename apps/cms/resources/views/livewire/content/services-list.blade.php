@@ -6,6 +6,7 @@
           <h1 class="h2">Services</h1>
           <p class="muted small">Service pages shown on the website. Add a new service when you launch one.</p>
         </div>
+        <div class="header-actions"><x-ui.button icon="plus" :href="route('services.create')">Add new service</x-ui.button></div>
       </div>
 
       <div class="cms-stack">

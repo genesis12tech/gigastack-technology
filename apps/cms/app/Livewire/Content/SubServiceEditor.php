@@ -8,6 +8,7 @@ use App\Domain\Content\IconVocabulary;
 use App\Domain\Content\Models\CaseStudy;
 use App\Domain\Content\Models\Service;
 use App\Domain\Content\Models\SubService;
+use App\Domain\Content\NewContentTemplate;
 use App\Domain\Publishing\Actions\MoveContentAddress;
 use App\Domain\Publishing\Actions\PublishContent;
 use App\Domain\Publishing\Actions\SaveDraft;
@@ -48,12 +49,72 @@ class SubServiceEditor extends ContentEditor
 
     public SubService $subService;
 
-    public function mount(Service $service, SubService $subService): void
+    public function mount(Service $service, ?SubService $subService = null): void
     {
         $this->service = $service;
-        $this->subService = $subService;
-        $this->authorize('update', $subService);
+        $this->subService = $subService ?? new SubService;
+        $this->subService->exists ? $this->authorize('update', $this->subService) : $this->authorize('create', SubService::class);
         $this->loadForm();
+    }
+
+    public function namePath(): string
+    {
+        return 'name';
+    }
+
+    public function newHeading(): string
+    {
+        return 'New sub-service page';
+    }
+
+    public function newNotice(): array
+    {
+        return [...parent::newNotice(), 'title' => 'New sub-service pages save as Draft until you publish them.'];
+    }
+
+    public function addressBase(): string
+    {
+        return '/services/'.$this->pillar().'/';
+    }
+
+    public function editUrl(): string
+    {
+        return route('services.sub-services.edit', ['service' => $this->pillar(), 'subService' => $this->subService->slug]);
+    }
+
+    /**
+     * A new page starts with the empty sections of its layout, under its parent service.
+     */
+    protected function blankDraft(): array
+    {
+        $layout = SubServiceLayout::tryFrom((string) ($this->form['layout'] ?? '')) ?? SubServiceLayout::Sections;
+        $parent = Service::query()->where('slug', $this->pillar())->first() ?? $this->service;
+
+        return NewContentTemplate::for(SubService::class, $parent, $layout);
+    }
+
+    /**
+     * On a new page, choosing another layout swaps in that layout's empty sections; Basics, the hero and
+     * SEO keep what was typed.
+     */
+    public function updatedFormLayout(): void
+    {
+        if (! $this->isNew()) {
+            return;
+        }
+
+        $kept = array_intersect_key($this->form, array_flip(['name', 'slug', 'pillar', 'layout', 'hero', 'seo']));
+        $this->form = [...$this->toForm($this->blankDraft()), ...$kept];
+    }
+
+    /**
+     * The parent service's slug: the one chosen in Basics, else the one the page was opened under.
+     */
+    private function pillar(): string
+    {
+        $pillar = $this->form['pillar'] ?? null;
+
+        return is_string($pillar) && $pillar !== '' ? $pillar : (string) $this->service->slug;
     }
 
     public function item(): Model&Publishable
@@ -81,11 +142,11 @@ class SubServiceEditor extends ContentEditor
      */
     public function publish(SaveDraft $save, PublishContent $publish): void
     {
-        $path = $this->subService->websitePath();
+        $path = $this->subService->exists ? $this->subService->websitePath() : null;
         parent::publish($save, $publish);
 
         $this->subService->unsetRelations();
-        if ($this->subService->websitePath() !== $path) {
+        if ($path !== null && $this->subService->websitePath() !== $path) {
             $this->redirectRoute('services.sub-services.edit', ['service' => $this->subService->service->slug, 'subService' => $this->subService->slug]);
         }
     }
@@ -232,8 +293,8 @@ class SubServiceEditor extends ContentEditor
         $payload['ctaBand'] = $form['ctaBand'] === null ? null : $payload['ctaBand'];
 
         $pillar = (string) $payload['pillar'];
-        $from = (string) ($draft['href'] ?? $this->subService->websitePath());
         $to = '/services/'.$pillar.'/'.$payload['slug'];
+        $from = $this->subService->exists ? (string) ($draft['href'] ?? $this->subService->websitePath()) : $to;
         if ($from !== $to) {
             /** @var array<string, mixed> $payload */
             $payload = MoveContentAddress::moveAddresses($payload, $from, $to);
@@ -355,14 +416,15 @@ class SubServiceEditor extends ContentEditor
     protected function fields(): array
     {
         $parent = Service::query()->where('slug', (string) ($this->form['pillar'] ?? ''))->value('id');
-        $taken = SubService::query()->where('service_id', $parent)->whereKeyNot($this->subService->getKey())->pluck('slug')->all();
+        $taken = SubService::query()->where('service_id', $parent)->when($this->subService->exists, fn ($query) => $query->whereKeyNot($this->subService->getKey()))->pluck('slug')->all();
+        $taken[] = 'new';
 
         return [
             'name' => ['label' => 'Name', 'rules' => ['required' => ['Add a name.', 'add a name']]],
             'slug' => ['label' => 'Slug', 'rules' => [
                 'required' => ['Add a slug.', 'add a slug'],
                 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/' => ['Use lowercase letters, numbers and hyphens only.', 'use lowercase letters, numbers and hyphens'],
-                ...($taken !== [] ? ['not_in:'.implode(',', $taken) => ['Another page under this service already uses this slug.', 'choose another slug']] : []),
+                'not_in:'.implode(',', $taken) => ['Another page under this service already uses this slug.', 'choose another slug'],
             ]],
             'pillar' => ['label' => 'Parent service', 'rules' => ['in:'.implode(',', array_keys($this->parentOptions())) => ['Choose a parent service.', 'choose a parent service']]],
             'layout' => ['label' => 'Page layout', 'rules' => ['in:'.implode(',', array_keys($this->layoutOptions())) => ['Choose a layout.', 'choose a layout']]],

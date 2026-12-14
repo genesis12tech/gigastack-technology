@@ -6,21 +6,23 @@
     $count = fn (string $type, string $list = 'items'): int => count($sections[$type][$list] ?? []);
     $formLayout = ($form['layout'] ?? null) === 'sections-form';
     $icons = $this->iconOptions();
+    $new = ! $subService->exists;
+    $ph = fn (string $text): ?string => $new ? $text : null;
 @endphp
 <div>
-<x-editor.shell :summary="$summary" :preview="route('content.preview', ['type' => 'sub-service', 'id' => $subService->id])">
+<x-editor.shell :summary="$summary" :preview="$new ? null : route('content.preview', ['type' => 'sub-service', 'id' => $subService->id])">
 <x-ui.card title="Basics"><div class="form-grid">
-<x-editor.text path="name" label="Name" required />
-<x-editor.text path="slug" label="Slug" required />
-<x-ui.field :for="ContentEditor::fieldId('pillar')" label="Parent service" name="form.pillar" hint="Sets the breadcrumb and the menu column"><x-ui.select :options="$this->parentOptions()" :value="$form['pillar'] ?? null" wire:model="form.pillar" /></x-ui.field>
-<x-ui.field :for="ContentEditor::fieldId('layout')" label="Page layout" name="form.layout" hint="Matches the live page"><x-ui.select :options="$this->layoutOptions()" :value="$form['layout'] ?? null" wire:model="form.layout" /></x-ui.field>
+<x-editor.text path="name" label="Name" required :placeholder="$ph('e.g. Progressive Web Apps')" />
+<x-editor.text path="slug" label="Slug" required :placeholder="$ph('progressive-web-apps')" :hint="$ph('Created from the name. Used in /services/<parent>/…')" />
+<x-ui.field :for="ContentEditor::fieldId('pillar')" label="Parent service" name="form.pillar" :required="$new" :hint="$new ? 'Sets the breadcrumb, the menu column and the URL' : 'Sets the breadcrumb and the menu column'"><x-ui.select :options="$this->parentOptions()" :value="$form['pillar'] ?? null" wire:model="form.pillar" /></x-ui.field>
+<x-ui.field :for="ContentEditor::fieldId('layout')" label="Page layout" name="form.layout" :hint="$new ? 'Same layouts as the live sub-pages' : 'Matches the live page'"><x-ui.select :options="$this->layoutOptions()" :value="$form['layout'] ?? null" wire:model.live="form.layout" /></x-ui.field>
 </div></x-ui.card>
 <x-ui.card title="Hero"><div class="form-grid">
 <x-editor.text path="hero.eyebrow" label="Eyebrow" />
-<x-editor.text path="hero.headline" label="Hero headline" />
-<x-editor.text path="hero.highlight" label="Highlighted phrase" />
+<x-editor.text path="hero.headline" label="Hero headline" :required="$new" :placeholder="$ph('Headline text')" />
+<x-editor.text path="hero.highlight" label="Highlighted phrase" :placeholder="$ph('Shown in the gradient')" />
 <x-editor.text path="hero.after" label="Text after highlight" placeholder="Optional" />
-<x-editor.text path="hero.lead" label="Lead" :rows="4" full />
+<x-editor.text path="hero.lead" label="Lead" :rows="4" full :required="$new" :placeholder="$ph('One or two sentences under the headline.')" />
 @foreach (array_slice($form['hero']['buttons'] ?? [], 0, 2, true) as $index => $button)
 <x-editor.text :path="'hero.buttons.'.$index.'.label'" :label="$index === 0 ? 'Primary button' : 'Secondary button'" />
 @endforeach

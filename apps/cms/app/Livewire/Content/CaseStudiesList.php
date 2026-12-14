@@ -25,7 +25,7 @@ class CaseStudiesList extends ItemsList
             'heading' => 'Case Studies',
             'intro' => 'Sample case studies until approved work is supplied.',
             'empty' => 'No case studies match these filters.',
-            'add' => null,
+            'add' => ['label' => 'Add new case study', 'href' => route('case-studies.create')],
         ];
     }
 

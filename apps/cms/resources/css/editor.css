@@ -60,3 +60,8 @@
 .gallery-item:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .media-gallery{aspect-ratio:4/3}
 .inline-actions{display:flex;gap:var(--space-3);align-items:center}
+.dropzone{border:var(--border-width-control) dashed var(--color-border-strong);border-radius:var(--radius-lg);padding:var(--space-10);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-3);text-align:center;background:var(--color-surface-page);line-height:var(--line-height-body);cursor:pointer;transition:border-color var(--duration-fast),background-color var(--duration-fast)}
+.dropzone .icon-badge{width:var(--size-icon-badge);height:var(--size-icon-badge);border-radius:var(--radius-lg);background:var(--color-primary-soft);color:var(--color-primary);display:flex;align-items:center;justify-content:center}
+.dropzone-sm{aspect-ratio:4/3;padding:var(--space-6)}
+.dropzone-sm .icon-badge{width:var(--size-icon-badge-sm);height:var(--size-icon-badge-sm)}
+.dropzone[hidden],.media[hidden],.gallery-item[hidden]{display:none}

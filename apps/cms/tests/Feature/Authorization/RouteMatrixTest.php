@@ -59,11 +59,15 @@ function routeMatrix(): array
         'GET content/{type}/{id}/preview' => ['GET', '/content/page/'.MATRIX_HOME_ID.'/preview', [], $content(302)],
         // C4: services are content work too.
         'GET services' => ['GET', '/services', [], $content(200)],
+        'GET services/new' => ['GET', '/services/new', [], $content(200)],
         'GET services/{service}' => ['GET', '/services/web-design', [], $content(200)],
+        'GET services/{service}/new' => ['GET', '/services/web-design/new', [], $content(200)],
         'GET services/{service}/{subService}' => ['GET', '/services/web-design/landing-page-design', [], $content(200)],
         'GET case-studies' => ['GET', '/case-studies', [], $content(200)],
+        'GET case-studies/new' => ['GET', '/case-studies/new', [], $content(200)],
         'GET case-studies/{caseStudy}' => ['GET', '/case-studies/accounting-firm', [], $content(200)],
         'GET insights' => ['GET', '/insights', [], $content(200)],
+        'GET insights/new' => ['GET', '/insights/new', [], $content(200)],
         'GET insights/{insight}' => ['GET', '/insights/enquiry-form-fixes', [], $content(200)],
     ];
 }
