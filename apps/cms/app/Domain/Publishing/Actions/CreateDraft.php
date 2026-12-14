@@ -18,6 +18,8 @@ use Illuminate\Support\Facades\DB;
  */
 final class CreateDraft
 {
+    public function __construct(private readonly SyncMediaUsages $usages) {}
+
     /**
      * @param  array<string, mixed>  $payload
      */
@@ -40,6 +42,7 @@ final class CreateDraft
             }
 
             $item->save();
+            $this->usages->handle($item);
 
             activity()->performedOn($item)->causedBy($by)->event('created')->log('Created draft');
         });

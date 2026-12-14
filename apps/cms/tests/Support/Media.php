@@ -10,6 +10,10 @@ use Illuminate\Support\Facades\Storage;
 /**
  * Writes an image of the given size and type to a temporary file and returns its path.
  * $padTo pads the file with trailing bytes (ignored by decoders) to an exact size.
+ *
+ * @param  positive-int  $width
+ * @param  positive-int  $height
+ * @param  'png'|'jpg'|'webp'|'gif'  $type
  */
 function mediaImage(int $width = 1200, int $height = 800, string $type = 'png', ?int $padTo = null): string
 {
@@ -47,6 +51,7 @@ function uploaded(string $name): UploadedFile
         'exactly-5mb.png' => mediaImage(padTo: 5 * 1024 * 1024),
         'five-mb-plus-one-byte.png' => mediaImage(padTo: 5 * 1024 * 1024 + 1),
         'text-named.png' => tap(tempnam(sys_get_temp_dir(), 'media'), fn (string $p) => file_put_contents($p, 'not an image')),
+        default => throw new InvalidArgumentException("No media fixture called {$name}"),
     };
 
     return new UploadedFile($path, $name, null, null, true);

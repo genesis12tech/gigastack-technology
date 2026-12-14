@@ -22,6 +22,7 @@ final class PublishContent
         private readonly RevalidateFrontend $revalidate,
         private readonly RecordRedirect $redirect,
         private readonly MoveContentAddress $move,
+        private readonly SyncMediaUsages $usages,
     ) {}
 
     /**
@@ -49,6 +50,8 @@ final class PublishContent
                 'published_at' => now(),
                 'published_by' => $by->getKey(),
             ])->save();
+
+            $this->usages->handle($item);
 
             $item->revisions()->create([
                 'revision' => $revision,

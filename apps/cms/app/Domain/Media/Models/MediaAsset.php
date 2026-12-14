@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Spatie\Image\Enums\Fit;
 use Spatie\MediaLibrary\HasMedia;
@@ -138,5 +139,31 @@ class MediaAsset extends Model implements HasMedia
     public function usages(): HasMany
     {
         return $this->hasMany(MediaUsage::class);
+    }
+
+    /**
+     * How many pages use the image, in a draft or live ("used in N pages"). Two fields on one page count once.
+     */
+    public function pagesCount(): int
+    {
+        return self::countPages($this->usages());
+    }
+
+    /**
+     * How many live pages use the image; while any do, it cannot be removed.
+     */
+    public function publishedPagesCount(): int
+    {
+        return self::countPages($this->usages()->where('state', 'published'));
+    }
+
+    /**
+     * Distinct pages among the given usages: one per (usable_type, usable_id).
+     *
+     * @param  HasMany<MediaUsage, $this>  $usages
+     */
+    private static function countPages(HasMany $usages): int
+    {
+        return DB::query()->fromSub($usages->getQuery()->select(['usable_type', 'usable_id'])->distinct(), 'pages')->count();
     }
 }
