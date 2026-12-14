@@ -35,6 +35,14 @@ Pest 4 can run tests in parallel (`php artisan test --parallel`) through `briani
   | `php artisan test --parallel` | 177 s | 637 passed |
 
   The gain in CI will be smaller, since hosted runners have fewer cores.
+- Measured in CI on the C4 pull request (#8, run 49332901882, GitHub-hosted `ubuntu-latest`, 4 workers) on 2026-12-14, 891 tests including the Browser suite:
+
+  | Database | Test step | Result |
+  | --- | --- | --- |
+  | MySQL 8.4 | 116 s (2 min 1 s with start-up) | 891 passed |
+  | MariaDB 12.3.4 | 120 s (2 min 6 s with start-up) | 891 passed |
+
+  Installing Playwright's Chromium adds about 25 s per job. The whole cms job takes about 3.5 minutes.
 - Each worker holds its own MySQL database; disk use grows with the worker count.
 - A test that only passes alone or in a set order becomes a visible failure. That's useful, but it may need fixes.
-- Follow-up: record the CI time from the first parallel run on the C4 pull request.
+- Locally a browser worker sometimes stops answering, which leaves the run waiting forever (seen twice during C4; the file passes alone). The cms CI job has a 45-minute limit so a hang can't hold a runner.
