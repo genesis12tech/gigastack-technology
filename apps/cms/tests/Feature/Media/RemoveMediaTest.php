@@ -17,6 +17,8 @@ use Illuminate\Validation\ValidationException;
 */
 
 beforeEach(function () {
+    // deleted_at is stored to the second; a whole-second clock keeps the 29 s / 31 s checks exact.
+    $this->freezeSecond();
     fakeMediaDisk();
     $this->user = User::factory()->create();
     $this->asset = MediaAsset::factory()->withFile(name: 'photo.png')->create();
