@@ -6,10 +6,12 @@ use App\Http\Controllers\Preferences\UpdateThemeController;
 use App\Http\Middleware\EnsureUserIsEnabled;
 use App\Livewire\Auth\SignIn;
 use App\Livewire\Content\AboutEditor;
+use App\Livewire\Content\ArticleEditor;
 use App\Livewire\Content\CaseStudiesList;
 use App\Livewire\Content\CaseStudyEditor;
 use App\Livewire\Content\ContactEditor;
 use App\Livewire\Content\HomepageEditor;
+use App\Livewire\Content\InsightsList;
 use App\Livewire\Content\LegalEditor;
 use App\Livewire\Content\PagesList;
 use App\Livewire\Content\ServiceEditor;
@@ -50,6 +52,10 @@ Route::middleware(['auth', EnsureUserIsEnabled::class])->group(function (): void
     // Case studies (FR-C06): samples until approved work is supplied; unverified results cannot publish.
     Route::livewire('/case-studies', CaseStudiesList::class)->name('case-studies.index');
     Route::livewire('/case-studies/{caseStudy:slug}', CaseStudyEditor::class)->name('case-studies.edit');
+
+    // Insights (FR-C07): articles with a body of blocks; the read time follows the words.
+    Route::livewire('/insights', InsightsList::class)->name('insights.index');
+    Route::livewire('/insights/{insight:slug}', ArticleEditor::class)->name('insights.edit');
 
     // An editor's Preview: a fresh signed link to the website's draft mode.
     Route::get('/content/{type}/{id}/preview', PreviewController::class)->name('content.preview');

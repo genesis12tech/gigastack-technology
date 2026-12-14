@@ -59,3 +59,4 @@
 .gallery-item:hover{opacity:.85}
 .gallery-item:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .media-gallery{aspect-ratio:4/3}
+.inline-actions{display:flex;gap:var(--space-3);align-items:center}
