@@ -10,8 +10,8 @@ use Illuminate\Database\Eloquent\Model;
 
 /**
  * Rebuilds an item's media_usages rows from its draft and published payloads (FR-C08): one row per
- * library image, field and state. Website paths that are not library images, and removed images,
- * are not counted.
+ * library image, field and state. Website paths that are not library images are not counted;
+ * removed images are, so Undo brings an image back with its usages.
  */
 final class SyncMediaUsages
 {
@@ -25,7 +25,7 @@ final class SyncMediaUsages
             }
             foreach (MediaReferences::find($payload) as $field => $media) {
                 $asset = MediaAsset::findByUrl((string) $media['url']);
-                if ($asset !== null && ! $asset->trashed()) {
+                if ($asset !== null) {
                     $rows["{$asset->id}|{$field}|{$state}"] = ['media_asset_id' => $asset->id, 'field' => $field, 'state' => $state];
                 }
             }

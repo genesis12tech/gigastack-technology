@@ -3,6 +3,8 @@
 namespace App\Domain\Publishing\Actions;
 
 use App\Domain\Content\Enums\ContentStatus;
+use App\Domain\Media\Models\MediaAsset;
+use App\Domain\Publishing\MediaReferences;
 use App\Domain\Publishing\Publishable;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
@@ -32,6 +34,7 @@ final class PublishContent
     {
         /** @var array<string, mixed> $draft */
         $draft = $item->getAttribute('draft');
+        $this->refuseRemovedImages($draft);
         $item->payloadClass()::validate($draft);
 
         $oldPath = $item->isPublished() ? $item->websitePath() : null;
@@ -76,5 +79,26 @@ final class PublishContent
         });
 
         $this->revalidate->afterResponse(array_values(array_unique([...$oldTags, ...$item->cacheTags(), ...$movedTags])));
+    }
+
+    /**
+     * An image removed from the library (in its Undo window) cannot go live: the purge would delete it.
+     *
+     * @param  array<string, mixed>  $draft
+     *
+     * @throws ValidationException
+     */
+    private function refuseRemovedImages(array $draft): void
+    {
+        $errors = [];
+        foreach (MediaReferences::find($draft) as $path => $media) {
+            if (MediaAsset::findByUrl((string) $media['url'])?->trashed() === true) {
+                $errors[$path] = 'The image in '.MediaReferences::label($path).' was removed. Choose another image.';
+            }
+        }
+
+        if ($errors !== []) {
+            throw ValidationException::withMessages($errors);
+        }
     }
 }

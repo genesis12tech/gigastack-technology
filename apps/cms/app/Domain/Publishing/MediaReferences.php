@@ -67,6 +67,18 @@ final class MediaReferences
     }
 
     /**
+     * The editor's name for an image field, for messages: Featured image, Social image, Gallery image 2.
+     */
+    public static function label(string $path): string
+    {
+        return match (true) {
+            $path === 'seo.socialImage' => 'Social image',
+            (bool) preg_match('/^gallery\.(\d+)$/', $path, $m) => 'Gallery image '.((int) $m[1] + 1),
+            default => 'Featured image',
+        };
+    }
+
+    /**
      * @param  array<array-key, mixed>  $value
      */
     public static function isMedia(array $value): bool
