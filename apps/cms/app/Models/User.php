@@ -21,6 +21,9 @@ use Spatie\Permission\Traits\HasRoles;
  *
  * @property Carbon|null $disabled_at
  * @property Carbon|null $last_sign_in_at
+ * @property Carbon|null $invited_at
+ * @property int|null $invited_by
+ * @property Carbon|null $invite_accepted_at
  * @property ThemePreference|null $theme
  */
 #[Fillable(['name', 'email', 'password'])]
@@ -41,6 +44,8 @@ class User extends Authenticatable implements MustVerifyEmail
             'email_verified_at' => 'datetime',
             'disabled_at' => 'datetime',
             'last_sign_in_at' => 'datetime',
+            'invited_at' => 'datetime',
+            'invite_accepted_at' => 'datetime',
             'theme' => ThemePreference::class,
             'password' => 'hashed',
         ];
@@ -67,6 +72,14 @@ class User extends Authenticatable implements MustVerifyEmail
         $last = count($names) > 1 ? $names[count($names) - 1] : '';
 
         return mb_strtoupper(mb_substr($first, 0, 1).mb_substr($last, 0, 1));
+    }
+
+    /**
+     * Invited and not yet accepted: listed as Invited, and adding the same email sends a fresh invite.
+     */
+    public function invitePending(): bool
+    {
+        return $this->invited_at !== null && $this->invite_accepted_at === null;
     }
 
     /**

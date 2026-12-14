@@ -21,7 +21,7 @@
         <thead><tr><th>User</th><th>Email</th><th>Role</th><th>Status</th><th>Last sign-in</th><th><span class="sr-only">Actions</span></th></tr></thead>
         <tbody>
           @foreach ($users as $user)
-            <tr wire:key="user-{{ $user->id }}"><td><span class="user-cell"><span class="avatar" aria-hidden="true">{{ $user->initials() }}</span><strong>{{ $user->name }}</strong></span></td><td class="source">{{ $user->email }}</td><td>{{ $user->cmsRole()?->label() ?? '—' }}</td><td><x-ui.status :status="$user->disabled_at === null ? 'enabled' : 'disabled'" /></td><td class="muted">{{ \App\Livewire\Users\UsersList::lastSignIn($user->last_sign_in_at) }}</td><td><a class="link" href="{{ url('users/'.$user->id) }}" aria-label="Edit {{ $user->name }}" wire:navigate><x-icon name="pencil" class="icon-sm" /> Edit</a></td></tr>
+            <tr wire:key="user-{{ $user->id }}"><td><span class="user-cell"><span class="avatar" aria-hidden="true">{{ $user->initials() }}</span><strong>{{ $user->name }}</strong></span></td><td class="source">{{ $user->email }}</td><td>{{ $user->cmsRole()?->label() ?? '—' }}</td><td><x-ui.status :status="$user->disabled_at !== null ? 'disabled' : ($user->invitePending() ? 'invited' : 'enabled')" /></td><td class="muted">{{ \App\Livewire\Users\UsersList::lastSignIn($user->last_sign_in_at) }}</td><td><a class="link" href="{{ url('users/'.$user->id) }}" aria-label="Edit {{ $user->name }}" wire:navigate><x-icon name="pencil" class="icon-sm" /> Edit</a></td></tr>
           @endforeach
         </tbody>
       </table>

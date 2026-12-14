@@ -6,6 +6,7 @@ use App\Http\Controllers\Content\PreviewController;
 use App\Http\Controllers\Leads\ExportLeadsController;
 use App\Http\Controllers\Preferences\UpdateThemeController;
 use App\Http\Middleware\EnsureUserIsEnabled;
+use App\Livewire\Auth\SetPassword;
 use App\Livewire\Auth\SignIn;
 use App\Livewire\Content\AboutEditor;
 use App\Livewire\Content\ArticleEditor;
@@ -38,6 +39,9 @@ Route::middleware('guest')->group(function (): void {
 
 // The verification link sent to a changed email address (FR-C14); signed, so it works signed in or out.
 Route::get('/email/verify/{id}/{hash}', VerifyEmailController::class)->middleware(['signed', 'throttle:6,1'])->name('verification.verify');
+
+// The invite link (FR-C14): 48 hours, signed; SetPassword checks the signature so an old link explains itself.
+Route::livewire('/invite/{user}', SetPassword::class)->whereNumber('user')->middleware('throttle:20,1')->name('invite.accept');
 
 Route::middleware(['auth', EnsureUserIsEnabled::class])->group(function (): void {
     // The cards and live counts arrive with the role-based dashboards in C2 step 6.
@@ -81,6 +85,7 @@ Route::middleware(['auth', EnsureUserIsEnabled::class])->group(function (): void
 
     // Users & Roles (FR-C14): Administrators only, through UserPolicy.
     Route::livewire('/users', UsersList::class)->name('users.index');
+    Route::livewire('/users/new', UserEditor::class)->name('users.create');
     Route::livewire('/users/{user}', UserEditor::class)->whereNumber('user')->name('users.edit');
 
     // An editor's Preview: a fresh signed link to the website's draft mode.

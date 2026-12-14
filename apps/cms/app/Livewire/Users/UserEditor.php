@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Users;
 
+use App\Domain\Identity\Actions\InviteUser;
 use App\Domain\Identity\Actions\UpdateUser;
 use App\Domain\Identity\Enums\Role;
 use App\Domain\Identity\LastAdministrator;
@@ -32,8 +33,17 @@ class UserEditor extends Component
         'content_editor' => 'Pages, Services, Case Studies, Insights and Media',
     ];
 
+    /** The reference field messages. */
+    private const array MESSAGES = [
+        'name.required' => 'Add a name.',
+        'email.required' => 'Add an email address.',
+        'email.email' => 'Enter a valid email address.',
+        'email.unique' => 'This email is already used.',
+    ];
+
+    /** The user being edited; null on Add user. */
     #[Locked]
-    public User $user;
+    public ?User $user = null;
 
     public string $name = '';
 
@@ -50,8 +60,15 @@ class UserEditor extends Component
      */
     public array $problems = [];
 
-    public function mount(User $user): void
+    public function mount(?User $user = null): void
     {
+        if ($user === null) {
+            $this->authorize('create', User::class);
+            $this->role = Role::ContentEditor->value;
+
+            return;
+        }
+
         $this->authorize('update', $user);
         $this->user = $user;
         $this->fillFromUser();
@@ -59,7 +76,13 @@ class UserEditor extends Component
 
     public function save(): void
     {
-        $this->authorize('update', $this->user);
+        if ($this->user === null) {
+            $this->saveInvite();
+
+            return;
+        }
+
+        $this->authorize('update', $this->editing());
         $this->problems = [];
         $this->resetErrorBag();
 
@@ -67,15 +90,10 @@ class UserEditor extends Component
             ['name' => trim($this->name), 'email' => mb_strtolower(trim($this->email)), 'role' => $this->role],
             [
                 'name' => ['required', 'string', 'max:255'],
-                'email' => ['required', 'string', 'max:255', 'email', Rule::unique('users', 'email')->ignore($this->user->getKey())],
+                'email' => ['required', 'string', 'max:255', 'email', Rule::unique('users', 'email')->ignore($this->editing()->getKey())],
                 'role' => ['required', Rule::enum(Role::class)],
             ],
-            [
-                'name.required' => 'Add a name.',
-                'email.required' => 'Add an email address.',
-                'email.email' => 'Enter a valid email address.',
-                'email.unique' => 'This email is already used.',
-            ],
+            self::MESSAGES,
         );
 
         if ($data->fails()) {
@@ -86,18 +104,18 @@ class UserEditor extends Component
         }
 
         $role = Role::from($this->role);
-        $roleChanged = $role !== $this->user->cmsRole();
-        $disabling = ! $this->enabled && $this->user->disabled_at === null;
+        $roleChanged = $role !== $this->editing()->cmsRole();
+        $disabling = ! $this->enabled && $this->editing()->disabled_at === null;
 
         if ($roleChanged) {
-            $this->authorize('changeRole', $this->user);
+            $this->authorize('changeRole', $this->editing());
         }
 
         if ($disabling) {
-            $this->authorize('disable', $this->user);
+            $this->authorize('disable', $this->editing());
         }
 
-        if (UpdateUser::wouldLeaveNoAdministrator($this->user, $role, $this->enabled)) {
+        if (UpdateUser::wouldLeaveNoAdministrator($this->editing(), $role, $this->enabled)) {
             $this->lastAdministrator($roleChanged ? 'role-label' : 'enabled');
 
             return;
@@ -109,7 +127,7 @@ class UserEditor extends Component
             return;
         }
 
-        if ($this->enabled !== ($this->user->disabled_at === null)) {
+        if ($this->enabled !== ($this->editing()->disabled_at === null)) {
             $this->withPasswordConfirmed('commit');
 
             return;
@@ -123,7 +141,7 @@ class UserEditor extends Component
      */
     public function confirmRole(): void
     {
-        $this->authorize('changeRole', $this->user);
+        $this->authorize('changeRole', $this->editing());
         $this->withPasswordConfirmed('commit');
     }
 
@@ -132,12 +150,12 @@ class UserEditor extends Component
      */
     public function switchOff(): void
     {
-        $this->authorize('disable', $this->user);
+        $this->authorize('disable', $this->editing());
         $this->problems = [];
 
-        $role = Role::tryFrom($this->role) ?? $this->user->cmsRole() ?? Role::ContentEditor;
+        $role = Role::tryFrom($this->role) ?? $this->editing()->cmsRole() ?? Role::ContentEditor;
 
-        if (UpdateUser::wouldLeaveNoAdministrator($this->user, $role, false)) {
+        if (UpdateUser::wouldLeaveNoAdministrator($this->editing(), $role, false)) {
             $this->lastAdministrator('enabled');
 
             return;
@@ -151,24 +169,36 @@ class UserEditor extends Component
      */
     public function disable(): void
     {
-        $this->authorize('disable', $this->user);
+        $this->authorize('disable', $this->editing());
         $this->enabled = false;
     }
 
     public function render(): View
     {
+        if ($this->user === null) {
+            return view('livewire.users.user-editor', [
+                'new' => true,
+                'self' => false,
+                'roles' => Role::cases(),
+                'summary' => $this->summary(),
+                'activity' => [],
+                'roleDialog' => null,
+            ])->title('Add user · Users & Roles · Gigastack Technology CMS');
+        }
+
         $role = Role::tryFrom($this->role);
-        $first = $this->user->firstName() ?: 'this user';
-        $saved = $this->user->cmsRole();
+        $first = $this->editing()->firstName() ?: 'this user';
+        $saved = $this->editing()->cmsRole();
 
         return view('livewire.users.user-editor', [
-            'self' => $this->user->is(auth()->user()),
+            'new' => false,
+            'self' => $this->editing()->is(auth()->user()),
             'roles' => Role::cases(),
             'summary' => $this->summary(),
-            'activity' => UserActivity::for($this->user),
+            'activity' => UserActivity::for($this->editing()),
             'roleDialog' => $role === Role::Administrator
-                ? ['title' => 'Make '.$first.' an Administrator?', 'text' => $this->user->name.' will be able to manage everything, including Users & Roles. This applies at their next sign-in.', 'confirm' => 'Make Administrator', 'variant' => 'primary']
-                : ['title' => 'Change '.$first.'’s role?', 'text' => $this->user->name.' will lose access to '.(self::SCOPE[$saved->value ?? ''] ?? 'their current areas').' immediately and be signed out. Access to '.(self::SCOPE[$this->role] ?? 'the new areas').' starts at their next sign-in.', 'confirm' => 'Change role', 'variant' => 'danger'],
+                ? ['title' => 'Make '.$first.' an Administrator?', 'text' => $this->editing()->name.' will be able to manage everything, including Users & Roles. This applies at their next sign-in.', 'confirm' => 'Make Administrator', 'variant' => 'primary']
+                : ['title' => 'Change '.$first.'’s role?', 'text' => $this->editing()->name.' will lose access to '.(self::SCOPE[$saved->value ?? ''] ?? 'their current areas').' immediately and be signed out. Access to '.(self::SCOPE[$this->role] ?? 'the new areas').' starts at their next sign-in.', 'confirm' => 'Change role', 'variant' => 'danger'],
         ])->title('Edit user · Users & Roles · Gigastack Technology CMS');
     }
 
@@ -177,18 +207,18 @@ class UserEditor extends Component
      */
     protected function commit(): void
     {
-        $this->authorize('update', $this->user);
+        $this->authorize('update', $this->editing());
 
         $role = Role::from($this->role);
-        $roleChanged = $role !== $this->user->cmsRole();
-        $enabledChanged = $this->enabled !== ($this->user->disabled_at === null);
+        $roleChanged = $role !== $this->editing()->cmsRole();
+        $enabledChanged = $this->enabled !== ($this->editing()->disabled_at === null);
 
         if ($roleChanged) {
-            $this->authorize('changeRole', $this->user);
+            $this->authorize('changeRole', $this->editing());
         }
 
         if ($enabledChanged && ! $this->enabled) {
-            $this->authorize('disable', $this->user);
+            $this->authorize('disable', $this->editing());
         }
 
         $message = match (true) {
@@ -202,7 +232,7 @@ class UserEditor extends Component
         $by = auth()->user();
 
         try {
-            app(UpdateUser::class)->handle($this->user, $this->name, $this->email, $role, $this->enabled, $by);
+            app(UpdateUser::class)->handle($this->editing(), $this->name, $this->email, $role, $this->enabled, $by);
         } catch (LastAdministrator) {
             $this->lastAdministrator($roleChanged ? 'role-label' : 'enabled');
 
@@ -214,12 +244,61 @@ class UserEditor extends Component
         $this->dispatch('toast', message: $message);
     }
 
+    /**
+     * Add user: checks the form, then "Confirm it’s you" before the invite goes out. Someone invited but not
+     * yet signed up can be invited again; any other existing email is refused.
+     */
+    private function saveInvite(): void
+    {
+        $this->authorize('create', User::class);
+        $this->resetErrorBag();
+
+        $data = Validator::make(
+            ['name' => trim($this->name), 'email' => mb_strtolower(trim($this->email)), 'role' => $this->role],
+            [
+                'name' => ['required', 'string', 'max:255'],
+                'email' => ['required', 'string', 'max:255', 'email', Rule::unique('users', 'email')->where(fn ($query) => $query->where(fn ($taken) => $taken->whereNull('invited_at')->orWhereNotNull('invite_accepted_at')))],
+                'role' => ['required', Rule::enum(Role::class)],
+            ],
+            self::MESSAGES,
+        );
+
+        if ($data->fails()) {
+            $this->setErrorBag($data->errors());
+            $this->dispatch('user-invalid');
+
+            return;
+        }
+
+        $this->withPasswordConfirmed('invite');
+    }
+
+    /**
+     * Sends the invite once the password is confirmed, then opens the new user (reference: "Invite sent to …").
+     */
+    protected function invite(): void
+    {
+        $this->authorize('create', User::class);
+
+        /** @var User $by */
+        $by = auth()->user();
+        $user = app(InviteUser::class)->handle($this->name, $this->email, Role::from($this->role), $by);
+
+        session()->flash('toast', ['message' => 'Invite sent to '.$user->email]);
+        $this->redirectRoute('users.edit', $user, navigate: true);
+    }
+
+    private function editing(): User
+    {
+        return $this->user ?? abort(404);
+    }
+
     private function fillFromUser(): void
     {
-        $this->name = $this->user->name;
-        $this->email = $this->user->email;
-        $this->role = $this->user->cmsRole()->value ?? Role::ContentEditor->value;
-        $this->enabled = $this->user->disabled_at === null;
+        $this->name = $this->editing()->name;
+        $this->email = $this->editing()->email;
+        $this->role = $this->editing()->cmsRole()->value ?? Role::ContentEditor->value;
+        $this->enabled = $this->editing()->disabled_at === null;
     }
 
     private function lastAdministrator(string $id): void

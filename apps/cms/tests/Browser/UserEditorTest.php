@@ -91,3 +91,17 @@ it('keeps your own switch and role locked', function () {
         ->assertNoJavaScriptErrors()
         ->assertNoAccessibilityIssues();
 });
+
+it('shows the Add user form', function (ThemePreference $theme) {
+    $this->admin->forceFill(['theme' => $theme])->save();
+
+    visit('/users/new')->resize(1440, 1024)
+        ->assertTitle('Add user · Users & Roles · Gigastack Technology CMS')
+        ->assertSee('Send invite')
+        ->assertChecked('input[name=role][value=content_editor]')
+        ->assertMissing('#enabled')
+        ->assertSeeIn('#activity', 'Nothing yet — the invite is recorded here once sent.')
+        ->assertNoJavaScriptErrors()
+        ->assertNoAccessibilityIssues()
+        ->screenshot(filename: 'user-new-'.$theme->value);
+})->with(ThemePreference::cases());
