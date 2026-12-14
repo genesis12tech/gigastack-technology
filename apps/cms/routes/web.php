@@ -22,6 +22,7 @@ use App\Livewire\Dev\ComponentGallery;
 use App\Livewire\Leads\LeadDetail;
 use App\Livewire\Leads\LeadInbox;
 use App\Livewire\Media\MediaLibrary;
+use App\Livewire\Users\UsersList;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -72,6 +73,9 @@ Route::middleware(['auth', EnsureUserIsEnabled::class])->group(function (): void
     Route::livewire('/leads', LeadInbox::class)->name('leads.index');
     Route::get('/leads/export', ExportLeadsController::class)->name('leads.export');
     Route::livewire('/leads/{lead:reference}', LeadDetail::class)->name('leads.show');
+
+    // Users & Roles (FR-C14): Administrators only, through UserPolicy.
+    Route::livewire('/users', UsersList::class)->name('users.index');
 
     // An editor's Preview: a fresh signed link to the website's draft mode.
     Route::get('/content/{type}/{id}/preview', PreviewController::class)->name('content.preview');

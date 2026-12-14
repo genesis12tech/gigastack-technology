@@ -38,6 +38,7 @@ function routeMatrix(): array
     ];
     $content = fn (int $status): array => [...$signedIn($status), 'lead_manager' => [403, null]];
     $leads = fn (int $status): array => [...$signedIn($status), 'content_editor' => [403, null]];
+    $admin = fn (int $status): array => [...$signedIn($status), 'content_editor' => [403, null], 'lead_manager' => [403, null]];
 
     return [
         'GET sign-in' => ['GET', '/sign-in', [], [
@@ -75,6 +76,7 @@ function routeMatrix(): array
         'GET media' => ['GET', '/media', [], $content(200)],
 
         'GET leads' => ['GET', '/leads', [], $leads(200)],
+        'GET users' => ['GET', '/users', [], $admin(200)],
         'GET leads/export' => ['GET', '/leads/export', [], $leads(200)],
         'GET leads/{lead}' => ['GET', '/leads/LD-0148', [], $leads(200)],
     ];
