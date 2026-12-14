@@ -7,6 +7,7 @@ use App\Domain\Content\Models\Page;
 use App\Domain\Content\Models\Service;
 use App\Domain\Content\Models\SubService;
 use App\Domain\Identity\Enums\Role;
+use App\Domain\Leads\Models\Lead;
 use App\Models\User;
 use Database\Seeders\RoleSeeder;
 use Illuminate\Routing\Route as RouteDefinition;
@@ -74,6 +75,7 @@ function routeMatrix(): array
         'GET media' => ['GET', '/media', [], $content(200)],
 
         'GET leads' => ['GET', '/leads', [], $leads(200)],
+        'GET leads/{lead}' => ['GET', '/leads/LD-0148', [], $leads(200)],
     ];
 }
 
@@ -99,6 +101,7 @@ beforeEach(function () {
     $service = Service::factory()->create(['slug' => 'web-design', 'title' => 'Web Design', 'draft' => contractFixture('getService/web-design.json')]);
     SubService::factory()->for($service)->create(['slug' => 'landing-page-design', 'title' => 'Landing page design', 'draft' => contractFixture('getSubService/landing-page-design.json')]);
     CaseStudy::factory()->create(['slug' => 'accounting-firm', 'title' => 'Accounting firm', 'draft' => contractFixture('getCaseStudy/accounting-firm.json')]);
+    Lead::factory()->create(['reference' => 'LD-0148']);
     Insight::factory()->create(['slug' => 'enquiry-form-fixes', 'title' => 'Enquiry forms', 'draft' => contractFixture('getInsight/enquiry-form-fixes.json')]);
 });
 
