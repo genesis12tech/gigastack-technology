@@ -3,7 +3,6 @@
 namespace App\Domain\Publishing\Actions;
 
 use App\Domain\Content\Enums\ContentStatus;
-use App\Domain\Content\Models\Service;
 use App\Domain\Publishing\Publishable;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
@@ -14,15 +13,15 @@ use Illuminate\Validation\ValidationException;
  * Publishes an item's draft: the only writer of `published`. The draft must validate against the
  * contract payload (so unverified case-study results cannot go live); published becomes a copy of it,
  * a numbered content revision is appended and the publish is logged. A changed published address gets
- * a 301 from the old one; a service that moves takes its sub-services and the addresses stored in other
- * payloads with it (MoveServiceAddress). The website refreshes the item after the response.
+ * a 301 from the old one, and the addresses other payloads store for it move too (a service takes its
+ * sub-services with it, MoveContentAddress). The website refreshes the item after the response.
  */
 final class PublishContent
 {
     public function __construct(
         private readonly RevalidateFrontend $revalidate,
         private readonly RecordRedirect $redirect,
-        private readonly MoveServiceAddress $moveService,
+        private readonly MoveContentAddress $move,
     ) {}
 
     /**
@@ -43,6 +42,7 @@ final class PublishContent
 
             $item->forceFill([
                 ...$item->draftColumns($draft),
+                ...$item->publishColumns($draft),
                 ...(array_key_exists('slug', $item->getAttributes()) && is_string($draft['slug'] ?? null) ? ['slug' => $draft['slug']] : []),
                 'status' => ContentStatus::Published,
                 'published' => $draft,
@@ -56,12 +56,13 @@ final class PublishContent
                 'published_by' => $by->getKey(),
             ]);
 
+            $item->unsetRelations();
             $newPath = $item->websitePath();
             $moved = $oldPath !== null && $oldPath !== $newPath;
             $tags = [];
             if ($moved) {
                 $this->redirect->handle($oldPath, $newPath);
-                $tags = ['redirects', ...($item instanceof Service ? $this->moveService->handle($item, $oldPath, $newPath, $by) : [])];
+                $tags = ['redirects', ...$this->move->handle($item, $oldPath, $newPath, $by)];
             }
 
             activity()->performedOn($item)->causedBy($by)->event('published')

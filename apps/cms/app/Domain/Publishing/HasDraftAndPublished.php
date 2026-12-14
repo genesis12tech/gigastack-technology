@@ -84,6 +84,17 @@ trait HasDraftAndPublished
         return is_string($payload['title'] ?? null) ? ['title' => $payload['title']] : [];
     }
 
+    /**
+     * Nothing beyond the slug follows the payload on publish.
+     *
+     * @param  array<string, mixed>  $payload
+     * @return array<string, mixed>
+     */
+    public function publishColumns(array $payload): array
+    {
+        return [];
+    }
+
     public function isPublished(): bool
     {
         return $this->status === ContentStatus::Published && $this->published !== null;

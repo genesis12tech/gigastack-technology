@@ -49,3 +49,6 @@
 @media (max-width:599.98px){.subpage-row{grid-template-columns:minmax(0,1fr) auto}.subpage-row .btn{grid-column:1/-1;justify-self:start}}
 .child-row .title-cell{padding-left:var(--space-6)}
 .child-mark{color:var(--color-text-muted);margin-right:var(--space-2)}
+
+/* reference/cms service-editor-* (sub-service screens): letter-tile grids and section heads with a note */
+.form-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}.field-group-head:has(p){flex-direction:column;align-items:flex-start;gap:var(--space-1)}@media (max-width:899.98px){.form-grid-3{grid-template-columns:1fr}}

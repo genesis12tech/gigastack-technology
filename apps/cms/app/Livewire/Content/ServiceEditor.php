@@ -6,7 +6,7 @@ use App\Domain\Content\Enums\OfferTier;
 use App\Domain\Content\Models\CaseStudy;
 use App\Domain\Content\Models\Service;
 use App\Domain\Content\Models\SubService;
-use App\Domain\Publishing\Actions\MoveServiceAddress;
+use App\Domain\Publishing\Actions\MoveContentAddress;
 use App\Domain\Publishing\Actions\PublishContent;
 use App\Domain\Publishing\Actions\SaveDraft;
 use App\Domain\Publishing\Publishable;
@@ -21,7 +21,7 @@ use Livewire\Attributes\Layout;
  * screens share every field and count, so one editor serves them all.
  *
  * The Slug is editable. The stored addresses in the draft follow it on save; publishing a changed slug
- * moves the service, its sub-services and the addresses other payloads hold (MoveServiceAddress).
+ * moves the service, its sub-services and the addresses other payloads hold (MoveContentAddress).
  *
  * @phpstan-type SubPage array{name: string, path: string, status: \App\Domain\Content\Enums\ContentStatus, href: string}
  */
@@ -144,7 +144,7 @@ class ServiceEditor extends ContentEditor
         $to = '/services/'.$payload['slug'];
         if ($from !== $to) {
             /** @var array<string, mixed> $payload */
-            $payload = MoveServiceAddress::moveAddresses($payload, $from, $to);
+            $payload = MoveContentAddress::moveAddresses($payload, $from, $to);
         }
         $payload['href'] = $to;
 

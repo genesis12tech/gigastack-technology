@@ -74,4 +74,18 @@ class SubService extends Model implements Publishable
     {
         return is_string($payload['name'] ?? null) ? ['title' => $payload['name']] : [];
     }
+
+    /**
+     * The parent (`pillar`) and layout change the live page, so they move with publishing, not saving.
+     */
+    public function publishColumns(array $payload): array
+    {
+        $parent = is_string($payload['pillar'] ?? null) ? Service::query()->where('slug', $payload['pillar'])->value('id') : null;
+        $layout = is_string($payload['layout'] ?? null) ? SubServiceLayout::tryFrom($payload['layout']) : null;
+
+        return [
+            ...($parent !== null ? ['service_id' => $parent] : []),
+            ...($layout !== null ? ['layout' => $layout] : []),
+        ];
+    }
 }
