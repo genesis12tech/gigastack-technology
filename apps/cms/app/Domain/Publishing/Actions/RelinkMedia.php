@@ -56,7 +56,13 @@ final class RelinkMedia
         $tags = [];
 
         foreach ($items as $item) {
-            $publishedChanged = DB::transaction(function () use ($item, $byUrl, &$changed): bool {
+            $publishedTags = DB::transaction(function () use ($item, $byUrl, &$changed): array {
+                // Read again under a lock: an editor may have saved since the item was loaded.
+                $item = $item::query()->whereKey($item->getKey())->lockForUpdate()->first();
+                if (! $item instanceof Publishable) {
+                    return [];
+                }
+
                 $updates = [];
                 foreach (['draft', 'published'] as $column) {
                     $payload = $item->getAttribute($column);
@@ -71,19 +77,17 @@ final class RelinkMedia
                     }
                 }
                 if ($updates === []) {
-                    return false;
+                    return [];
                 }
 
                 $item->forceFill($updates)->save();
                 $this->usages->handle($item);
                 $changed++;
 
-                return array_key_exists('published', $updates);
+                return array_key_exists('published', $updates) ? $item->cacheTags() : [];
             });
 
-            if ($publishedChanged) {
-                $tags = [...$tags, ...$item->cacheTags()];
-            }
+            $tags = [...$tags, ...$publishedTags];
         }
 
         if ($tags !== []) {

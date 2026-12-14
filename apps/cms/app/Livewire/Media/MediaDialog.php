@@ -24,9 +24,6 @@ class MediaDialog extends Component
 {
     use WithFileUploads;
 
-    /** How many of the newest images the Library tab shows. */
-    public const int LIBRARY_SIZE = 12;
-
     public bool $open = false;
 
     /** The editor field the image is for: featuredImage, hero.image, seo.socialImage or gallery.N. */
@@ -109,7 +106,7 @@ class MediaDialog extends Component
     {
         /** @var Collection<int, MediaAsset> $library */
         $library = $this->open
-            ? MediaAsset::query()->with(['media', 'usages'])->orderByDesc('created_at')->orderByDesc('id')->limit(self::LIBRARY_SIZE)->get()
+            ? MediaAsset::query()->with(['media', 'usages'])->orderByDesc('created_at')->orderByDesc('id')->get()
             : new Collection;
 
         return view('livewire.media.media-dialog', [

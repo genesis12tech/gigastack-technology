@@ -7,6 +7,7 @@ use App\Domain\Media\Models\MediaAsset;
 use App\Domain\Publishing\MediaReferences;
 use App\Domain\Publishing\Publishable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Log;
 
 /**
  * Deletes images removed RestoreMedia::UNDO_SECONDS or more ago (FR-C08): drafts that still use one
@@ -26,6 +27,12 @@ final class PurgeRemovedMedia
         $due = MediaAsset::onlyTrashed()->where('deleted_at', '<=', now()->subSeconds(RestoreMedia::UNDO_SECONDS));
 
         foreach ($due->lazyById() as $asset) {
+            if ($asset->usages()->where('state', 'published')->exists()) {
+                Log::warning('A removed image is still on a published page; it is kept.', ['asset' => $asset->getKey()]);
+
+                continue;
+            }
+
             $url = $asset->original()?->getUrl();
             if ($url !== null) {
                 foreach ($asset->usages()->where('state', 'draft')->with('usable')->get() as $usage) {

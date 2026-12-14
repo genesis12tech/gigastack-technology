@@ -48,6 +48,18 @@ it('lists the newest library images with their use', function () {
         ->assertSee('not used yet');
 });
 
+it('lists every library image, not only the newest', function () {
+    MediaAsset::factory()->withFile(name: 'oldest.png')->create();
+    foreach (range(1, 12) as $n) {
+        $this->travel(1)->minutes();
+        MediaAsset::factory()->withFile(name: "newer-{$n}.png")->create();
+    }
+
+    Livewire::test(MediaDialog::class)->dispatch('media-dialog-open', path: 'featuredImage')
+        ->assertSee('newer-12.png')
+        ->assertSee('oldest.png');
+});
+
 it('will not use an image without alt text', function () {
     $asset = MediaAsset::factory()->withFile()->create(['alt' => null]);
 

@@ -34,7 +34,6 @@ final class PublishContent
     {
         /** @var array<string, mixed> $draft */
         $draft = $item->getAttribute('draft');
-        $this->refuseRemovedImages($draft);
         $item->payloadClass()::validate($draft);
 
         $oldPath = $item->isPublished() ? $item->websitePath() : null;
@@ -42,6 +41,7 @@ final class PublishContent
 
         /** @var list<string> $movedTags */
         $movedTags = DB::transaction(function () use ($item, $by, $draft, $oldPath): array {
+            $this->refuseRemovedImages($draft);
             $revision = (int) $item->revisions()->max('revision') + 1;
 
             $item->forceFill([
@@ -82,7 +82,9 @@ final class PublishContent
     }
 
     /**
-     * An image removed from the library (in its Undo window) cannot go live: the purge would delete it.
+     * An image removed from the library (in its Undo window, or already purged) cannot go live: its files
+     * are, or will be, deleted. The images are locked until the publish commits, so a removal waits for it
+     * and then sees the published use (RemoveMedia).
      *
      * @param  array<string, mixed>  $draft
      *
@@ -92,7 +94,8 @@ final class PublishContent
     {
         $errors = [];
         foreach (MediaReferences::find($draft) as $path => $media) {
-            if (MediaAsset::findByUrl((string) $media['url'])?->trashed() === true) {
+            $url = (string) $media['url'];
+            if (MediaAsset::isLibraryUrl($url) && (MediaAsset::findByUrl($url, lock: true)?->trashed() ?? true)) {
                 $errors[$path] = 'The image in '.MediaReferences::label($path).' was removed. Choose another image.';
             }
         }

@@ -126,13 +126,10 @@ class MediaAsset extends Model implements HasMedia
      * The asset whose original has this URL, removed ones included. Any host is accepted, so content
      * keeps resolving if APP_URL changes; website paths such as /images/… are not library files.
      */
-    public static function findByUrl(string $url): ?self
+    public static function findByUrl(string $url, bool $lock = false): ?self
     {
-        $disk = (string) config('media-library.disk_name');
-        $prefix = rtrim((string) parse_url(Storage::disk($disk)->url(''), PHP_URL_PATH), '/');
-        $path = (string) parse_url($url, PHP_URL_PATH);
-
-        if (! preg_match('#^'.preg_quote($prefix, '#').'/(\d+)/([^/]+)$#', $path, $match)) {
+        $match = self::libraryPath($url);
+        if ($match === null) {
             return null;
         }
 
@@ -142,7 +139,27 @@ class MediaAsset extends Model implements HasMedia
             ->where('model_type', (new self)->getMorphClass())
             ->value('model_id');
 
-        return $assetId === null ? null : self::withTrashed()->whereKey($assetId)->first();
+        return $assetId === null ? null : self::withTrashed()->whereKey($assetId)->when($lock, fn ($query) => $query->lockForUpdate())->first();
+    }
+
+    /**
+     * Whether the address is a library original (whether or not the image still exists).
+     */
+    public static function isLibraryUrl(string $url): bool
+    {
+        return self::libraryPath($url) !== null;
+    }
+
+    /**
+     * @return array{0: string, 1: string, 2: string}|null
+     */
+    private static function libraryPath(string $url): ?array
+    {
+        $disk = (string) config('media-library.disk_name');
+        $prefix = rtrim((string) parse_url(Storage::disk($disk)->url(''), PHP_URL_PATH), '/');
+        $path = (string) parse_url($url, PHP_URL_PATH);
+
+        return preg_match('#^'.preg_quote($prefix, '#').'/(\d+)/([^/]+)$#', $path, $match) === 1 ? $match : null;
     }
 
     /**
