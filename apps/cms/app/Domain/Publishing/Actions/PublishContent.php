@@ -3,6 +3,8 @@
 namespace App\Domain\Publishing\Actions;
 
 use App\Domain\Content\Enums\ContentStatus;
+use App\Domain\Media\Models\MediaAsset;
+use App\Domain\Publishing\MediaReferences;
 use App\Domain\Publishing\Publishable;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
@@ -22,6 +24,7 @@ final class PublishContent
         private readonly RevalidateFrontend $revalidate,
         private readonly RecordRedirect $redirect,
         private readonly MoveContentAddress $move,
+        private readonly SyncMediaUsages $usages,
     ) {}
 
     /**
@@ -38,6 +41,7 @@ final class PublishContent
 
         /** @var list<string> $movedTags */
         $movedTags = DB::transaction(function () use ($item, $by, $draft, $oldPath): array {
+            $this->refuseRemovedImages($draft);
             $revision = (int) $item->revisions()->max('revision') + 1;
 
             $item->forceFill([
@@ -49,6 +53,8 @@ final class PublishContent
                 'published_at' => now(),
                 'published_by' => $by->getKey(),
             ])->save();
+
+            $this->usages->handle($item);
 
             $item->revisions()->create([
                 'revision' => $revision,
@@ -73,5 +79,29 @@ final class PublishContent
         });
 
         $this->revalidate->afterResponse(array_values(array_unique([...$oldTags, ...$item->cacheTags(), ...$movedTags])));
+    }
+
+    /**
+     * An image removed from the library (in its Undo window, or already purged) cannot go live: its files
+     * are, or will be, deleted. The images are locked until the publish commits, so a removal waits for it
+     * and then sees the published use (RemoveMedia).
+     *
+     * @param  array<string, mixed>  $draft
+     *
+     * @throws ValidationException
+     */
+    private function refuseRemovedImages(array $draft): void
+    {
+        $errors = [];
+        foreach (MediaReferences::find($draft) as $path => $media) {
+            $url = (string) $media['url'];
+            if (MediaAsset::isLibraryUrl($url) && (MediaAsset::findByUrl($url, lock: true)?->trashed() ?? true)) {
+                $errors[$path] = 'The image in '.MediaReferences::label($path).' was removed. Choose another image.';
+            }
+        }
+
+        if ($errors !== []) {
+            throw ValidationException::withMessages($errors);
+        }
     }
 }

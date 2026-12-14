@@ -69,6 +69,8 @@ function routeMatrix(): array
         'GET insights' => ['GET', '/insights', [], $content(200)],
         'GET insights/new' => ['GET', '/insights/new', [], $content(200)],
         'GET insights/{insight}' => ['GET', '/insights/enquiry-form-fixes', [], $content(200)],
+        // C5: the media library.
+        'GET media' => ['GET', '/media', [], $content(200)],
     ];
 }
 

@@ -68,7 +68,7 @@ it('copies every component rule verbatim from a reference CMS screen', function 
     [$copied] = explode('/* ---- CMS additions, not in the reference ---- */', cmsCss('components.css'));
     $rules = array_filter(explode("\n", (string) preg_replace('#/\*.*?\*/#s', '', $copied)), fn (string $line): bool => trim($line) !== '');
 
-    expect($rules)->toHaveCount(163);
+    expect($rules)->toHaveCount(164);
 
     foreach ($rules as $rule) {
         // An @media or @supports line holds one rule; the reference writes the at-rule around it.

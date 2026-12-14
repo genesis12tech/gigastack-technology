@@ -2,12 +2,9 @@
 
 namespace App\Domain\Publishing\Actions;
 
-use App\Domain\Content\Models\CaseStudy;
-use App\Domain\Content\Models\Insight;
-use App\Domain\Content\Models\LegalPage;
-use App\Domain\Content\Models\Page;
 use App\Domain\Content\Models\Service;
 use App\Domain\Content\Models\SubService;
+use App\Domain\Publishing\PayloadModels;
 use App\Domain\Publishing\Publishable;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
@@ -27,9 +24,6 @@ use Illuminate\Database\Eloquent\Model;
  */
 final class MoveContentAddress
 {
-    /** @var list<class-string<Model&Publishable>> */
-    private const array PAYLOAD_MODELS = [Page::class, LegalPage::class, Service::class, SubService::class, CaseStudy::class, Insight::class];
-
     /** The service payload lists that hold one entry per sub-service, by address. */
     private const array SUB_SERVICE_LISTS = ['subServices', 'subServiceCards'];
 
@@ -44,7 +38,7 @@ final class MoveContentAddress
 
         $tags = [];
         $rewritten = 0;
-        foreach (self::PAYLOAD_MODELS as $model) {
+        foreach (PayloadModels::ALL as $model) {
             foreach ($model::query()->lazyById() as $other) {
                 if ($this->rewrite($other, fn (array $payload): array => self::moveAddresses($payload, $from, $to))) {
                     $tags = [...$tags, ...$other->cacheTags()];

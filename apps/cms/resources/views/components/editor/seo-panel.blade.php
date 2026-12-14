@@ -33,7 +33,7 @@
 <x-ui.field :for="$slugId" label="Slug" hint="Fixed by the website’s address for this page."><x-ui.input :value="$path" readonly /></x-ui.field>
 @endif
 <x-editor.text path="seo.canonicalUrl" label="Canonical URL" :placeholder="$new ? $website.$base.'…' : null" />
-<div class="field"><span class="label">Social image</span>@if (is_array($social) && ($social['url'] ?? null))<img class="media media-video" src="{{ \App\Support\MediaUrl::to((string) $social['url']) }}" alt="">@endif<x-ui.button variant="secondary" size="sm" icon="image" disabled aria-describedby="social-image-hint">Choose image</x-ui.button><span class="hint" id="social-image-hint">The media library arrives in a later update.</span></div>
+<div class="field"><span class="label">Social image</span>@if (is_array($social) && ($social['url'] ?? null))<img class="media media-video" src="{{ \App\Support\MediaUrl::to((string) $social['url']) }}" alt="">@endif<x-ui.button variant="secondary" size="sm" icon="image" id="social-image" x-on:click="$dispatch('media-dialog-open', { path: 'seo.socialImage' })">{{ is_array($social) && ($social['url'] ?? null) ? 'Change image' : 'Choose image' }}</x-ui.button></div>
 @if (is_array($social))
 <x-editor.text path="seo.socialImage.alt" label="Social image alt text" />
 @else

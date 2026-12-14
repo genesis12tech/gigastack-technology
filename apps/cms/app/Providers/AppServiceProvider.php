@@ -79,6 +79,7 @@ class AppServiceProvider extends ServiceProvider
             'sub-service' => SubService::class,
             'case-study' => CaseStudy::class,
             'insight' => Insight::class,
+            'media-asset' => MediaAsset::class,
         ]);
     }
 }
