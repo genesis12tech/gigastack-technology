@@ -9,18 +9,39 @@ use App\Domain\Content\Models\Page;
 use App\Domain\Content\Models\Service;
 use App\Domain\Content\Models\SubService;
 use App\Domain\Identity\Enums\Role;
+use App\Domain\Publishing\MediaReferences;
 use App\Domain\Publishing\Models\ContentRevision;
 use App\Domain\Publishing\Models\Redirect;
 use App\Domain\Settings\Models\SiteSettingsVersion;
 use App\Models\User;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Queue;
 
 /**
  * C1 step 4: db:seed starts the CMS with the live content from packages/contracts/fixtures (case
  * studies flagged sample, legal pages Draft), the three roles and three users whose passwords are
  * printed once.
  */
+beforeEach(function () {
+    // db:seed imports the website's images into the media library (C5): keep them off the real disk, and
+    // leave the WebP sizes queued, which this file does not test.
+    fakeMediaDisk();
+    Queue::fake();
+});
+
+/**
+ * A payload with each image reduced to what the media library keeps from the fixture: size and alt text.
+ * The address and srcset change when the seeder moves the image into the library.
+ *
+ * @param  array<array-key, mixed>  $payload
+ * @return array<array-key, mixed>
+ */
+function withImagesAsLibraryKeepsThem(array $payload): array
+{
+    return MediaReferences::replace($payload, fn (array $media): array => ['width' => $media['width'], 'height' => $media['height'], 'alt' => $media['alt']]);
+}
+
 function runSeed(): string
 {
     Artisan::call('db:seed', ['--no-interaction' => true]);
@@ -44,14 +65,17 @@ it('seeds the expected number of rows per model', function () {
         ->and(Spatie\Permission\Models\Role::count())->toBe(3);
 });
 
-it('publishes the live content exactly as the fixtures hold it', function () {
+it('publishes the live content as the fixtures hold it, with its images in the media library', function () {
     runSeed();
+    $same = fn (array $published, array $fixture) => expect(withImagesAsLibraryKeepsThem($published))->toEqual(withImagesAsLibraryKeepsThem($fixture));
 
-    expect(Page::firstWhere('key', 'home')->published)->toEqual(contractFixture('getPage/home.json'))
-        ->and(Page::firstWhere('key', 'insights-hub')->published)->toEqual(contractFixture('listInsights/default.json')['hub'])
-        ->and(Service::firstWhere('slug', 'branding')->published)->toEqual(contractFixture('getService/branding.json'))
-        ->and(SubService::firstWhere('slug', 'wordpress')->published)->toEqual(contractFixture('getSubService/wordpress.json'))
-        ->and(Insight::firstWhere('slug', 'mobile-performance')->published)->toEqual(contractFixture('getInsight/mobile-performance.json'))
+    $same(Page::firstWhere('key', 'home')->published, contractFixture('getPage/home.json'));
+    $same(Page::firstWhere('key', 'insights-hub')->published, contractFixture('listInsights/default.json')['hub']);
+    $same(Service::firstWhere('slug', 'branding')->published, contractFixture('getService/branding.json'));
+    $same(SubService::firstWhere('slug', 'wordpress')->published, contractFixture('getSubService/wordpress.json'));
+    $same(Insight::firstWhere('slug', 'mobile-performance')->published, contractFixture('getInsight/mobile-performance.json'));
+
+    expect(Page::firstWhere('key', 'home')->published['hero']['image']['url'])->toContain('/storage/media/')
         ->and(Page::query()->publishedOnly()->count())->toBe(6)
         ->and(Service::query()->publishedOnly()->count())->toBe(5)
         ->and(SubService::query()->publishedOnly()->count())->toBe(27)
