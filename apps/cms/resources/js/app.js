@@ -100,6 +100,12 @@ document.querySelectorAll('.side-group').forEach((group) => {
     });
 });
 
+/* The reference new-item slug: lowercase ASCII words joined by hyphens, "&" read as "and", at most 80 characters. */
+function slugify(text) {
+    return text.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/&/g, ' and ')
+        .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80).replace(/-+$/, '');
+}
+
 /*
 | Alpine pieces of the component library (resources/views/components/ui). Livewire bundles Alpine and starts
 | it on DOMContentLoaded, after this module has run, so registering on alpine:init is in time.
@@ -142,6 +148,106 @@ function registerComponents(Alpine) {
                 window.Livewire.dispatch(event, params);
             } else {
                 window.dispatchEvent(new CustomEvent(event, { detail: params }));
+            }
+        },
+    }));
+
+    /*
+    | <x-editor.shell> for a new item (reference/cms *-new): the name or title fills the slug until the slug
+    | is edited, the slug fills the canonical URL until that is edited, and Publish stays disabled until
+    | every required field is filled, with the hint naming what is still needed. The server checks again.
+    */
+    Alpine.data('cmsNewItem', (options) => ({
+        dirty: false,
+        slugTouched: false,
+        canonicalTouched: false,
+        init() {
+            const field = (id) => document.getElementById(id);
+            this.$el.addEventListener('input', (event) => {
+                const target = event.target;
+                if (event.cmsSynced) {
+                    return;
+                }
+                if (target.id === options.nameId && !this.slugTouched) {
+                    this.set(field(options.slugId), slugify(target.value));
+                }
+                if (target.id === options.slugId) {
+                    this.slugTouched = target.value !== '';
+                    const cleaned = target.value.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/-{2,}/g, '-').slice(0, 80);
+                    if (cleaned !== target.value) {
+                        this.set(target, cleaned);
+                    }
+                }
+                if (target.id === options.canonicalId) {
+                    this.canonicalTouched = target.value !== '';
+                }
+                if ([options.nameId, options.slugId].includes(target.id) && !this.canonicalTouched) {
+                    const slug = field(options.slugId)?.value ?? '';
+                    this.set(field(options.canonicalId), slug ? options.canonicalBase + slug : '');
+                }
+                this.gate();
+            });
+            this.$el.addEventListener('change', () => this.gate());
+            this.$el.addEventListener('focusout', (event) => {
+                if (event.target.id === options.slugId && event.target.value !== slugify(event.target.value)) {
+                    this.set(event.target, slugify(event.target.value));
+                }
+            });
+            // Livewire morphs add and remove fields; one check per frame is enough. gate() writes only real changes,
+            // so its own edits do not wake the observer again.
+            let queued = false;
+            new MutationObserver(() => {
+                if (!queued) {
+                    queued = true;
+                    requestAnimationFrame(() => {
+                        queued = false;
+                        this.gate();
+                    });
+                }
+            }).observe(this.$el, { childList: true, subtree: true });
+            this.$nextTick(() => this.gate());
+        },
+        set(input, value) {
+            if (!input || input.value === value) {
+                return;
+            }
+            input.value = value;
+            const event = new Event('input', { bubbles: true });
+            event.cmsSynced = true;
+            input.dispatchEvent(event);
+        },
+        gate() {
+            const form = this.$el.querySelector('#editor');
+            if (!form) {
+                return;
+            }
+            const filled = (input) => input.value.trim() !== '';
+            const missing = [...form.querySelectorAll('[required]')].filter((input) => !filled(input)).map((input) => {
+                const label = form.querySelector(`label[for="${input.id}"]`);
+                return (label ? label.textContent : input.getAttribute('aria-label') ?? '').replace('*', '').trim();
+            });
+            form.querySelectorAll('[data-gate]').forEach((group) => {
+                const items = [...group.querySelectorAll('.repeat-item')];
+                const complete = items.some((item) => {
+                    const inputs = [...item.querySelectorAll('input[type="text"], textarea')];
+                    return inputs.length > 0 && inputs.every(filled);
+                });
+                if (!complete) {
+                    missing.push(group.dataset.gate);
+                }
+            });
+            form.querySelectorAll('[data-gate-missing]').forEach((marker) => missing.push(marker.dataset.gateMissing));
+            const publish = document.getElementById('publish');
+            if (publish) {
+                publish.disabled = missing.length > 0;
+                publish.setAttribute('aria-disabled', missing.length > 0 ? 'true' : 'false');
+            }
+            const hint = document.getElementById('publish-hint');
+            if (hint) {
+                const text = missing.length > 0 ? `Publish unlocks once the required fields are filled. Still needed: ${missing.join(', ')}.` : options.ready;
+                if (hint.textContent !== text) {
+                    hint.textContent = text;
+                }
             }
         },
     }));

@@ -30,6 +30,15 @@ Raised by this gap analysis:
 4. **New sub-service screen.** reference/cms `sub-service-new` shows pillar fields (pain points, results points, handover, what you get, unlimited FAQs) that none of the 27 sub-service editors, the website sub-service pages or `SubService` have; it also lacks the sub-service hero, sections and band. Decide which design the C-phase builds (section 2).
 5. **Generic pages.** reference/cms `page-new` offers "Standard page" and "Landing page" templates with a hero, call to action and sections, but the contract serves only home, about, contact and legal pages. Decide whether new standard pages are in scope (then the contract needs a page type) or the template select should offer only "Legal page".
 
+### Decided by the product owner
+
+| Phase | Topic | Decision |
+| --- | --- | --- |
+| C4 | Decision 4: new sub-service screen | The product owner chose the sub-service editor's own design: a new sub-service gets Basics, Hero and the empty sections of its chosen layout. reference/cms `sub-service-new` is not built. |
+| C4 | Read time | Always ceil(words / 200) of the body blocks, at least 1 minute, worked out on every save; nobody types it in. The seeded 6, 8 and 5 minutes (copied from the website) become 2 minutes the first time each article is saved, and the website shows the new figure once it is published. |
+| C4 | Case study "Services used" | It stays the reference's text field. Comma-separated names are matched to service names, ignoring case, and saved as `services[]`. An unknown name is refused with "No service called “X”." |
+| C4 | Insight related service | The editor picks a service or None (the contract allows null). The card's summary and link label come from the homepage's card for that service, so the article shows what the homepage shows. |
+
 ### Recorded gaps from controller rulings
 
 | Ruling | Topic | Gap and reason |

@@ -1,7 +1,11 @@
 <?php
 
+use App\Domain\Content\Models\CaseStudy;
+use App\Domain\Content\Models\Insight;
 use App\Domain\Content\Models\LegalPage;
 use App\Domain\Content\Models\Page;
+use App\Domain\Content\Models\Service;
+use App\Domain\Content\Models\SubService;
 use App\Domain\Identity\Enums\Role;
 use App\Models\User;
 use Database\Seeders\RoleSeeder;
@@ -53,6 +57,18 @@ function routeMatrix(): array
         'GET pages/legal/{legal}' => ['GET', '/pages/legal/privacy-policy', [], $content(200)],
         // Preview redirects to the website's draft mode with a fresh signed link.
         'GET content/{type}/{id}/preview' => ['GET', '/content/page/'.MATRIX_HOME_ID.'/preview', [], $content(302)],
+        // C4: services are content work too.
+        'GET services' => ['GET', '/services', [], $content(200)],
+        'GET services/new' => ['GET', '/services/new', [], $content(200)],
+        'GET services/{service}' => ['GET', '/services/web-design', [], $content(200)],
+        'GET services/{service}/new' => ['GET', '/services/web-design/new', [], $content(200)],
+        'GET services/{service}/{subService}' => ['GET', '/services/web-design/landing-page-design', [], $content(200)],
+        'GET case-studies' => ['GET', '/case-studies', [], $content(200)],
+        'GET case-studies/new' => ['GET', '/case-studies/new', [], $content(200)],
+        'GET case-studies/{caseStudy}' => ['GET', '/case-studies/accounting-firm', [], $content(200)],
+        'GET insights' => ['GET', '/insights', [], $content(200)],
+        'GET insights/new' => ['GET', '/insights/new', [], $content(200)],
+        'GET insights/{insight}' => ['GET', '/insights/enquiry-form-fixes', [], $content(200)],
     ];
 }
 
@@ -75,6 +91,10 @@ beforeEach(function () {
         ]);
     }
     LegalPage::factory()->create(['slug' => 'privacy-policy', 'draft' => contractFixture('getLegalPage/privacy-policy.json')]);
+    $service = Service::factory()->create(['slug' => 'web-design', 'title' => 'Web Design', 'draft' => contractFixture('getService/web-design.json')]);
+    SubService::factory()->for($service)->create(['slug' => 'landing-page-design', 'title' => 'Landing page design', 'draft' => contractFixture('getSubService/landing-page-design.json')]);
+    CaseStudy::factory()->create(['slug' => 'accounting-firm', 'title' => 'Accounting firm', 'draft' => contractFixture('getCaseStudy/accounting-firm.json')]);
+    Insight::factory()->create(['slug' => 'enquiry-form-fixes', 'title' => 'Enquiry forms', 'draft' => contractFixture('getInsight/enquiry-form-fixes.json')]);
 });
 
 function actor(string $name): ?User

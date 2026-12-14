@@ -6,10 +6,17 @@ use App\Http\Controllers\Preferences\UpdateThemeController;
 use App\Http\Middleware\EnsureUserIsEnabled;
 use App\Livewire\Auth\SignIn;
 use App\Livewire\Content\AboutEditor;
+use App\Livewire\Content\ArticleEditor;
+use App\Livewire\Content\CaseStudiesList;
+use App\Livewire\Content\CaseStudyEditor;
 use App\Livewire\Content\ContactEditor;
 use App\Livewire\Content\HomepageEditor;
+use App\Livewire\Content\InsightsList;
 use App\Livewire\Content\LegalEditor;
 use App\Livewire\Content\PagesList;
+use App\Livewire\Content\ServiceEditor;
+use App\Livewire\Content\ServicesList;
+use App\Livewire\Content\SubServiceEditor;
 use App\Livewire\Dev\ComponentGallery;
 use Illuminate\Support\Facades\Route;
 
@@ -36,6 +43,23 @@ Route::middleware(['auth', EnsureUserIsEnabled::class])->group(function (): void
     Route::livewire('/pages/about', AboutEditor::class)->name('pages.about');
     Route::livewire('/pages/contact', ContactEditor::class)->name('pages.contact');
     Route::livewire('/pages/legal/{legal:slug}', LegalEditor::class)->name('pages.legal');
+
+    // Services (FR-C05): the five services with their sub-services nested under them.
+    Route::livewire('/services', ServicesList::class)->name('services.index');
+    Route::livewire('/services/new', ServiceEditor::class)->name('services.create');
+    Route::livewire('/services/{service:slug}', ServiceEditor::class)->name('services.edit');
+    Route::livewire('/services/{service:slug}/new', SubServiceEditor::class)->name('services.sub-services.create');
+    Route::livewire('/services/{service:slug}/{subService:slug}', SubServiceEditor::class)->scopeBindings()->name('services.sub-services.edit');
+
+    // Case studies (FR-C06): samples until approved work is supplied; unverified results cannot publish.
+    Route::livewire('/case-studies', CaseStudiesList::class)->name('case-studies.index');
+    Route::livewire('/case-studies/new', CaseStudyEditor::class)->name('case-studies.create');
+    Route::livewire('/case-studies/{caseStudy:slug}', CaseStudyEditor::class)->name('case-studies.edit');
+
+    // Insights (FR-C07): articles with a body of blocks; the read time follows the words.
+    Route::livewire('/insights', InsightsList::class)->name('insights.index');
+    Route::livewire('/insights/new', ArticleEditor::class)->name('insights.create');
+    Route::livewire('/insights/{insight:slug}', ArticleEditor::class)->name('insights.edit');
 
     // An editor's Preview: a fresh signed link to the website's draft mode.
     Route::get('/content/{type}/{id}/preview', PreviewController::class)->name('content.preview');

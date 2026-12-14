@@ -118,6 +118,30 @@ const RAISED: { topic: string; text: string }[] = [
   },
 ];
 
+/** Product-owner decisions taken during the C phases, on items above or raised while building. */
+const DECIDED: { phase: string; topic: string; text: string }[] = [
+  {
+    phase: 'C4',
+    topic: 'Decision 4: new sub-service screen',
+    text: 'The product owner chose the sub-service editor\'s own design: a new sub-service gets Basics, Hero and the empty sections of its chosen layout. reference/cms `sub-service-new` is not built.',
+  },
+  {
+    phase: 'C4',
+    topic: 'Read time',
+    text: 'Always ceil(words / 200) of the body blocks, at least 1 minute, worked out on every save; nobody types it in. The seeded 6, 8 and 5 minutes (copied from the website) become 2 minutes the first time each article is saved, and the website shows the new figure once it is published.',
+  },
+  {
+    phase: 'C4',
+    topic: 'Case study "Services used"',
+    text: 'It stays the reference\'s text field. Comma-separated names are matched to service names, ignoring case, and saved as `services[]`. An unknown name is refused with "No service called “X”."',
+  },
+  {
+    phase: 'C4',
+    topic: 'Insight related service',
+    text: 'The editor picks a service or None (the contract allows null). The card\'s summary and link label come from the homepage\'s card for that service, so the article shows what the homepage shows.',
+  },
+];
+
 /** Contract notes for the C and W phase engineers: no product decision needed, but act on them. */
 const PHASE_NOTES: { phase: string; topic: string; text: string }[] = [
   {
@@ -506,6 +530,10 @@ export function buildReport(): { md: string; counts: Record<string, number> } {
   L.push('Raised by this gap analysis:');
   L.push('');
   RAISED.forEach((r, i) => L.push(`${RULINGS.filter((x) => x.question).length + i + 1}. **${r.topic}.** ${r.text}`));
+  L.push('');
+  L.push('### Decided by the product owner');
+  L.push('');
+  L.push(table(['Phase', 'Topic', 'Decision'], DECIDED.map((d) => [d.phase, d.topic, d.text])));
   L.push('');
   L.push('### Recorded gaps from controller rulings');
   L.push('');

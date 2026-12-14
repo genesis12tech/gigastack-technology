@@ -3,6 +3,7 @@
 namespace App\Livewire\Content;
 
 use App\Domain\Content\Enums\ContentStatus;
+use App\Domain\Publishing\Actions\CreateDraft;
 use App\Domain\Publishing\Actions\PublishContent;
 use App\Domain\Publishing\Actions\SaveDraft;
 use App\Domain\Publishing\Actions\UnpublishContent;
@@ -16,6 +17,7 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\MessageBag;
 use Illuminate\Validation\ValidationException;
 use Livewire\Component;
+use LogicException;
 use Throwable;
 
 /**
@@ -99,12 +101,107 @@ abstract class ContentEditor extends Component
         return [];
     }
 
-    protected function loadForm(): void
+    /**
+     * A new item (reference/cms *-new): not saved yet. Its first Save draft or Publish creates it, and the
+     * editor then moves to its own address.
+     */
+    public function isNew(): bool
+    {
+        return ! $this->item()->exists;
+    }
+
+    /**
+     * The field that names the item; on a new item it fills the slug and the heading.
+     */
+    public function namePath(): string
+    {
+        return 'title';
+    }
+
+    /**
+     * Where the item lives on the website, before its slug: "/case-studies/".
+     */
+    public function addressBase(): string
+    {
+        return (string) preg_replace('#[^/]*$#', '', $this->item()->websitePath());
+    }
+
+    /**
+     * The heading and tab title of a new item: "New case study".
+     */
+    public function newHeading(): string
+    {
+        return 'New '.$this->noun();
+    }
+
+    /**
+     * The info alert of a new item (reference/cms *-new).
+     *
+     * @return array{title: string, hint: string, ready: string}
+     */
+    public function newNotice(): array
+    {
+        return [
+            'title' => 'New '.str($this->noun())->plural().' save as Draft until you publish them.',
+            'hint' => 'Publish unlocks once the required fields are filled.',
+            'ready' => 'All required fields are filled — you can publish.',
+        ];
+    }
+
+    /**
+     * The editor's address once the item exists.
+     */
+    public function editUrl(): string
+    {
+        throw new LogicException(static::class.' has no address for a saved item.');
+    }
+
+    /**
+     * The payload a new item starts from.
+     *
+     * @return array<string, mixed>
+     */
+    protected function blankDraft(): array
+    {
+        throw new LogicException(static::class.' cannot create new items.');
+    }
+
+    /**
+     * The saved draft, or the blank payload of a new item.
+     *
+     * @return array<string, mixed>
+     */
+    protected function storedDraft(): array
     {
         $item = $this->item();
         /** @var array<string, mixed> $draft */
-        $draft = $item->getAttribute('draft');
-        $this->form = $this->toForm($draft);
+        $draft = $item->exists ? (array) $item->getAttribute('draft') : $this->blankDraft();
+
+        return $draft;
+    }
+
+    /**
+     * Editing needs `update` on the item; a new item needs `create` on its type.
+     */
+    private function authorizeItem(string $ability): void
+    {
+        $item = $this->item();
+        $item->exists ? $this->authorize($ability, $item) : $this->authorize('create', $item::class);
+    }
+
+    /**
+     * After the first save: the editor moves to the new item's address and says what happened there.
+     */
+    private function openCreated(string $message): void
+    {
+        session()->flash('toast', ['message' => $message]);
+        $this->redirect($this->editUrl());
+    }
+
+    protected function loadForm(): void
+    {
+        $item = $this->item();
+        $this->form = $this->toForm($this->storedDraft());
         $updated = $item->getAttribute('updated_at');
         $this->savedLabel = 'saved';
         $this->savedAt = $updated instanceof Carbon ? $this->clock($updated) : '';
@@ -112,9 +209,15 @@ abstract class ContentEditor extends Component
 
     public function save(SaveDraft $save): void
     {
-        $this->authorize('update', $this->item());
+        $this->authorizeItem('update');
+        $new = $this->isNew();
 
         if ($this->check($this->fields()) && $this->store($save)) {
+            if ($new) {
+                $this->openCreated('Draft saved');
+
+                return;
+            }
             $this->noteSaved('saved');
             $this->dispatch('toast', message: 'Draft saved');
         }
@@ -133,7 +236,7 @@ abstract class ContentEditor extends Component
      */
     public function requestPublish(): void
     {
-        $this->authorize('publish', $this->item());
+        $this->authorizeItem('publish');
 
         if ($this->check([...$this->fields(), ...$this->publishFields()])) {
             $this->dispatch('open-confirm', name: 'publish');
@@ -143,7 +246,8 @@ abstract class ContentEditor extends Component
     public function publish(SaveDraft $save, PublishContent $publish): void
     {
         $item = $this->item();
-        $this->authorize('publish', $item);
+        $this->authorizeItem('publish');
+        $new = $this->isNew();
 
         if (! $this->check([...$this->fields(), ...$this->publishFields()]) || ! $this->store($save)) {
             return;
@@ -162,6 +266,11 @@ abstract class ContentEditor extends Component
             return;
         }
 
+        if ($new) {
+            $this->openCreated('Published. It will appear on the website within a minute.');
+
+            return;
+        }
         $this->noteSaved('published');
         $this->dispatch('toast', message: 'Published. It will appear on the website within a minute.');
     }
@@ -325,7 +434,7 @@ abstract class ContentEditor extends Component
     public function render(): View
     {
         $view = view($this->editorView(), ['summary' => $this->summary()]);
-        $title = $this->pageTitle();
+        $title = $this->isNew() ? $this->newHeading().' · Gigastack Technology CMS' : $this->pageTitle();
 
         return $title !== null ? $view->title($title) : $view;
     }
@@ -338,6 +447,24 @@ abstract class ContentEditor extends Component
     /**
      * The browser tab title, for an editor whose title depends on its item; others set #[Title].
      */
+    /**
+     * Errors the field rules cannot express (an unknown service name), checked with them on every save.
+     *
+     * @return array<string, string> payload key => message
+     */
+    protected function checkForm(): array
+    {
+        return [];
+    }
+
+    /**
+     * The validation summary's heading.
+     */
+    public function summaryTitle(int $count): string
+    {
+        return 'Check '.$count.' '.str('field')->plural($count).' before saving.';
+    }
+
     protected function pageTitle(): ?string
     {
         return null;
@@ -358,7 +485,12 @@ abstract class ContentEditor extends Component
             }
         }
 
-        $validator = Validator::make(['form' => $this->form], $rules, $messages);
+        $validator = Validator::make(['form' => $this->form], $rules, $messages)
+            ->after(function (\Illuminate\Validation\Validator $validator): void {
+                foreach ($this->checkForm() as $path => $message) {
+                    $validator->errors()->add('form.'.$path, $message);
+                }
+            });
 
         if ($validator->fails()) {
             $this->showErrors($validator->errors());
@@ -423,9 +555,8 @@ abstract class ContentEditor extends Component
         $item = $this->item();
 
         try {
-            /** @var array<string, mixed> $draft */
-            $draft = $item->getAttribute('draft');
-            $save->handle($item, $this->toPayload($draft));
+            $payload = $this->toPayload($this->storedDraft());
+            $item->exists ? $save->handle($item, $payload) : app(CreateDraft::class)->handle($item, $payload, $this->user());
         } catch (Throwable $e) {
             report($e);
             $this->failed = true;
@@ -452,7 +583,7 @@ abstract class ContentEditor extends Component
     {
         $user = auth()->user();
 
-        return $user instanceof User ? $user : throw new \LogicException('The editor needs a signed-in user.');
+        return $user instanceof User ? $user : throw new LogicException('The editor needs a signed-in user.');
     }
 
     /**

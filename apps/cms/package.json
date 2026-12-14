@@ -9,7 +9,7 @@
     "dev": "composer run dev",
     "build": "vite build",
     "vite:dev": "vite",
-    "test": "php artisan test",
+    "test": "php artisan test --parallel",
     "lint": "composer run lint:check",
     "lint:fix": "composer run lint",
     "typecheck": "composer run types:check"

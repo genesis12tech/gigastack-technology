@@ -273,7 +273,7 @@ describe('homepage editor', function () {
     it('keeps the image and offers Change image once the media library arrives', function () {
         Livewire::test(HomepageEditor::class)
             ->assertSee('Featured image')
-            ->assertSeeHtml('src="https://gigastacktechnology.in/images/314eaf1d00099111.jpg"')
+            ->assertSeeHtml('src="'.rtrim((string) config('cms.website_url'), '/').'/images/314eaf1d00099111.jpg"')
             ->assertSee('The media library arrives in a later update.')
             ->set('form.hero.image.alt', '')
             ->call('save')
