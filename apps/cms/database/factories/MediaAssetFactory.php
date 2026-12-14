@@ -29,6 +29,10 @@ class MediaAssetFactory extends Factory
 
     /**
      * An asset with a real image file in the library, drawn with GD. Needs a "media" disk (Storage::fake('media')).
+     *
+     * @param  positive-int  $width
+     * @param  positive-int  $height
+     * @param  'png'|'jpg'|'webp'  $type
      */
     public function withFile(int $width = 1200, int $height = 800, string $type = 'png', string $name = 'photo.png'): static
     {

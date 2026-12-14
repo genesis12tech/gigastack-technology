@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Storage;
 use Spatie\Image\Enums\Fit;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
@@ -59,10 +60,10 @@ class MediaAsset extends Model implements HasMedia
         foreach (self::WIDTHS as $width) {
             // Max-fit never enlarges, so a small original gives copies at its own width.
             $this->addMediaConversion("w{$width}")
-                ->format('webp')
-                ->fit(Fit::Max, $width, 10000)
                 ->performOnCollections(self::COLLECTION)
-                ->queued();
+                ->queued()
+                ->format('webp')
+                ->fit(Fit::Max, $width, 10000);
         }
     }
 
@@ -72,6 +73,63 @@ class MediaAsset extends Model implements HasMedia
     public function original(): ?Media
     {
         return $this->getFirstMedia(self::COLLECTION);
+    }
+
+    /**
+     * The original file's absolute URL; the address stored in content payloads.
+     */
+    public function url(): string
+    {
+        return $this->original()?->getUrl() ?? throw new \LogicException("Media asset {$this->id} has no file.");
+    }
+
+    /**
+     * The contract's Media object (#/components/schemas/Media). srcset lists the WebP sizes already
+     * made that are narrower than the original, smallest first.
+     *
+     * @return array{url: string, width: int, height: int, alt: string, srcset: list<array{url: string, width: int}>}
+     */
+    public function toMedia(string $alt): array
+    {
+        $file = $this->original() ?? throw new \LogicException("Media asset {$this->id} has no file.");
+        $srcset = [];
+
+        foreach (self::WIDTHS as $width) {
+            if ($width < $this->width && $file->hasGeneratedConversion("w{$width}")) {
+                $srcset[] = ['url' => $file->getUrl("w{$width}"), 'width' => $width];
+            }
+        }
+
+        return [
+            'url' => $file->getUrl(),
+            'width' => $this->width,
+            'height' => $this->height,
+            'alt' => $alt,
+            'srcset' => $srcset,
+        ];
+    }
+
+    /**
+     * The asset whose original has this URL, removed ones included. Any host is accepted, so content
+     * keeps resolving if APP_URL changes; website paths such as /images/… are not library files.
+     */
+    public static function findByUrl(string $url): ?self
+    {
+        $disk = (string) config('media-library.disk_name');
+        $prefix = rtrim((string) parse_url(Storage::disk($disk)->url(''), PHP_URL_PATH), '/');
+        $path = (string) parse_url($url, PHP_URL_PATH);
+
+        if (! preg_match('#^'.preg_quote($prefix, '#').'/(\d+)/([^/]+)$#', $path, $match)) {
+            return null;
+        }
+
+        $assetId = Media::query()
+            ->where('id', (int) $match[1])
+            ->where('file_name', rawurldecode($match[2]))
+            ->where('model_type', (new self)->getMorphClass())
+            ->value('model_id');
+
+        return $assetId === null ? null : self::withTrashed()->whereKey($assetId)->first();
     }
 
     /**

@@ -2,7 +2,6 @@
 
 use App\Domain\Media\Models\MediaAsset;
 use Illuminate\Support\Facades\Queue;
-use Illuminate\Support\Facades\Storage;
 use Spatie\MediaLibrary\Conversions\Jobs\PerformConversionsJob;
 
 /*
@@ -10,7 +9,7 @@ use Spatie\MediaLibrary\Conversions\Jobs\PerformConversionsJob;
 | are made on the queue.
 */
 
-beforeEach(fn () => Storage::fake('media'));
+beforeEach(fn () => fakeMediaDisk());
 
 it('queues the four WebP conversions and keeps the original', function () {
     Queue::fake();

@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 
 /*
 | Real image files for media tests (FR-C08), drawn with GD so the mime type comes from the content.
@@ -54,4 +55,12 @@ function uploaded(string $name): UploadedFile
 function fixturePath(string $name): string
 {
     return uploaded($name)->getPathname();
+}
+
+/**
+ * Fakes the media disk while keeping its absolute URL, as the real disk has.
+ */
+function fakeMediaDisk(): void
+{
+    Storage::fake('media', ['url' => config('filesystems.disks.media.url')]);
 }
