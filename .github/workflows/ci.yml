@@ -224,7 +224,7 @@ jobs:
         run: composer types:check
 
       - name: Tests (unit, feature, database, contract)
-        run: php artisan test
+        run: php artisan test --parallel
 
       - name: Seed from the contract fixtures (migrate:fresh --seed)
         run: php artisan migrate:fresh --seed --force
