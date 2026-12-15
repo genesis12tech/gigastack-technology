@@ -14,6 +14,8 @@ type Palette = { id: string; name: string; note: string; c: Record<string, strin
 type Owns = Record<string, { keys: string[]; files: string[] }>;
 type Problem = { tab: string; key?: string; menu?: string; msg: string };
 type DialogOptions = { title: string; text: string; ok: string; danger?: boolean; alert?: boolean; focus?: string };
+type HistoryVersion = { id: string; n: number; who: string; when: string; what: string; live: boolean };
+type History = { versions: HistoryVersion[]; activity: { t: string; w: string }[] };
 
 export type SiteSettingsConfig = {
   form: Draft;
@@ -23,6 +25,7 @@ export type SiteSettingsConfig = {
   savedAt: string;
   revision: number;
   nextVersion: number;
+  history: History;
   published: { version: number; when: string; who: string };
   builtInPalettes: Palette[];
   owns: Owns;
@@ -37,6 +40,8 @@ export type SiteSettingsConfig = {
 const COLOURS = ['primary', 'secondary', 'accent', 'page', 'surface', 'text', 'muted'];
 const TAB_KEY = 'gigastack-technology-ss-tab';
 const PREVIEW_KEY = 'gigastack-technology-ss-pv';
+/** The import file limit (ImportSettings::MAX_BYTES). */
+const IMPORT_LIMIT = 1024 * 1024;
 
 /** Upload tile id => draft.files key, and each slot's size limit in MB (as SettingsUploadSlot). */
 const UPKEY: Record<string, string> = { 'up-logo': 'logo', 'up-logo-alt': 'logoAlt', 'up-logo-foot': 'logoFoot', 'up-fav': 'fav', 'up-touch': 'touch', 'up-hero': 'hero', 'up-og': 'og', 'up-video': 'videoFile' };
@@ -103,6 +108,7 @@ export function siteSettings(cfg: SiteSettingsConfig) {
     savedAt: cfg.savedAt,
     revision: cfg.revision,
     nextVersion: cfg.nextVersion,
+    history: cfg.history as History,
     published: cfg.published,
     tab: 'theme',
     touched: {} as Record<string, boolean>,
@@ -273,6 +279,9 @@ export function siteSettings(cfg: SiteSettingsConfig) {
       try {
         await new Promise((done, failed) => this.$wire.upload('uploads.' + key, f, done, failed));
         const r = await this.$wire.storeUpload(key, this.revision);
+        if (r.history) {
+          this.history = r.history;
+        }
         if (!r.ok) {
           fail(r.message);
           return;
@@ -753,6 +762,9 @@ export function siteSettings(cfg: SiteSettingsConfig) {
       this.busy = true;
       try {
         const r = await this.$wire.save(clone(this.form), this.revision);
+        if (r.history) {
+          this.history = r.history;
+        }
         if (!r.ok) {
           this.toast(r.message);
           return;
@@ -769,6 +781,9 @@ export function siteSettings(cfg: SiteSettingsConfig) {
     async reset(this: Draft, tab: string) {
       const prev = clone(this.form);
       const r = await this.$wire.resetTab(tab);
+      if (r.history) {
+        this.history = r.history;
+      }
       if (!r.ok) {
         this.toast(r.message);
         return;
@@ -804,6 +819,9 @@ export function siteSettings(cfg: SiteSettingsConfig) {
         this.busy = true;
         try {
           const r = await this.$wire.publish(clone(this.form), this.revision);
+          if (r.history) {
+            this.history = r.history;
+          }
           if (!r.ok) {
             if (r.revision !== undefined) {
               this.revision = r.revision;
@@ -850,16 +868,94 @@ export function siteSettings(cfg: SiteSettingsConfig) {
       label.textContent = ' Clearing…';
       try {
         const r = await this.$wire.clearCache();
+        if (r.history) {
+          this.history = r.history;
+        }
         this.toast(r.message);
       } finally {
         b.disabled = false;
         label.textContent = ' Clear cache now';
       }
     },
+    /* ---------- History & backups ---------- */
+    restore(this: Draft, v: HistoryVersion) {
+      this.confirm({ title: 'Restore v' + v.n + ' into the draft?', text: '<p>The draft will match v' + v.n + ' (' + esc(v.when) + '). Nothing changes on the website until you publish.</p>', ok: 'Restore into draft' }, async () => {
+        const prev = clone(this.form);
+        const r = await this.$wire.restore(v.id);
+        if (r.history) {
+          this.history = r.history;
+        }
+        this.takeDraft(r.form, r.revision);
+        this.toast(r.message, () => { this.form = prev; });
+      });
+    },
+    async exportSettings(this: Draft) {
+      const r = await this.$wire.export(clone(this.form));
+      if (r.history) {
+        this.history = r.history;
+      }
+      if (!r.ok) {
+        this.toast(r.message);
+        return;
+      }
+      const blob = new Blob([JSON.stringify(r.document, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = r.name;
+      document.body.appendChild(a);
+      try {
+        a.click();
+      } catch {
+        // Some embedded browsers refuse downloads; the toast still says what was made.
+      }
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      this.toast('Downloaded ' + r.name + '.');
+    },
+    importSettings(this: Draft, input: HTMLInputElement) {
+      const f = input.files?.[0];
+      input.value = '';
+      if (!f) {
+        return;
+      }
+      const refuse = (why: string[]) => this.confirm({ title: 'This file can’t be imported', text: '<ul>' + why.map(w => '<li>' + esc(w) + '</li>').join('') + '</ul><p>Nothing was changed.</p>', ok: 'OK', alert: true }, null);
+      if (f.size > IMPORT_LIMIT) {
+        refuse(['This file is over 1 MB. Settings files are much smaller — check you picked the right one.']);
+        return;
+      }
+      const rd = new FileReader();
+      rd.onload = async () => {
+        const r = await this.$wire.import(String(rd.result), f.name);
+        if (r.history) {
+          this.history = r.history;
+        }
+        if (!r.ok) {
+          refuse(r.errors);
+          return;
+        }
+        const prev = clone(this.form);
+        this.takeDraft(r.form, r.revision);
+        const ch = this.changedTabs(prev);
+        this.toast('Imported ' + f.name + ': ' + ch.length + ' section(s) changed in the draft.', () => { this.form = prev; });
+      };
+      rd.readAsText(f);
+    },
+    /** The stored draft, as restore and import left it, into the page. */
+    takeDraft(this: Draft, form: Draft, revision: number) {
+      this.form = clone(form);
+      this.saved = clone(form);
+      this.savedAt = nowTime();
+      this.revision = revision;
+      this.openMenuId = null;
+      this.pvOpen = null;
+    },
     discard(this: Draft) {
       this.confirm({ title: 'Discard the draft?', text: '<p>All unpublished changes in ' + this.changedTabs(this.live).length + ' section(s) will be lost. The live site isn’t affected.</p>', ok: 'Discard changes', danger: true }, async () => {
         const prev = clone(this.form);
         const r = await this.$wire.discard(this.revision);
+        if (r.history) {
+          this.history = r.history;
+        }
         if (!r.ok) {
           this.toast(r.message);
           return;

@@ -23,24 +23,26 @@ final class LegacySettings
      *
      * @param  array<string, mixed>  $s
      * @param  array<string, mixed>|null  $nav
+     * @param  bool  $leaveOutMissing  a stored version: a text or colour it doesn't hold is left out, so the defaults supply it
      * @return array<string, mixed>
      */
-    public static function toDraft(array $s, ?array $nav = null): array
+    public static function toDraft(array $s, ?array $nav = null, bool $leaveOutMissing = false): array
     {
         $get = fn (string $path, mixed $default = null): mixed => data_get($s, $path) ?? $default;
-        $text = fn (string $path): string => (string) ($get($path) ?? '');
+        $missing = $leaveOutMissing ? null : '';
+        $text = fn (string $path): ?string => $get($path) === null ? $missing : (string) $get($path);
         $colors = (array) $get('brand.colors', []);
 
         $draft = [
             'theme' => [
                 'palette' => SettingsDefaults::paletteId($colors),
-                'primary' => $colors['primary'] ?? '',
-                'accent' => $colors['accent'] ?? '',
-                'secondary' => $colors['secondary'] ?? '',
-                'page' => $colors['pageBackground'] ?? '',
-                'surface' => $colors['surface'] ?? '',
-                'text' => $colors['text'] ?? '',
-                'muted' => $colors['mutedText'] ?? '',
+                'primary' => $colors['primary'] ?? $missing,
+                'accent' => $colors['accent'] ?? $missing,
+                'secondary' => $colors['secondary'] ?? $missing,
+                'page' => $colors['pageBackground'] ?? $missing,
+                'surface' => $colors['surface'] ?? $missing,
+                'text' => $colors['text'] ?? $missing,
+                'muted' => $colors['mutedText'] ?? $missing,
                 'dark' => $get('brand.darkMode', 'toggle'),
             ],
             'brand' => [

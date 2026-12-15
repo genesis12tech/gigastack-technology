@@ -33,4 +33,29 @@ final class SettingsCodeGuard
             }
         }
     }
+
+    /**
+     * For restore and import: someone without `manage code` gets the draft's own code values back in $after,
+     * so the rest of the version or file still applies. Returns the result and whether any were kept.
+     *
+     * @param  array<string, mixed>  $before
+     * @param  array<string, mixed>  $after
+     * @return array{0: array<string, mixed>, 1: bool}
+     */
+    public static function keepUnlessAllowed(User $user, array $before, array $after): array
+    {
+        if (Gate::forUser($user)->allows('manageCode', SiteSettingsVersion::class)) {
+            return [$after, false];
+        }
+
+        $kept = false;
+        foreach (self::KEYS as $key) {
+            if (data_get($before, $key) !== data_get($after, $key)) {
+                data_set($after, $key, data_get($before, $key));
+                $kept = true;
+            }
+        }
+
+        return [$after, $kept];
+    }
 }

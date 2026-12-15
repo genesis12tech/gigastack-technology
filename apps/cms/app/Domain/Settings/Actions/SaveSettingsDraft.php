@@ -39,4 +39,29 @@ final class SaveSettingsDraft
             return $draft;
         });
     }
+
+    /**
+     * Replaces the whole draft for restore and import (no revision check: what the browser had is replaced),
+     * logged with its own event and message. $after has passed SettingsCodeGuard::keepUnlessAllowed().
+     *
+     * @param  array<string, mixed>  $after
+     * @param  array<string, mixed>  $properties
+     */
+    public function replace(array $after, User $by, string $event, string $message, array $properties = []): SiteSettingsVersion
+    {
+        return DB::transaction(function () use ($after, $by, $event, $message, $properties): SiteSettingsVersion {
+            $draft = SiteSettingsVersion::query()->lockForUpdate()->findOrFail(SiteSettingsVersion::currentDraft()->id);
+            $before = $draft->settings()->toArray();
+            $after = SiteSettingsData::from($after)->toArray();
+            SettingsCodeGuard::assertMayChange($by, $before, $after);
+
+            $draft->update(['data' => $after, 'revision' => $draft->revision + 1]);
+            app(SyncSettingsMediaUsages::class)->handle($draft);
+            activity('settings')->performedOn($draft)->causedBy($by)->event($event)
+                ->withProperties([...$properties, 'changes' => SettingsChanges::between($before, $after)])
+                ->log($message);
+
+            return $draft;
+        });
+    }
 }

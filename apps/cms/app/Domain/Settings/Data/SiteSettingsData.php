@@ -48,14 +48,14 @@ final class SiteSettingsData extends Data
     public static function readStored(array $data): self
     {
         if (LegacySettings::isContractShape($data)) {
-            $data = LegacySettings::toDraft($data);
+            $data = LegacySettings::toDraft($data, leaveOutMissing: true);
         }
 
         return self::from(self::merge(SettingsDefaults::draft()->toArray(), $data));
     }
 
     /**
-     * Stored values over the defaults: objects merge key by key, lists are taken whole.
+     * Stored values over the defaults: objects merge key by key (an empty one keeps every default), lists are taken whole.
      *
      * @param  array<array-key, mixed>  $defaults
      * @param  array<array-key, mixed>  $stored
@@ -65,7 +65,7 @@ final class SiteSettingsData extends Data
     {
         foreach ($stored as $key => $value) {
             $default = $defaults[$key] ?? null;
-            $defaults[$key] = is_array($value) && is_array($default) && ! array_is_list($default) && ! array_is_list($value)
+            $defaults[$key] = is_array($value) && is_array($default) && ! array_is_list($default) && ($value === [] || ! array_is_list($value))
                 ? self::merge($default, $value)
                 : $value;
         }

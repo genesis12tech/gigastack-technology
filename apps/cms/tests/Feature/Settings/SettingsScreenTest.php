@@ -39,7 +39,7 @@ it('saves a theme colour into the draft and leaves the published version alone',
 
     Livewire::test(SiteSettingsEditor::class)
         ->call('save', settingsForm(['theme.primary' => '#7400BD', 'theme.palette' => 'custom']), $draft->revision)
-        ->assertReturned(['ok' => true, 'revision' => $draft->revision + 1]);
+        ->assertReturned(fn (array $r): bool => $r['ok'] === true && $r['revision'] === $draft->revision + 1 && $r['history']['activity'][0]['t'] === 'Draft saved by '.auth()->user()->name.' · 2 changes');
 
     expect(SiteSettingsVersion::currentDraft()->settings()->theme->primary)->toBe('#7400BD')
         ->and(SiteSettingsVersion::currentPublished()->settings()->theme->primary)->toBe('#9601EF');

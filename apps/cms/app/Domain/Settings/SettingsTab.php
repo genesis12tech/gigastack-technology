@@ -21,6 +21,13 @@ enum SettingsTab: string
     case Adv = 'adv';
     case History = 'history';
 
+    /** The reference's NAME map: what the toasts, the publish summary, the problem list and import errors call each tab. */
+    public const array NAMES = [
+        'theme' => 'Theme & colours', 'brand' => 'Branding & typography', 'header' => 'Header & navigation', 'footer' => 'Footer',
+        'home' => 'Homepage & layout', 'comp' => 'Buttons, forms & components', 'contact' => 'Contact & social', 'seo' => 'SEO & metadata',
+        'integr' => 'Integrations', 'status' => 'Site status, privacy & region', 'adv' => 'Advanced',
+    ];
+
     public function label(): string
     {
         return match ($this) {

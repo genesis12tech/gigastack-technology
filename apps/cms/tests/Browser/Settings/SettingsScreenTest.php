@@ -4,6 +4,7 @@ use App\Domain\Identity\Enums\Permission;
 use App\Domain\Identity\Enums\Role;
 use App\Domain\Identity\Enums\ThemePreference;
 use App\Domain\Settings\Models\SiteSettingsVersion;
+use App\Domain\Settings\SettingsDefaults;
 use App\Models\User;
 use Database\Seeders\RoleSeeder;
 use Database\Seeders\SettingsSeeder;
@@ -294,4 +295,22 @@ it('matches the reference tabs', function (string $tab, ThemePreference $theme) 
         ->assertNoJavaScriptErrors()
         ->assertNoAccessibilityIssues()
         ->screenshot(fullPage: true, filename: 'site-settings-'.$tab.'-'.$theme->value);
-})->with(['theme', 'brand', 'header', 'footer', 'home', 'comp', 'contact', 'seo', 'integr', 'status', 'adv'])->with(ThemePreference::cases());
+})->with(['theme', 'brand', 'header', 'footer', 'home', 'comp', 'contact', 'seo', 'integr', 'status', 'adv', 'history'])->with(ThemePreference::cases());
+
+it('restores an older version into the draft from History', function () {
+    $data = SettingsDefaults::draft()->toArray();
+    $data['brand']['name'] = 'Gigastack Old';
+    SiteSettingsVersion::factory()->archived()->create(['version' => 0, 'data' => $data, 'published_at' => now()->subWeek()]);
+
+    $page = settingsTab('history')->assertSee('Published versions')->assertSeeIn('#versions', 'Live');
+
+    $page->click('#versions .ver:not(.is-live) button')
+        ->assertSeeIn('#dlg', 'Restore v0 into the draft?')
+        ->click('#dlg-ok')
+        ->assertSee('v0 restored into the draft. Review it, then publish.')
+        ->assertSeeIn('#doc-status', 'Draft · 1 section changed')
+        ->assertSeeIn('#activity', 'Restored version 0 into the draft by Stephanie')
+        ->assertNoJavaScriptErrors();
+
+    expect(SiteSettingsVersion::currentDraft()->settings()->brand->name)->toBe('Gigastack Old');
+});

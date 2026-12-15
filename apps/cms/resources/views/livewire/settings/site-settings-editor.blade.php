@@ -26,6 +26,7 @@
           @include('livewire.settings.tabs.integr')
           @include('livewire.settings.tabs.status')
           @include('livewire.settings.tabs.adv')
+          @include('livewire.settings.tabs.history')
         </div>
         <aside class="preview" id="preview" aria-label="Live preview">
           <div class="pv-bar"><div class="seg seg-sm" role="radiogroup" aria-label="Preview size">

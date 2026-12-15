@@ -4,18 +4,25 @@ namespace App\Livewire\Settings;
 
 use App\Domain\Content\Enums\ContentStatus;
 use App\Domain\Content\Models\LegalPage;
+use App\Domain\Identity\Enums\Area;
 use App\Domain\Settings\Actions\BuildPublicSettings;
 use App\Domain\Settings\Actions\ClearSiteCache;
+use App\Domain\Settings\Actions\ExportSettings;
+use App\Domain\Settings\Actions\ImportSettings;
 use App\Domain\Settings\Actions\PublishSettings;
 use App\Domain\Settings\Actions\ResetSettingsTab;
+use App\Domain\Settings\Actions\RestoreSettingsVersion;
 use App\Domain\Settings\Actions\SaveSettingsDraft;
 use App\Domain\Settings\Actions\StoreSettingsFile;
 use App\Domain\Settings\ContrastCheck;
 use App\Domain\Settings\Data\SiteSettingsData;
+use App\Domain\Settings\Enums\SettingsStatus;
+use App\Domain\Settings\Exceptions\SettingsImportFailed;
 use App\Domain\Settings\Exceptions\SettingsPublishBlocked;
 use App\Domain\Settings\Exceptions\SettingsUploadRefused;
 use App\Domain\Settings\Exceptions\StaleSettings;
 use App\Domain\Settings\Models\SiteSettingsVersion;
+use App\Domain\Settings\SettingsCodeGuard;
 use App\Domain\Settings\SettingsDefaults;
 use App\Domain\Settings\SettingsTab;
 use App\Domain\Settings\SettingsUploadSlot;
@@ -31,6 +38,7 @@ use Livewire\Attributes\Title;
 use Livewire\Component;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Livewire\WithFileUploads;
+use Spatie\Activitylog\Models\Activity;
 
 /**
  * Site Settings (reference/cms site-settings, FR-C15, FR-C16). The draft is edited in the browser (the
@@ -43,15 +51,6 @@ use Livewire\WithFileUploads;
 class SiteSettingsEditor extends Component
 {
     use WithFileUploads;
-
-    /**
-     * The reference's NAME map: what the toasts, the publish summary and the problem list call each tab.
-     */
-    public const array NAMES = [
-        'theme' => 'Theme & colours', 'brand' => 'Branding & typography', 'header' => 'Header & navigation', 'footer' => 'Footer',
-        'home' => 'Homepage & layout', 'comp' => 'Buttons, forms & components', 'contact' => 'Contact & social', 'seo' => 'SEO & metadata',
-        'integr' => 'Integrations', 'status' => 'Site status, privacy & region', 'adv' => 'Advanced',
-    ];
 
     /**
      * Files picked on the upload tiles, by slot (draft.files key), until storeUpload() takes them.
@@ -86,7 +85,7 @@ class SiteSettingsEditor extends Component
             return ['ok' => false, 'message' => $e->getMessage()];
         }
 
-        return ['ok' => true, 'revision' => $draft->revision];
+        return ['ok' => true, 'revision' => $draft->revision, 'history' => $this->history()];
     }
 
     /**
@@ -137,7 +136,7 @@ class SiteSettingsEditor extends Component
         $draft = app(ResetSettingsTab::class)->handle($settingsTab, $this->user());
         $defaults = SettingsDefaults::tab($settingsTab);
 
-        return ['ok' => true, 'revision' => $draft->revision, 'defaults' => ['values' => Arr::except($defaults, 'files'), 'files' => $defaults['files']]];
+        return ['ok' => true, 'revision' => $draft->revision, 'history' => $this->history(), 'defaults' => ['values' => Arr::except($defaults, 'files'), 'files' => $defaults['files']]];
     }
 
     /**
@@ -156,7 +155,7 @@ class SiteSettingsEditor extends Component
             return ['ok' => false, 'message' => $e->getMessage()];
         }
 
-        return ['ok' => true, 'revision' => $draft->revision];
+        return ['ok' => true, 'revision' => $draft->revision, 'history' => $this->history()];
     }
 
     /**
@@ -188,6 +187,7 @@ class SiteSettingsEditor extends Component
             'when' => $published->published_at ? $this->when($published->published_at) : '',
             'who' => $this->user()->name,
             'revision' => 0,
+            'history' => $this->history(),
         ];
     }
 
@@ -202,7 +202,106 @@ class SiteSettingsEditor extends Component
         $this->authorize('publish', SiteSettingsVersion::class);
         app(ClearSiteCache::class)->handle($this->user());
 
-        return ['ok' => true, 'message' => 'Cache cleared. Visitors now get the latest published settings.'];
+        return ['ok' => true, 'message' => 'Cache cleared. Visitors now get the latest published settings.', 'history' => $this->history()];
+    }
+
+    /**
+     * "Restore" on a published version: it goes into the draft (RestoreSettingsVersion), and the browser takes it.
+     *
+     * @return array{ok: bool, form: array<string, mixed>, revision: int, keptCode: bool, message: string, history: array<string, mixed>}
+     */
+    #[Renderless]
+    public function restore(string $versionId): array
+    {
+        $this->authorize('restore', SiteSettingsVersion::class);
+        $version = SiteSettingsVersion::query()->whereKey($versionId)
+            ->whereIn('status', [SettingsStatus::Published, SettingsStatus::Archived])->first() ?? abort(404);
+
+        $draft = app(RestoreSettingsVersion::class)->handle($version, $this->user());
+        $form = $draft->settings()->toArray();
+        $keptCode = Arr::only(Arr::dot($form), SettingsCodeGuard::KEYS) != Arr::only(Arr::dot($version->settings()->toArray()), SettingsCodeGuard::KEYS);
+        $message = 'v'.$version->version.' restored into the draft. Review it, then publish.'.($keptCode ? ' '.Area::Code->restrictedMessage() : '');
+
+        return ['ok' => true, 'form' => $form, 'revision' => $draft->revision, 'keptCode' => $keptCode, 'message' => $message, 'history' => $this->history()];
+    }
+
+    /**
+     * "Download settings (.json)": the browser's draft as the export document; the browser saves the file.
+     *
+     * @param  array<string, mixed>  $form
+     * @return array{ok: bool, name?: string, document?: array<string, mixed>, message?: string, history?: array<string, mixed>}
+     */
+    #[Renderless]
+    public function export(array $form): array
+    {
+        $this->authorize('export', SiteSettingsVersion::class);
+
+        try {
+            $settings = SiteSettingsData::validateAndCreate($this->keepFiles($form));
+        } catch (ValidationException $e) {
+            return ['ok' => false, 'message' => 'The settings couldn’t be exported: '.Arr::first(Arr::flatten($e->errors()))];
+        }
+
+        $document = app(ExportSettings::class)->handle($settings, $this->user());
+
+        return ['ok' => true, 'name' => 'gigastack-technology-site-settings-'.now()->setTimezone((string) config('app.display_timezone'))->format('Y-m-d').'.json', 'document' => $document, 'history' => $this->history()];
+    }
+
+    /**
+     * "Import settings…": the file's text (read in the browser, as the reference does) into the draft, or why not.
+     *
+     * @return array{ok: bool, form?: array<string, mixed>, revision?: int, errors?: list<string>, history?: array<string, mixed>}
+     */
+    #[Renderless]
+    public function import(string $json, string $name): array
+    {
+        $this->authorize('import', SiteSettingsVersion::class);
+
+        try {
+            $draft = app(ImportSettings::class)->handle($json, $this->user());
+        } catch (SettingsImportFailed $e) {
+            return ['ok' => false, 'errors' => $e->errors];
+        }
+
+        return ['ok' => true, 'form' => $draft->settings()->toArray(), 'revision' => $draft->revision, 'history' => $this->history()];
+    }
+
+    /**
+     * The History tab: published versions newest first, and the latest 20 settings activity entries.
+     *
+     * @return array{versions: list<array{id: string, n: int, who: string, when: string, what: string, live: bool}>, activity: list<array{t: string, w: string}>}
+     */
+    private function history(): array
+    {
+        $rows = SiteSettingsVersion::query()->with('createdBy')
+            ->whereIn('status', [SettingsStatus::Published, SettingsStatus::Archived])
+            ->orderByDesc('version')->limit(21)->get();
+        $settings = $rows->map(fn (SiteSettingsVersion $v): array => $v->settings()->toArray())->all();
+
+        $versions = [];
+        foreach ($rows->take(20) as $i => $version) {
+            $older = $settings[$i + 1] ?? SettingsDefaults::draft()->toArray();
+            $changed = collect(SettingsTab::NAMES)->filter(function (string $name, string $key) use ($older, $settings, $i): bool {
+                $own = SettingsTab::from($key)->owns();
+
+                return Arr::only($settings[$i], $own['keys']) != Arr::only($older, $own['keys'])
+                    || Arr::only($settings[$i]['files'], $own['files']) != Arr::only($older['files'], $own['files']);
+            })->values()->all();
+
+            $versions[] = [
+                'id' => $version->id,
+                'n' => $version->version,
+                'who' => $version->createdBy->name ?? 'Gigastack Technology',
+                'when' => $version->published_at ? $this->when($version->published_at, true) : '',
+                'what' => $changed !== [] ? implode(' · ', $changed) : 'Site settings',
+                'live' => $version->status === SettingsStatus::Published,
+            ];
+        }
+
+        $activity = array_values(Activity::query()->where('log_name', 'settings')->latest('id')->limit(20)->get()
+            ->map(fn (Activity $a): array => ['t' => (string) $a->description, 'w' => $a->created_at ? $this->when($a->created_at, true) : ''])->all());
+
+        return ['versions' => $versions, 'activity' => $activity];
     }
 
     public function render(): View
@@ -211,6 +310,7 @@ class SiteSettingsEditor extends Component
         $published = SiteSettingsVersion::currentPublished();
         $form = $draft->settings()->toArray();
         $live = $this->liveSettings()->toArray();
+        $history = $this->history();
 
         return view('livewire.settings.site-settings-editor', [
             'config' => [
@@ -220,6 +320,7 @@ class SiteSettingsEditor extends Component
                 'savedAt' => $draft->updated_at ? $this->when($draft->updated_at) : '',
                 'revision' => $draft->revision,
                 'nextVersion' => $draft->version,
+                'history' => $history,
                 'published' => [
                     'version' => $published->version ?? 0,
                     'when' => $published?->published_at ? $this->when($published->published_at) : '',
@@ -228,7 +329,7 @@ class SiteSettingsEditor extends Component
                 'builtInPalettes' => SettingsDefaults::PALETTES,
                 'owns' => collect(SettingsTab::cases())->reject(fn (SettingsTab $t): bool => $t === SettingsTab::History)
                     ->mapWithKeys(fn (SettingsTab $t): array => [$t->value => $t->owns()])->all(),
-                'names' => self::NAMES,
+                'names' => SettingsTab::NAMES,
                 'icons' => Icon::PATHS,
                 'logo' => asset('images/cms/logo.png'),
                 'hero' => asset('images/cms/auth-bg.webp'),
@@ -238,6 +339,8 @@ class SiteSettingsEditor extends Component
             'contrastRows' => ContrastCheck::rows($draft->settings()),
             'legal' => $this->legalLinks(),
             'canCode' => $this->user()->can('manageCode', SiteSettingsVersion::class),
+            'versions' => $history['versions'],
+            'activity' => $history['activity'],
         ]);
     }
 
@@ -287,10 +390,10 @@ class SiteSettingsEditor extends Component
         return SiteSettingsVersion::currentPublished()?->settings() ?? SettingsDefaults::draft();
     }
 
-    /** "6 Nov, 11:20" in India, as the reference writes it. */
-    private function when(CarbonInterface $at): string
+    /** "6 Nov, 11:20" in India, as the reference writes it ("6 Nov 2026, 11:20" in History). */
+    private function when(CarbonInterface $at, bool $withYear = false): string
     {
-        return $at->copy()->setTimezone((string) config('app.display_timezone'))->format('j M, H:i');
+        return $at->copy()->setTimezone((string) config('app.display_timezone'))->format($withYear ? 'j M Y, H:i' : 'j M, H:i');
     }
 
     private function user(): User
