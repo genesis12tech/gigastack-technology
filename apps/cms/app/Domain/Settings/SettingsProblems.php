@@ -116,7 +116,7 @@ final class SettingsProblems
             }
         }
 
-        return [...$problems, ...self::menuProblems($d), ...self::footerProblems($d), ...self::redirectProblems($d), ...self::fileProblems($d)];
+        return [...$problems, ...self::menuProblems($d), ...self::footerProblems($d), ...self::redirectProblems($d), ...self::fileProblems($d), ...self::cssProblems($d)];
     }
 
     public static function isHex(string $value): bool
@@ -222,6 +222,18 @@ final class SettingsProblems
         }
 
         return $problems;
+    }
+
+    /**
+     * @param  array<string, mixed>  $d
+     * @return list<Problem>
+     */
+    private static function cssProblems(array $d): array
+    {
+        return array_map(
+            fn (array $problem): array => ['tab' => 'adv', 'field' => 'adv.css', 'message' => CustomCssCheck::message($problem)],
+            CustomCssCheck::problems((string) data_get($d, 'adv.css')),
+        );
     }
 
     /**

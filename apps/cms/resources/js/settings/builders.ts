@@ -1,6 +1,6 @@
 /*
 | Site Settings › the menu, footer column and homepage section builders (FR-C15): the reference's renderMenu(), mi(),
-| renderCols() and renderSections() with their click, input, change and drag handlers
+| renderCols(), renderSections() and renderRedirects() with their click, input, change and drag handlers
 | (reference/cms/gigastack-technology-site-settings.html). They draw with innerHTML, as the reference does, and edit
 | the Alpine draft in place. Each builder remembers the draft it last drew, so typing in it only updates the row,
 | while undo, reset and discard (which replace the draft) redraw it. The server holds the same limits on save.
@@ -25,7 +25,7 @@ export function builders(icons: Record<string, string>) {
   return {
     openMenuId: null as string | null,
     dragId: null as string | null,
-    drawn: { menu: '', cols: '', sections: '' },
+    drawn: { menu: '', cols: '', sections: '', redirects: '' },
 
     /** Redraws each builder whose part of the draft changed since it was drawn. */
     renderBuilders(this: Draft) {
@@ -37,6 +37,9 @@ export function builders(icons: Record<string, string>) {
       }
       if (JSON.stringify(this.form.home.sections) !== this.drawn.sections) {
         this.renderSections();
+      }
+      if (JSON.stringify(this.form.seo.redirects) !== this.drawn.redirects) {
+        this.renderRedirects();
       }
     },
     /** What renderMenu() draws from: the menu and which item is open. */
@@ -413,5 +416,81 @@ export function builders(icons: Record<string, string>) {
       this.form.home.sections[+((el.closest('[data-si]') as HTMLElement).dataset.si as string)].bg = el.value;
       this.drawn.sections = JSON.stringify(this.form.home.sections);
     },
+    /* ---------- SEO redirects ---------- */
+    renderRedirects(this: Draft) {
+      const tb = $('redirects')?.querySelector('tbody');
+      if (!tb) {
+        return;
+      }
+      const d = this.form, r = d.seo.redirects as Draft[];
+      tb.innerHTML = r.length ? r.map((x, i) => {
+        const e = redirectErrors(d, x, i);
+        return '<tr data-ri="' + i + '"><td><label class="input mono' + (e.from ? ' is-error' : '') + '"><input data-rk="from" value="' + esc(x.from) + '" aria-label="Old address" placeholder="/old-page" title="' + esc(e.from || '') + '"></label></td><td><label class="input mono' + (e.to ? ' is-error' : '') + '"><input data-rk="to" value="' + esc(x.to) + '" aria-label="New address" placeholder="/new-page" title="' + esc(e.to || '') + '"></label></td>'
+          + '<td><label class="input select"><select data-rk="type" aria-label="Redirect type"><option value="301"' + (x.type === '301' ? ' selected' : '') + '>301 · moved</option><option value="302"' + (x.type === '302' ? ' selected' : '') + '>302 · temporary</option></select>' + ic('chevron-down', 'icon') + '</label></td><td><button type="button" class="ib is-danger" data-ract="del" aria-label="Remove redirect from ' + esc(x.from) + '">' + ic('x') + '</button></td></tr>';
+      }).join('') : '<tr><td colspan="4" class="hint">No redirects.</td></tr>';
+      this.drawn.redirects = JSON.stringify(r);
+    },
+    redirInput(this: Draft, e: Event) {
+      const el = e.target as HTMLInputElement, k = el.dataset.rk;
+      if (!k || k === 'type') {
+        return;
+      }
+      const i = +((el.closest('[data-ri]') as HTMLElement).dataset.ri as string), r = this.form.seo.redirects as Draft[];
+      r[i][k] = el.value;
+      // A row's checks depend on the rows above it, so each row's marks are brought up to date.
+      document.querySelectorAll<HTMLElement>('#redirects [data-ri]').forEach(row => {
+        const j = +(row.dataset.ri as string), er = redirectErrors(this.form, r[j], j) as Record<string, string | undefined>;
+        row.querySelectorAll<HTMLInputElement>('input[data-rk]').forEach(inp => {
+          const m = er[inp.dataset.rk as string] || '';
+          (inp.closest('.input') as HTMLElement).classList.toggle('is-error', !!m);
+          inp.title = m;
+        });
+      });
+      this.drawn.redirects = JSON.stringify(r);
+    },
+    redirChange(this: Draft, e: Event) {
+      const el = e.target as HTMLSelectElement;
+      if (el.dataset.rk !== 'type') {
+        return;
+      }
+      this.form.seo.redirects[+((el.closest('[data-ri]') as HTMLElement).dataset.ri as string)].type = el.value;
+      this.drawn.redirects = JSON.stringify(this.form.seo.redirects);
+    },
+    redirClick(this: Draft, e: Event) {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-ract]');
+      if (!b) {
+        return;
+      }
+      this.form.seo.redirects.splice(+((b.closest('[data-ri]') as HTMLElement).dataset.ri as string), 1);
+      this.renderRedirects();
+      document.getElementById('redir-add')?.focus();
+    },
+    addRedirect(this: Draft) {
+      this.form.seo.redirects.push({ from: '', to: '', type: '301' });
+      this.renderRedirects();
+      const x = document.querySelectorAll<HTMLInputElement>('#redirects [data-rk="from"]');
+      x[x.length - 1]?.focus();
+    },
   };
+}
+
+/** The reference's redirErr(): a row's checks. A repeated old address is marked on the later row. */
+export function redirectErrors(d: Draft, x: Draft, i: number): { from?: string; to?: string } {
+  const e: { from?: string; to?: string } = {};
+  if (!/^\/[^\s]*$/.test(x.from)) {
+    e.from = 'Start the old address with /';
+  } else if (d.seo.redirects.some((y: Draft, j: number) => j < i && y.from === x.from)) {
+    e.from = 'This address already has a redirect';
+  }
+  if (!urlOk(x.to) || x.to === '#') {
+    e.to = 'Start with / or https://';
+  } else if (x.to === x.from) {
+    e.to = 'Can’t redirect a page to itself';
+  }
+  return e;
+}
+
+export function redirectProblem(d: Draft, x: Draft, i: number): string {
+  const e = redirectErrors(d, x, i);
+  return e.from || e.to || '';
 }

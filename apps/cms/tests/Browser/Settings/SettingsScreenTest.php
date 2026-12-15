@@ -1,5 +1,6 @@
 <?php
 
+use App\Domain\Identity\Enums\Permission;
 use App\Domain\Identity\Enums\Role;
 use App\Domain\Identity\Enums\ThemePreference;
 use App\Models\User;
@@ -174,6 +175,71 @@ it('removes the hero image from the draft and brings it back with Undo', functio
         ->assertNoJavaScriptErrors();
 });
 
+it('shows an upload refusal under the hero and social image tiles too', function (string $tab, string $tile) {
+    $page = settingsTab($tab);
+    if ($tile === 'up-hero') {
+        $page->script("document.querySelector('input[x-model=\"form.home.heroBg\"][value=\"image\"]').click()");
+    }
+
+    pickFile($page, $tile, 6 * 1024 * 1024, 'image/jpeg');
+
+    $page->assertVisible('#'.$tile.'-err')
+        ->assertSeeIn('#'.$tile.'-err', 'That file is 6.0 MB. The limit here is 5 MB.')
+        ->assertPresent('#'.$tile.'.is-error');
+})->with([['home', 'up-hero'], ['seo', 'up-og']]);
+
+it('adds, checks and removes redirect rows as the reference does', function () {
+    $page = settingsTab('seo')->assertSee('Redirects');
+    $rows = fn (): int => $page->script("document.querySelectorAll('#redirects [data-ri]').length");
+    $before = $rows();
+
+    $page->click('#redir-add');
+    expect($rows())->toBe($before + 1);
+    $last = '#redirects [data-ri="'.$before.'"]';
+
+    $page->type($last.' [data-rk="from"]', 'old-page')
+        ->assertPresent($last.' .input.is-error')
+        ->assertAttribute($last.' [data-rk="from"]', 'title', 'Start the old address with /')
+        ->clear($last.' [data-rk="from"]')
+        ->type($last.' [data-rk="from"]', '/old-page')
+        ->type($last.' [data-rk="to"]', '/services')
+        ->assertNotPresent($last.' .input.is-error')
+        ->select($last.' [data-rk="type"]', '302');
+    expect($page->script("Alpine.\$data(document.querySelector('[x-data]')).form.seo.redirects.at(-1)"))
+        ->toBe(['from' => '/old-page', 'to' => '/services', 'type' => '302']);
+
+    $page->click($last.' [data-ract="del"]');
+    expect($rows())->toBe($before);
+});
+
+it('sets a component override and goes back to the theme default', function () {
+    $page = settingsTab('adv')->assertSee('Component overrides');
+    $row = '.ov-row:has([data-ov="oHeader"])';
+
+    $page->assertSeeIn($row.' .ov-inherit', 'Theme default')
+        ->assertNotPresent($row.'.is-set');
+    $page->script("const i = document.querySelector('[data-ov=\"oHeader\"]'); i.value = '#0b1f3a'; i.dispatchEvent(new Event('input', { bubbles: true }))");
+
+    $page->assertSeeIn($row.' .ov-inherit', 'Override #0B1F3A')
+        ->assertPresent($row.'.is-set')
+        ->click($row.' [data-ov-clear]')
+        ->assertSeeIn($row.' .ov-inherit', 'Theme default')
+        ->assertNotPresent($row.'.is-set');
+});
+
+it('locks scripts, CSS and overrides for an Administrator without manage code', function (string $tab, ThemePreference $theme) {
+    Spatie\Permission\Models\Role::findByName(Role::Administrator->value, 'web')->revokePermissionTo(Permission::ManageCode->value);
+    $this->admin->forceFill(['theme' => $theme])->save();
+    $this->actingAs($this->admin->fresh());
+
+    settingsTab($tab)
+        ->assertVisible('#code-locked-'.$tab)
+        ->assertSeeIn('#code-locked-'.$tab, 'Custom scripts and CSS need the “manage code” permission. Ask an Administrator.')
+        ->assertNoJavaScriptErrors()
+        ->assertNoAccessibilityIssues()
+        ->screenshot(fullPage: true, filename: 'site-settings-'.$tab.'-locked-'.$theme->value);
+})->with(['integr', 'adv'])->with(ThemePreference::cases());
+
 it('saves the draft', function () {
     $page = settingsTab('brand')->assertSee('Branding & typography');
 
@@ -192,4 +258,4 @@ it('matches the reference tabs', function (string $tab, ThemePreference $theme) 
         ->assertNoJavaScriptErrors()
         ->assertNoAccessibilityIssues()
         ->screenshot(fullPage: true, filename: 'site-settings-'.$tab.'-'.$theme->value);
-})->with(['theme', 'brand', 'header', 'footer', 'home', 'comp', 'contact', 'status'])->with(ThemePreference::cases());
+})->with(['theme', 'brand', 'header', 'footer', 'home', 'comp', 'contact', 'seo', 'integr', 'status', 'adv'])->with(ThemePreference::cases());

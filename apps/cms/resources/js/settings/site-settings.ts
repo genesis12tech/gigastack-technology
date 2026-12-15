@@ -5,7 +5,8 @@
 */
 import { contrastRows, mix } from '../theme.ts';
 import { DEVICE_WIDTHS, buttonDemo, mediaUrl, colour, cssProblem, esc, footerBg, hex6, icon, okHex, override, preview, urlOk, type Draft } from './preview.ts';
-import { builders } from './builders.ts';
+import { builders, redirectProblem } from './builders.ts';
+export { redirectErrors, redirectProblem } from './builders.ts';
 
 export { urlOk };
 
@@ -824,27 +825,6 @@ function labelOf(el: HTMLElement): string {
 
 function tabOf(el: HTMLElement): string {
   return el.closest<HTMLElement>('[data-sec]')?.dataset.sec || 'theme';
-}
-
-/** redirErr(): the redirect rows' checks, shown in the summary. */
-export function redirectErrors(d: Draft, x: Draft, i: number): { from?: string; to?: string } {
-  const e: { from?: string; to?: string } = {};
-  if (!/^\/[^\s]*$/.test(x.from)) {
-    e.from = 'Start the old address with /';
-  } else if (d.seo.redirects.some((y: Draft, j: number) => j < i && y.from === x.from)) {
-    e.from = 'This address already has a redirect';
-  }
-  if (!urlOk(x.to) || x.to === '#') {
-    e.to = 'Start with / or https://';
-  } else if (x.to === x.from) {
-    e.to = 'Can’t redirect a page to itself';
-  }
-  return e;
-}
-
-export function redirectProblem(d: Draft, x: Draft, i: number): string {
-  const e = redirectErrors(d, x, i);
-  return e.from || e.to || '';
 }
 
 export { footerBg };

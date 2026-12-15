@@ -22,7 +22,10 @@
           @include('livewire.settings.tabs.home')
           @include('livewire.settings.tabs.comp')
           @include('livewire.settings.tabs.contact')
+          @include('livewire.settings.tabs.seo')
+          @include('livewire.settings.tabs.integr')
           @include('livewire.settings.tabs.status')
+          @include('livewire.settings.tabs.adv')
         </div>
         <aside class="preview" id="preview" aria-label="Live preview">
           <div class="pv-bar"><div class="seg seg-sm" role="radiogroup" aria-label="Preview size">

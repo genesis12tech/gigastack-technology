@@ -5,6 +5,7 @@ namespace App\Domain\Settings\Actions;
 use App\Domain\Settings\Data\SiteSettingsData;
 use App\Domain\Settings\Models\SiteSettingsVersion;
 use App\Domain\Settings\SettingsChanges;
+use App\Domain\Settings\SettingsCodeGuard;
 use App\Domain\Settings\SettingsDefaults;
 use App\Domain\Settings\SettingsTab;
 use App\Models\User;
@@ -26,6 +27,7 @@ final class ResetSettingsTab
             $after = [...$before, ...array_diff_key($defaults, ['files' => true])];
             $after['files'] = [...$before['files'], ...$defaults['files']];
             $after = SiteSettingsData::from($after)->toArray();
+            SettingsCodeGuard::assertMayChange($by, $before, $after);
 
             $draft->update(['data' => $after, 'revision' => $draft->revision + 1]);
             app(SyncSettingsMediaUsages::class)->handle($draft);

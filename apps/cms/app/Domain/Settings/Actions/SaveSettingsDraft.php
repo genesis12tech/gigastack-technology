@@ -6,12 +6,14 @@ use App\Domain\Settings\Data\SiteSettingsData;
 use App\Domain\Settings\Exceptions\StaleSettings;
 use App\Domain\Settings\Models\SiteSettingsVersion;
 use App\Domain\Settings\SettingsChanges;
+use App\Domain\Settings\SettingsCodeGuard;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 
 /**
  * Saves the whole settings draft (FR-C15). A draft with problems still saves; they block publishing.
  * The save is refused when someone else saved since this person loaded the draft (revision).
+ * Changing scripts, CSS or the component overrides needs `manage code` (SettingsCodeGuard).
  */
 final class SaveSettingsDraft
 {
@@ -23,6 +25,7 @@ final class SaveSettingsDraft
                 throw new StaleSettings;
             }
 
+            SettingsCodeGuard::assertMayChange($by, $draft->settings()->toArray(), $data->toArray());
             $changes = SettingsChanges::between($draft->settings()->toArray(), $data->toArray());
             $draft->update(['data' => $data->toArray(), 'revision' => $draft->revision + 1]);
             app(SyncSettingsMediaUsages::class)->handle($draft);
