@@ -14,6 +14,6 @@ final class RecordRedirect
     {
         Redirect::query()->where('to_path', $from)->update(['to_path' => $to]);
         Redirect::query()->where('from_path', $to)->delete();
-        Redirect::query()->updateOrCreate(['from_path' => $from], ['to_path' => $to, 'type' => 301]);
+        Redirect::query()->updateOrCreate(['from_path' => $from], ['to_path' => $to, 'type' => 301, 'source' => 'content']);
     }
 }

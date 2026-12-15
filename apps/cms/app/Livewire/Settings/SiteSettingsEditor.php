@@ -5,11 +5,14 @@ namespace App\Livewire\Settings;
 use App\Domain\Content\Enums\ContentStatus;
 use App\Domain\Content\Models\LegalPage;
 use App\Domain\Settings\Actions\BuildPublicSettings;
+use App\Domain\Settings\Actions\ClearSiteCache;
+use App\Domain\Settings\Actions\PublishSettings;
 use App\Domain\Settings\Actions\ResetSettingsTab;
 use App\Domain\Settings\Actions\SaveSettingsDraft;
 use App\Domain\Settings\Actions\StoreSettingsFile;
 use App\Domain\Settings\ContrastCheck;
 use App\Domain\Settings\Data\SiteSettingsData;
+use App\Domain\Settings\Exceptions\SettingsPublishBlocked;
 use App\Domain\Settings\Exceptions\SettingsUploadRefused;
 use App\Domain\Settings\Exceptions\StaleSettings;
 use App\Domain\Settings\Models\SiteSettingsVersion;
@@ -156,6 +159,52 @@ class SiteSettingsEditor extends Component
         return ['ok' => true, 'revision' => $draft->revision];
     }
 
+    /**
+     * "Publish": saves the browser's draft, then publishes it (PublishSettings). Refused with the problems that
+     * block it (the draft stays saved), or when the draft can't be saved.
+     *
+     * @param  array<string, mixed>  $form
+     * @return array{ok: bool, version?: int, when?: string, who?: string, revision?: int, problems?: list<array{tab: string, field: ?string, message: string}>, message?: string}
+     */
+    #[Renderless]
+    public function publish(array $form, int $revision): array
+    {
+        $this->authorize('publish', SiteSettingsVersion::class);
+
+        $saved = $this->save($form, $revision);
+        if (! $saved['ok']) {
+            return $saved;
+        }
+
+        try {
+            $published = app(PublishSettings::class)->handle($this->user());
+        } catch (SettingsPublishBlocked $e) {
+            return ['ok' => false, 'revision' => $saved['revision'] ?? $revision, 'problems' => $e->problems];
+        }
+
+        return [
+            'ok' => true,
+            'version' => $published->version,
+            'when' => $published->published_at ? $this->when($published->published_at) : '',
+            'who' => $this->user()->name,
+            'revision' => 0,
+        ];
+    }
+
+    /**
+     * "Clear cache now" (History tab).
+     *
+     * @return array{ok: bool, message: string}
+     */
+    #[Renderless]
+    public function clearCache(): array
+    {
+        $this->authorize('publish', SiteSettingsVersion::class);
+        app(ClearSiteCache::class)->handle($this->user());
+
+        return ['ok' => true, 'message' => 'Cache cleared. Visitors now get the latest published settings.'];
+    }
+
     public function render(): View
     {
         $draft = SiteSettingsVersion::currentDraft();
@@ -170,6 +219,7 @@ class SiteSettingsEditor extends Component
                 'saved' => $form == $live ? null : $form,
                 'savedAt' => $draft->updated_at ? $this->when($draft->updated_at) : '',
                 'revision' => $draft->revision,
+                'nextVersion' => $draft->version,
                 'published' => [
                     'version' => $published->version ?? 0,
                     'when' => $published?->published_at ? $this->when($published->published_at) : '',

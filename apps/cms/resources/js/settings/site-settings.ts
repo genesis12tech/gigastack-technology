@@ -22,6 +22,7 @@ export type SiteSettingsConfig = {
   saved: Draft | null;
   savedAt: string;
   revision: number;
+  nextVersion: number;
   published: { version: number; when: string; who: string };
   builtInPalettes: Palette[];
   owns: Owns;
@@ -101,6 +102,7 @@ export function siteSettings(cfg: SiteSettingsConfig) {
     saved: cfg.saved as Draft | null,
     savedAt: cfg.savedAt,
     revision: cfg.revision,
+    nextVersion: cfg.nextVersion,
     published: cfg.published,
     tab: 'theme',
     touched: {} as Record<string, boolean>,
@@ -781,6 +783,78 @@ export function siteSettings(cfg: SiteSettingsConfig) {
       this.openMenuId = null;
       this.pvOpen = null;
       this.toast(cfg.names[tab] + ' reset to the defaults in the draft.', () => { this.form = prev; });
+    },
+    /** The reference's Publish: check everything, confirm, then save and publish on the server. */
+    publish(this: Draft) {
+      this.showAll = true;
+      const v = this.validate();
+      this.markNav();
+      if (v.errs.length) {
+        this.showProblems();
+        return;
+      }
+      this.errorsShown = false;
+      const ch = this.changedTabs(this.live);
+      const n = this.nextVersion;
+      this.confirm({
+        title: 'Publish site settings?',
+        text: '<p>These changes go live on every page within a minute. The website cache is cleared automatically.</p><p><strong>Changed:</strong> ' + ch.map((g: string) => esc(cfg.names[g])).join(', ') + '</p>' + (v.warn.length ? '<div class="alert alert-warning"><div class="alert-body"><strong>Please check</strong><ul>' + v.warn.map((w: string) => '<li>' + esc(w) + '</li>').join('') + '</ul></div></div>' : ''),
+        ok: 'Publish v' + n,
+      }, async () => {
+        this.busy = true;
+        try {
+          const r = await this.$wire.publish(clone(this.form), this.revision);
+          if (!r.ok) {
+            if (r.revision !== undefined) {
+              this.revision = r.revision;
+              this.saved = clone(this.form);
+              this.savedAt = nowTime();
+            }
+            if (r.problems) {
+              this.problems = r.problems.map((p: { tab: string; field: string | null; message: string }) => ({
+                tab: p.tab,
+                key: p.field && !p.field.startsWith('menu.') ? p.field : undefined,
+                menu: p.field && p.field.startsWith('menu.') ? p.field.slice(5) : undefined,
+                msg: p.message,
+              }));
+              this.showProblems();
+            } else {
+              this.toast(r.message);
+            }
+            return;
+          }
+          this.live = clone(this.form);
+          this.saved = null;
+          this.revision = r.revision;
+          this.published = { version: r.version, when: r.when, who: r.who };
+          this.nextVersion = r.version + 1;
+          this.showAll = false;
+          this.touched = {};
+          this.markNav();
+          this.toast('Published v' + r.version + '. The website updates within a minute.');
+        } finally {
+          this.busy = false;
+        }
+      });
+    },
+    showProblems(this: Draft) {
+      this.errorsShown = true;
+      this.$nextTick(() => {
+        document.getElementById('errors')?.focus();
+        window.scrollTo(0, 0);
+      });
+    },
+    async clearCache(this: Draft, b: HTMLButtonElement) {
+      const label = b.lastChild as Text;
+      b.disabled = true;
+      label.textContent = ' Clearing…';
+      try {
+        const r = await this.$wire.clearCache();
+        this.toast(r.message);
+      } finally {
+        b.disabled = false;
+        label.textContent = ' Clear cache now';
+      }
     },
     discard(this: Draft) {
       this.confirm({ title: 'Discard the draft?', text: '<p>All unpublished changes in ' + this.changedTabs(this.live).length + ' section(s) will be lost. The live site isn’t affected.</p>', ok: 'Discard changes', danger: true }, async () => {

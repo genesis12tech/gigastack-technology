@@ -9,7 +9,7 @@
       <button class="btn btn-secondary" type="button" id="preview-toggle" x-bind:aria-pressed="previewing ? 'true' : 'false'" aria-controls="preview" x-on:click="togglePreview()"><x-icon name="panel-right" class="icon-sm" /> Preview</button>
       <button class="btn btn-secondary" type="button" id="discard" x-bind:hidden="! dirty()" hidden x-on:click="discard()">Discard draft</button>
       <button class="btn btn-secondary" type="button" id="save" x-bind:disabled="busy || ! dirty() || isSaved()" disabled x-on:click="save()">Save draft</button>
-      <button class="btn btn-primary" type="button" id="publish" x-bind:disabled="! dirty()" disabled>Publish</button>
+      <button class="btn btn-primary" type="button" id="publish" x-bind:disabled="busy || ! dirty()" disabled x-on:click="publish()">Publish</button>
     </div>
     <main class="cms-body ss-body">
       <div class="settings" x-bind:class="{ 'is-previewing': previewing }" id="settings">

@@ -3,6 +3,7 @@
 use App\Domain\Identity\Enums\Permission;
 use App\Domain\Identity\Enums\Role;
 use App\Domain\Identity\Enums\ThemePreference;
+use App\Domain\Settings\Models\SiteSettingsVersion;
 use App\Models\User;
 use Database\Seeders\RoleSeeder;
 use Database\Seeders\SettingsSeeder;
@@ -239,6 +240,41 @@ it('locks scripts, CSS and overrides for an Administrator without manage code', 
         ->assertNoAccessibilityIssues()
         ->screenshot(fullPage: true, filename: 'site-settings-'.$tab.'-locked-'.$theme->value);
 })->with(['integr', 'adv'])->with(ThemePreference::cases());
+
+it('publish shows the confirm and then the published state', function () {
+    $page = settingsTab('brand')->assertSee('Branding & typography');
+
+    $page->type('#b-name', 'Gigastack Labs')
+        ->click('#publish')
+        ->assertSeeIn('#dlg', 'Publish site settings?')
+        ->assertSeeIn('#dlg-text', 'Changed: Branding & typography')
+        ->assertSeeIn('#dlg-ok', 'Publish v2')
+        ->assertNoAccessibilityIssues()
+        ->click('#dlg-ok')
+        ->assertSee('Published v2. The website updates within a minute.')
+        ->assertSeeIn('#doc-status', 'Live · v2')
+        ->assertSeeIn('#save-text', 'Published')
+        ->assertSeeIn('#save-text', 'by Stephanie')
+        ->assertNoJavaScriptErrors();
+
+    expect(SiteSettingsVersion::currentPublished()->settings()->brand->name)->toBe('Gigastack Labs');
+});
+
+/** No axe check here: the preview shows the failing colours on purpose. */
+it('blocks publishing on failing contrast and lists the problem', function (ThemePreference $theme) {
+    $this->admin->forceFill(['theme' => $theme])->save();
+    $page = settingsTab('theme')->assertSee('Contrast check');
+
+    $page->type('#c-primary-hex', '#E0D4FF')
+        ->click('#publish')
+        ->assertVisible('#errors')
+        ->assertSeeIn('#errors', 'fails contrast')
+        ->assertMissing('#dlg:not([hidden])')
+        ->assertNoJavaScriptErrors()
+        ->screenshot(fullPage: true, filename: 'site-settings-publish-blocked-'.$theme->value);
+
+    expect(SiteSettingsVersion::currentPublished()->version)->toBe(1);
+})->with(ThemePreference::cases());
 
 it('saves the draft', function () {
     $page = settingsTab('brand')->assertSee('Branding & typography');
