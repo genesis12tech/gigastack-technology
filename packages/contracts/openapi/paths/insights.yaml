@@ -7,14 +7,25 @@ get:
     - bearerAuth: []
   x-abilities: ['content:read']
   x-cache-tags: ['insights']
+  parameters:
+    - $ref: ../components/parameters/IfNoneMatch.yaml
   responses:
     '200':
       description: OK
+      headers:
+        ETag:
+          $ref: ../components/headers/ETag.yaml
+        Cache-Control:
+          $ref: ../components/headers/CacheControl.yaml
       content:
         application/json:
           schema:
             $ref: ../components/schemas/InsightList.yaml
+    '304':
+      $ref: ../components/responses/NotModified.yaml
     '401':
       $ref: ../components/responses/Problem401.yaml
     '403':
       $ref: ../components/responses/Problem403.yaml
+    '404':
+      $ref: ../components/responses/Problem404.yaml

@@ -7,15 +7,24 @@ get:
     - bearerAuth: []
   x-abilities: ['content:read']
   x-cache-tags: [sitemap]
+  parameters:
+    - $ref: ../components/parameters/IfNoneMatch.yaml
   responses:
     '200':
       description: OK
+      headers:
+        ETag:
+          $ref: ../components/headers/ETag.yaml
+        Cache-Control:
+          $ref: ../components/headers/CacheControl.yaml
       content:
         application/json:
           schema:
             type: array
             items:
               $ref: ../components/schemas/SitemapEntry.yaml
+    '304':
+      $ref: ../components/responses/NotModified.yaml
     '401':
       $ref: ../components/responses/Problem401.yaml
     '403':

@@ -90,7 +90,17 @@ components:
         operation names its ability in `x-abilities` and its cache tags in `x-cache-tags`.
         401 = missing or invalid token; 403 = token lacks the required ability.
         GET /health is public.
+  headers:
+    ETag:
+      $ref: components/headers/ETag.yaml
+    CacheControl:
+      $ref: components/headers/CacheControl.yaml
+  parameters:
+    IfNoneMatch:
+      $ref: components/parameters/IfNoneMatch.yaml
   responses:
+    NotModified:
+      $ref: components/responses/NotModified.yaml
     Problem401:
       $ref: components/responses/Problem401.yaml
     Problem403:

@@ -14,13 +14,21 @@ get:
       schema:
         type: string
         enum: [home, about, contact]
+    - $ref: ../components/parameters/IfNoneMatch.yaml
   responses:
     '200':
       description: OK
+      headers:
+        ETag:
+          $ref: ../components/headers/ETag.yaml
+        Cache-Control:
+          $ref: ../components/headers/CacheControl.yaml
       content:
         application/json:
           schema:
             $ref: ../components/schemas/Page.yaml
+    '304':
+      $ref: ../components/responses/NotModified.yaml
     '401':
       $ref: ../components/responses/Problem401.yaml
     '403':

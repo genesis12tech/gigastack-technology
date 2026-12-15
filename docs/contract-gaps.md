@@ -8,7 +8,7 @@ For the product owner and the CMS (C) and web (W) phase engineers. A gap is a fi
 | --- | --- |
 | 1. Decisions needed from the product owner | 5 |
 | 1. Recorded gaps from controller rulings | 8 |
-| 1. Notes for the C and W phases | 3 |
+| 1. Notes for the C and W phases | 2 |
 | 2. CMS screen fields not covered by the spec | 21 |
 | 3. Website content with no CMS field (`x-cms: none`) | 49 |
 | 3. Untagged website fields no CMS field sets | 64 |
@@ -56,7 +56,6 @@ Raised by this gap analysis:
 
 | Phase | Topic | Note |
 | --- | --- | --- |
-| C, W | HTTP caching headers | The PRD says the CMS sends `ETag` and `Cache-Control: private, max-age=0` on reads, but no operation declares `ETag` or `Cache-Control` response headers or a `304 Not Modified` response. Declare them in the spec (and fixtures, if a 304 is tested) before the CMS implements conditional requests, or the contract tests cannot cover them. |
 | C | Duplicated schemas kept in step by hand | OpenAPI 3.0.3 cannot put `nullable` beside a `$ref`, so three pairs repeat a shape: `MediaNullable`/`Media`, `NavLinkNullable`/`NavLink` and `CtaBandOverride`/`Settings.footer.cta`. A change to one must be made to the other in the same PR; nothing checks it yet. |
 | W | Preview response union | `getPreview` returns a `oneOf` of 8 page schemas with no `discriminator`. The generated type is a plain union and the Zod schema tries each member, so the web preview route must pick the schema from the `{type}` path parameter it requested rather than infer it from the body. |
 
@@ -320,12 +319,3 @@ Rendered by the web app, not stored in the API. The W phase hardcodes these; the
 | Mobile sticky button (= hero primary button) and outcomes button (= hero primary) | sub-service pages |
 | Legal "On this page" list (built from `sections`) and insight "On this page" list (from heading blocks) | legal and insight pages |
 | Heading anchor ids | insight pages |
-
-## 7. Site settings values the contract can't carry yet (C7)
-
-The CMS stores these in the settings draft. The public `Settings` and `Navigation` payloads leave them out until the contract adds a field.
-
-| Value | Where the CMS keeps it | What the website does meanwhile |
-| --- | --- | --- |
-| `favicon.ico` (48×48, made from the PNG favicon) | `files.ico` | Uses the favicon image only |
-| Mega menu column count (2–4) | `menu[].cols` | Uses its own layout |
