@@ -1,0 +1,175 @@
+<?php
+
+namespace App\Livewire\Settings;
+
+use App\Domain\Settings\Actions\ResetSettingsTab;
+use App\Domain\Settings\Actions\SaveSettingsDraft;
+use App\Domain\Settings\ContrastCheck;
+use App\Domain\Settings\Data\SiteSettingsData;
+use App\Domain\Settings\Exceptions\StaleSettings;
+use App\Domain\Settings\Models\SiteSettingsVersion;
+use App\Domain\Settings\SettingsDefaults;
+use App\Domain\Settings\SettingsTab;
+use App\Models\User;
+use App\View\Components\Icon;
+use Carbon\CarbonInterface;
+use Illuminate\Contracts\View\View;
+use Illuminate\Support\Arr;
+use Illuminate\Validation\ValidationException;
+use Livewire\Attributes\Layout;
+use Livewire\Attributes\Renderless;
+use Livewire\Attributes\Title;
+use Livewire\Component;
+
+/**
+ * Site Settings (reference/cms site-settings, FR-C15, FR-C16). The draft is edited in the browser (the
+ * siteSettings Alpine component), so the preview and the checks update while you type; this component loads
+ * it and saves, resets and discards it. Saving keeps a draft even while it has problems, as the reference
+ * does: the field rules and the contrast check block publishing, not saving.
+ */
+#[Layout('components.layouts.admin', ['bare' => true])]
+#[Title('Site settings · Gigastack Technology CMS')]
+class SiteSettingsEditor extends Component
+{
+    /**
+     * The reference's NAME map: what the toasts, the publish summary and the problem list call each tab.
+     */
+    public const array NAMES = [
+        'theme' => 'Theme & colours', 'brand' => 'Branding & typography', 'header' => 'Header & navigation', 'footer' => 'Footer',
+        'home' => 'Homepage & layout', 'comp' => 'Buttons, forms & components', 'contact' => 'Contact & social', 'seo' => 'SEO & metadata',
+        'integr' => 'Integrations', 'status' => 'Site status, privacy & region', 'adv' => 'Advanced',
+    ];
+
+    public function mount(): void
+    {
+        $this->authorize('viewAny', SiteSettingsVersion::class);
+    }
+
+    /**
+     * Saves the browser's draft. Refused only when its shape is wrong (an unknown option, more than 7 menu
+     * items, …) or someone else saved since it was loaded.
+     *
+     * @param  array<string, mixed>  $form
+     * @return array{ok: bool, revision?: int, message?: string}
+     */
+    #[Renderless]
+    public function save(array $form, int $revision): array
+    {
+        $this->authorize('update', SiteSettingsVersion::class);
+
+        try {
+            $data = SiteSettingsData::validateAndCreate($this->keepFiles($form));
+            $draft = app(SaveSettingsDraft::class)->handle($data, $this->user(), $revision);
+        } catch (ValidationException $e) {
+            return ['ok' => false, 'message' => 'The draft couldn’t be saved: '.Arr::first(Arr::flatten($e->errors()))];
+        } catch (StaleSettings $e) {
+            return ['ok' => false, 'message' => $e->getMessage()];
+        }
+
+        return ['ok' => true, 'revision' => $draft->revision];
+    }
+
+    /**
+     * "Reset to default": the tab's part of the stored draft goes back to the defaults (logged), and the
+     * browser takes the same values.
+     *
+     * @return array{ok: bool, revision: int, defaults: array{values: array<string, mixed>, files: array<string, mixed>}}
+     */
+    #[Renderless]
+    public function resetTab(string $tab): array
+    {
+        $this->authorize('update', SiteSettingsVersion::class);
+        $settingsTab = SettingsTab::from($tab);
+        abort_if($settingsTab === SettingsTab::History, 404);
+
+        $draft = app(ResetSettingsTab::class)->handle($settingsTab, $this->user());
+        $defaults = SettingsDefaults::tab($settingsTab);
+
+        return ['ok' => true, 'revision' => $draft->revision, 'defaults' => ['values' => Arr::except($defaults, 'files'), 'files' => $defaults['files']]];
+    }
+
+    /**
+     * "Discard draft": the stored draft goes back to the live settings.
+     *
+     * @return array{ok: bool, revision?: int, message?: string}
+     */
+    #[Renderless]
+    public function discard(int $revision): array
+    {
+        $this->authorize('update', SiteSettingsVersion::class);
+
+        try {
+            $draft = app(SaveSettingsDraft::class)->handle($this->liveSettings(), $this->user(), $revision);
+        } catch (StaleSettings $e) {
+            return ['ok' => false, 'message' => $e->getMessage()];
+        }
+
+        return ['ok' => true, 'revision' => $draft->revision];
+    }
+
+    public function render(): View
+    {
+        $draft = SiteSettingsVersion::currentDraft();
+        $published = SiteSettingsVersion::currentPublished();
+        $form = $draft->settings()->toArray();
+        $live = $this->liveSettings()->toArray();
+
+        return view('livewire.settings.site-settings-editor', [
+            'config' => [
+                'form' => $form,
+                'live' => $live,
+                'saved' => $form == $live ? null : $form,
+                'savedAt' => $draft->updated_at ? $this->when($draft->updated_at) : '',
+                'revision' => $draft->revision,
+                'published' => [
+                    'version' => $published->version ?? 0,
+                    'when' => $published?->published_at ? $this->when($published->published_at) : '',
+                    'who' => $published?->createdBy->name ?? 'Gigastack Technology',
+                ],
+                'builtInPalettes' => SettingsDefaults::PALETTES,
+                'owns' => collect(SettingsTab::cases())->reject(fn (SettingsTab $t): bool => $t === SettingsTab::History)
+                    ->mapWithKeys(fn (SettingsTab $t): array => [$t->value => $t->owns()])->all(),
+                'names' => self::NAMES,
+                'icons' => Icon::PATHS,
+                'logo' => asset('images/cms/logo.png'),
+                'hero' => asset('images/cms/auth-bg.webp'),
+                'me' => $this->user()->name,
+                'website' => (string) config('cms.website_url'),
+            ],
+            'contrastRows' => ContrastCheck::rows($draft->settings()),
+            'canCode' => $this->user()->can('manageCode', SiteSettingsVersion::class),
+        ]);
+    }
+
+    /**
+     * Files are set through the media library (Task 6), never by the browser: the stored ones are kept.
+     *
+     * @param  array<string, mixed>  $form
+     * @return array<string, mixed>
+     */
+    private function keepFiles(array $form): array
+    {
+        $form['files'] = SiteSettingsVersion::currentDraft()->settings()->toArray()['files'];
+
+        return $form;
+    }
+
+    private function liveSettings(): SiteSettingsData
+    {
+        return SiteSettingsVersion::currentPublished()?->settings() ?? SettingsDefaults::draft();
+    }
+
+    /** "6 Nov, 11:20" in India, as the reference writes it. */
+    private function when(CarbonInterface $at): string
+    {
+        return $at->copy()->setTimezone((string) config('app.display_timezone'))->format('j M, H:i');
+    }
+
+    private function user(): User
+    {
+        $user = auth()->user();
+        assert($user instanceof User);
+
+        return $user;
+    }
+}

@@ -2,6 +2,8 @@
 | The admin shell's scripts, ported from reference/cms.
 */
 
+import { siteSettings } from './settings/site-settings.ts';
+
 const THEME_KEY = 'gigastack-technology-theme';
 const root = document.documentElement;
 const systemDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
@@ -266,6 +268,9 @@ function registerComponents(Alpine) {
             this.select(this.names[(index + step + this.names.length) % this.names.length]);
         },
     }));
+
+    /* Site Settings (resources/views/livewire/settings): the reference screen's script. */
+    Alpine.data('siteSettings', siteSettings);
 }
 
 if (window.Alpine) {

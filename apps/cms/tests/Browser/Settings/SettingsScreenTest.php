@@ -1,0 +1,89 @@
+<?php
+
+use App\Domain\Identity\Enums\Role;
+use App\Domain\Identity\Enums\ThemePreference;
+use App\Models\User;
+use Database\Seeders\RoleSeeder;
+use Database\Seeders\SettingsSeeder;
+
+/**
+ * C7 in a real browser: reference/cms site-settings. The draft lives in the page while you type, so the
+ * preview and the contrast table follow each change without a request to the server.
+ */
+/** Pest drops the #fragment from visit(), so the tab is opened the way the sidebar opens it: by the hash. */
+function settingsTab(string $tab): mixed
+{
+    $page = visit('/settings')->resize(1440, 1024);
+    $page->script("location.hash = '#".$tab."'");
+
+    return $page->assertVisible('#sec-'.$tab);
+}
+
+beforeEach(function () {
+    $this->seed([RoleSeeder::class, SettingsSeeder::class]);
+    $this->admin = tap(User::factory()->create(['name' => 'Stephanie']), fn (User $user) => $user->assignRole(Role::Administrator->value));
+    $this->actingAs($this->admin);
+});
+
+it('updates the preview and the contrast table when Primary changes, without a request', function () {
+    $page = settingsTab('theme')->assertSee('Contrast check');
+    $page->script('window.__livewire = []; const f = window.fetch; window.fetch = (...a) => { const u = String(a[0]?.url ?? a[0]); if (u.includes("livewire")) { window.__livewire.push(u) } return f(...a) }');
+
+    $page->type('#c-primary-hex', '#E0D4FF')
+        ->assertSeeIn('#contrast', 'Fails')
+        ->assertSeeIn('#doc-status', 'Draft · 1 section changed')
+        ->assertSeeIn('#pv-chip', 'Showing your draft — not live yet');
+
+    expect($page->script('getComputedStyle(document.getElementById("pv")).getPropertyValue("--pv-primary").trim()'))->toBe('#E0D4FF')
+        ->and($page->script('window.__livewire'))->toBe([]);
+});
+
+/* The reference lays each size's radio over its label (.seg-opt input{inset:0}), so the tests pick the radio. */
+it('sizes the preview at 1280, 768 and 390 px', function () {
+    $page = settingsTab('theme')->assertSee('Contrast check');
+
+    expect($page->script('document.getElementById("pv-viewport").style.width'))->toBe('1280px');
+    $page->radio('pv-dev', 'tablet');
+    expect($page->script('document.getElementById("pv-viewport").style.width'))->toBe('768px');
+    $page->radio('pv-dev', 'mobile');
+    expect($page->script('document.getElementById("pv-viewport").style.width'))->toBe('390px')
+        ->and($page->script('document.getElementById("pv-size").textContent'))->toStartWith('390 px · shown at');
+});
+
+it('applies a palette and undoes it', function () {
+    $page = settingsTab('theme')->assertSee('High contrast');
+
+    $page->click('High contrast')->assertSee('Palette “High contrast” applied to the draft.')
+        ->assertValue('#c-primary-hex', '#7400BD')
+        ->click('.toast-undo')
+        ->assertValue('#c-primary-hex', '#9601EF')
+        ->assertSeeIn('#doc-status', 'Live · v1');
+});
+
+it('lays out the info note as an info alert, not as a lead note', function () {
+    $page = settingsTab('theme')->assertSee('Need a different colour for one component');
+
+    $note = "getComputedStyle(document.querySelector('#sec-theme .alert.note'))";
+    expect($page->script($note.'.flexDirection'))->toBe('row')
+        ->and($page->script($note.'.borderTopColor'))->toBe($page->script("getComputedStyle(document.documentElement).getPropertyValue('--color-info-border').trim() && getComputedStyle(Object.assign(document.body.appendChild(document.createElement('i')), {style: 'border:1px solid var(--color-info-border)'})).borderTopColor"));
+});
+
+it('saves the draft', function () {
+    $page = settingsTab('brand')->assertSee('Branding & typography');
+
+    $page->type('#b-name', 'Gigastack')
+        ->click('Save draft')
+        ->assertSee('Draft saved. Only CMS users can see it in the preview.')
+        ->assertSeeIn('#save-text', 'Draft saved');
+});
+
+it('matches the reference tabs', function (string $tab, ThemePreference $theme) {
+    $this->admin->forceFill(['theme' => $theme])->save();
+
+    settingsTab($tab)
+        ->assertTitle('Site settings · Gigastack Technology CMS')
+        ->assertVisible('#sec-'.$tab)
+        ->assertNoJavaScriptErrors()
+        ->assertNoAccessibilityIssues()
+        ->screenshot(fullPage: true, filename: 'site-settings-'.$tab.'-'.$theme->value);
+})->with(['theme', 'brand', 'comp', 'contact', 'status'])->with(ThemePreference::cases());

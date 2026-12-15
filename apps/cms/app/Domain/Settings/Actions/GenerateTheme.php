@@ -34,8 +34,8 @@ final class GenerateTheme
         foreach (['light', 'dark', 'scale'] as $part) {
             foreach ($fixture['derived'][$part] as $token => $spec) {
                 $values = array_map(fn (array $stop): string => isset($stop['onColour'])
-                    ? self::onColour(self::shade($input, $stop['onColour'], $fixture['achromatic']), $fixture['white'], $fixture['ink'])
-                    : self::shade($input, $stop, $fixture['achromatic']), $spec['stops']);
+                    ? self::onColour(self::shade($input, self::stop($stop['onColour']), $fixture['achromatic']), $fixture['white'], $fixture['ink'])
+                    : self::shade($input, self::stop($stop), $fixture['achromatic']), $spec['stops']);
 
                 $theme[$part][$token] = (string) preg_replace_callback('/\{(\d+)\}/', fn (array $m): string => $values[(int) $m[1]], $spec['template']);
             }
@@ -74,6 +74,22 @@ final class GenerateTheme
             'c' => $achromatic ? 0.0 : max(0.0, $base['c'] + $stop['dC']),
             'h' => $achromatic ? 0.0 : Oklch::normalizeHue(($base['h'] ?? 0.0) + $stop['dH']),
         ]);
+    }
+
+    /**
+     * One stop as decoded from theme-fixture.json, where whole-number offsets arrive as ints.
+     *
+     * @param  array<string, mixed>  $raw
+     * @return Stop
+     */
+    private static function stop(array $raw): array
+    {
+        return [
+            'from' => is_string($raw['from'] ?? null) ? $raw['from'] : 'primary',
+            'dL' => is_numeric($raw['dL'] ?? null) ? (float) $raw['dL'] : 0.0,
+            'dC' => is_numeric($raw['dC'] ?? null) ? (float) $raw['dC'] : 0.0,
+            'dH' => is_numeric($raw['dH'] ?? null) ? (float) $raw['dH'] : 0.0,
+        ];
     }
 
     /**

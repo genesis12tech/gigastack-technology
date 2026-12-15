@@ -84,6 +84,8 @@ function routeMatrix(): array
         // Open to everyone: without a valid signature it shows the expired message.
         'GET invite/{user}' => ['GET', '/invite/'.MATRIX_USER_ID, [], array_fill_keys(ACTORS, [200, null])],
         'GET users/{user}' => ['GET', '/users/'.MATRIX_USER_ID, [], $admin(200)],
+        // C7: Site Settings.
+        'GET settings' => ['GET', '/settings', [], $admin(200)],
         // Unsigned, so refused for everyone; FR-C14 tests follow a signed link.
         'GET email/verify/{id}/{hash}' => ['GET', '/email/verify/'.MATRIX_USER_ID.'/'.sha1('x'), [], array_fill_keys(ACTORS, [403, null])],
         'GET leads/export' => ['GET', '/leads/export', [], $leads(200)],

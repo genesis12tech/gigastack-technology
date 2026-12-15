@@ -86,11 +86,13 @@ final class ContrastCheck
             $rows[] = ['label' => 'Announcement bar text', 'fg' => self::WHITE, 'bg' => $c['primary'], 'min' => 4.5, 'note' => null];
         }
 
-        return array_map(function (array $row): array {
+        $checked = [];
+        foreach ($rows as $row) {
             $ratio = self::ratio($row['fg'], $row['bg']);
+            $checked[] = [...$row, 'ratio' => round($ratio, 2), 'ok' => $ratio >= $row['min']];
+        }
 
-            return [...$row, 'ratio' => round($ratio, 2), 'ok' => $ratio >= $row['min']];
-        }, $rows);
+        return $checked;
     }
 
     public static function ratio(string $a, string $b): float
