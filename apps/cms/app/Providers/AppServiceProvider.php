@@ -28,6 +28,7 @@ use App\Domain\Settings\Policies\SiteSettingsPolicy;
 use App\Http\Middleware\EnsureUserIsEnabled;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Livewire\Livewire;
@@ -50,6 +51,9 @@ class AppServiceProvider extends ServiceProvider
     {
         // Livewire update requests run these again, so a user disabled mid-session is signed out there too.
         Livewire::addPersistentMiddleware([EnsureUserIsEnabled::class]);
+
+        // The API returns the contract's bare arrays and objects, never a `data` envelope.
+        JsonResource::withoutWrapping();
 
         // Policies live in their domain areas, where Laravel does not look for them.
         foreach ([

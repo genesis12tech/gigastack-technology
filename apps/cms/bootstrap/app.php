@@ -1,6 +1,7 @@
 <?php
 
 use App\Domain\Identity\Enums\Area;
+use App\Http\Middleware\CachePublishedRead;
 use App\Http\Problem;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
@@ -29,6 +30,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'abilities' => CheckAbilities::class,
             'ability' => CheckForAnyAbility::class,
+            'cache.read' => CachePublishedRead::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
