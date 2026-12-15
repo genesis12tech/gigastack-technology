@@ -35,6 +35,12 @@ return new class extends Migration
 
     public function down(): void
     {
+        // MySQL drops the index it made for the lead_id foreign key once the unique index can serve it; put it back
+        // (under its original name) first, or the unique index cannot be dropped.
+        if (! Schema::hasIndex('lead_notes', 'lead_notes_lead_id_foreign')) {
+            Schema::table('lead_notes', fn (Blueprint $table) => $table->index('lead_id', 'lead_notes_lead_id_foreign'));
+        }
+
         Schema::table('lead_notes', function (Blueprint $table) {
             $table->dropUnique(['lead_id', 'client_key']);
             $table->dropColumn('client_key');
