@@ -14,6 +14,7 @@ use App\Domain\Content\Policies\LegalPagePolicy;
 use App\Domain\Content\Policies\PagePolicy;
 use App\Domain\Content\Policies\ServicePolicy;
 use App\Domain\Content\Policies\SubServicePolicy;
+use App\Domain\Identity\Models\ApiClient;
 use App\Domain\Identity\Policies\UserPolicy;
 use App\Domain\Leads\Models\Lead;
 use App\Domain\Leads\Models\LeadNote;
@@ -82,6 +83,7 @@ class AppServiceProvider extends ServiceProvider
             'media-asset' => MediaAsset::class,
             'lead' => Lead::class,
             'site-settings' => SiteSettingsVersion::class,
+            'api-client' => ApiClient::class,
         ]);
     }
 }
