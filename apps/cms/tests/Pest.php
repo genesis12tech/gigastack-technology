@@ -6,6 +6,7 @@ use Tests\TestCase;
 require_once __DIR__.'/Support/Fixtures.php';
 require_once __DIR__.'/Support/LiveSite.php';
 require_once __DIR__.'/Support/Media.php';
+require_once __DIR__.'/Support/Leads.php';
 
 /*
 | Feature, Contract and Browser tests boot the application and run against MySQL 8.4 locally,

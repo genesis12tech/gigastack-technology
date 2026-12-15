@@ -15,7 +15,7 @@ use LogicException;
 /**
  * A note on a lead (FR-C12). Append-only: a note is never changed or deleted on its own.
  */
-#[Fillable(['lead_id', 'user_id', 'body'])]
+#[Fillable(['lead_id', 'user_id', 'body', 'client_key'])]
 #[UseFactory(LeadNoteFactory::class)]
 class LeadNote extends Model
 {

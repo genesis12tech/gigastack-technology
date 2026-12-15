@@ -2,10 +2,10 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Domain\Identity\Enums\Role;
 use App\Domain\Identity\Enums\ThemePreference;
 use Database\Factories\UserFactory;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -16,15 +16,19 @@ use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
 
 /**
- * A CMS user. Disabled users cannot sign in; there is no self-service registration or reset.
+ * A CMS user. Disabled users cannot sign in; there is no self-service registration or reset. A changed
+ * email address is sent a verification link (MustVerifyEmail); signing in does not wait for it.
  *
  * @property Carbon|null $disabled_at
  * @property Carbon|null $last_sign_in_at
+ * @property Carbon|null $invited_at
+ * @property int|null $invited_by
+ * @property Carbon|null $invite_accepted_at
  * @property ThemePreference|null $theme
  */
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
-class User extends Authenticatable
+class User extends Authenticatable implements MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */
     use HasApiTokens, HasFactory, HasRoles, Notifiable;
@@ -40,6 +44,8 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'disabled_at' => 'datetime',
             'last_sign_in_at' => 'datetime',
+            'invited_at' => 'datetime',
+            'invite_accepted_at' => 'datetime',
             'theme' => ThemePreference::class,
             'password' => 'hashed',
         ];
@@ -66,6 +72,14 @@ class User extends Authenticatable
         $last = count($names) > 1 ? $names[count($names) - 1] : '';
 
         return mb_strtoupper(mb_substr($first, 0, 1).mb_substr($last, 0, 1));
+    }
+
+    /**
+     * Invited and not yet accepted: listed as Invited, and adding the same email sends a fresh invite.
+     */
+    public function invitePending(): bool
+    {
+        return $this->invited_at !== null && $this->invite_accepted_at === null;
     }
 
     /**
