@@ -42,7 +42,7 @@
   - A test checks that every value shared by tokens/fixtures and `SS_DATA.defaults` agrees, so a mismatch fails loudly instead of being chosen silently.
 - **Existing rows:**
   - Today's `site_settings_versions` rows hold the getSettings fixture (contract shape). The migration marks the newest row `published` and the rest `archived`.
-  - `SiteSettingsData::fromStored()` reads either shape. Contract-shaped data is mapped by `LegacySettings::toDraft()` (the inverse of `BuildPublicSettings`).
+  - `SiteSettingsData::readStored()` reads either shape. Contract-shaped data is mapped by `LegacySettings::toDraft()` (the inverse of `BuildPublicSettings`).
   - The seeder now writes the defaults in draft shape plus their `public` payload.
 - **Contrast:**
   - The rows are the reference's `contrastRows()`, verbatim:
@@ -129,7 +129,7 @@
 ## Review Focus
 1. **Code tabs by API.** A user without `manage code` sends a crafted Livewire update to `form.integr.head` or `form.adv.css`, or to a restore, import or reset of those tabs. The server must refuse the write, not just hide the tab. (Task 7 test: "a non-code Administrator can't change scripts or CSS through any action".)
 2. **Concurrent drafts.** Two Administrators save at once. There must stay exactly one draft row and no lost update. (Task 1 tests: "a second draft is never created" with a unique status guard, and "a stale save is refused".)
-3. **Versions from older shapes.** A restored version or an imported file lacks a key added later. Missing keys must fall back to defaults instead of failing. (Task 1 test: "fromStored fills missing keys from defaults"; Task 9 test: "restoring a legacy contract-shaped version works".)
+3. **Versions from older shapes.** A restored version or an imported file lacks a key added later. Missing keys must fall back to defaults instead of failing. (Task 1 test: "readStored fills missing keys from defaults"; Task 9 test: "restoring a legacy contract-shaped version works".)
 4. **Publish halfway.** Publish fails after the redirect swap (for example, contract validation throws). Nothing must change: the published row, redirects and draft all stay as they were. (Task 8 test: "publish is all-or-nothing".)
 5. **Uploads by content.** An upload is renamed `.png` but is an SVG with a script, or an MP4 header is truncated. It must be rejected by its content, without a crash. (Task 6 tests: "a renamed SVG is checked as SVG" and "a truncated MP4 is refused with the length message, not a 500".)
 
@@ -171,7 +171,7 @@
       - hero overlay 0–70;
       - menu ≤ 7 items and ≤ 12 children each, footer columns ≤ 4;
       - hex pattern on every colour; analytics id patterns from Settings.yaml.
-  - `SiteSettingsData::fromStored(array $data): self`: deep-merges onto `SettingsDefaults::draft()`. Contract-shaped input (has `brand.colors`) goes through `LegacySettings::toDraft()` first.
+  - `SiteSettingsData::readStored(array $data): self`: deep-merges onto `SettingsDefaults::draft()`. Contract-shaped input (has `brand.colors`) goes through `LegacySettings::toDraft()` first.
   - `SettingsDefaults::draft(): SiteSettingsData` and `SettingsDefaults::tab(SettingsTab $tab): array`.
   - `SiteSettingsVersion::currentDraft(): self`: returns the draft row. If there is none, it creates one with `draft_key='draft'` from the published row's data, using insert-or-select on the unique key, so a race yields one row.
   - `SaveSettingsDraft::handle(SiteSettingsData $data, User $by, CarbonImmutable $seenUpdatedAt): SiteSettingsVersion`. It throws `StaleSettings` when the row's `updated_at` differs, and logs the changed paths (code values redacted).
@@ -181,7 +181,7 @@
     - 'colour defaults come from tokens.json'
     - 'copy defaults come from the fixtures' (brand name, tagline, contact email, SEO title, footer description)
     - 'tokens, fixtures and the reference defaults agree on every shared value' (reads `SS_DATA.defaults` from a JSON copy of the reference defaults, `tests/Fixtures/settings/reference-defaults.json`, extracted once and committed)
-    - 'fromStored fills missing keys from defaults'
+    - 'readStored fills missing keys from defaults'
     - 'a contract-shaped row maps to the draft shape'
   - `SettingsStorageTest`:
     - 'the migration marks the newest row published'
@@ -491,7 +491,7 @@
 
 **Interfaces:**
 - **Produces:**
-  - `RestoreSettingsVersion::handle(SiteSettingsVersion $version, User $by): SiteSettingsVersion` (the draft). It goes through `SiteSettingsData::fromStored`, so legacy and older rows work. A non-code user restoring a version whose code fields differ from the draft keeps the draft's code fields, and the result says so with the reference's restore toast.
+  - `RestoreSettingsVersion::handle(SiteSettingsVersion $version, User $by): SiteSettingsVersion` (the draft). It goes through `SiteSettingsData::readStored`, so legacy and older rows work. A non-code user restoring a version whose code fields differ from the draft keeps the draft's code fields, and the result says so with the reference's restore toast.
   - `ExportSettings::handle(bool $includeDraft): array` (the export document).
   - `ImportSettings::handle(string $json, User $by): SiteSettingsVersion` (the draft). It throws `SettingsImportFailed` with the "New copy" messages.
 - [ ] **Step 1: Write the failing tests.**

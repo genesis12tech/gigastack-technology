@@ -1,0 +1,306 @@
+{
+  "theme": {
+    "palette": "spectrum",
+    "primary": "#9601EF",
+    "secondary": "#05C6FB",
+    "accent": "#FB049B",
+    "page": "#F5F7FB",
+    "surface": "#FFFFFF",
+    "text": "#141421",
+    "muted": "#60636F",
+    "dark": "light"
+  },
+  "brand": {
+    "name": "Gigastack Technology",
+    "tagline": "Innovate. Create. Elevate.",
+    "headFont": "Sora",
+    "bodyFont": "Manrope",
+    "base": "16",
+    "scale": "1.25",
+    "headWeight": "700",
+    "radius": "soft",
+    "shadow": "subtle",
+    "density": "comfortable",
+    "h1d": "56",
+    "h1t": "44",
+    "h1m": "34",
+    "bodyd": "16",
+    "bodyt": "16",
+    "bodym": "15"
+  },
+  "header": {
+    "layout": "left",
+    "sticky": true,
+    "transparent": false,
+    "height": "72",
+    "ctaLabel": "Discuss a Project",
+    "ctaLink": "/contact",
+    "ctaStyle": "solid",
+    "mobile": "drawer",
+    "mobileContact": true,
+    "announce": false,
+    "announceText": "Now booking projects for January 2027.",
+    "announceLink": "/contact",
+    "announceStyle": "gradient",
+    "announceDismiss": true,
+    "announceStart": "",
+    "announceEnd": ""
+  },
+  "menu": [
+    {
+      "id": "m1",
+      "label": "Services",
+      "url": "/services",
+      "visible": true,
+      "newTab": false,
+      "display": "mega",
+      "cols": "3",
+      "children": [
+        {
+          "id": "m11",
+          "label": "Web Design",
+          "url": "/services/web-design",
+          "visible": true,
+          "newTab": false,
+          "desc": "Websites people understand in seconds"
+        },
+        {
+          "id": "m12",
+          "label": "Web Development",
+          "url": "/services/web-development",
+          "visible": true,
+          "newTab": false,
+          "desc": "Fast, secure builds you own"
+        },
+        {
+          "id": "m13",
+          "label": "Digital Marketing",
+          "url": "/services/digital-marketing",
+          "visible": true,
+          "newTab": false,
+          "desc": "Measured in qualified enquiries"
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "label": "Case Studies",
+      "url": "/case-studies",
+      "visible": true,
+      "newTab": false,
+      "display": "link",
+      "cols": "3",
+      "children": []
+    },
+    {
+      "id": "m3",
+      "label": "Insights",
+      "url": "/insights",
+      "visible": true,
+      "newTab": false,
+      "display": "link",
+      "cols": "3",
+      "children": []
+    },
+    {
+      "id": "m4",
+      "label": "About Us",
+      "url": "/about",
+      "visible": true,
+      "newTab": false,
+      "display": "link",
+      "cols": "3",
+      "children": []
+    },
+    {
+      "id": "m5",
+      "label": "Contact Us",
+      "url": "/contact",
+      "visible": true,
+      "newTab": false,
+      "display": "link",
+      "cols": "3",
+      "children": []
+    }
+  ],
+  "footer": {
+    "layout": "columns",
+    "bg": "dark",
+    "desc": "Web design, development and digital marketing for growing B2B teams and startups in Kolkata.",
+    "cols": [
+      {
+        "id": "f1",
+        "heading": "Services",
+        "links": [
+          {
+            "label": "Web Design",
+            "url": "/services/web-design"
+          },
+          {
+            "label": "Web Development",
+            "url": "/services/web-development"
+          },
+          {
+            "label": "Digital Marketing",
+            "url": "/services/digital-marketing"
+          }
+        ]
+      },
+      {
+        "id": "f2",
+        "heading": "Company",
+        "links": [
+          {
+            "label": "About Us",
+            "url": "/about"
+          },
+          {
+            "label": "Case Studies",
+            "url": "/case-studies"
+          },
+          {
+            "label": "Insights",
+            "url": "/insights"
+          },
+          {
+            "label": "Contact Us",
+            "url": "/contact"
+          }
+        ]
+      }
+    ],
+    "contactCol": true,
+    "social": true,
+    "copyright": "© {year} Gigastack Technology Pvt Ltd. All rights reserved.",
+    "privacy": true,
+    "terms": true,
+    "cookies": false,
+    "newsletter": false,
+    "newsHeading": "Short, useful notes on websites that win enquiries.",
+    "ctaBand": true,
+    "ctaHeading": "Have a project in mind?",
+    "ctaButton": "Discuss a Project",
+    "backTop": true
+  },
+  "home": {
+    "heroBg": "image",
+    "overlay": "0",
+    "heroColour": "wash",
+    "container": "1280",
+    "space": "m",
+    "banner": "wash",
+    "sections": [
+      {
+        "key": "services",
+        "label": "Services",
+        "visible": true,
+        "bg": "default"
+      },
+      {
+        "key": "process",
+        "label": "How we work",
+        "visible": true,
+        "bg": "sunken"
+      },
+      {
+        "key": "work",
+        "label": "Selected work",
+        "visible": true,
+        "bg": "default"
+      },
+      {
+        "key": "insights",
+        "label": "Latest insights",
+        "visible": true,
+        "bg": "sunken"
+      }
+    ]
+  },
+  "comp": {
+    "btnStyle": "solid",
+    "btnSize": "default",
+    "btnHover": "darken",
+    "btnRadius": "theme",
+    "inputStyle": "outline",
+    "labelPos": "above",
+    "success": "Your enquiry was received. We reply by email, usually with a few questions.",
+    "error": "Something went wrong and your enquiry wasn’t sent. Please try again.",
+    "required": "This field is required.",
+    "whatsapp": true,
+    "backTop": true,
+    "modalWidth": "560",
+    "tooltip": "dark"
+  },
+  "contact": {
+    "company": "Gigastack Technology Pvt Ltd",
+    "email": "hello@gigastacktechnology.in",
+    "phone": "+91 98300 00000",
+    "whatsapp": "+91 98300 00000",
+    "address": "Salt Lake Sector V, Kolkata, West Bengal 700091",
+    "hours": "Mon–Fri, 10:00–18:30",
+    "map": "",
+    "linkedin": "https://www.linkedin.com/company/gigastacktechnology",
+    "instagram": "https://www.instagram.com/gigastacktechnology",
+    "facebook": "",
+    "x": "",
+    "youtube": ""
+  },
+  "seo": {
+    "pattern": "{page} | Gigastack Technology",
+    "title": "Gigastack Technology — web design, development and marketing",
+    "desc": "We design, build and grow websites that explain what you do, prove you can deliver and turn the right visitors into enquiries.",
+    "og": true,
+    "card": "summary_large_image",
+    "index": true,
+    "sitemap": true,
+    "orgType": "ProfessionalService",
+    "legal": "Gigastack Technology Pvt Ltd",
+    "h404": "This page isn’t available",
+    "t404": "The address may be wrong, or the page is no longer published.",
+    "redirects": [
+      {
+        "from": "/our-services",
+        "to": "/services",
+        "type": "301"
+      },
+      {
+        "from": "/blog",
+        "to": "/insights",
+        "type": "301"
+      }
+    ]
+  },
+  "integr": {
+    "ga": "G-7QX2LM4K9P",
+    "gtm": "",
+    "gsc": "",
+    "bing": "",
+    "pixel": "",
+    "consentGate": true,
+    "head": "",
+    "body": ""
+  },
+  "status": {
+    "maint": false,
+    "maintMsg": "We’re making a few improvements. Back shortly — for anything urgent, email hello@gigastacktechnology.in.",
+    "maintUntil": "",
+    "cookie": true,
+    "cookieMsg": "We use essential cookies to run this site, and analytics cookies only if you allow them.",
+    "cookieStyle": "bar",
+    "cAnalytics": true,
+    "cMarketing": false,
+    "lang": "en-IN",
+    "tz": "Asia/Kolkata",
+    "date": "d M Y",
+    "time": "24",
+    "motion": true,
+    "underline": true
+  },
+  "adv": {
+    "css": "",
+    "oHeader": "",
+    "oFooter": "",
+    "oLink": "",
+    "oCard": ""
+  }
+}

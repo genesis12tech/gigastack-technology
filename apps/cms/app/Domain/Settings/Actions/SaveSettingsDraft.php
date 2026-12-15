@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Domain\Settings\Actions;
+
+use App\Domain\Settings\Data\SiteSettingsData;
+use App\Domain\Settings\Exceptions\StaleSettings;
+use App\Domain\Settings\Models\SiteSettingsVersion;
+use App\Domain\Settings\SettingsChanges;
+use App\Models\User;
+use Illuminate\Support\Facades\DB;
+
+/**
+ * Saves the whole settings draft (FR-C15). A draft with problems still saves; they block publishing.
+ * The save is refused when someone else saved since this person loaded the draft (revision).
+ */
+final class SaveSettingsDraft
+{
+    public function handle(SiteSettingsData $data, User $by, int $seenRevision): SiteSettingsVersion
+    {
+        return DB::transaction(function () use ($data, $by, $seenRevision): SiteSettingsVersion {
+            $draft = SiteSettingsVersion::query()->lockForUpdate()->findOrFail(SiteSettingsVersion::currentDraft()->id);
+            if ($draft->revision !== $seenRevision) {
+                throw new StaleSettings;
+            }
+
+            $changes = SettingsChanges::between($draft->settings()->toArray(), $data->toArray());
+            $draft->update(['data' => $data->toArray(), 'revision' => $draft->revision + 1]);
+
+            if ($changes !== []) {
+                activity('settings')->performedOn($draft)->causedBy($by)->event('saved')
+                    ->withProperties(['changes' => $changes])
+                    ->log('Draft saved by '.$by->name.' · '.count($changes).' '.(count($changes) === 1 ? 'change' : 'changes'));
+            }
+
+            return $draft;
+        });
+    }
+}
