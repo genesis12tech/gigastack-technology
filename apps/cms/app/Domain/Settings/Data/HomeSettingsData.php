@@ -12,13 +12,16 @@ use Spatie\LaravelData\Data;
  */
 final class HomeSettingsData extends Data
 {
+    /** Empty, or an https link to an .mp4 file. */
+    public const string VIDEO_LINK = '~^(https://[^\s]+\.mp4([?#][^\s]*)?)?$~i';
+
     /**
      * @param  list<HomeSectionData>  $sections
      */
     public function __construct(
         #[V\In(['image', 'video', 'wash', 'dark'])]
         public string $heroBg,
-        #[RequiredKey]
+        #[RequiredKey, V\Regex(self::VIDEO_LINK)]
         public string $video,
         #[V\Between(0, 70)]
         public int $overlay,
@@ -33,4 +36,12 @@ final class HomeSettingsData extends Data
         #[RequiredKey, DataCollectionOf(HomeSectionData::class)]
         public array $sections,
     ) {}
+
+    /**
+     * @return array<string, string>
+     */
+    public static function messages(): array
+    {
+        return ['video.regex' => 'Paste an https link to an .mp4 file.'];
+    }
 }

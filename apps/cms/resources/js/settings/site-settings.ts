@@ -36,7 +36,12 @@ const COLOURS = ['primary', 'secondary', 'accent', 'page', 'surface', 'text', 'm
 const TAB_KEY = 'gigastack-technology-ss-tab';
 const PREVIEW_KEY = 'gigastack-technology-ss-pv';
 
+/** Upload tile id => draft.files key, and each slot's size limit in MB (as SettingsUploadSlot). */
+const UPKEY: Record<string, string> = { 'up-logo': 'logo', 'up-logo-alt': 'logoAlt', 'up-logo-foot': 'logoFoot', 'up-fav': 'fav', 'up-touch': 'touch', 'up-hero': 'hero', 'up-og': 'og', 'up-video': 'videoFile' };
+const UPLIMIT: Record<string, number> = { logo: 2, logoAlt: 2, logoFoot: 2, fav: 2, touch: 2, hero: 5, og: 5, videoFile: 8 };
+
 const RULES: Record<string, (v: string, d: Draft) => string> = {
+  'home.video': v => v && !/^https:\/\/\S+\.mp4([?#]\S*)?$/i.test(v) ? 'Paste an https link to an .mp4 file.' : '',
   'contact.email': v => v && !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v) ? 'Use a valid email, e.g. hello@company.com' : '',
   'contact.phone': v => v && !/^\+?[0-9 ()-]{7,20}$/.test(v) ? 'Use digits, spaces and an optional + only' : '',
   'contact.whatsapp': v => v && !/^\+[0-9 ]{7,20}$/.test(v) ? 'Start with + and the country code, e.g. +91 98300 00000' : '',
@@ -141,6 +146,8 @@ export function siteSettings(cfg: SiteSettingsConfig) {
         }
       });
       this.$root.addEventListener('focusout', (e: FocusEvent) => this.touch(e.target as HTMLElement));
+      this.$root.addEventListener('click', (e: Event) => this.uploadClick(e));
+      this.$root.addEventListener('change', (e: Event) => this.uploadChange(e));
       this.$nextTick(() => {
         this.markNav();
         this.refresh();
@@ -205,6 +212,83 @@ export function siteSettings(cfg: SiteSettingsConfig) {
     fileUrl(this: Draft, k: string): string {
       const f = get(this.form, 'files.' + k) as { url?: string } | null;
       return f?.url ? mediaUrl(f.url, cfg.website) : '';
+    },
+    /** The uploaded hero video's file name. */
+    videoName(this: Draft): string {
+      const f = this.form.files.videoFile as { url?: string } | null;
+      return f?.url ? decodeURIComponent(f.url.split('/').pop() || '') : '';
+    },
+    /* The reference's upload tiles: Upload opens the file picker, Remove clears the draft's file (with Undo). */
+    uploadClick(this: Draft, e: Event) {
+      const t = e.target as HTMLElement;
+      const up = t.closest<HTMLElement>('[data-up]');
+      if (up) {
+        this.$root.querySelector<HTMLInputElement>('[data-up-file="' + up.dataset.up + '"]')?.click();
+        return;
+      }
+      const rm = t.closest<HTMLElement>('[data-up-remove]');
+      if (!rm) {
+        return;
+      }
+      const key = UPKEY[rm.dataset.upRemove as string], files = this.form.files, prev = clone(files[key]), prevIco = clone(files.ico);
+      files[key] = null;
+      if (key === 'fav') {
+        files.ico = null;
+      }
+      this.toast(key === 'videoFile' ? 'Video removed from the draft.' : 'Image removed from the draft.', () => {
+        this.form.files[key] = prev;
+        if (key === 'fav') {
+          this.form.files.ico = prevIco;
+        }
+      });
+    },
+    /* A picked file: the reference's size check here, then Livewire uploads it and the server checks the rest. */
+    async uploadChange(this: Draft, e: Event) {
+      const inp = e.target as HTMLInputElement;
+      if (!inp.dataset || !inp.dataset.upFile) {
+        return;
+      }
+      const id = inp.dataset.upFile, f = inp.files && inp.files[0], key = UPKEY[id];
+      inp.value = '';
+      if (!f || !key) {
+        return;
+      }
+      const err = document.getElementById(id + '-err') as HTMLElement, tile = document.getElementById(id);
+      const fail = (m: string) => {
+        err.textContent = m;
+        err.hidden = false;
+        tile?.classList.add('is-error');
+      };
+      err.hidden = true;
+      tile?.classList.remove('is-error');
+      const max = UPLIMIT[key];
+      if (f.size > max * 1024 * 1024) {
+        fail('That file is ' + (f.size / 1048576).toFixed(1) + ' MB. The limit here is ' + max + ' MB.');
+        return;
+      }
+      this.busy = true;
+      try {
+        await new Promise((done, failed) => this.$wire.upload('uploads.' + key, f, done, failed));
+        const r = await this.$wire.storeUpload(key, this.revision);
+        if (!r.ok) {
+          fail(r.message);
+          return;
+        }
+        this.revision = r.revision;
+        const base = clone(this.saved ?? this.live);
+        base.files = clone(r.files);
+        this.saved = base;
+        this.savedAt = nowTime();
+        this.form.files[key] = clone(r.files[key]);
+        if (key === 'fav') {
+          this.form.files.ico = r.files.ico;
+        }
+        this.toast(r.message);
+      } catch {
+        fail(key === 'videoFile' ? 'MP4, muted, under 8 MB and 20 seconds.' : 'That file couldn’t be read as an image.');
+      } finally {
+        this.busy = false;
+      }
     },
     swatch(this: Draft, k: string): string {
       const v = get(this.form, k);

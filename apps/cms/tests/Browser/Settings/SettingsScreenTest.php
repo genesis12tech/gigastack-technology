@@ -130,6 +130,50 @@ it('stops adding top menu items at 7 and footer columns at 4', function () {
     expect($page->script("document.querySelectorAll('#cols-builder > .col-card').length"))->toBe(4);
 });
 
+/**
+ * Picks a file of $bytes bytes on an upload tile, as the file picker would. The plugin's in-process server
+ * doesn't pass uploaded files to Laravel (see tests/Browser/MediaLibraryTest.php), so what reaches the server
+ * is covered by tests/Feature/Settings/SettingsUploadsTest.php; this drives what happens in the page.
+ */
+function pickFile(mixed $page, string $tile, int $bytes, string $type = 'image/png'): void
+{
+    $page->script(<<<JS
+        (() => {
+            const files = new DataTransfer();
+            files.items.add(new File([new Uint8Array({$bytes})], '{$tile}.bin', { type: '{$type}' }));
+            const input = document.querySelector('[data-up-file="{$tile}"]');
+            input.files = files.files;
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+        })()
+        JS);
+}
+
+it('refuses a file over the tile’s limit before uploading it, as the reference does', function () {
+    $page = settingsTab('brand')->assertSee('Bookmark icon');
+    $page->script('window.__livewire = []; const f = window.fetch; window.fetch = (...a) => { const u = String(a[0]?.url ?? a[0]); if (u.includes("livewire")) { window.__livewire.push(u) } return f(...a) }');
+
+    pickFile($page, 'up-touch', 3 * 1024 * 1024);
+
+    $page->assertSeeIn('#up-touch-err', 'That file is 3.0 MB. The limit here is 2 MB.')
+        ->assertPresent('#up-touch.is-error');
+    expect($page->script('window.__livewire'))->toBe([]);
+});
+
+it('removes the hero image from the draft and brings it back with Undo', function () {
+    $page = settingsTab('home')->assertSee('Homepage sections');
+    $page->script("document.querySelector('input[x-model=\"form.home.heroBg\"][value=\"image\"]').click()");
+
+    $page->assertVisible('#up-hero img')
+        ->click('[data-up-remove="up-hero"]')
+        ->assertSee('Image removed from the draft.')
+        ->assertMissing('#up-hero img')
+        ->assertSeeIn('[data-up="up-hero"]', 'Upload')
+        ->click('.toast-undo')
+        ->assertVisible('#up-hero img')
+        ->assertSeeIn('[data-up="up-hero"]', 'Replace')
+        ->assertNoJavaScriptErrors();
+});
+
 it('saves the draft', function () {
     $page = settingsTab('brand')->assertSee('Branding & typography');
 

@@ -7,12 +7,15 @@ use App\Domain\Content\Models\LegalPage;
 use App\Domain\Settings\Actions\BuildPublicSettings;
 use App\Domain\Settings\Actions\ResetSettingsTab;
 use App\Domain\Settings\Actions\SaveSettingsDraft;
+use App\Domain\Settings\Actions\StoreSettingsFile;
 use App\Domain\Settings\ContrastCheck;
 use App\Domain\Settings\Data\SiteSettingsData;
+use App\Domain\Settings\Exceptions\SettingsUploadRefused;
 use App\Domain\Settings\Exceptions\StaleSettings;
 use App\Domain\Settings\Models\SiteSettingsVersion;
 use App\Domain\Settings\SettingsDefaults;
 use App\Domain\Settings\SettingsTab;
+use App\Domain\Settings\SettingsUploadSlot;
 use App\Models\User;
 use App\View\Components\Icon;
 use Carbon\CarbonInterface;
@@ -23,6 +26,8 @@ use Livewire\Attributes\Layout;
 use Livewire\Attributes\Renderless;
 use Livewire\Attributes\Title;
 use Livewire\Component;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
+use Livewire\WithFileUploads;
 
 /**
  * Site Settings (reference/cms site-settings, FR-C15, FR-C16). The draft is edited in the browser (the
@@ -34,6 +39,8 @@ use Livewire\Component;
 #[Title('Site settings · Gigastack Technology CMS')]
 class SiteSettingsEditor extends Component
 {
+    use WithFileUploads;
+
     /**
      * The reference's NAME map: what the toasts, the publish summary and the problem list call each tab.
      */
@@ -42,6 +49,13 @@ class SiteSettingsEditor extends Component
         'home' => 'Homepage & layout', 'comp' => 'Buttons, forms & components', 'contact' => 'Contact & social', 'seo' => 'SEO & metadata',
         'integr' => 'Integrations', 'status' => 'Site status, privacy & region', 'adv' => 'Advanced',
     ];
+
+    /**
+     * Files picked on the upload tiles, by slot (draft.files key), until storeUpload() takes them.
+     *
+     * @var array<string, TemporaryUploadedFile|null>
+     */
+    public array $uploads = [];
 
     public function mount(): void
     {
@@ -70,6 +84,38 @@ class SiteSettingsEditor extends Component
         }
 
         return ['ok' => true, 'revision' => $draft->revision];
+    }
+
+    /**
+     * Takes the file picked for $slot into the media library and the draft (reference upload tiles).
+     *
+     * @return array{ok: bool, revision?: int, files?: array<string, mixed>, message: string}
+     */
+    #[Renderless]
+    public function storeUpload(string $slot, int $revision): array
+    {
+        $this->authorize('update', SiteSettingsVersion::class);
+        $target = SettingsUploadSlot::tryFrom($slot) ?? abort(404);
+        $file = $this->uploads[$slot] ?? null;
+        unset($this->uploads[$slot]);
+        if (! $file instanceof TemporaryUploadedFile) {
+            return ['ok' => false, 'message' => 'That file couldn’t be read as an image.'];
+        }
+
+        try {
+            $draft = app(StoreSettingsFile::class)->handle($target, (string) $file->getRealPath(), $file->getClientOriginalName(), $this->user(), $revision);
+        } catch (SettingsUploadRefused|StaleSettings $e) {
+            return ['ok' => false, 'message' => $e->getMessage()];
+        } finally {
+            $file->delete();
+        }
+
+        return [
+            'ok' => true,
+            'revision' => $draft->revision,
+            'files' => $draft->settings()->toArray()['files'],
+            'message' => $target === SettingsUploadSlot::Video ? 'Video added to the draft.' : 'Image added to the draft. It will be optimised when published.',
+        ];
     }
 
     /**
@@ -163,14 +209,25 @@ class SiteSettingsEditor extends Component
     }
 
     /**
-     * Files are set through the media library (Task 6), never by the browser: the stored ones are kept.
+     * Files are set only by storeUpload(), never by the browser: a slot keeps its stored file unless the
+     * browser cleared it (the tile's Remove). Clearing the favicon clears favicon.ico with it.
      *
      * @param  array<string, mixed>  $form
      * @return array<string, mixed>
      */
     private function keepFiles(array $form): array
     {
-        $form['files'] = SiteSettingsVersion::currentDraft()->settings()->toArray()['files'];
+        $stored = SiteSettingsVersion::currentDraft()->settings()->toArray()['files'];
+        $sent = is_array($form['files'] ?? null) ? $form['files'] : [];
+        foreach (SettingsUploadSlot::cases() as $slot) {
+            if (array_key_exists($slot->value, $sent) && $sent[$slot->value] === null) {
+                $stored[$slot->value] = null;
+            }
+        }
+        if ($stored['fav'] === null) {
+            $stored['ico'] = null;
+        }
+        $form['files'] = $stored;
 
         return $form;
     }

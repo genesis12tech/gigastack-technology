@@ -28,6 +28,7 @@ final class ResetSettingsTab
             $after = SiteSettingsData::from($after)->toArray();
 
             $draft->update(['data' => $after, 'revision' => $draft->revision + 1]);
+            app(SyncSettingsMediaUsages::class)->handle($draft);
             activity('settings')->performedOn($draft)->causedBy($by)->event('reset')
                 ->withProperties(['tab' => $tab->value, 'changes' => SettingsChanges::between($before, $after)])
                 ->log('Tab “'.$tab->label().'” reset to defaults by '.$by->name);

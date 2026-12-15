@@ -25,6 +25,7 @@ final class SaveSettingsDraft
 
             $changes = SettingsChanges::between($draft->settings()->toArray(), $data->toArray());
             $draft->update(['data' => $data->toArray(), 'revision' => $draft->revision + 1]);
+            app(SyncSettingsMediaUsages::class)->handle($draft);
 
             if ($changes !== []) {
                 activity('settings')->performedOn($draft)->causedBy($by)->event('saved')
