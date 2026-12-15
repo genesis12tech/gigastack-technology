@@ -204,7 +204,7 @@
     - `defaults`: the 7 brand inputs.
     - `offsets`: for each derived token, which input it derives from and its OKLCH `dL`, `dC` and `dH`, computed once from tokens.json by the script below.
     - `cases`: at least 6 brand sets. These are the defaults, the reference's other palettes from `SS_DATA` (two of them), a very light primary, a very dark primary, and a grey (chroma 0). Each case lists the expected `light`/`dark` token hexes and the 8 contrast rows' ratios and pass flags.
-  - `scripts/theme-fixture.ts`: computes `offsets` and the expected case outputs with culori (`pnpm theme:fixture`). It is committed and re-runnable; it never runs in CI.
+  - `apps/cms/scripts/theme-fixture.ts`: computes `offsets` and the expected case outputs with culori, which is installed only in apps/cms (`pnpm --filter cms theme:fixture`). It is committed and re-runnable; it never runs in CI.
   - `apps/cms/resources/js/theme.ts`: `generateTheme(input: ThemeInput): ThemeTokens` and `contrastRows(input: ContrastInput): ContrastRow[]`. It imports `packages/tokens/theme-fixture.json` for the offsets.
   - `apps/cms/resources/js/theme.test.ts` (`node --test`)
   - `apps/cms/app/Domain/Settings/Actions/GenerateTheme.php`
@@ -213,8 +213,7 @@
   - `apps/cms/tests/Unit/Settings/GenerateThemeTest.php`
   - `apps/cms/tests/Unit/Settings/ContrastCheckTest.php`
 - Modify:
-  - root `package.json`: `"theme:fixture"`.
-  - `apps/cms/package.json`: `"test:theme": "node --test resources/js/theme.test.ts"`, plus a turbo `test` hook so `pnpm test` runs it.
+  - `apps/cms/package.json`: `"theme:fixture": "node scripts/theme-fixture.ts"`, `"test:theme": "node --test resources/js/theme.test.ts"`, plus a turbo `test` hook so `pnpm test` runs it.
 
 **Interfaces:**
 - **Produces:**
@@ -223,7 +222,7 @@
   - `ContrastCheck::failures(SiteSettingsData $s): list<string>`: the failing labels.
   - `ContrastCheck::ratio(string $a, string $b): float`
   - TS: `generateTheme` and `contrastRows` with the same outputs. ThemeInput uses the same keys.
-- [ ] **Step 1: Write the fixture script** and run `pnpm theme:fixture`.
+- [ ] **Step 1: Write the fixture script** and run `pnpm --filter cms theme:fixture`.
   - Expected: `theme-fixture.json` is written.
   - The `defaults` case's `light` equals tokens.json light colour tokens within ±1 per channel. The script asserts this and exits non-zero otherwise.
 - [ ] **Step 2: Write the failing tests.**
@@ -375,7 +374,7 @@
 - Modify:
   - `apps/cms/app/Domain/Media/Actions/AddMediaAsset.php`: accept `image/svg+xml` (stored as-is after the sanitiser) and `video/mp4` (stored as-is, duration and size checked) when the caller passes an allowed-types list. The library's own upload keeps JPG/PNG/WebP only.
   - `MediaAsset`: an `is_video`/mime accessor if needed for previews.
-  - `apps/cms/resources/views/livewire/settings/tabs/{brand,home,seo}.blade.php`: the upload controls.
+  - `apps/cms/resources/views/livewire/settings/tabs/{brand,home}.blade.php`: the upload controls. The social image control goes in the SEO tab in Task 7, using `upload('ogImage')`.
 
 **Interfaces:**
 - **Consumes:** `AddMediaAsset::handle(string $localPath, string $originalName, ?User $by, ?array $allowedMimes = null): MediaAsset` (the new optional parameter).
