@@ -17,6 +17,9 @@
           <div class="alert alert-error ss-errors" id="errors" tabindex="-1" x-bind:hidden="! errorsShown || ! problems.length" hidden><x-icon name="circle-alert" class="icon" /><div class="alert-body"><strong id="errors-title" x-text="errorsTitle()"></strong><ul id="errors-list"><template x-for="(p, i) in problems.slice(0, 12)" :key="i"><li><a href="#" x-on:click.prevent="goToProblem(p)"><strong x-text="tabName(p.tab)"></strong> — <span x-text="p.msg"></span></a></li></template><template x-if="problems.length > 12"><li x-text="'…and ' + (problems.length - 12) + ' more'"></li></template></ul></div></div>
           @include('livewire.settings.tabs.theme')
           @include('livewire.settings.tabs.brand')
+          @include('livewire.settings.tabs.header')
+          @include('livewire.settings.tabs.footer')
+          @include('livewire.settings.tabs.home')
           @include('livewire.settings.tabs.comp')
           @include('livewire.settings.tabs.contact')
           @include('livewire.settings.tabs.status')

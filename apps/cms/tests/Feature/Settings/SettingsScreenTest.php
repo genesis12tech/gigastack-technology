@@ -20,17 +20,6 @@ beforeEach(function () {
     $this->actingAs($this->admin);
 });
 
-/** The browser's form: the stored draft with $changes applied (dot keys). */
-function settingsForm(array $changes = []): array
-{
-    $form = SiteSettingsVersion::currentDraft()->settings()->toArray();
-    foreach ($changes as $key => $value) {
-        data_set($form, $key, $value);
-    }
-
-    return $form;
-}
-
 it('shows administrators the settings screen with all 12 tabs in the sidebar, in reference order', function () {
     $this->get(route('settings.edit'))->assertOk()
         ->assertSee('Site settings')

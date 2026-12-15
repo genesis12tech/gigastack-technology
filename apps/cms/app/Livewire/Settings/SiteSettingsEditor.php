@@ -2,6 +2,9 @@
 
 namespace App\Livewire\Settings;
 
+use App\Domain\Content\Enums\ContentStatus;
+use App\Domain\Content\Models\LegalPage;
+use App\Domain\Settings\Actions\BuildPublicSettings;
 use App\Domain\Settings\Actions\ResetSettingsTab;
 use App\Domain\Settings\Actions\SaveSettingsDraft;
 use App\Domain\Settings\ContrastCheck;
@@ -137,8 +140,26 @@ class SiteSettingsEditor extends Component
                 'website' => (string) config('cms.website_url'),
             ],
             'contrastRows' => ContrastCheck::rows($draft->settings()),
+            'legal' => $this->legalLinks(),
             'canCode' => $this->user()->can('manageCode', SiteSettingsVersion::class),
         ]);
+    }
+
+    /**
+     * The footer's legal switches in reference order, and whether each page is Published: a page that isn't
+     * shows "Page not created yet" and its switch is off limits (publish leaves it out either way).
+     *
+     * @return list<array{key: string, label: string, published: bool}>
+     */
+    private function legalLinks(): array
+    {
+        $published = LegalPage::query()->where('status', ContentStatus::Published)->pluck('slug')->all();
+
+        return array_map(fn (string $key): array => [
+            'key' => $key,
+            'label' => BuildPublicSettings::LEGAL[$key][1],
+            'published' => in_array(BuildPublicSettings::LEGAL[$key][0], $published, true),
+        ], array_keys(BuildPublicSettings::LEGAL));
     }
 
     /**

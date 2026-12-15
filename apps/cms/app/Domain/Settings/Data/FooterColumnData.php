@@ -4,10 +4,11 @@ namespace App\Domain\Settings\Data;
 
 use App\Domain\Content\Data\Attributes\RequiredKey;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
+use Spatie\LaravelData\Attributes\Validation as V;
 use Spatie\LaravelData\Data;
 
 /**
- * A footer link column (at most 4).
+ * A footer link column (at most 4; at most 8 links each, as the screen's Add link allows).
  */
 final class FooterColumnData extends Data
 {
@@ -19,7 +20,7 @@ final class FooterColumnData extends Data
         public string $id,
         #[RequiredKey]
         public string $heading,
-        #[RequiredKey, DataCollectionOf(FooterLinkData::class)]
+        #[RequiredKey, V\Max(8), DataCollectionOf(FooterLinkData::class)]
         public array $links,
     ) {}
 }

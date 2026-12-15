@@ -226,6 +226,7 @@ final class LegacySettings
                 'visible' => true,
                 'newTab' => (bool) $item['newTab'],
                 'display' => $item['display'],
+                'cols' => '3',
                 'children' => array_map(fn (array $link, int $j): array => ['id' => $id.($j + 1), 'visible' => true, 'newTab' => false, ...$link], $links, array_keys($links)),
             ];
         }

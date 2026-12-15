@@ -267,3 +267,8 @@ export function preview(draft: Draft, ctx: PreviewContext): { className: string;
 
   return { className, style, html: x };
 }
+
+/** The reference's urlOk(): a page on this site, an anchor, https, mail or phone. */
+export function urlOk(u: unknown): boolean {
+  return /^(\/|#|https:\/\/|mailto:|tel:)/.test(String(u ?? '').trim());
+}

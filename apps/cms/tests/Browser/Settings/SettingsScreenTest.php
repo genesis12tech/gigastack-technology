@@ -68,6 +68,68 @@ it('lays out the info note as an info alert, not as a lead note', function () {
         ->and($page->script($note.'.borderTopColor'))->toBe($page->script("getComputedStyle(document.documentElement).getPropertyValue('--color-info-border').trim() && getComputedStyle(Object.assign(document.body.appendChild(document.createElement('i')), {style: 'border:1px solid var(--color-info-border)'})).borderTopColor"));
 });
 
+/** The labels the preview header shows, in order. */
+function previewMenu(mixed $page): array
+{
+    return $page->wait(0.3)->script("[...document.querySelectorAll('#pv .pv-nav [data-pvm]')].map(a => a.textContent.trim())");
+}
+
+it('reorders the menu by dragging an item, and the preview header follows', function () {
+    $page = settingsTab('header')->assertSee('Add menu item');
+    expect(previewMenu($page))->toBe(['Services', 'Case Studies', 'Insights', 'About Us', 'Contact Us']);
+
+    // Playwright's dragAndDrop doesn't start a native HTML5 drag on this page (only mousedown reaches it), so the
+    // drag is the events a browser sends: press the grip, start, hover the lower half of Services' row, drop.
+    $page->script(<<<'JS'
+        const builder = document.getElementById('menu-builder');
+        const source = builder.querySelector('.mi[data-mid="m5"]');
+        source.querySelector('.mi-grip').dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+        const data = new DataTransfer();
+        source.dispatchEvent(new DragEvent('dragstart', { bubbles: true, dataTransfer: data }));
+        const row = builder.querySelector('.mi[data-mid="m1"] > .mi-row'), box = row.getBoundingClientRect();
+        const at = { bubbles: true, cancelable: true, dataTransfer: data, clientY: box.bottom - 2 };
+        row.dispatchEvent(new DragEvent('dragover', at));
+        row.dispatchEvent(new DragEvent('drop', at));
+        builder.dispatchEvent(new DragEvent('dragend', { bubbles: true }));
+        JS);
+    $page->assertSee('Menu order updated.');
+
+    expect($page->script("[...document.querySelectorAll('#menu-builder > .mi > .mi-row .mi-title')].map(t => t.textContent.trim())"))
+        ->toBe(['Services', 'Contact Us', 'Case Studies', 'Insights', 'About Us'])
+        ->and(previewMenu($page))->toBe(['Services', 'Contact Us', 'Case Studies', 'Insights', 'About Us'])
+        ->and($page->script("document.querySelectorAll('.mi[data-mid=\"m1\"] .mi-children > .mi').length"))->toBe(5)
+        ->and($page->script("document.querySelectorAll('#menu-builder .mi[draggable=\"true\"], #menu-builder .is-dragging, #menu-builder .drop-after').length"))->toBe(0);
+});
+
+it('moves a menu item with the arrows and switches it to a mega menu', function () {
+    $page = settingsTab('header')->assertSee('Add menu item');
+
+    $page->click('.mi[data-mid="m3"] > .mi-row [data-act="up"]');
+    expect(previewMenu($page))->toBe(['Services', 'Insights', 'Case Studies', 'About Us', 'Contact Us']);
+
+    $page->click('.mi[data-mid="m1"] > .mi-row [data-act="edit"]')
+        ->select('#mk-d-m1', 'link')
+        ->assertDontSee('Mega menu ·')
+        ->assertSee('Dropdown · 5')
+        ->select('#mk-d-m1', 'mega')
+        ->assertSee('Mega menu · 5')
+        ->assertVisible('#mk-c-m1');
+});
+
+it('stops adding top menu items at 7 and footer columns at 4', function () {
+    $page = settingsTab('header')->assertSee('Add menu item');
+    $page->click('#menu-add')->click('#menu-add');
+    expect($page->script("document.getElementById('menu-add').disabled"))->toBeTrue()
+        ->and($page->script("document.querySelectorAll('#menu-builder > .mi').length"))->toBe(7);
+
+    $page->script("location.hash = '#footer'");
+    $page->assertVisible('#sec-footer');
+    for ($i = 0; $i < 4 && ! $page->script("document.getElementById('col-add').disabled"); $i++) {
+        $page->click('#col-add');
+    }
+    expect($page->script("document.querySelectorAll('#cols-builder > .col-card').length"))->toBe(4);
+});
+
 it('saves the draft', function () {
     $page = settingsTab('brand')->assertSee('Branding & typography');
 
@@ -86,4 +148,4 @@ it('matches the reference tabs', function (string $tab, ThemePreference $theme) 
         ->assertNoJavaScriptErrors()
         ->assertNoAccessibilityIssues()
         ->screenshot(fullPage: true, filename: 'site-settings-'.$tab.'-'.$theme->value);
-})->with(['theme', 'brand', 'comp', 'contact', 'status'])->with(ThemePreference::cases());
+})->with(['theme', 'brand', 'header', 'footer', 'home', 'comp', 'contact', 'status'])->with(ThemePreference::cases());

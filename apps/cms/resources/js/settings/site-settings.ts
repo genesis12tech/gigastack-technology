@@ -4,7 +4,10 @@
 | checks update without a request; Livewire is called only to save, reset, discard and (later) publish.
 */
 import { contrastRows, mix } from '../theme.ts';
-import { DEVICE_WIDTHS, buttonDemo, mediaUrl, colour, cssProblem, esc, footerBg, hex6, icon, okHex, override, preview, type Draft } from './preview.ts';
+import { DEVICE_WIDTHS, buttonDemo, mediaUrl, colour, cssProblem, esc, footerBg, hex6, icon, okHex, override, preview, urlOk, type Draft } from './preview.ts';
+import { builders } from './builders.ts';
+
+export { urlOk };
 
 type Palette = { id: string; name: string; note: string; c: Record<string, string> };
 type Owns = Record<string, { keys: string[]; files: string[] }>;
@@ -53,10 +56,6 @@ const RULES: Record<string, (v: string, d: Draft) => string> = {
 const SOCIAL: Record<string, string> = { 'contact.linkedin': 'linkedin.com', 'contact.instagram': 'instagram.com', 'contact.facebook': 'facebook.com', 'contact.x': 'x.com', 'contact.youtube': 'youtube.com' };
 const NUM: Record<string, [number, number]> = { 'brand.h1d': [24, 96], 'brand.h1t': [20, 80], 'brand.h1m': [20, 64], 'brand.bodyd': [14, 22], 'brand.bodyt': [14, 22], 'brand.bodym': [14, 20] };
 
-export function urlOk(u: unknown): boolean {
-  return /^(\/|#|https:\/\/|mailto:|tel:)/.test(String(u ?? '').trim());
-}
-
 function clone<T>(o: T): T {
   return JSON.parse(JSON.stringify(o)) as T;
 }
@@ -90,6 +89,7 @@ function nowTime(): string {
 
 export function siteSettings(cfg: SiteSettingsConfig) {
   return {
+    ...builders(cfg.icons),
     form: clone(cfg.form) as Draft,
     live: cfg.live,
     saved: cfg.saved as Draft | null,
@@ -424,7 +424,11 @@ export function siteSettings(cfg: SiteSettingsConfig) {
     goToProblem(this: Draft, p: Problem) {
       this.go(p.tab, true);
       setTimeout(() => {
-        const el = p.key ? this.$root.querySelector<HTMLElement>('.set-section [data-key="' + p.key + '"]:not([type=color])') : null;
+        if (p.menu) {
+          this.openMenuId = p.menu;
+          this.renderMenu();
+        }
+        const el = p.key ? this.$root.querySelector<HTMLElement>('.set-section [data-key="' + p.key + '"]:not([type=color])') : (p.menu ? document.getElementById('mk-l-' + p.menu) : null);
         if (el) {
           el.scrollIntoView({ block: 'center' });
           el.focus();
@@ -471,6 +475,7 @@ export function siteSettings(cfg: SiteSettingsConfig) {
         this.renderPalettes();
         this.renderContrast();
         this.renderDerived();
+        this.renderBuilders();
         const demo = document.getElementById('btn-demo');
         if (demo) {
           const b = buttonDemo(d, this.live, cfg.icons);
@@ -688,6 +693,7 @@ export function siteSettings(cfg: SiteSettingsConfig) {
       own.files.forEach(k => { this.form.files[k] = clone(r.defaults.files[k] ?? null); base.files[k] = clone(r.defaults.files[k] ?? null); });
       this.saved = base;
       this.savedAt = nowTime();
+      this.openMenuId = null;
       this.pvOpen = null;
       this.toast(cfg.names[tab] + ' reset to the defaults in the draft.', () => { this.form = prev; });
     },
@@ -702,6 +708,7 @@ export function siteSettings(cfg: SiteSettingsConfig) {
         this.revision = r.revision;
         this.form = clone(this.live);
         this.saved = null;
+        this.openMenuId = null;
         this.pvOpen = null;
         this.toast('Draft discarded.', () => { this.form = prev; });
       });
