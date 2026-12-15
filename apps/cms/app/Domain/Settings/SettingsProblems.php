@@ -80,6 +80,12 @@ final class SettingsProblems
                 $add("theme.{$colour}", 'Use a hex colour like #9601EF');
             }
         }
+        foreach (['oHeader', 'oFooter', 'oLink', 'oCard'] as $override) {
+            $value = trim((string) $d['adv'][$override]);
+            if ($value !== '' && ! self::isHex($value)) {
+                $add("adv.{$override}", 'Use a hex colour like #9601EF');
+            }
+        }
 
         foreach (self::REQUIRED as $key => $label) {
             if ($shown($key) && trim((string) data_get($d, $key)) === '') {
@@ -171,6 +177,8 @@ final class SettingsProblems
                     $problems[] = ['tab' => 'header', 'field' => 'menu.'.$link['id'], 'message' => 'A menu item has no label'];
                 } elseif (! self::isLink($link['url'])) {
                     $problems[] = ['tab' => 'header', 'field' => 'menu.'.$link['id'], 'message' => '“'.$link['label'].'” needs a link starting with / or https://'];
+                } elseif ($link !== $item && $item['display'] === 'mega' && ! preg_match('#^/services/[a-z0-9-]+$#', $link['url'])) {
+                    $problems[] = ['tab' => 'header', 'field' => 'menu.'.$link['id'], 'message' => '“'.$link['label'].'” needs a link to a service page, like /services/web-design'];
                 }
             }
         }

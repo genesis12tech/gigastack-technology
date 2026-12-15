@@ -18,6 +18,7 @@ use Illuminate\Support\Facades\Gate;
  * problem, custom CSS problem or failing contrast row blocks it (SettingsPublishBlocked, nothing changed);
  * otherwise the public payloads are built, the SEO tab's redirects replace the earlier settings redirects
  * (slug-change redirects stay), the live version is archived and the draft becomes the live one. Once that is
+ * media library's record of which files the live settings use moves with it. Once that is
  * committed the website refreshes its settings, navigation and every page. There is no draft afterwards: the
  * next edit starts one from the new live version.
  */
@@ -33,7 +34,7 @@ final class PublishSettings
         Gate::forUser($by)->authorize('publish', SiteSettingsVersion::class);
 
         $published = DB::transaction(function () use ($by): SiteSettingsVersion {
-            $draft = SiteSettingsVersion::query()->lockForUpdate()->findOrFail(SiteSettingsVersion::currentDraft()->id);
+            $draft = SiteSettingsVersion::lockDraft();
             $settings = $draft->settings();
 
             $problems = [...SettingsProblems::find($settings), ...ContrastCheck::failures($settings)];
@@ -48,8 +49,12 @@ final class PublishSettings
                 Redirect::query()->updateOrCreate(['from_path' => $row->from], ['to_path' => $row->to, 'type' => (int) $row->type, 'source' => 'settings']);
             }
 
+            $sync = app(SyncSettingsMediaUsages::class);
             SiteSettingsVersion::query()->where('status', SettingsStatus::Published)->lockForUpdate()->get()
-                ->each(fn (SiteSettingsVersion $live) => $live->update(['status' => SettingsStatus::Archived]));
+                ->each(function (SiteSettingsVersion $live) use ($sync): void {
+                    $live->update(['status' => SettingsStatus::Archived]);
+                    $sync->handle($live);
+                });
 
             $draft->update([
                 'status' => SettingsStatus::Published,
@@ -58,6 +63,7 @@ final class PublishSettings
                 'published_at' => now(),
                 'created_by' => $by->id,
             ]);
+            $sync->handle($draft);
 
             return $draft;
         });

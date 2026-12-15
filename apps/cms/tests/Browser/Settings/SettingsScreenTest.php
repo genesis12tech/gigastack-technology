@@ -314,3 +314,13 @@ it('restores an older version into the draft from History', function () {
 
     expect(SiteSettingsVersion::currentDraft()->settings()->brand->name)->toBe('Gigastack Old');
 });
+
+it('shows the preview at each size as the reference does', function (string $size, ThemePreference $theme) {
+    $this->admin->forceFill(['theme' => $theme])->save();
+    $page = settingsTab('theme')->assertSee('Contrast check');
+
+    $page->radio('pv-dev', $size)
+        ->wait(0.4)
+        ->assertNoJavaScriptErrors()
+        ->screenshot(filename: 'site-settings-preview-'.$size.'-'.$theme->value);
+})->with(['desktop', 'tablet', 'mobile'])->with(ThemePreference::cases());

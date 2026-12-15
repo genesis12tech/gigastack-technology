@@ -72,9 +72,10 @@ function fakeMediaDisk(): void
 
 /**
  * Writes a minimal MP4 (ftyp + moov/mvhd, mvhd version 0 or 1) lasting $seconds and returns its path.
- * $padTo pads it with an mdat box to an exact size; $cutAt truncates the file after that many bytes.
+ * $padTo pads it with an mdat box to an exact size; $cutAt truncates the file after that many bytes; $brand
+ * is the ftyp brand ('qt  ' makes a QuickTime movie).
  */
-function mp4File(float $seconds, int $version = 0, ?int $padTo = null, ?int $cutAt = null): string
+function mp4File(float $seconds, int $version = 0, ?int $padTo = null, ?int $cutAt = null, string $brand = 'isom'): string
 {
     $timescale = 1000;
     $duration = (int) round($seconds * $timescale);
@@ -83,7 +84,7 @@ function mp4File(float $seconds, int $version = 0, ?int $padTo = null, ?int $cut
     $mvhd = $version === 1
         ? "\1\0\0\0".pack('J', 0).pack('J', 0).pack('N', $timescale).pack('J', $duration).$rest
         : "\0\0\0\0".pack('N', 0).pack('N', 0).pack('N', $timescale).pack('N', $duration).$rest;
-    $bytes = $box('ftyp', 'isom'.pack('N', 512).'isommp41').$box('moov', $box('mvhd', $mvhd));
+    $bytes = $box('ftyp', $brand.pack('N', 512).($brand === 'isom' ? 'isommp41' : $brand)).$box('moov', $box('mvhd', $mvhd));
     if ($padTo !== null && $padTo > strlen($bytes) + 8) {
         $bytes .= $box('mdat', str_repeat("\0", $padTo - strlen($bytes) - 8));
     }

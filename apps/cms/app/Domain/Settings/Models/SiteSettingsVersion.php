@@ -4,6 +4,7 @@ namespace App\Domain\Settings\Models;
 
 use App\Domain\Settings\Data\SiteSettingsData;
 use App\Domain\Settings\Enums\SettingsStatus;
+use App\Domain\Settings\Exceptions\StaleSettings;
 use App\Domain\Settings\SettingsDefaults;
 use App\Models\User;
 use Database\Factories\SiteSettingsVersionFactory;
@@ -75,7 +76,8 @@ class SiteSettingsVersion extends Model
 
     /**
      * The draft, created from the published version (or the defaults) when there is none. The unique
-     * draft_key means a race between two people creates one draft, which both then get.
+     * draft_key means a race between two people creates one draft, which both then get. Its revision
+     * continues from the highest one ever used, so a browser holding an earlier draft's revision is refused.
      */
     public static function currentDraft(): self
     {
@@ -89,11 +91,24 @@ class SiteSettingsVersion extends Model
                 'version' => (int) self::query()->max('version') + 1,
                 'status' => SettingsStatus::Draft,
                 'draft_key' => self::DRAFT_KEY,
-                'revision' => 0,
+                'revision' => (int) self::query()->max('revision') + 1,
                 'data' => (self::currentPublished()?->settings() ?? SettingsDefaults::draft())->toArray(),
             ]);
         } catch (UniqueConstraintViolationException) {
             return self::query()->where('draft_key', self::DRAFT_KEY)->firstOrFail();
         }
+    }
+
+    /**
+     * The draft, locked for this transaction. Locked by draft_key, not by an id read earlier: if someone
+     * published it meanwhile, the row is no longer the draft and the change is refused as stale.
+     *
+     * @throws StaleSettings
+     */
+    public static function lockDraft(): self
+    {
+        self::currentDraft();
+
+        return self::query()->where('draft_key', self::DRAFT_KEY)->lockForUpdate()->first() ?? throw new StaleSettings;
     }
 }

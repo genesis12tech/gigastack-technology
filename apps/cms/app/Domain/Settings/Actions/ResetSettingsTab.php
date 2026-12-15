@@ -20,7 +20,7 @@ final class ResetSettingsTab
     public function handle(SettingsTab $tab, User $by): SiteSettingsVersion
     {
         return DB::transaction(function () use ($tab, $by): SiteSettingsVersion {
-            $draft = SiteSettingsVersion::query()->lockForUpdate()->findOrFail(SiteSettingsVersion::currentDraft()->id);
+            $draft = SiteSettingsVersion::lockDraft();
             $before = $draft->settings()->toArray();
             $defaults = SettingsDefaults::tab($tab);
 

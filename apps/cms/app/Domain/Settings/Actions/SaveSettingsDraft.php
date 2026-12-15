@@ -20,7 +20,7 @@ final class SaveSettingsDraft
     public function handle(SiteSettingsData $data, User $by, int $seenRevision): SiteSettingsVersion
     {
         return DB::transaction(function () use ($data, $by, $seenRevision): SiteSettingsVersion {
-            $draft = SiteSettingsVersion::query()->lockForUpdate()->findOrFail(SiteSettingsVersion::currentDraft()->id);
+            $draft = SiteSettingsVersion::lockDraft();
             if ($draft->revision !== $seenRevision) {
                 throw new StaleSettings;
             }
@@ -50,7 +50,7 @@ final class SaveSettingsDraft
     public function replace(array $after, User $by, string $event, string $message, array $properties = []): SiteSettingsVersion
     {
         return DB::transaction(function () use ($after, $by, $event, $message, $properties): SiteSettingsVersion {
-            $draft = SiteSettingsVersion::query()->lockForUpdate()->findOrFail(SiteSettingsVersion::currentDraft()->id);
+            $draft = SiteSettingsVersion::lockDraft();
             $before = $draft->settings()->toArray();
             $after = SiteSettingsData::from($after)->toArray();
             SettingsCodeGuard::assertMayChange($by, $before, $after);

@@ -186,7 +186,7 @@ class SiteSettingsEditor extends Component
             'version' => $published->version,
             'when' => $published->published_at ? $this->when($published->published_at) : '',
             'who' => $this->user()->name,
-            'revision' => 0,
+            'revision' => SiteSettingsVersion::currentDraft()->revision,
             'history' => $this->history(),
         ];
     }

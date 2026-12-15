@@ -4,8 +4,11 @@ use App\Domain\Identity\Enums\Role;
 use App\Domain\Publishing\Models\Redirect;
 use App\Domain\Settings\Actions\ClearSiteCache;
 use App\Domain\Settings\Actions\PublishSettings;
+use App\Domain\Settings\Actions\SaveSettingsDraft;
+use App\Domain\Settings\Data\SiteSettingsData;
 use App\Domain\Settings\Enums\SettingsStatus;
 use App\Domain\Settings\Exceptions\SettingsPublishBlocked;
+use App\Domain\Settings\Exceptions\StaleSettings;
 use App\Domain\Settings\Models\SiteSettingsVersion;
 use App\Livewire\Settings\SiteSettingsEditor;
 use App\Models\User;
@@ -161,7 +164,7 @@ it('the screen publishes the browser draft and returns the new live version', fu
 
     Livewire::test(SiteSettingsEditor::class)
         ->call('publish', settingsForm(['brand.name' => 'Gigastack Labs']), SiteSettingsVersion::currentDraft()->revision)
-        ->assertReturned(fn (array $r): bool => $r['ok'] === true && $r['version'] === 2 && $r['who'] === 'Stephanie' && $r['revision'] === 0);
+        ->assertReturned(fn (array $r): bool => $r['ok'] === true && $r['version'] === 2 && $r['who'] === 'Stephanie' && $r['revision'] === SiteSettingsVersion::currentDraft()->revision);
 
     expect(SiteSettingsVersion::currentPublished()->settings()->brand->name)->toBe('Gigastack Labs');
 });
@@ -192,3 +195,35 @@ it('only Administrators can publish or clear the cache', function (Role $role) {
         ->and(fn () => app(ClearSiteCache::class)->handle(auth()->user()))->toThrow(AuthorizationException::class);
     expect(SiteSettingsVersion::currentPublished()->version)->toBe(1);
 })->with([Role::ContentEditor, Role::LeadManager]);
+
+/* Final review fixes. */
+
+it('refuses a save made from the draft someone else has since published', function () {
+    $seen = SiteSettingsVersion::currentDraft()->revision;
+    app(SaveSettingsDraft::class)->handle(SiteSettingsData::from(settingsForm(['brand.name' => 'Published by A'])), $this->admin, $seen);
+    app(PublishSettings::class)->handle($this->admin);
+
+    expect(fn () => app(SaveSettingsDraft::class)->handle(SiteSettingsData::from(settingsForm(['footer.desc' => 'B’s stale edit'])), $this->admin, $seen))
+        ->toThrow(StaleSettings::class);
+    expect(SiteSettingsVersion::currentDraft()->settings()->brand->name)->toBe('Published by A');
+});
+
+it('publish blocks a mega menu link that isn’t a service page', function () {
+    $menu = settingsForm()['menu'];
+    $mega = collect($menu)->search(fn (array $item): bool => $item['display'] === 'mega');
+    $menu[$mega]['children'][0]['url'] = '/';
+    $label = $menu[$mega]['children'][0]['label'];
+    publishDraftWith(['menu' => $menu]);
+
+    $problems = blockedProblems(fn () => app(PublishSettings::class)->handle($this->admin));
+
+    expect($problems)->toBe([['tab' => 'header', 'field' => 'menu.'.$menu[$mega]['children'][0]['id'], 'message' => '“'.$label.'” needs a link to a service page, like /services/web-design']]);
+});
+
+it('publish blocks an override colour that isn’t a hex colour', function () {
+    publishDraftWith(['adv.oLink' => 'red']);
+
+    $problems = blockedProblems(fn () => app(PublishSettings::class)->handle($this->admin));
+
+    expect($problems)->toBe([['tab' => 'adv', 'field' => 'adv.oLink', 'message' => 'Use a hex colour like #9601EF']]);
+});

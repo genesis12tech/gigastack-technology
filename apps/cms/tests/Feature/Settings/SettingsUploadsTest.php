@@ -5,6 +5,7 @@ use App\Domain\Media\Actions\AddMediaAsset;
 use App\Domain\Media\Models\MediaAsset;
 use App\Domain\Media\Models\MediaUsage;
 use App\Domain\Media\SvgSanitiser;
+use App\Domain\Settings\Actions\PublishSettings;
 use App\Domain\Settings\Models\SiteSettingsVersion;
 use App\Livewire\Media\MediaLibrary;
 use App\Livewire\Settings\SiteSettingsEditor;
@@ -202,4 +203,17 @@ it('lists uploaded SVGs in the library but not videos', function () {
     $this->actingAs($this->admin);
 
     $this->get(route('media.index'))->assertOk()->assertSee('logo.svg')->assertDontSee('hero-loop.mp4');
+});
+
+it('marks the live settings’ files as published in the media library once published', function () {
+    uploadSetting('logo', imageUpload(400, 112));
+
+    $live = app(PublishSettings::class)->handle($this->admin->fresh());
+
+    expect(MediaUsage::query()->where('usable_id', $live->id)->pluck('state', 'field')->all())->toBe(['files.logo' => 'published']);
+});
+
+it('refuses a QuickTime movie with the video rule, not a 500', function () {
+    expect(uploadSetting('videoFile', videoUpload(mp4File(3, brand: 'qt  '), 'clip.mov')))->toBe(['ok' => false, 'message' => 'MP4, muted, under 8 MB and 20 seconds.'])
+        ->and(MediaAsset::query()->count())->toBe(0);
 });
