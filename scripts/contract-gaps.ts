@@ -677,6 +677,23 @@ export function buildReport(): { md: string; counts: Record<string, number> } {
   L.push(table(['Chrome', 'Seen on'], chromeRows));
   L.push('');
 
+  L.push('## 7. Site settings values the contract can\'t carry yet (C7)');
+  L.push('');
+  L.push(
+    'The CMS stores these in the settings draft. The public `Settings` and `Navigation` payloads leave them out until the contract adds a field.',
+  );
+  L.push('');
+  L.push(
+    table(
+      ['Value', 'Where the CMS keeps it', 'What the website does meanwhile'],
+      [
+        ['`favicon.ico` (48×48, made from the PNG favicon)', '`files.ico`', 'Uses the favicon image only'],
+        ['Mega menu column count (2–4)', '`menu[].cols`', 'Uses its own layout'],
+      ],
+    ),
+  );
+  L.push('');
+
   return { md: L.join('\n').replace(/\n{3,}/g, '\n\n'), counts };
 }
 
