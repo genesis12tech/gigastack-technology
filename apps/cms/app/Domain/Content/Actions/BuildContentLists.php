@@ -28,7 +28,7 @@ final class BuildContentLists
         }
 
         /** @var list<array{href?: string, summary?: string}> $homeCards */
-        $homeCards = Page::query()->publishedOnly()->where('key', 'home')->first()?->published['services'] ?? [];
+        $homeCards = Page::query()->servable()->where('key', 'home')->first()?->published['services'] ?? [];
         $summaries = [];
         foreach ($homeCards as $card) {
             if (isset($card['href'], $card['summary'])) {
@@ -36,10 +36,10 @@ final class BuildContentLists
             }
         }
 
-        $subs = SubService::query()->publishedOnly()->orderBy('position')->orderBy('id')->get()->groupBy('service_id');
+        $subs = SubService::query()->servable()->orderBy('position')->orderBy('id')->get()->groupBy('service_id');
 
         $items = [];
-        foreach (Service::query()->publishedOnly()->orderBy('position')->orderBy('id')->get() as $service) {
+        foreach (Service::query()->servable()->orderBy('position')->orderBy('id')->get() as $service) {
             /** @var array<string, mixed> $payload */
             $payload = $service->published;
             $href = (string) $payload['href'];
@@ -74,7 +74,7 @@ final class BuildContentLists
         $items = [];
         $industries = [];
         $used = [];
-        foreach (CaseStudy::query()->publishedOnly()->orderBy('id')->get() as $study) {
+        foreach (CaseStudy::query()->servable()->orderBy('id')->get() as $study) {
             /** @var array<string, mixed> $payload */
             $payload = $study->published;
             /** @var list<array{slug: string}> $services */
@@ -123,7 +123,7 @@ final class BuildContentLists
             return null;
         }
 
-        $insights = Insight::query()->publishedOnly()->orderBy('id')->get()
+        $insights = Insight::query()->servable()->orderBy('id')->get()
             ->sortByDesc(fn (Insight $insight): string => (string) ($insight->published['publishedOn'] ?? ''))
             ->values();
 
@@ -207,7 +207,7 @@ final class BuildContentLists
     private function hub(string $key): ?array
     {
         /** @var array<string, mixed>|null $hub */
-        $hub = Page::query()->publishedOnly()->where('key', $key)->first()?->published;
+        $hub = Page::query()->servable()->where('key', $key)->first()?->published;
 
         return $hub;
     }

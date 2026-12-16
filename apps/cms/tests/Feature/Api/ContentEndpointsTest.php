@@ -121,3 +121,11 @@ it('answers a problem 404 for a slug that does not match the pattern', function 
 
     apiGet('insights/Not_A_Slug')->assertNotFound()->assertJsonPath('type', 'https://gigastacktechnology.in/problems/not-found');
 });
+
+it('answers 404 for a Published row whose published payload is empty', function () {
+    seedLiveSite();
+    Service::query()->where('slug', 'web-design')->firstOrFail()->forceFill(['published' => null])->save();
+
+    apiGet('services/web-design')->assertNotFound()->assertExactJson(contractFixture('getService/404.json'));
+    expect(array_column(apiGet('services')->assertOk()->json('items'), 'slug'))->not->toContain('web-design');
+});

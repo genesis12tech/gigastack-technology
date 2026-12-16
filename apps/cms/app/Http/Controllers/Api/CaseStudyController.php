@@ -11,7 +11,7 @@ final class CaseStudyController
 {
     public function __invoke(string $slug): PublishedPayloadResource|JsonResponse
     {
-        $item = CaseStudy::query()->publishedOnly()->where('slug', $slug)->first();
+        $item = CaseStudy::query()->servable()->where('slug', $slug)->first();
 
         return $item === null
             ? Problem::response(404, Problem::TYPE_BASE.'not-found', 'Not found', 'No published case study has this slug.')

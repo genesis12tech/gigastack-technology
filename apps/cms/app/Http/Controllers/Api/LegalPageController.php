@@ -11,7 +11,7 @@ final class LegalPageController
 {
     public function __invoke(string $slug): PublishedPayloadResource|JsonResponse
     {
-        $item = LegalPage::query()->publishedOnly()->where('slug', $slug)->first();
+        $item = LegalPage::query()->servable()->where('slug', $slug)->first();
 
         return $item === null
             ? Problem::response(404, Problem::TYPE_BASE.'not-found', 'Not found', 'No published legal page has this slug.')

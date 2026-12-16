@@ -12,10 +12,10 @@ final class SubServiceController
 {
     public function __invoke(string $pillar, string $slug): PublishedPayloadResource|JsonResponse
     {
-        $service = Service::query()->publishedOnly()->where('slug', $pillar)->first();
+        $service = Service::query()->servable()->where('slug', $pillar)->first();
         $item = $service === null
             ? null
-            : SubService::query()->publishedOnly()->where('service_id', $service->id)->where('slug', $slug)->first();
+            : SubService::query()->servable()->where('service_id', $service->id)->where('slug', $slug)->first();
 
         return $item === null
             ? Problem::response(404, Problem::TYPE_BASE.'not-found', 'Not found', 'No published sub-service page has this slug under this service.')

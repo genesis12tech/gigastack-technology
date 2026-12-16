@@ -11,7 +11,7 @@ final class InsightController
 {
     public function __invoke(string $slug): PublishedPayloadResource|JsonResponse
     {
-        $item = Insight::query()->publishedOnly()->where('slug', $slug)->first();
+        $item = Insight::query()->servable()->where('slug', $slug)->first();
 
         return $item === null
             ? Problem::response(404, Problem::TYPE_BASE.'not-found', 'Not found', 'No published insight has this slug.')

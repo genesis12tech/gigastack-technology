@@ -11,7 +11,7 @@ final class ServiceController
 {
     public function __invoke(string $pillar): PublishedPayloadResource|JsonResponse
     {
-        $item = Service::query()->publishedOnly()->where('slug', $pillar)->first();
+        $item = Service::query()->servable()->where('slug', $pillar)->first();
 
         return $item === null
             ? Problem::response(404, Problem::TYPE_BASE.'not-found', 'Not found', 'No published service has this slug.')

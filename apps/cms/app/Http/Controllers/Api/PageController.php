@@ -11,7 +11,7 @@ final class PageController
 {
     public function __invoke(string $key): PublishedPayloadResource|JsonResponse
     {
-        $item = Page::query()->publishedOnly()->where('key', $key)->first();
+        $item = Page::query()->servable()->where('key', $key)->first();
 
         return $item === null
             ? Problem::response(404, Problem::TYPE_BASE.'not-found', 'Not found', 'No published page has this key.')
