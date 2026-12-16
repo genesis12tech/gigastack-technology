@@ -16,7 +16,8 @@ use Illuminate\Validation\ValidationException;
  * contract payload (so unverified case-study results cannot go live); published becomes a copy of it,
  * a numbered content revision is appended and the publish is logged. A changed published address gets
  * a 301 from the old one, and the addresses other payloads store for it move too (a service takes its
- * sub-services with it, MoveContentAddress). The website refreshes the item after the response.
+ * sub-services with it, MoveContentAddress). The website refreshes the item after the response, with every
+ * page that links to it (LinkingPageTags), since a link left out while it was off the website comes back.
  */
 final class PublishContent
 {
@@ -25,6 +26,7 @@ final class PublishContent
         private readonly RecordRedirect $redirect,
         private readonly MoveContentAddress $move,
         private readonly SyncMediaUsages $usages,
+        private readonly LinkingPageTags $linkingPages,
     ) {}
 
     /**
@@ -78,7 +80,9 @@ final class PublishContent
             return $tags;
         });
 
-        $this->revalidate->afterResponse(array_values(array_unique([...$oldTags, ...$item->cacheTags(), ...$movedTags])));
+        $linkingTags = $this->linkingPages->handle($item, $oldPath !== null ? [$oldPath] : []);
+
+        $this->revalidate->afterResponse(array_values(array_unique([...$oldTags, ...$item->cacheTags(), ...$movedTags, ...$linkingTags])));
     }
 
     /**
