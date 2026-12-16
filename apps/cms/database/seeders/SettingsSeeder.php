@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Domain\Settings\Actions\BuildPublicSettings;
 use App\Domain\Settings\Enums\SettingsStatus;
 use App\Domain\Settings\Models\SiteSettingsVersion;
 use App\Domain\Settings\SettingsDefaults;
@@ -20,10 +21,14 @@ class SettingsSeeder extends Seeder
             return;
         }
 
+        $settings = SettingsDefaults::draft();
+        $public = app(BuildPublicSettings::class)->handle($settings);
+
         SiteSettingsVersion::create([
             'version' => 1,
             'status' => SettingsStatus::Published,
-            'data' => SettingsDefaults::draft()->toArray(),
+            'data' => $settings->toArray(),
+            'public' => $public,
             'published_at' => now(),
             'created_by' => User::where('email', UserSeeder::ADMINISTRATOR)->value('id'),
         ]);

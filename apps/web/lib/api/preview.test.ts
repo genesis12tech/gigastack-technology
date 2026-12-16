@@ -119,6 +119,21 @@ describe("GET /api/draft", () => {
     expect((await open({ type: "insight", id: "nope", expires: future(), signature: "s" })).status).toBe(400);
   });
 
+  it("accepts a lower-case CMS id and passes it on unchanged, since the signature fits that exact id", async () => {
+    const lower = ID.toLowerCase();
+    sdk.getPreview.mockResolvedValue(ok(draftInsight));
+    const expires = future();
+    const res = await open({ type: "insight", id: lower, expires, signature: "sig" });
+    expect(res.status).toBe(307);
+    expect(sdk.getPreview).toHaveBeenCalledWith(expect.objectContaining({ path: { type: "insight", id: lower } }));
+    expect(JSON.parse(jar.get(PREVIEW_ITEM_COOKIE)!)).toMatchObject({ id: lower });
+  });
+
+  it("is 400 for an id with a letter outside the ULID alphabet or the wrong length", async () => {
+    expect((await open({ type: "insight", id: ID.slice(0, 25) + "U", expires: future(), signature: "s" })).status).toBe(400);
+    expect((await open({ type: "insight", id: ID.toLowerCase() + "a", expires: future(), signature: "s" })).status).toBe(400);
+  });
+
   it("is 401 when the CMS refuses the signature, and sets no cookie", async () => {
     sdk.getPreview.mockResolvedValue(status(403));
     const res = await open({ type: "insight", id: ID, expires: future(), signature: "bad" });

@@ -8,7 +8,7 @@ For the product owner and the CMS (C) and web (W) phase engineers. A gap is a fi
 | --- | --- |
 | 1. Decisions needed from the product owner | 5 |
 | 1. Recorded gaps from controller rulings | 8 |
-| 1. Notes for the C and W phases | 3 |
+| 1. Notes for the C and W phases | 2 |
 | 2. CMS screen fields not covered by the spec | 21 |
 | 3. Website content with no CMS field (`x-cms: none`) | 49 |
 | 3. Untagged website fields no CMS field sets | 64 |
@@ -56,7 +56,6 @@ Raised by this gap analysis:
 
 | Phase | Topic | Note |
 | --- | --- | --- |
-| C, W | HTTP caching headers | The PRD says the CMS sends `ETag` and `Cache-Control: private, max-age=0` on reads, but no operation declares `ETag` or `Cache-Control` response headers or a `304 Not Modified` response. Declare them in the spec (and fixtures, if a 304 is tested) before the CMS implements conditional requests, or the contract tests cannot cover them. |
 | C | Duplicated schemas kept in step by hand | OpenAPI 3.0.3 cannot put `nullable` beside a `$ref`, so three pairs repeat a shape: `MediaNullable`/`Media`, `NavLinkNullable`/`NavLink` and `CtaBandOverride`/`Settings.footer.cta`. A change to one must be made to the other in the same PR; nothing checks it yet. |
 | W | Preview response union | `getPreview` returns a `oneOf` of 8 page schemas with no `discriminator`. The generated type is a plain union and the Zod schema tries each member, so the web preview route must pick the schema from the `{type}` path parameter it requested rather than infer it from the body. |
 
