@@ -27,9 +27,12 @@ use App\Domain\Settings\Models\SiteSettingsVersion;
 use App\Domain\Settings\Policies\SiteSettingsPolicy;
 use App\Http\Middleware\EnsureUserIsEnabled;
 use App\Models\User;
+use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Livewire\Livewire;
 
@@ -54,6 +57,11 @@ class AppServiceProvider extends ServiceProvider
 
         // The API returns the contract's bare arrays and objects, never a `data` envelope.
         JsonResource::withoutWrapping();
+
+        // 10 enquiries a minute per visitor. Only the website's token reaches the route, so its forwarded header is trusted.
+        RateLimiter::for('enquiries', fn (Request $request) => Limit::perMinute(10)->by(
+            trim(explode(',', (string) $request->header('X-Forwarded-For'))[0]) ?: (string) $request->ip(),
+        ));
 
         // Policies live in their domain areas, where Laravel does not look for them.
         foreach ([

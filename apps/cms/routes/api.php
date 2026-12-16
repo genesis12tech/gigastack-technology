@@ -3,6 +3,7 @@
 use App\Domain\Identity\Enums\ApiAbility;
 use App\Http\Controllers\Api\CaseStudiesListController;
 use App\Http\Controllers\Api\CaseStudyController;
+use App\Http\Controllers\Api\EnquiryController;
 use App\Http\Controllers\Api\HealthController;
 use App\Http\Controllers\Api\InsightController;
 use App\Http\Controllers\Api\InsightsListController;
@@ -45,5 +46,5 @@ Route::middleware(['auth:sanctum', 'abilities:'.ApiAbility::ContentRead->value])
 });
 
 Route::middleware(['auth:sanctum', 'abilities:'.ApiAbility::EnquiriesCreate->value, 'throttle:enquiries'])->group(function () {
-    // POST /enquiries is added here by the enquiries task.
+    Route::post('enquiries', EnquiryController::class);
 });
