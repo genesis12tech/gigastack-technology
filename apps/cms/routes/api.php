@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\InsightsListController;
 use App\Http\Controllers\Api\LegalPageController;
 use App\Http\Controllers\Api\NavigationController;
 use App\Http\Controllers\Api\PageController;
+use App\Http\Controllers\Api\PreviewController;
 use App\Http\Controllers\Api\RedirectsController;
 use App\Http\Controllers\Api\ServiceController;
 use App\Http\Controllers\Api\ServicesListController;
@@ -43,6 +44,12 @@ Route::middleware(['auth:sanctum', 'abilities:'.ApiAbility::ContentRead->value])
         Route::get('case-studies', CaseStudiesListController::class);
         Route::get('insights', InsightsListController::class);
     });
+
+    // Signed draft preview: never cached, so outside cache.read.
+    Route::get('preview/{type}/{id}', PreviewController::class)
+        ->whereIn('type', ['page', 'legal', 'service', 'sub-service', 'case-study', 'insight'])
+        // The CMS stores ULIDs in lower case; the spec pattern lists upper case only.
+        ->where('id', '[0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{26}');
 });
 
 Route::middleware(['auth:sanctum', 'abilities:'.ApiAbility::EnquiriesCreate->value, 'throttle:enquiries'])->group(function () {
