@@ -94,3 +94,25 @@ it('marks the lead while the mail fails and clears it once sent', function () {
     (new SendLeadNotification($lead))->handle();
     expect($lead->fresh()->notificationFailed())->toBeFalse();
 });
+
+it('returns the lead a racing duplicate saved first, without a second mail', function () {
+    Queue::fake();
+    $winner = Lead::factory()->create(['idempotency_key' => 'race-key']);
+    // The racing request's existence check ran before the winner committed: its first lookup finds nothing.
+    $misses = 1;
+    Lead::addGlobalScope('race', function ($query) use (&$misses): void {
+        if ($misses-- > 0) {
+            $query->whereRaw('1 = 0');
+        }
+    });
+
+    try {
+        $lead = app(RecordLead::class)->handle(enquiry(), 'race-key');
+    } finally {
+        Lead::clearBootedModels();
+    }
+
+    expect($lead->id)->toBe($winner->id)
+        ->and(Lead::query()->count())->toBe(1);
+    Queue::assertNothingPushed();
+});
