@@ -17,7 +17,7 @@ class EnquiryController
             return response()->json(['reference' => $references->peek()], 201);
         }
 
-        $lead = $record->handle($request->enquiry(), $request->header('Idempotency-Key') ?? (string) Str::ulid());
+        $lead = $record->handle($request->enquiry(), $request->header('Idempotency-Key') ?: (string) Str::ulid());
 
         return response()->json(['reference' => $lead->reference], 201);
     }

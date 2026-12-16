@@ -46,7 +46,8 @@ class EnquiryRequest extends FormRequest
      */
     public function validationData(): array
     {
-        return $this->all() + ['idempotencyKey' => $this->header('Idempotency-Key')];
+        // The header's value is validated; a body field of the same name is never trusted (it is refused as unknown).
+        return ['idempotencyKey' => $this->header('Idempotency-Key')] + $this->all();
     }
 
     /**
@@ -88,7 +89,7 @@ class EnquiryRequest extends FormRequest
     protected function withValidator(Validator $validator): void
     {
         $validator->after(function (Validator $validator): void {
-            foreach (array_diff(array_keys($this->all()), array_keys($this->rules())) as $unknown) {
+            foreach (array_diff(array_keys($this->all()), array_diff(array_keys($this->rules()), ['idempotencyKey'])) as $unknown) {
                 $validator->errors()->add((string) $unknown, 'This field is not accepted');
             }
         });

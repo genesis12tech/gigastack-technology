@@ -138,3 +138,26 @@ it('refuses a token that can only read content', function () {
         ->assertStatus(403)->assertHeader('content-type', 'application/problem+json');
     expect(Lead::query()->count())->toBe(0);
 });
+
+it('treats an empty Idempotency-Key as no key, so different enquiries are not merged', function () {
+    $first = apiPost('enquiries', enquiryFixture('request'), headers: ['Idempotency-Key' => '']);
+    $second = apiPost('enquiries', ['name' => 'Sam Rao', 'email' => 'sam@example.in'] + enquiryFixture('request'), headers: ['Idempotency-Key' => '']);
+
+    $first->assertCreated();
+    $second->assertCreated();
+    expect(Lead::query()->count())->toBe(2)
+        ->and($second->json('reference'))->not->toBe($first->json('reference'));
+});
+
+it('refuses idempotencyKey as a body field', function () {
+    apiPost('enquiries', ['idempotencyKey' => 'abc'] + enquiryFixture('request'))
+        ->assertStatus(422)->assertJsonPath('errors.idempotencyKey.0', 'This field is not accepted');
+    expect(Lead::query()->count())->toBe(0);
+});
+
+it('validates the header, not a body field, for the key length', function () {
+    apiPost('enquiries', ['idempotencyKey' => str_repeat('k', 300)] + enquiryFixture('request'), headers: ['Idempotency-Key' => 'ok'])
+        ->assertStatus(422)->assertJsonPath('errors.idempotencyKey.0', 'This field is not accepted');
+    apiPost('enquiries', enquiryFixture('request'), headers: ['Idempotency-Key' => str_repeat('k', 256)])
+        ->assertStatus(422)->assertJsonStructure(['errors' => ['idempotencyKey']]);
+});
