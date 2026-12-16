@@ -99,3 +99,16 @@ it('refuses a token that only holds enquiries:create', function () {
     apiGet(previewPath('page', (string) $home->getKey()), [ApiAbility::EnquiriesCreate])->assertForbidden()
         ->assertHeader('Content-Type', 'application/problem+json');
 });
+
+it('serves a link only for the exact id it was signed for, so an upper-cased id is refused', function () {
+    seedLiveSite();
+    $home = Page::query()->where('key', 'home')->firstOrFail();
+    $id = (string) $home->getKey();
+
+    expect($id)->toBe(strtolower($id));
+
+    apiGet(previewPath('page', $id))->assertOk();
+    apiGet(previewPath('page', strtoupper($id), null, $id))->assertForbidden()
+        ->assertHeader('Content-Type', 'application/problem+json')
+        ->assertJsonPath('detail', 'This preview link is invalid or has expired.');
+});
