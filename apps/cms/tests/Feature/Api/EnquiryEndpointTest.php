@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Schema;
 
 /*
 | POST /enquiries (FR-A04, NFR-06): validation with the reference's messages, honeypot, idempotency and a
@@ -170,4 +171,20 @@ it('falls back to the request IP when there is no X-Forwarded-For', function () 
 
     $request->headers->set('X-Forwarded-For', '203.0.113.7, 10.0.0.1');
     expect($limiter($request)->key)->toBe('203.0.113.7');
+});
+
+it('accepts a 255-character Idempotency-Key and returns the same reference for a repeat', function () {
+    $headers = ['Idempotency-Key' => str_repeat('k', 255)];
+
+    $first = apiPost('enquiries', enquiryFixture('request'), headers: $headers)->assertCreated();
+    $again = apiPost('enquiries', enquiryFixture('request'), headers: $headers)->assertCreated();
+
+    expect($again->json('reference'))->toBe($first->json('reference'));
+    expect(Lead::query()->count())->toBe(1);
+});
+
+it('keeps the unique index on leads.idempotency_key after widening it', function () {
+    $unique = collect(Schema::getIndexes('leads'))->contains(fn (array $index) => $index['columns'] === ['idempotency_key'] && $index['unique']);
+
+    expect($unique)->toBeTrue();
 });
