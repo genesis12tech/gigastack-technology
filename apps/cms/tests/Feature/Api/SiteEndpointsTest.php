@@ -12,16 +12,6 @@ use Database\Seeders\RedirectSeeder;
 use Database\Seeders\UserSeeder;
 use Illuminate\Support\Facades\Http;
 
-/** Legal pages seed as Draft; the fixtures show them live, so publish them as a test state (D12). */
-function publishSeededLegalPages(): void
-{
-    LegalPage::query()->get()->each(fn (LegalPage $page) => $page->forceFill([
-        'status' => ContentStatus::Published,
-        'published' => $page->draft,
-        'published_at' => now(),
-    ])->save());
-}
-
 /**
  * @param  list<array{path: string, lastModified: string, indexable: bool}>  $entries
  * @return list<array{path: string, lastModified: string, indexable: bool}>
