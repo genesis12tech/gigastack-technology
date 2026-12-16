@@ -5,16 +5,24 @@ import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 import { ArrowRight, LoaderCircle, RotateCw, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type MouseEvent, type ReactNode } from "react";
-import { useForm, type UseFormRegister } from "react-hook-form";
+import { useForm, type Resolver, type UseFormRegister } from "react-hook-form";
 import { sendEnquiry, type EnquiryActionResult } from "@/app/(site)/contact/actions";
 import { Alert, Button, Card, Field, ICON_STROKE, iconSize, Input, Select, Textarea } from "@/components/ui";
 import type { EnquiryField } from "@/lib/enquiry-form";
 import { ENQUIRY_COPY, RATE_LIMIT_LOCK_MS, summaryLead, type EnquiryFieldName } from "@/lib/enquiry/messages";
-import { enquiryResolver, validateEnquiry, type EnquiryFormValues, type FieldErrors } from "@/lib/enquiry/validate";
+import type { EnquiryFormValues, FieldErrors } from "@/lib/enquiry/validate";
 import { cn } from "@/lib/utils";
 
 const PRIVACY_PATH = "/privacy-policy";
 const FIELD_NAMES: EnquiryFieldName[] = ["name", "email", "company", "phone", "city", "budget", "service", "message"];
+
+/**
+ * The rules (the contract's generated Zod) load when the visitor first reaches for the form, not with
+ * the page: Zod is most of the form's script and nothing needs it before a field is touched (NFR-01).
+ */
+const loadValidator = () => import("@/lib/enquiry/validate");
+const enquiryResolver: Resolver<EnquiryFormValues> = async (values, context, options) =>
+  (await loadValidator()).enquiryResolver(values, context, options);
 
 /** "Fields marked * are required.": the asterisk as the reference marks it (template chrome, section 6). */
 function FormIntro({ text }: { text: string }) {
@@ -284,7 +292,7 @@ export function EnquiryFormClient({
     }
   };
 
-  const onInvalid = () => showFieldErrors(validateEnquiry(getValues()));
+  const onInvalid = async () => showFieldErrors((await loadValidator()).validateEnquiry(getValues()));
   // Built per event: send reads refs, which must not be touched during render.
   const submit = (event?: FormEvent<HTMLFormElement>) => handleSubmit(send, onInvalid)(event);
   const retry = () => {
@@ -355,6 +363,8 @@ export function EnquiryFormClient({
         aria-labelledby="enq-title"
         aria-busy={busy ? "true" : "false"}
         onSubmit={submit}
+        onFocus={() => void loadValidator()}
+        onPointerEnter={() => void loadValidator()}
         className="relative overflow-hidden flex flex-col gap-3 p-10 max-md:p-5"
       >
         <div
