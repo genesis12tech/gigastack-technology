@@ -50,13 +50,14 @@ it('builds the getSettings and getNavigation fixtures from the defaults', functi
         ->and($tokens['dark']['--color-primary'])->toBe('#C9A2FF');
 });
 
-it('leaves an unpublished legal page out of the legal links', function () {
+it('stores every enabled legal link, whether or not its page is published yet', function () {
     LegalPage::factory()->published()->create(['slug' => 'terms', 'title' => 'Terms & Conditions']);
     LegalPage::factory()->create(['slug' => 'privacy-policy', 'title' => 'Privacy Policy']);
 
     $legal = app(BuildPublicSettings::class)->handle(SettingsDefaults::draft())['navigation']['legal'];
 
-    expect($legal)->toBe([['label' => 'Terms & Conditions', 'href' => '/terms']]);
+    // The published-only view is decided when the API serves it (SiteEndpointsTest).
+    expect($legal)->toBe([['label' => 'Privacy Policy', 'href' => '/privacy-policy'], ['label' => 'Terms & Conditions', 'href' => '/terms']]);
 });
 
 it('leaves a legal page out when its footer switch is off', function () {

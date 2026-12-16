@@ -4,8 +4,13 @@ use App\Domain\Content\Enums\ContentStatus;
 use App\Domain\Content\Models\LegalPage;
 use App\Domain\Content\Models\Service;
 use App\Domain\Content\Models\SubService;
+use App\Domain\Settings\Actions\PublishSettings;
+use App\Domain\Settings\Enums\SettingsStatus;
 use App\Domain\Settings\Models\SiteSettingsVersion;
+use App\Models\User;
 use Database\Seeders\RedirectSeeder;
+use Database\Seeders\UserSeeder;
+use Illuminate\Support\Facades\Http;
 
 /** Legal pages seed as Draft; the fixtures show them live, so publish them as a test state (D12). */
 function publishSeededLegalPages(): void
@@ -96,3 +101,30 @@ it('answers 404 on all four site endpoints until the settings are published', fu
     ]);
     expect($response->getContent())->toContain('"errors":{}');
 })->with(['settings', 'navigation', 'redirects', 'sitemap']);
+
+it('shows a legal page published after the settings were published, without publishing them again', function () {
+    seedLiveSite();
+    Http::fake();
+    $admin = User::query()->where('email', UserSeeder::ADMINISTRATOR)->firstOrFail();
+
+    // A real publish while both legal pages are still Draft.
+    SiteSettingsVersion::currentDraft();
+    $published = app(PublishSettings::class)->handle($admin);
+    expect($published->public['navigation']['legal'])->toHaveCount(2);
+    expect(apiGet('navigation')->assertOk()->json('legal'))->toBe([]);
+
+    $terms = LegalPage::query()->where('slug', 'terms')->firstOrFail();
+    $terms->forceFill(['status' => ContentStatus::Published, 'published' => $terms->draft, 'published_at' => now()])->save();
+
+    expect(apiGet('navigation')->assertOk()->json('legal'))->toEqual([['label' => 'Terms & Conditions', 'href' => '/terms']]);
+});
+
+it('builds settings and navigation from the stored settings when the version has no public payload', function () {
+    seedLiveSite();
+    publishSeededLegalPages();
+    $version = SiteSettingsVersion::query()->where('status', SettingsStatus::Published)->firstOrFail();
+    $version->forceFill(['public' => null])->save();
+
+    apiGet('settings')->assertOk()->assertExactJson(contractFixture('getSettings/default.json'));
+    apiGet('navigation')->assertOk()->assertExactJson(contractFixture('getNavigation/default.json'));
+});
