@@ -75,3 +75,13 @@ it('answers 404 for a list whose hub page is a draft', function (string $path, s
     'case studies' => ['case-studies', 'case-studies-hub'],
     'insights' => ['insights', 'insights-hub'],
 ]);
+
+it('leaves a draft insight out, and its topic when it was the only one', function () {
+    seedLiveSite();
+    Insight::query()->where('slug', 'service-pages')->update(['status' => ContentStatus::Draft]);
+
+    $list = apiGet('insights')->assertOk()->json();
+
+    expect(array_column($list['items'], 'slug'))->toBe(['enquiry-form-fixes', 'mobile-performance'])
+        ->and($list['topics'])->toBe(['web-design', 'development']);
+});

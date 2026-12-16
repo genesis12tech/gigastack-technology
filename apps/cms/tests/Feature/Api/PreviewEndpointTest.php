@@ -92,6 +92,18 @@ it('answers 404 for a valid signature with no row, a hub page, or an unknown typ
         ->assertHeader('Content-Type', 'application/problem+json');
 });
 
+it('refuses a link signed for another type, even with the same id', function () {
+    seedLiveSite();
+    $home = Page::query()->where('key', 'home')->firstOrFail();
+    $id = (string) $home->getKey();
+    $expires = now()->addMinutes(PreviewUrl::MINUTES)->getTimestamp();
+    $signedForPage = app(PreviewUrl::class)->signature('page', $id, $expires);
+
+    apiGet("preview/legal/{$id}?".http_build_query(['expires' => $expires, 'signature' => $signedForPage]))
+        ->assertForbidden()
+        ->assertHeader('Content-Type', 'application/problem+json');
+});
+
 it('refuses a token that only holds enquiries:create', function () {
     seedLiveSite();
     $home = Page::query()->where('key', 'home')->firstOrFail();
