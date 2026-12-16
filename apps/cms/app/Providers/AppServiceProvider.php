@@ -81,6 +81,7 @@ class AppServiceProvider extends ServiceProvider
             'insight' => Insight::class,
             'media-asset' => MediaAsset::class,
             'lead' => Lead::class,
+            'site-settings' => SiteSettingsVersion::class,
         ]);
     }
 }

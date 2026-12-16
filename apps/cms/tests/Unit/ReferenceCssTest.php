@@ -108,3 +108,9 @@ it('styles every class the component library puts in its markup', function () {
     $classes->each(fn (string $class) => expect(preg_match('/\.'.preg_quote($class, '/').'(?![\w-])/', $css))
         ->toBe(1, "No rule styles .{$class}"));
 });
+
+it('copies the site settings and preview styles verbatim from the settings reference', function () {
+    expect(cmsCss('settings.css'))->toContain(
+        referenceCss('site-settings', '/* ===== site settings ===== */', '/* side-sub */')
+    );
+});

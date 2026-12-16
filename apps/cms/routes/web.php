@@ -24,6 +24,7 @@ use App\Livewire\Dev\ComponentGallery;
 use App\Livewire\Leads\LeadDetail;
 use App\Livewire\Leads\LeadInbox;
 use App\Livewire\Media\MediaLibrary;
+use App\Livewire\Settings\SiteSettingsEditor;
 use App\Livewire\Users\UserEditor;
 use App\Livewire\Users\UsersList;
 use Illuminate\Support\Facades\Route;
@@ -87,6 +88,9 @@ Route::middleware(['auth', EnsureUserIsEnabled::class])->group(function (): void
     Route::livewire('/users', UsersList::class)->name('users.index');
     Route::livewire('/users/new', UserEditor::class)->name('users.create');
     Route::livewire('/users/{user}', UserEditor::class)->whereNumber('user')->name('users.edit');
+
+    // Site Settings (FR-C15, FR-C16): Administrators only, through SiteSettingsPolicy.
+    Route::livewire('/settings', SiteSettingsEditor::class)->name('settings.edit');
 
     // An editor's Preview: a fresh signed link to the website's draft mode.
     Route::get('/content/{type}/{id}/preview', PreviewController::class)->name('content.preview');

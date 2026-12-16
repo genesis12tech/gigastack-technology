@@ -320,3 +320,12 @@ Rendered by the web app, not stored in the API. The W phase hardcodes these; the
 | Mobile sticky button (= hero primary button) and outcomes button (= hero primary) | sub-service pages |
 | Legal "On this page" list (built from `sections`) and insight "On this page" list (from heading blocks) | legal and insight pages |
 | Heading anchor ids | insight pages |
+
+## 7. Site settings values the contract can't carry yet (C7)
+
+The CMS stores these in the settings draft. The public `Settings` and `Navigation` payloads leave them out until the contract adds a field.
+
+| Value | Where the CMS keeps it | What the website does meanwhile |
+| --- | --- | --- |
+| `favicon.ico` (48×48, made from the PNG favicon) | `files.ico` | Uses the favicon image only |
+| Mega menu column count (2–4) | `menu[].cols` | Uses its own layout |

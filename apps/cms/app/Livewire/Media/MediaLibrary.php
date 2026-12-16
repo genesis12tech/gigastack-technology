@@ -7,6 +7,7 @@ use App\Domain\Media\Actions\RemoveMedia;
 use App\Domain\Media\Actions\RestoreMedia;
 use App\Domain\Media\MediaInUse;
 use App\Domain\Media\MediaRules;
+use App\Domain\Media\MediaType;
 use App\Domain\Media\Models\MediaAsset;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
@@ -153,7 +154,7 @@ class MediaLibrary extends Component
 
     public function render(): View
     {
-        $all = MediaAsset::query()->count();
+        $all = MediaAsset::query()->where('mime_type', '!=', MediaType::MP4)->count();
         $assets = $this->filtered()
             ->with(['media', 'usages'])
             ->orderByDesc('created_at')->orderByDesc('id')
@@ -196,6 +197,7 @@ class MediaLibrary extends Component
         $term = trim($this->q);
 
         return MediaAsset::query()
+            ->where('mime_type', '!=', MediaType::MP4)
             ->when($term !== '', fn (Builder $query) => $query->where('original_name', 'like', '%'.addcslashes($term, '%_\\').'%'))
             ->when(isset(self::TYPES[$this->type]), fn (Builder $query) => $query->where('mime_type', self::TYPES[$this->type]));
     }

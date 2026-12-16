@@ -4,6 +4,7 @@ namespace App\Livewire\Media;
 
 use App\Domain\Media\Actions\AddMediaAsset;
 use App\Domain\Media\MediaRules;
+use App\Domain\Media\MediaType;
 use App\Domain\Media\Models\MediaAsset;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
@@ -78,7 +79,7 @@ class MediaDialog extends Component
 
     public function choose(string $id): void
     {
-        $asset = MediaAsset::query()->findOrFail($id);
+        $asset = MediaAsset::query()->whereIn('mime_type', MediaType::RASTER)->findOrFail($id);
         $this->chosen = $asset->id;
         $this->alt = (string) $asset->alt;
     }
@@ -94,7 +95,7 @@ class MediaDialog extends Component
             ['alt.required' => 'Describe the image for people who can’t see it.', 'chosen.required' => 'Choose an image.'],
         );
 
-        $asset = MediaAsset::query()->findOrFail($this->chosen);
+        $asset = MediaAsset::query()->whereIn('mime_type', MediaType::RASTER)->findOrFail($this->chosen);
         $this->authorize('update', $asset);
         $asset->forceFill(['alt' => $this->alt])->save();
 
@@ -106,7 +107,7 @@ class MediaDialog extends Component
     {
         /** @var Collection<int, MediaAsset> $library */
         $library = $this->open
-            ? MediaAsset::query()->with(['media', 'usages'])->orderByDesc('created_at')->orderByDesc('id')->get()
+            ? MediaAsset::query()->whereIn('mime_type', MediaType::RASTER)->with(['media', 'usages'])->orderByDesc('created_at')->orderByDesc('id')->get()
             : new Collection;
 
         return view('livewire.media.media-dialog', [

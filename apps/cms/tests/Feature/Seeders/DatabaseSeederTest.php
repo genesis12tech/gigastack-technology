@@ -12,7 +12,9 @@ use App\Domain\Identity\Enums\Role;
 use App\Domain\Publishing\MediaReferences;
 use App\Domain\Publishing\Models\ContentRevision;
 use App\Domain\Publishing\Models\Redirect;
+use App\Domain\Settings\Enums\SettingsStatus;
 use App\Domain\Settings\Models\SiteSettingsVersion;
+use App\Domain\Settings\SettingsDefaults;
 use App\Models\User;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Hash;
@@ -113,7 +115,8 @@ it('seeds the redirects and the settings as version 1', function () {
         ['from_path' => '/our-services', 'to_path' => '/services', 'type' => 301],
     ])
         ->and(SiteSettingsVersion::first()->version)->toBe(1)
-        ->and(SiteSettingsVersion::first()->data)->toEqual(contractFixture('getSettings/default.json'));
+        ->and(SiteSettingsVersion::first()->status)->toBe(SettingsStatus::Published)
+        ->and(SiteSettingsVersion::first()->data)->toEqual(SettingsDefaults::draft()->toArray());
 });
 
 it('creates the three roles, with manage code for the Administrator only', function () {
