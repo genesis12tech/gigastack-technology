@@ -25,7 +25,16 @@
       "height": 960,
       "width": 1200,
       "alt": "Two people pinning wireframe sketches to a studio wall, with a laptop showing a page layout",
-      "srcset": []
+      "srcset": [
+        {
+          "url": "/images/314eaf1d00099111-w480.webp",
+          "width": 480
+        },
+        {
+          "url": "/images/314eaf1d00099111-w960.webp",
+          "width": 960
+        }
+      ]
     }
   },
   "sectionHeads": {
@@ -140,7 +149,16 @@
         "height": 751,
         "width": 1200,
         "alt": "Laptop and phone showing a calm professional-services website on an office desk",
-        "srcset": []
+        "srcset": [
+          {
+            "url": "/images/a10e1287419a17a5-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/images/a10e1287419a17a5-w960.webp",
+            "width": 960
+          }
+        ]
       },
       "stats": [
         {
