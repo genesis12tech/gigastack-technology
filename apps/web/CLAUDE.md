@@ -29,6 +29,7 @@
   makes every route with params bail out (NEXT_STATIC_GEN_BAILOUT) and render empty. Keep it.
 - Custom scripts from Settings.integrations.scripts run as written; a script marked data-consent="analytics"
   or "marketing" waits for that consent. The CSP is built per request in proxy.ts from those origins.
-- Budgets (NFR-01, NFR-09): pnpm lighthouse checks /, a pillar, a sub-service and /contact (mobile, median
-  of 3); pnpm analyze opens the bundle analyzer. Keep code that is not needed for first paint out of the
-  first load (next/dynamic), as the GA4/GTM loaders and the mobile drawer are.
+- Budgets (NFR-01, NFR-09): pnpm lighthouse checks /, a pillar, a sub-service and /contact (mobile, DevTools
+  throttling, median of 3; ADR-0005); pnpm analyze opens the bundle analyzer. Keep code that is not needed
+  for first paint out of the first load (next/dynamic or import() on intent), as the GA4/GTM loaders, the
+  mobile drawer and the enquiry form's Zod validator are.

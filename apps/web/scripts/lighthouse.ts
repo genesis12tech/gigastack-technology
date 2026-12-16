@@ -98,7 +98,7 @@ function table(): string {
     "|---|---|---|---|---|---|---|",
     ...rows,
     "",
-    "Budgets: Performance ≥ 90, Accessibility 100, SEO 100, LCP < 2.5 s, CLS < 0.05 (mobile, median of 3).",
+    "Budgets: Performance ≥ 90, Accessibility 100, SEO 100, LCP < 2.5 s, CLS < 0.05 (mobile, Slow 4G + 4x CPU applied by DevTools, median of 3).",
   ].join("\n");
 }
 
