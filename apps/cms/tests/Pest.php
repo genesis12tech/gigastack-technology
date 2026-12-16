@@ -10,6 +10,7 @@ require_once __DIR__.'/Support/Leads.php';
 require_once __DIR__.'/Support/WorkerDatabase.php';
 require_once __DIR__.'/Support/Settings.php';
 require_once __DIR__.'/Support/Api.php';
+require_once __DIR__.'/Support/Contract.php';
 
 /*
 | Feature, Contract and Browser tests boot the application and run against MySQL 8.4 locally,
