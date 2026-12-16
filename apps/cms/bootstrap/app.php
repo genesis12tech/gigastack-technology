@@ -40,7 +40,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // Every api/* error is application/problem+json with an `errors` object (FR-A01, NFR-06).
         $exceptions->render(fn (AuthenticationException $e, Request $request) => $request->is('api/*')
-            ? Problem::response(401, Problem::TYPE_BASE.'unauthenticated', 'Authentication required', 'Send a valid bearer token.')
+            ? Problem::response(401, Problem::TYPE_BASE.'unauthenticated', 'Authentication required', 'Send a valid bearer token.', [], ['WWW-Authenticate' => 'Bearer'])
             : null);
 
         $exceptions->render(fn (ValidationException $e, Request $request) => $request->is('api/*')
@@ -70,6 +70,12 @@ return Application::configure(basePath: dirname(__DIR__))
                 $e->getHeaders(),
             );
         });
+
+        // Anything else that escapes on api/* (a QueryException, say) is a 500 problem that leaks nothing. This
+        // only changes the response: reporting is untouched. With debug on, Laravel's own page helps.
+        $exceptions->render(fn (Throwable $e, Request $request) => $request->is('api/*') && ! config('app.debug')
+            ? Problem::response(500, Problem::TYPE_BASE.'http-500', 'Internal Server Error')
+            : null);
 
         // A signed-in user refused in the admin sees Access restricted (S35), naming the area when a Policy
         // refused. Guests (an expired signed link, say) and the API keep Laravel's own 403.
