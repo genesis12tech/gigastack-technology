@@ -161,3 +161,13 @@ it('validates the header, not a body field, for the key length', function () {
     apiPost('enquiries', enquiryFixture('request'), headers: ['Idempotency-Key' => str_repeat('k', 256)])
         ->assertStatus(422)->assertJsonStructure(['errors' => ['idempotencyKey']]);
 });
+
+it('falls back to the request IP when there is no X-Forwarded-For', function () {
+    $limiter = RateLimiter::limiter('enquiries');
+    $request = Request::create('/api/v1/enquiries', 'POST', server: ['REMOTE_ADDR' => '192.0.2.44']);
+
+    expect($limiter($request)->key)->toBe('192.0.2.44');
+
+    $request->headers->set('X-Forwarded-For', '203.0.113.7, 10.0.0.1');
+    expect($limiter($request)->key)->toBe('203.0.113.7');
+});
