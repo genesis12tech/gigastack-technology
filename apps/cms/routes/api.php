@@ -1,14 +1,17 @@
 <?php
 
 use App\Domain\Identity\Enums\ApiAbility;
+use App\Http\Controllers\Api\CaseStudiesListController;
 use App\Http\Controllers\Api\CaseStudyController;
 use App\Http\Controllers\Api\HealthController;
 use App\Http\Controllers\Api\InsightController;
+use App\Http\Controllers\Api\InsightsListController;
 use App\Http\Controllers\Api\LegalPageController;
 use App\Http\Controllers\Api\NavigationController;
 use App\Http\Controllers\Api\PageController;
 use App\Http\Controllers\Api\RedirectsController;
 use App\Http\Controllers\Api\ServiceController;
+use App\Http\Controllers\Api\ServicesListController;
 use App\Http\Controllers\Api\SettingsController;
 use App\Http\Controllers\Api\SitemapController;
 use App\Http\Controllers\Api\SubServiceController;
@@ -35,7 +38,9 @@ Route::middleware(['auth:sanctum', 'abilities:'.ApiAbility::ContentRead->value])
         Route::get('services/{pillar}/{slug}', SubServiceController::class)->where(['pillar' => $slug, 'slug' => $slug]);
         Route::get('case-studies/{slug}', CaseStudyController::class)->where('slug', $slug);
         Route::get('insights/{slug}', InsightController::class)->where('slug', $slug);
-        // The list reads are added here by the next C8 task.
+        Route::get('services', ServicesListController::class);
+        Route::get('case-studies', CaseStudiesListController::class);
+        Route::get('insights', InsightsListController::class);
     });
 });
 
