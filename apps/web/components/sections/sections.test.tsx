@@ -105,6 +105,40 @@ describe("home Why Gigastack band (FR-W14)", () => {
   });
 });
 
+describe("about Team and Who we work with (FR-W15)", () => {
+  const page = read<AboutPage>("getPage", "about.json");
+  const photo = { url: "/media/founder.webp", width: 640, height: 640, alt: "The founder at the studio", srcset: [] };
+  const note = { quote: "Why we started.", name: "A. Founder", role: "Founder, Gigastack Technology", photo };
+
+  it("follow Commitments, with their heads, cards and the fit check, and no founder note while it is null", () => {
+    const content = render(<About page={page} />);
+    const heads = [...content.querySelectorAll("h2")].map((h) => h.textContent);
+    expect(heads.slice(heads.indexOf("Three commitments"))).toEqual(["Three commitments", "The team behind your project", "Who we work with"]);
+    const team = content.getElementById("team")!;
+    expect(team.getAttribute("aria-labelledby")).toBe("team-h");
+    expect([...team.querySelectorAll("article h3")].map((h) => h.textContent)).toEqual([
+      "Strategy and UX", "Design and brand", "Development", "Digital marketing",
+    ]);
+    expect(team.querySelector("figure")).toBeNull();
+    const audience = content.getElementById("who-we-work-with")!;
+    expect(audience.getAttribute("aria-labelledby")).toBe("audience-h");
+    expect(audience.querySelectorAll("article")).toHaveLength(6);
+    const [good, poor] = [...audience.querySelectorAll("ul")];
+    expect(good!.previousElementSibling!.textContent).toBe("We’re a great fit if");
+    expect([...poor!.querySelectorAll("li")].map((li) => li.textContent)).toEqual(page.fitCheck.poorFit.items);
+    expect(good!.querySelector("svg")!.getAttribute("class")).toContain("lucide-check");
+    expect(poor!.querySelector("svg")!.getAttribute("class")).toContain("lucide-x");
+  });
+
+  it("shows the founder note with its photo once it is set", () => {
+    const content = render(<About page={{ ...page, founderNote: note }} />);
+    const figure = content.querySelector("#team figure")!;
+    expect(figure.querySelector("blockquote")!.textContent).toBe("Why we started.");
+    expect(figure.querySelector("figcaption")!.textContent).toBe("A. Founder, Founder, Gigastack Technology");
+    expect(figure.querySelector("img")!.getAttribute("alt")).toBe("The founder at the studio");
+  });
+});
+
 describe("sub-service sections", () => {
   const schemas = (spec as unknown as { components: { schemas: Record<string, { oneOf?: { $ref: string }[] }> } }).components.schemas;
   const types = schemas.SubServiceSection!.oneOf!.map((ref) => {
