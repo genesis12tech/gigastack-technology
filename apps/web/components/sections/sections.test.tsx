@@ -80,6 +80,31 @@ describe("page components render every fixture", () => {
   });
 });
 
+describe("home Why Gigastack band (FR-W14)", () => {
+  const page = read<HomePage>("getPage", "home.json");
+  const order = (content: DocumentFragment) => [...content.querySelectorAll("section[id]")].map((s) => s.id);
+
+  it("sits between Services and How we work, with its head and the 4 points as h3 cards", () => {
+    const content = render(<Home page={page} homepage={settings.homepage} />);
+    expect(order(content)).toEqual(["services", "why-gigastack", "how-we-work", "work", "insights"]);
+    const band = content.getElementById("why-gigastack")!;
+    expect(band.getAttribute("aria-labelledby")).toBe("why-gigastack-h");
+    expect(band.querySelector("#why-gigastack-h")!.textContent).toBe("Built for results, not just a better-looking website");
+    expect(band.textContent).toContain("Why Gigastack");
+    expect(band.textContent).toContain("Everything we do is aimed at that.");
+    expect([...band.querySelectorAll("article h3")].map((h) => h.textContent)).toEqual([
+      "Clarity first", "One accountable team", "Fixed scope, no surprises", "Yours to own",
+    ]);
+    expect(band.querySelector("article p")!.textContent).toBe(page.whyPoints[0]!.line);
+  });
+
+  it("is left out when Settings hide it or there are no points", () => {
+    const hidden = { ...settings.homepage, sections: settings.homepage.sections.map((s) => (s.key === "why" ? { ...s, visible: false } : s)) };
+    expect(render(<Home page={page} homepage={hidden} />).getElementById("why-gigastack")).toBeNull();
+    expect(render(<Home page={{ ...page, whyPoints: [] }} homepage={settings.homepage} />).getElementById("why-gigastack")).toBeNull();
+  });
+});
+
 describe("sub-service sections", () => {
   const schemas = (spec as unknown as { components: { schemas: Record<string, { oneOf?: { $ref: string }[] }> } }).components.schemas;
   const types = schemas.SubServiceSection!.oneOf!.map((ref) => {

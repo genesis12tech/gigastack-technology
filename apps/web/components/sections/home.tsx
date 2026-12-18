@@ -2,7 +2,7 @@ import type { HomePage, Settings } from "@gigastack/api-client";
 import type { ReactNode } from "react";
 import { Container, Section } from "@/components/ui";
 import { cn } from "@/lib/utils";
-import { CaseRow, InsightSummaryCard, ServicePillarGrid } from "./cards";
+import { CaseRow, InsightSummaryCard, ServicePillarGrid, WhyPointGrid } from "./cards";
 import { CmsImage, Grid3, PageHero, ProcessSteps, SectionHead } from "./primitives";
 
 type HomeSettings = Settings["homepage"];
@@ -12,6 +12,7 @@ type Background = HomeSettings["sections"][number]["background"];
 /** The reference's section ids; the hero's "See how we work" button links to #how-we-work. */
 export const HOME_SECTION_IDS: Record<SectionKey, string> = {
   services: "services",
+  why: "why-gigastack",
   process: "how-we-work",
   work: "work",
   insights: "insights",
@@ -68,6 +69,10 @@ function HomeSection({
     case "services":
       if (!page.services.length) return null;
       body = <ServicePillarGrid cards={page.services} />;
+      break;
+    case "why":
+      if (!page.whyPoints.length) return null;
+      body = <WhyPointGrid points={page.whyPoints} />;
       break;
     case "process":
       if (!page.processSteps.length) return null;
