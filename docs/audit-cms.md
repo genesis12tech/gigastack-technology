@@ -8,9 +8,9 @@
 | Metric | Value |
 | --- | --- |
 | Screens | 84 |
-| Fields | 1780 |
+| Fields | 1795 |
 | Required fields | 159 |
-| Repeaters | 163 |
+| Repeaters | 168 |
 | UNMAPPED roles | 5 |
 
 UNMAPPED: gigastack-technology-access-restricted.html, gigastack-technology-dashboard-content-editor.html, gigastack-technology-dashboard.html, gigastack-technology-list-empty.html, index.html
@@ -872,6 +872,9 @@ Switch to dark mode · Upload file · Remove · IMG01-home-hero.png1.8 MB · use
 | Section headings | Process | text |  |  |  |  |  |
 | Section headings | Selected work | text |  |  |  |  |  |
 | Section headings | Insights | text |  |  |  |  |  |
+| Why Gigastack (4 points) | Eyebrow | text |  |  |  |  |  |
+| Why Gigastack (4 points) | Section heading | text |  |  |  |  |  |
+| Why Gigastack (4 points) | Intro | textarea |  |  |  |  |  |
 | CTA band | Headline | text |  |  |  |  |  |
 | CTA band | Highlighted phrase | text |  |  |  |  |  |
 | CTA band | Text | text |  |  |  |  |  |
@@ -887,7 +890,7 @@ Switch to dark mode · Upload file · Remove · IMG01-home-hero.png1.8 MB · use
 
 ### Repeaters
 
-(none)
+- Why Gigastack (4 points) (`why`): min 0, max 4, 4 shown initially; fields: Point (text), Line (text)
 
 ### Buttons
 
@@ -916,6 +919,9 @@ Switch to dark mode · Save draft · Publish · Add item · Accounting firm · L
 | Section headings | Process | text |  |  |  |  |  |
 | Section headings | Selected work | text |  |  |  |  |  |
 | Section headings | Insights | text |  |  |  |  |  |
+| Why Gigastack (4 points) | Eyebrow | text |  |  |  |  |  |
+| Why Gigastack (4 points) | Section heading | text |  |  |  |  |  |
+| Why Gigastack (4 points) | Intro | textarea |  |  |  |  |  |
 | CTA band | Headline | text |  |  |  |  |  |
 | CTA band | Highlighted phrase | text |  |  |  |  |  |
 | CTA band | Text | text |  |  |  |  |  |
@@ -931,7 +937,7 @@ Switch to dark mode · Save draft · Publish · Add item · Accounting firm · L
 
 ### Repeaters
 
-(none)
+- Why Gigastack (4 points) (`why`): min 0, max 4, 4 shown initially; fields: Point (text), Line (text)
 
 ### Buttons
 
@@ -960,6 +966,9 @@ Switch to dark mode · Save draft · Publish · Add item · Accounting firm · L
 | Section headings | Process | text |  |  |  |  |  |
 | Section headings | Selected work | text |  |  |  |  |  |
 | Section headings | Insights | text |  |  |  |  |  |
+| Why Gigastack (4 points) | Eyebrow | text |  |  |  |  |  |
+| Why Gigastack (4 points) | Section heading | text |  |  |  |  |  |
+| Why Gigastack (4 points) | Intro | textarea |  |  |  |  |  |
 | CTA band | Headline | text |  |  |  |  |  |
 | CTA band | Highlighted phrase | text |  |  |  |  |  |
 | CTA band | Text | text |  |  |  |  |  |
@@ -975,7 +984,7 @@ Switch to dark mode · Save draft · Publish · Add item · Accounting firm · L
 
 ### Repeaters
 
-(none)
+- Why Gigastack (4 points) (`why`): min 0, max 4, 4 shown initially; fields: Point (text), Line (text)
 
 ### Buttons
 
@@ -1004,6 +1013,9 @@ Switch to dark mode · Save draft · Publish · Add item · Accounting firm · L
 | Section headings | Process | text |  |  |  |  |  |
 | Section headings | Selected work | text |  |  |  |  |  |
 | Section headings | Insights | text |  |  |  |  |  |
+| Why Gigastack (4 points) | Eyebrow | text |  |  |  |  |  |
+| Why Gigastack (4 points) | Section heading | text |  |  |  |  |  |
+| Why Gigastack (4 points) | Intro | textarea |  |  |  |  |  |
 | CTA band | Headline | text |  |  |  |  |  |
 | CTA band | Highlighted phrase | text |  |  |  |  |  |
 | CTA band | Text | text |  |  |  |  |  |
@@ -1019,7 +1031,7 @@ Switch to dark mode · Save draft · Publish · Add item · Accounting firm · L
 
 ### Repeaters
 
-(none)
+- Why Gigastack (4 points) (`why`): min 0, max 4, 4 shown initially; fields: Point (text), Line (text)
 
 ### Buttons
 
@@ -1048,6 +1060,9 @@ Switch to dark mode · Save draft · Publish · Retry · Add item · Accounting 
 | Section headings | Process | text |  |  |  |  |  |
 | Section headings | Selected work | text |  |  |  |  |  |
 | Section headings | Insights | text |  |  |  |  |  |
+| Why Gigastack (4 points) | Eyebrow | text |  |  |  |  |  |
+| Why Gigastack (4 points) | Section heading | text |  |  |  |  |  |
+| Why Gigastack (4 points) | Intro | textarea |  |  |  |  |  |
 | CTA band | Headline | text |  |  |  |  |  |
 | CTA band | Highlighted phrase | text |  |  |  |  |  |
 | CTA band | Text | text |  |  |  |  |  |
@@ -1063,7 +1078,7 @@ Switch to dark mode · Save draft · Publish · Retry · Add item · Accounting 
 
 ### Repeaters
 
-(none)
+- Why Gigastack (4 points) (`why`): min 0, max 4, 4 shown initially; fields: Point (text), Line (text)
 
 ### Buttons
 

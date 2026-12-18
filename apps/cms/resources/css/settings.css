@@ -313,6 +313,7 @@
 .pv-h2{font-family:var(--pv-head-font),Arial,sans-serif;font-weight:var(--pv-head-weight);font-size:var(--pv-h2);line-height:1.2;letter-spacing:-.01em}
 .pv-sec-lead{color:var(--pv-muted)}
 .pv-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pv-cards-4{grid-template-columns:repeat(4,1fr)}
 .pv-card{background:var(--pv-surface);border:1px solid var(--pv-card-border);border-radius:calc(var(--pv-radius) * 1.5);padding:28px;box-shadow:var(--pv-shadow);display:flex;flex-direction:column;gap:12px;transition:transform .15s,box-shadow .15s}
 .pv-card:hover{transform:translateY(-3px)}
 .pv-card h3{font-family:var(--pv-head-font),Arial,sans-serif;font-weight:var(--pv-head-weight);font-size:var(--pv-h3);line-height:1.3}

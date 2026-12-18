@@ -197,6 +197,12 @@
         "bg": "default"
       },
       {
+        "key": "why",
+        "label": "Why Gigastack",
+        "visible": true,
+        "bg": "default"
+      },
+      {
         "key": "process",
         "label": "How we work",
         "visible": true,

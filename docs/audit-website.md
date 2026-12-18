@@ -1044,6 +1044,7 @@ data-consent ×2, data-endpoint ×1, data-theme-toggle ×2
 | main | main |  | Turning ideas into digital impact. |
 | section |  | hero | Turning ideas into digital impact. |
 | section | services | section | Five practice areas, one accountable partner |
+| section | why-gigastack | section | Built for results, not just a better-looking website |
 | section | how-we-work | section | A process you can see from day one |
 | section | work | section | Proof, not promises |
 | section | insights | section | Practical thinking for growing teams |
@@ -1061,6 +1062,11 @@ data-consent ×2, data-endpoint ×1, data-theme-toggle ×2
     - h3: Digital Marketing
     - h3: Branding
     - h3: Mobile App Development
+  - h2: Built for results, not just a better-looking website
+    - h3: Clarity first
+    - h3: One accountable team
+    - h3: Fixed scope, no surprises
+    - h3: Yours to own
   - h2: A process you can see from day one
   - h2: Proof, not promises
     - h3: A clearer website for a 40-person accounting firm

@@ -270,6 +270,47 @@ describe('homepage editor', function () {
         expect(array_column($this->page->fresh()->draft['hero']['buttons'], 'label'))->toBe(['See how we work', 'Discuss a Project']);
     });
 
+    it('edits the Why Gigastack band: heading, intro and up to 4 points, added, removed and reordered', function () {
+        $editor = Livewire::test(HomepageEditor::class)
+            ->assertSeeInOrder(['Section headings', 'Why Gigastack', '(4 points)', 'Eyebrow', 'Section heading', 'Intro', 'Point 1', 'Point', 'Line', 'Point 4', 'Featured content'])
+            ->assertSet('form.sectionHeads.why.heading', 'Built for results, not just a better-looking website')
+            ->assertSet('form.whyPoints.0.title', 'Clarity first')
+            ->call('addWhyPoint')
+            ->assertCount('form.whyPoints', 4)
+            ->call('reorder', 'whyPoints', 3, 0)
+            ->call('removeItem', 'whyPoints', 3)
+            ->call('addWhyPoint')
+            ->assertSet('form.whyPoints.3', ['title' => '', 'line' => ''])
+            ->set('form.whyPoints.3', ['title' => 'Fixed scope', 'line' => 'Signed off before design starts.'])
+            ->set('form.sectionHeads.why.intro', '')
+            ->call('save')
+            ->assertHasNoErrors();
+
+        $draft = $this->page->fresh()->draft;
+        expect(array_column($draft['whyPoints'], 'title'))->toBe(['Yours to own', 'Clarity first', 'One accountable team', 'Fixed scope'])
+            ->and($draft['sectionHeads']['why']['intro'])->toBeNull()
+            ->and($this->page->fresh()->published['whyPoints'][0]['title'])->toBe('Clarity first');
+
+        $editor->set('form.sectionHeads.why.heading', '')->call('save')
+            ->assertHasErrors('form.sectionHeads.why.heading')
+            ->assertSee('Why Gigastack heading — add a heading');
+    });
+
+    it('needs all 4 Why Gigastack points, each with its line, to publish', function () {
+        Livewire::test(HomepageEditor::class)
+            ->call('removeItem', 'whyPoints', 3)
+            ->set('form.whyPoints.1.line', '')
+            ->call('save')
+            ->assertHasNoErrors()
+            ->call('requestPublish')
+            ->assertHasErrors(['form.whyPoints', 'form.whyPoints.1.line'])
+            ->assertSee('Why Gigastack — add all 4 points')
+            ->assertSee('Point 2 line — add the line')
+            ->assertNotDispatched('open-confirm');
+
+        expect($this->page->fresh()->published['whyPoints'])->toHaveCount(4);
+    });
+
     it('keeps the image and offers Change image, which opens the Add media dialog', function () {
         Livewire::test(HomepageEditor::class)
             ->assertSee('Featured image')

@@ -3,7 +3,7 @@ description: |
   The homepage (CMS "Edit Homepage"). Section order, visibility and backgrounds come from
   Settings.homepage.sections; `sectionHeads` keys match those section keys.
 additionalProperties: false
-required: [key, title, hero, sectionHeads, services, processSteps, featuredCaseStudies, insights, contactDetails, showCtaBand, ctaBand, seo]
+required: [key, title, hero, sectionHeads, services, whyPoints, processSteps, featuredCaseStudies, insights, contactDetails, showCtaBand, ctaBand, seo]
 properties:
   key:
     type: string
@@ -18,9 +18,11 @@ properties:
     type: object
     description: CMS card "Section headings".
     additionalProperties: false
-    required: [services, process, work, insights]
+    required: [services, why, process, work, insights]
     properties:
       services:
+        $ref: ./SectionHead.yaml
+      why:
         $ref: ./SectionHead.yaml
       process:
         $ref: ./SectionHead.yaml
@@ -33,6 +35,14 @@ properties:
     description: Service pillar cards, in menu order.
     items:
       $ref: ./ServiceCard.yaml
+  whyPoints:
+    type: array
+    description: |
+      CMS card "Why Gigastack (4 points)". The editor needs all 4 to publish (as sub-service "Our approach"
+      steps); with none, the website leaves the section out.
+    maxItems: 4
+    items:
+      $ref: ./WhyPoint.yaml
   processSteps:
     type: array
     items:
