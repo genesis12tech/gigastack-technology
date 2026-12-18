@@ -164,6 +164,8 @@ components:
       $ref: components/schemas/SectionProcess.yaml
     ProcessStep:
       $ref: components/schemas/ProcessStep.yaml
+    WhyPoint:
+      $ref: components/schemas/WhyPoint.yaml
     SectionSteps:
       $ref: components/schemas/SectionSteps.yaml
     SectionChannels:

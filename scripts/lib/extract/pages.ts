@@ -46,8 +46,9 @@ export type HomePage = {
   key: 'home';
   title: string;
   hero: SectionHero;
-  sectionHeads: { services: SectionHead; process: SectionHead; work: SectionHead; insights: SectionHead };
+  sectionHeads: { services: SectionHead; why: SectionHead; process: SectionHead; work: SectionHead; insights: SectionHead };
   services: { name: string; summary: string; href: string; linkLabel: string }[];
+  whyPoints: { title: string; line: string }[];
   processSteps: ProcessStep[];
   featuredCaseStudies: CaseStudyCard[];
   insights: InsightCard[];
@@ -276,6 +277,7 @@ function home(): HomePage {
     hero: hero(one(doc, 'main section.hero')),
     sectionHeads: {
       services: sectionHead(section('services')),
+      why: sectionHead(section('why-gigastack')),
       process: sectionHead(section('how-we-work')),
       work: sectionHead(section('work')),
       insights: sectionHead(section('insights')),
@@ -284,6 +286,7 @@ function home(): HomePage {
       const l = one(a, 'a');
       return { name: txt(one(a, 'h3')), summary: txt(one(a, 'p')), href: hrefFor(l.getAttribute('href')!), linkLabel: txt(l) };
     }),
+    whyPoints: all(section('why-gigastack'), 'article').map((a) => ({ title: txt(one(a, 'h3')), line: txt(one(a, 'p')) })),
     processSteps: steps(section('how-we-work')),
     featuredCaseStudies: cases.map((i) => {
       const row = rows[i];
