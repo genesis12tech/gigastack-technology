@@ -217,6 +217,9 @@ export function preview(draft: Draft, ctx: PreviewContext): { className: string;
     if (s.key === 'services') {
       x += '<section class="pv-sec' + bg + '"><div class="pv-wrap"><div class="pv-sec-h"><div class="pv-eyebrow" style="margin:0">What we do</div><h2 class="pv-h2">Three services, one accountable partner</h2></div><div class="pv-cards">' + SV.map(q => '<div class="pv-card"><span class="pv-badge">' + I(q[0]) + '</span><h3>' + q[1] + '</h3><p>' + q[2] + '</p><a class="pv-more" href="#">Explore service →</a></div>').join('') + '</div></div></section>';
     }
+    if (s.key === 'why') {
+      x += '<section class="pv-sec' + bg + '"><div class="pv-wrap"><div class="pv-sec-h"><div class="pv-eyebrow" style="margin:0">Why Gigastack</div><h2 class="pv-h2">Built for results, not just a better-looking website</h2></div><div class="pv-cards pv-cards-4">' + ['Clarity first', 'One accountable team', 'Fixed scope, no surprises', 'Yours to own'].map(q => '<div class="pv-card"><h3>' + q + '</h3></div>').join('') + '</div></div></section>';
+    }
     if (s.key === 'process') {
       x += '<section class="pv-sec' + bg + '"><div class="pv-wrap"><div class="pv-sec-h"><h2 class="pv-h2">How we work</h2><p class="pv-sec-lead pv-prose">Six clear steps, with a <a href="#">fixed scope</a> agreed before any work starts.</p></div><div class="pv-steps">' + ['Discover', 'Plan', 'Design', 'Build', 'Launch', 'Grow'].map((q, i) => '<div class="pv-step"><b>' + (i + 1) + '</b><span>' + q + '</span></div>').join('') + '</div></div></section>';
     }
