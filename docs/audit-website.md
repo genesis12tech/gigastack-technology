@@ -187,6 +187,8 @@ data-consent ×2, data-theme-toggle ×2
 | section |  | section | Five principles behind every project |
 | section |  | section | A process you can see from day one |
 | section |  | section | Three commitments |
+| section | team | section | The team behind your project |
+| section | who-we-work-with | section | Who we work with |
 | section |  | section | Have a project in mind? Let’s talk it through. |
 | footer |  | site-footer |  |
 | footer |  | m-footer |  |
@@ -207,6 +209,18 @@ data-consent ×2, data-theme-toggle ×2
     - h3: Listening before creating
     - h3: Understanding before recommending
     - h3: Relationships beyond launch
+  - h2: The team behind your project
+    - h3: Strategy and UX
+    - h3: Design and brand
+    - h3: Development
+    - h3: Digital marketing
+  - h2: Who we work with
+    - h3: Professional services
+    - h3: B2B and SaaS companies
+    - h3: E-commerce and D2C brands
+    - h3: Startups
+    - h3: We’re a great fit if
+    - h3: We’re probably not the right fit if
   - h2: Have a project in mind? Let’s talk it through.
 
 ### Links

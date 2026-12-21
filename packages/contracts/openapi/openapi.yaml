@@ -166,6 +166,12 @@ components:
       $ref: components/schemas/ProcessStep.yaml
     WhyPoint:
       $ref: components/schemas/WhyPoint.yaml
+    FounderNote:
+      $ref: components/schemas/FounderNote.yaml
+    FitCheck:
+      $ref: components/schemas/FitCheck.yaml
+    FitCheckList:
+      $ref: components/schemas/FitCheckList.yaml
     SectionSteps:
       $ref: components/schemas/SectionSteps.yaml
     SectionChannels:

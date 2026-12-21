@@ -96,6 +96,7 @@ FR-W11	Redirects from the CMS applied before routing, 301 or 302
 FR-W12	Metadata, Open Graph, canonical, JSON-LD, sitemap.xml and robots.txt from published content and SEO settings
 FR-W13	Revalidate cached pages by tag when the CMS calls /api/revalidate with the shared secret
 FR-W14	Homepage "Why Gigastack" band between Services and How we work: eyebrow, heading, intro and 4 points, four columns on desktop, two on tablet, one on phones; shown, ordered and coloured by Settings.homepage.sections (W6, approved addition to reference/website home)
+FR-W15	About page "The team behind your project" (4 disciplines, optional founder note with photo shown only when quote, name and photo are set) and "Who we work with" (4 audiences and a two-column fit check) between Commitments and the closing band; four columns on desktop, two on tablet, one on phones (W7, approved addition to reference/website about)
 CMS (apps/cms)
 ID	Requirement
 FR-C01	Email and password sign-in with a generic error, rate limit and disabled-account block; no self-service reset
@@ -115,6 +116,7 @@ FR-C14	Users and roles: invite, edit, change role, disable; password re-confirma
 FR-C15	Site settings in 12 tabs with live preview, draft, publish, version history, restore, export and import
 FR-C16	Theme engine generates state and dark shades from brand colours; failing WCAG 2.2 contrast blocks publishing
 FR-C17	Homepage editor "Why Gigastack (4 points)" card: eyebrow, heading, intro and a reorderable repeater of up to 4 points (Point, Line); publishing needs all 4; the section is in Site settings' homepage section list (W6)
+FR-C18	About editor cards for Team (section head, discipline cards, optional founder note: quote, name, role, photo with alt text) and Who we work with (section head, audience cards, fit check: two headed lists) (W7)
 API (contract in packages/contracts)
 ID	Requirement
 FR-A01	Read endpoints for settings, navigation, pages, legal, services, case studies, insights, redirects and sitemap, returning published data only
