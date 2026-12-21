@@ -3,6 +3,7 @@
 namespace App\Livewire\Content;
 
 use App\Domain\Content\Enums\ContentStatus;
+use App\Domain\Media\Models\MediaAsset;
 use App\Domain\Publishing\Actions\CreateDraft;
 use App\Domain\Publishing\Actions\PublishContent;
 use App\Domain\Publishing\Actions\SaveDraft;
@@ -16,6 +17,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\MessageBag;
 use Illuminate\Validation\ValidationException;
+use Livewire\Attributes\On;
 use Livewire\Component;
 use LogicException;
 use Throwable;
@@ -353,6 +355,35 @@ abstract class ContentEditor extends Component
         unset($items[$index]);
         data_set($this->form, $path, array_values($items));
         $this->resetErrorBag();
+    }
+
+    /**
+     * The Add media dialog's choice (FR-C08): the field gets the library image as the contract's Media
+     * object, with the alt text given in the dialog. Only image fields take one; a gallery fills its next
+     * slot at most, up to the contract's two images.
+     */
+    #[On('media-chosen')]
+    public function useMedia(string $path, string $assetId, string $alt): void
+    {
+        if (! $this->mediaPath($path)) {
+            return;
+        }
+        if (preg_match('/^gallery\.([01])$/', $path, $match) && (int) $match[1] > count((array) data_get($this->form, 'gallery', []))) {
+            return;
+        }
+
+        $asset = MediaAsset::query()->findOrFail($assetId);
+        $this->authorize('view', $asset);
+        data_set($this->form, $path, $asset->toMedia($alt));
+        $this->resetErrorBag();
+    }
+
+    /**
+     * The image fields the Add media dialog may fill.
+     */
+    protected function mediaPath(string $path): bool
+    {
+        return preg_match('/^(featuredImage|hero\.image|seo\.socialImage|gallery\.[01])$/', $path) === 1;
     }
 
     /**

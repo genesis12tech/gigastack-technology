@@ -1,7 +1,7 @@
 type: object
 description: The About page.
 additionalProperties: false
-required: [key, title, hero, story, values, process, commitments, showCtaBand, ctaBand, seo]
+required: [key, title, hero, story, values, process, commitments, team, founderNote, audience, fitCheck, showCtaBand, ctaBand, seo]
 properties:
   key:
     type: string
@@ -20,6 +20,14 @@ properties:
     $ref: ./SectionProcess.yaml
   commitments:
     $ref: ./SectionCards.yaml
+  team:
+    $ref: ./SectionCards.yaml
+  founderNote:
+    $ref: ./FounderNote.yaml
+  audience:
+    $ref: ./SectionCards.yaml
+  fitCheck:
+    $ref: ./FitCheck.yaml
   showCtaBand:
     type: boolean
     description: Whether the "Before the footer" band shows on this page.

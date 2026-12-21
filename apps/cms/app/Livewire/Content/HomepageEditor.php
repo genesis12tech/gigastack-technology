@@ -10,8 +10,8 @@ use Livewire\Attributes\Title;
 
 /**
  * The Homepage editor (reference/cms page-editor-homepage, FR-C03): hero and its buttons, section headings,
- * featured case studies (up to 2) and insights (3), the CTA band, contact details, the featured image and
- * SEO. The headline fields show the text before the highlighted phrase, as the reference does; the payload
+ * the "Why Gigastack" band and its 4 points (FR-C17), featured case studies (up to 2) and insights (3), the
+ * CTA band, contact details, the featured image and SEO. The headline fields show the text before the highlighted phrase, as the reference does; the payload
  * keeps the whole headline.
  */
 #[Layout('components.layouts.admin', ['bare' => true])]
@@ -26,6 +26,16 @@ class HomepageEditor extends FixedPageEditor
     public function addButton(): void
     {
         $this->appendItem('hero.buttons', ['label' => '', 'href' => '']);
+    }
+
+    /**
+     * Add a "Why Gigastack" point, up to the 4 the band shows.
+     */
+    public function addWhyPoint(): void
+    {
+        if (count((array) $this->value('whyPoints')) < 4) {
+            $this->appendItem('whyPoints', ['title' => '', 'line' => '']);
+        }
     }
 
     /**
@@ -81,6 +91,8 @@ class HomepageEditor extends FixedPageEditor
             'sectionHeads.process.heading' => ['label' => 'Process heading', 'rules' => ['required' => ['Add a heading.', 'add a heading']]],
             'sectionHeads.work.heading' => ['label' => 'Selected work heading', 'rules' => ['required' => ['Add a heading.', 'add a heading']]],
             'sectionHeads.insights.heading' => ['label' => 'Insights heading', 'rules' => ['required' => ['Add a heading.', 'add a heading']]],
+            'sectionHeads.why.heading' => ['label' => 'Why Gigastack heading', 'rules' => ['required' => ['Add a heading.', 'add a heading']]],
+            'whyPoints' => ['label' => 'Why Gigastack', 'rules' => ['max:4' => ['Keep it to 4 points.', 'keep it to 4']]],
             'featured.caseStudies' => ['label' => 'Featured case studies', 'rules' => ['max:2' => ['Feature up to 2 case studies.', 'feature up to 2']]],
             'featured.insights' => ['label' => 'Featured insights', 'rules' => ['max:3' => ['Pick 3 insights.', 'pick 3']]],
             'contactDetails.email' => ['label' => 'Email', 'rules' => ['nullable' => ['', ''], 'email' => ['Enter an email address like name@example.com.', 'check the address']]],
@@ -91,6 +103,9 @@ class HomepageEditor extends FixedPageEditor
     protected function publishFields(): array
     {
         return [
+            'whyPoints' => ['label' => 'Why Gigastack', 'rules' => ['size:4' => ['Add all 4 points.', 'add all 4 points']]],
+            'whyPoints.*.title' => ['label' => 'Point :n', 'rules' => ['required' => ['Add the point.', 'add the point']]],
+            'whyPoints.*.line' => ['label' => 'Point :n line', 'rules' => ['required' => ['Add the line.', 'add the line']]],
             'featured.insights' => ['label' => 'Featured insights', 'rules' => ['size:3' => ['Pick 3 insights.', 'pick 3']]],
         ];
     }

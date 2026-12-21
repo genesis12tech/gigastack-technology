@@ -14,7 +14,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 /**
  * Where a media asset is used (FR-C08): one row per item and field, e.g. hero.image.
  */
-#[Fillable(['media_asset_id', 'usable_type', 'usable_id', 'field'])]
+#[Fillable(['media_asset_id', 'usable_type', 'usable_id', 'field', 'state'])]
 #[UseFactory(MediaUsageFactory::class)]
 class MediaUsage extends Model
 {

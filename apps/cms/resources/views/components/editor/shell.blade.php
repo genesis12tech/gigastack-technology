@@ -24,7 +24,7 @@
         'ready' => $intro['ready'],
     ] : null;
 @endphp
-<div @if ($gate) x-data="cmsNewItem(@js($gate))"@else x-data="{ dirty: false }"@endif x-on:editor-saved.window="dirty = false" x-on:editor-invalid.window="$nextTick(() => { const summary = document.getElementById('error-summary'); if (summary) { summary.scrollIntoView({ block: 'center', behavior: 'smooth' }); summary.focus({ preventScroll: true }) } })">
+<div @if ($gate) x-data="cmsNewItem(@js($gate))"@else x-data="{ dirty: false }"@endif x-on:editor-saved.window="dirty = false" x-on:media-chosen.window="dirty = true" x-on:editor-invalid.window="$nextTick(() => { const summary = document.getElementById('error-summary'); if (summary) { summary.scrollIntoView({ block: 'center', behavior: 'smooth' }); summary.focus({ preventScroll: true }) } })">
     <div class="editor-head">
       <a class="link" href="{{ $back['href'] }}"><x-icon name="arrow-left" class="icon-sm" /> {{ $back['label'] }}</a>
       <div class="editor-title"><div class="editor-title-row">@if ($new)<h1 class="h4" id="doc-title" x-text="$wire.form[@js($editor->namePath())]?.trim() || @js($editor->newHeading())">{{ $editor->newHeading() }}</h1><x-ui.status status="draft" /><span class="save-meta" id="save-meta" role="status" aria-live="polite" wire:loading.remove wire:target="{{ $busy }}"><x-icon name="info" class="icon-sm" /> <span id="save-text">Not saved yet</span></span><span class="save-meta" role="status" aria-live="polite" wire:loading.inline-flex wire:target="{{ $busy }}"><x-icon name="loader-circle" class="icon-sm spinner" /> <span>Saving changes…</span></span>@else<h1 class="h4">{{ $editor->heading() }}</h1><x-ui.status :status="$published ? 'published' : 'draft'" /><span class="save-meta" id="save-meta" x-bind:class="{ 'is-dirty': dirty }" wire:loading.remove wire:target="{{ $busy }}"><x-icon name="clock" class="icon-sm" /> <span id="save-text" x-text="dirty ? 'Unsaved changes' : @js($note)">{{ $note }}</span></span><span class="save-meta" role="status" aria-live="polite" wire:loading.inline-flex wire:target="{{ $busy }}"><x-icon name="loader-circle" class="icon-sm spinner" /> <span>Saving changes…</span></span>@endif</div></div>
@@ -57,6 +57,7 @@
         </div>
       </form>
     </main>
+    <livewire:media.media-dialog />
     <x-ui.confirm-modal name="publish" :title="'Publish this '.$editor->noun().'?'" confirm="Publish" action="publish">It will appear on the website within a minute.</x-ui.confirm-modal>
     <x-ui.confirm-modal name="unpublish" :title="'Unpublish this '.$editor->noun().'?'" confirm="Unpublish" variant="danger" action="unpublish">It will stop appearing on the website and its link will show ‘page not found’.</x-ui.confirm-modal>
 </div>

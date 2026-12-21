@@ -193,3 +193,35 @@ test('missingOperations only asks for a fixture where the operation has a 200 or
   };
   assert.deepEqual(missingOperations(redirectOnly, []), []);
 });
+
+// C8: the caching contract on every content:read read except the preview.
+test('api spec: reads declare ETag, Cache-Control, 304 and If-None-Match; lists declare 404', () => {
+  const api = loadSpec(fileURLToPath(new URL('../../../packages/contracts/dist/openapi.json', import.meta.url)));
+  const ops = new Map<string, any>();
+  for (const item of Object.values<any>(api.paths)) {
+    for (const op of Object.values<any>(item)) {
+      if (op && typeof op === 'object' && op.operationId) ops.set(op.operationId, op);
+    }
+  }
+  const cached = [...ops.values()].filter(
+    (op) => JSON.stringify(op['x-abilities']) === '["content:read"]' && op.operationId !== 'getPreview',
+  );
+  assert.equal(cached.length, 13);
+  for (const op of cached) {
+    const headers = op.responses['200'].headers ?? {};
+    assert.ok(headers.ETag, `${op.operationId} 200 declares ETag`);
+    assert.ok(headers['Cache-Control'], `${op.operationId} 200 declares Cache-Control`);
+    assert.ok(op.responses['304'], `${op.operationId} declares 304`);
+    const notModified = api.components.responses[String(op.responses['304'].$ref).split('/').pop()!];
+    assert.ok(notModified.headers?.ETag && notModified.headers['Cache-Control'], `${op.operationId} 304 declares ETag and Cache-Control`);
+    assert.ok(
+      (op.parameters ?? [])
+        .map((p: any) => (p.$ref ? api.components.parameters[String(p.$ref).split('/').pop()!] : p))
+        .some((p: any) => p.in === 'header' && p.name === 'If-None-Match'),
+      `${op.operationId} takes If-None-Match`,
+    );
+  }
+  for (const id of ['listServices', 'listCaseStudies', 'listInsights']) {
+    assert.ok(ops.get(id).responses['404'], `${id} declares 404`);
+  }
+});

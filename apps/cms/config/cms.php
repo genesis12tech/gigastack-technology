@@ -10,6 +10,13 @@ return [
     'fixtures_path' => env('CMS_FIXTURES_PATH', base_path('../../packages/contracts/fixtures')),
 
     /*
+    | packages/tokens (tokens.json, theme-fixture.json): the Site Settings defaults and the theme engine
+    | read them. Set CMS_TOKENS_PATH where the CMS is deployed without the repo.
+    */
+
+    'tokens_path' => env('CMS_TOKENS_PATH', base_path('../../packages/tokens')),
+
+    /*
     | The public website, for the top bar's "View website" link.
     */
 

@@ -27,11 +27,7 @@
 </div><x-ui.checkbox :id="$verifiedId" :checked="(bool) ($result['verified'] ?? false)" wire:model="form.results.{{ $index }}.verified">Verified by client</x-ui.checkbox>@error('form.results.'.$index.'.verified')<span class="error-text"><x-icon name="circle-alert" class="icon-sm" /> {{ $message }}</span>@enderror</x-ui.repeater-item>
 @endforeach
 </x-ui.repeater>
-@if ($new)
-<x-ui.card title="Gallery" note="(2)"><div class="gallery">@foreach ([1, 2] as $slot)<div class="dropzone dropzone-sm" aria-describedby="gallery-hint"><span class="icon-badge"><x-icon name="image" /></span><strong>Image {{ $slot }}</strong><span class="small muted">JPG, PNG or WebP · up to 5 MB</span></div>@endforeach</div><span class="hint" id="gallery-hint">The media library arrives in a later update.</span></x-ui.card>
-@else
-<x-ui.card title="Gallery" :note="'('.count($gallery).')'"><div class="gallery">@foreach ($gallery as $index => $image)<button type="button" class="gallery-item" aria-label="Replace gallery image {{ $index + 1 }}" aria-describedby="gallery-hint" disabled><img class="media media-gallery" src="{{ \App\Support\MediaUrl::to((string) ($image['url'] ?? '')) }}" alt="{{ $image['alt'] ?? '' }}"></button>@endforeach</div><span class="hint" id="gallery-hint">The media library arrives in a later update.</span></x-ui.card>
-@endif
+<x-ui.card title="Gallery" :note="$new ? '(2)' : '('.count($gallery).')'"><div class="gallery">@foreach ([0, 1] as $index)@php($image = $gallery[$index] ?? null)@if (is_array($image))<button type="button" class="gallery-item" aria-label="Replace gallery image {{ $index + 1 }}" x-on:click="$dispatch('media-dialog-open', { path: 'gallery.{{ $index }}' })"><img class="media media-gallery" src="{{ \App\Support\MediaUrl::to((string) ($image['url'] ?? '')) }}" alt="{{ $image['alt'] ?? '' }}"></button>@elseif ($new || $index === count($gallery))<button type="button" class="dropzone dropzone-sm" x-on:click="$dispatch('media-dialog-open', { path: 'gallery.{{ count($gallery) }}' })"><span class="icon-badge"><x-icon name="image" /></span><strong>Image {{ $index + 1 }}</strong><span class="small muted">JPG, PNG or WebP · up to 5 MB</span></button>@endif{{ '' }}@endforeach</div></x-ui.card>
 <x-slot:side>
 <x-editor.image path="featuredImage" />
 <x-editor.seo-panel />

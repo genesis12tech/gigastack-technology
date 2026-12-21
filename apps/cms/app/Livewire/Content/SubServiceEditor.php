@@ -218,13 +218,13 @@ class SubServiceEditor extends ContentEditor
     }
 
     /**
-     * The site-wide call to action's button, shown when this page keeps it.
+     * The site-wide call to action's button (the published Site Settings), shown when this page keeps it.
      */
     public function defaultCtaButton(): ?string
     {
-        $label = data_get(SiteSettingsVersion::query()->latest('version')->first()?->data, 'footer.cta.buttonLabel');
+        $label = SiteSettingsVersion::currentPublished()?->settings()->footer->ctaButton;
 
-        return is_string($label) ? $label : null;
+        return $label !== null && $label !== '' ? $label : null;
     }
 
     /**

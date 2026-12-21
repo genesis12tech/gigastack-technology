@@ -145,11 +145,6 @@ const DECIDED: { phase: string; topic: string; text: string }[] = [
 /** Contract notes for the C and W phase engineers: no product decision needed, but act on them. */
 const PHASE_NOTES: { phase: string; topic: string; text: string }[] = [
   {
-    phase: 'C, W',
-    topic: 'HTTP caching headers',
-    text: 'The PRD says the CMS sends `ETag` and `Cache-Control: private, max-age=0` on reads, but no operation declares `ETag` or `Cache-Control` response headers or a `304 Not Modified` response. Declare them in the spec (and fixtures, if a 304 is tested) before the CMS implements conditional requests, or the contract tests cannot cover them.',
-  },
-  {
     phase: 'C',
     topic: 'Duplicated schemas kept in step by hand',
     text: 'OpenAPI 3.0.3 cannot put `nullable` beside a `$ref`, so three pairs repeat a shape: `MediaNullable`/`Media`, `NavLinkNullable`/`NavLink` and `CtaBandOverride`/`Settings.footer.cta`. A change to one must be made to the other in the same PR; nothing checks it yet.',
@@ -680,6 +675,23 @@ export function buildReport(): { md: string; counts: Record<string, number> } {
   chromeRows.push(['Legal "On this page" list (built from `sections`) and insight "On this page" list (from heading blocks)', 'legal and insight pages']);
   chromeRows.push(['Heading anchor ids', 'insight pages']);
   L.push(table(['Chrome', 'Seen on'], chromeRows));
+  L.push('');
+
+  L.push('## 7. Site settings values the contract can\'t carry yet (C7)');
+  L.push('');
+  L.push(
+    'The CMS stores these in the settings draft. The public `Settings` and `Navigation` payloads leave them out until the contract adds a field.',
+  );
+  L.push('');
+  L.push(
+    table(
+      ['Value', 'Where the CMS keeps it', 'What the website does meanwhile'],
+      [
+        ['`favicon.ico` (48×48, made from the PNG favicon)', '`files.ico`', 'Uses the favicon image only'],
+        ['Mega menu column count (2–4)', '`menu[].cols`', 'Uses its own layout'],
+      ],
+    ),
+  );
   L.push('');
 
   return { md: L.join('\n').replace(/\n{3,}/g, '\n\n'), counts };

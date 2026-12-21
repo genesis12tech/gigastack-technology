@@ -20,8 +20,9 @@ use Illuminate\Database\Eloquent\Model;
  * @property ContentStatus $status
  * @property array<string, mixed> $draft
  * @property array<string, mixed>|null $published
+ * @property array<string, mixed>|null $card The list card's own copy; the detail payload fills what it lacks.
  */
-#[Fillable(['slug', 'title', 'topic', 'status', 'draft', 'published', 'published_at', 'published_by'])]
+#[Fillable(['slug', 'title', 'topic', 'status', 'draft', 'published', 'published_at', 'published_by', 'card'])]
 #[UseFactory(InsightFactory::class)]
 class Insight extends Model implements Publishable
 {
@@ -34,6 +35,7 @@ class Insight extends Model implements Publishable
     protected function casts(): array
     {
         return [
+            'card' => 'array',
             'topic' => InsightTopic::class,
         ];
     }

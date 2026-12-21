@@ -1,5 +1,5 @@
 import type { Media, NavLink, ProcessStep, SectionHead as SectionHeadData, SectionHero } from "@gigastack/api-client";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, X } from "lucide-react";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { Breadcrumbs, Button, Card, type Crumb, Eyebrow, ICON_STROKE, iconSize } from "@/components/ui";
@@ -295,13 +295,29 @@ export function PageHero({
   );
 }
 
-/** Reference .check-list: primary ticks beside each point. */
-export function CheckList({ items, className }: { items: ReactNode[]; className?: string }) {
+/**
+ * Reference .check-list: primary ticks beside each point; `crossed` is the about fit check's .is-no list,
+ * with secondary crosses.
+ */
+export function CheckList({
+  items,
+  className,
+  crossed = false,
+}: {
+  items: ReactNode[];
+  className?: string;
+  crossed?: boolean;
+}) {
+  const Mark = crossed ? X : Check;
   return (
     <ul className={cn("flex flex-col gap-4 list-none m-0 p-0", className)}>
       {items.map((item, i) => (
         <li key={i} className="flex gap-3 items-start min-w-0">
-          <Check className={cn(iconSize.md, "text-primary mt-1")} strokeWidth={ICON_STROKE} aria-hidden="true" />
+          <Mark
+            className={cn(iconSize.md, crossed ? "text-text-secondary" : "text-primary", "mt-1")}
+            strokeWidth={ICON_STROKE}
+            aria-hidden="true"
+          />
           <span>{item}</span>
         </li>
       ))}

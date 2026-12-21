@@ -1,0 +1,21 @@
+type: object
+nullable: true
+description: |
+  About "The team behind your project" founder note: a short quote in the founder's own words, with a
+  photo. Null until the founder has written it; the website shows no note while it is null. The CMS
+  saves it only with the quote, name, role and photo (with alt text) all set.
+additionalProperties: false
+required: [quote, name, role, photo]
+properties:
+  quote:
+    type: string
+    minLength: 1
+  name:
+    type: string
+    minLength: 1
+  role:
+    type: string
+    minLength: 1
+    description: Shown after the name, as "Founder, Gigastack Technology".
+  photo:
+    $ref: ./Media.yaml
