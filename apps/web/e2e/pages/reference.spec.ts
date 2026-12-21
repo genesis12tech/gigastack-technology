@@ -59,4 +59,4 @@ for (const target of TARGETS) {
 }
 
 // W4 states (form answers, a topic filter); the empty lists have their own run (e2e/empty).
-referenceStateShots(STATES.filter((s) => !s.emptyRun));
+if (!process.env.E2E_REMOTE) referenceStateShots(STATES.filter((s) => !s.emptyRun));

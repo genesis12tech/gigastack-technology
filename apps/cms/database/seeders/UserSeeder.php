@@ -16,6 +16,12 @@ class UserSeeder extends Seeder
     public const string ADMINISTRATOR = 'stephanie@gigastacktechnology.in';
 
     /**
+     * The people from the reference CMS demo. They stand in until the real Lead Manager and Content
+     * Editor are invited, then `users:remove-demo` deletes them before launch. Stephanie stays.
+     */
+    public const array DEMO = ['neha@gigastacktechnology.in', 'priya@gigastacktechnology.in'];
+
+    /**
      * @var list<array{name: string, email: string, role: Role}>
      */
     private const array USERS = [

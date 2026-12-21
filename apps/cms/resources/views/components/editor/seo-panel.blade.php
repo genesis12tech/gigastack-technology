@@ -21,6 +21,7 @@
     $baseUrl = implode(' › ', [$host, ...array_values(array_filter(explode('/', $base), fn (string $segment): bool => $segment !== ''))]);
     $website = rtrim((string) config('cms.website_url'), '/');
     $social = $editor->value('seo.socialImage');
+    // Its own id: the editable slug in Basics (articles, case studies, services) is f-slug (reference: seo-slug).
     $slugId = \App\Livewire\Content\ContentEditor::fieldId('slug');
 @endphp
 <section class="card panel" aria-label="SEO metadata" x-data="{ pattern: @js($pattern), defaultTitle: @js($defaultTitle), defaultDescription: @js($defaultDescription) }">
@@ -30,7 +31,7 @@
 @if ($new)
 <x-ui.field :for="$slugId.'-address'" label="Slug"><x-ui.input :value="''" :placeholder="$base.'…'" readonly x-bind:value="$wire.form.slug ? '{{ $base }}' + $wire.form.slug : ''" /></x-ui.field>
 @else
-<x-ui.field :for="$slugId" label="Slug" hint="Fixed by the website’s address for this page."><x-ui.input :value="$path" readonly /></x-ui.field>
+<x-ui.field :for="$slugId.'-address'" label="Slug"><x-ui.input :value="$path" readonly /></x-ui.field>
 @endif
 <x-editor.text path="seo.canonicalUrl" label="Canonical URL" :placeholder="$new ? $website.$base.'…' : null" />
 <div class="field"><span class="label">Social image</span>@if (is_array($social) && ($social['url'] ?? null))<img class="media media-video" src="{{ \App\Support\MediaUrl::to((string) $social['url']) }}" alt="">@endif<x-ui.button variant="secondary" size="sm" icon="image" id="social-image" x-on:click="$dispatch('media-dialog-open', { path: 'seo.socialImage' })">{{ is_array($social) && ($social['url'] ?? null) ? 'Change image' : 'Choose image' }}</x-ui.button></div>

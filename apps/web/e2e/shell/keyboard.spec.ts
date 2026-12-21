@@ -145,7 +145,15 @@ test.describe("cookie notice", () => {
     await expect(notice).toBeHidden();
     expect((await context.cookies()).find((c) => c.name === "gs_consent")!.value).toBe("analytics:0|marketing:0");
 
-    await page.reload({ waitUntil: "networkidle" });
+    // "load", not "networkidle": a production build keeps some prefetch bodies unread after a reload (I1).
+    // The notice is client-only, so wait for hydration (React has claimed the footer button) and a frame
+    // for its mount effect, or "hidden" would pass before the stored choice was ever read.
+    await page.reload({ waitUntil: "load" });
+    await reopen.evaluate((el) => new Promise<void>((done) => {
+      const tick = () => Object.keys(el).some((k) => k.startsWith("__reactFiber"))
+        ? requestAnimationFrame(() => setTimeout(done, 0)) : setTimeout(tick, 20);
+      tick();
+    }));
     await expect(notice).toBeHidden();
   });
 
