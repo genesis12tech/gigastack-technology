@@ -12,6 +12,12 @@ import { siteUrl } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
+/**
+ * A slug that generateStaticParams did not list renders on request, so navigating to it may wait on
+ * the server. The (site) layout's instant = false does not reach child pages (Next 16.5 instant docs).
+ */
+export const instant = false;
+
 /** Every published case study (GET /case-studies, list order). */
 export async function generateStaticParams() {
   const { items } = await listCaseStudies();
