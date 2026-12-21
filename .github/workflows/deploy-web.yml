@@ -1,0 +1,188 @@
+name: deploy-web
+
+# apps/web on Hostinger (PRD Deployment, docs/deploy-hostinger.md). The workspace is built here, never on
+# Hostinger: the Next.js standalone output is pushed to a deploy branch that the Hostinger Node.js app
+# auto-deploys. Staging on every push to main that touches the website; production on a v* tag.
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+    # Path filters only apply to branch pushes; a tag always deploys.
+    paths:
+      - apps/web/**
+      - packages/api-client/**
+      - packages/contracts/**
+      - packages/tokens/**
+      - package.json
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - turbo.json
+      - .nvmrc
+      - .github/workflows/deploy-web.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: web → ${{ startsWith(github.ref, 'refs/tags/v') && 'production' || 'staging' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    # Manual runs redeploy staging only; production comes from a tag.
+    environment:
+      name: ${{ startsWith(github.ref, 'refs/tags/v') && 'production' || 'staging' }}
+      url: ${{ vars.SITE_URL }}
+    concurrency:
+      group: deploy-web-${{ startsWith(github.ref, 'refs/tags/v') && 'production' || 'staging' }}
+      cancel-in-progress: false
+    permissions:
+      contents: write   # push the deploy branch
+      actions: read     # wait for deploy-cms on the same commit
+    env:
+      DEPLOY_BRANCH: ${{ startsWith(github.ref, 'refs/tags/v') && 'deploy/web' || 'deploy/web-staging' }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Refuse refs that are not on main
+        run: |
+          git fetch --quiet origin main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::$GITHUB_REF is not on main; only commits on main deploy."
+            exit 1
+          fi
+
+      - name: Wait for the CMS deploy of this commit
+        # Pages are prerendered from the CMS during the build, so a CMS change in the same commit
+        # (a migration, a contract change) must be live first.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in $(seq 1 60); do
+            pending=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow deploy-cms.yml --commit "$GITHUB_SHA" \
+              --json status --jq '[.[] | select(.status != "completed")] | length')
+            if [ "$pending" = "0" ]; then
+              conclusion=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow deploy-cms.yml --commit "$GITHUB_SHA" \
+                --json conclusion --jq '.[0].conclusion // "none"')
+              if [ "$conclusion" = "failure" ]; then
+                echo "::error::deploy-cms failed for this commit; not building the website against it."
+                exit 1
+              fi
+              echo "deploy-cms for $GITHUB_SHA: ${conclusion}"
+              exit 0
+            fi
+            echo "deploy-cms still running ($attempt/60)…"
+            sleep 20
+          done
+          echo "::error::deploy-cms did not finish within 20 minutes."
+          exit 1
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Enable pnpm
+        # Node 22's bundled corepack cannot launch pnpm 12; use the current corepack.
+        run: |
+          npm install --global corepack@latest
+          corepack enable
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate client
+        run: |
+          pnpm contracts:bundle
+          pnpm api-client:gen
+
+      - name: Build (prerenders every page from the CMS)
+        env:
+          CMS_API_URL: ${{ vars.CMS_API_URL }}
+          CMS_API_READ_TOKEN: ${{ secrets.CMS_API_READ_TOKEN }}
+          SITE_URL: ${{ vars.SITE_URL }}
+          SITE_ENV: ${{ vars.SITE_ENV }}
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
+          NEXT_TELEMETRY_DISABLED: '1'
+        run: pnpm --filter @gigastack/web build
+
+      - name: Assemble the standalone app
+        run: |
+          out="$RUNNER_TEMP/web"
+          rm -rf "$out" && mkdir -p "$out"
+          cp -a apps/web/.next/standalone/. "$out/"
+          # Standalone leaves out public/ and the static chunks; server.js serves them from beside it.
+          cp -a apps/web/public "$out/apps/web/public"
+          mkdir -p "$out/apps/web/.next"
+          cp -a apps/web/.next/static "$out/apps/web/.next/static"
+          # Hostinger's Node.js app starts `npm start`; there is nothing to install or build there.
+          cat > "$out/package.json" <<JSON
+          {
+            "name": "gigastack-web",
+            "private": true,
+            "engines": { "node": "$(cat .nvmrc)" },
+            "scripts": { "start": "node apps/web/server.js", "build": "echo prebuilt" }
+          }
+          JSON
+          printf '%s\n' "$GITHUB_SHA" > "$out/DEPLOYED_COMMIT"
+          cp apps/web/.next/BUILD_ID "$out/BUILD_ID"
+          echo "BUILD_ID=$(cat apps/web/.next/BUILD_ID)" >> "$GITHUB_ENV"
+
+      - name: Push to ${{ env.DEPLOY_BRANCH }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          out="$RUNNER_TEMP/web"
+          work="$RUNNER_TEMP/web-branch"
+          rm -rf "$work" && mkdir -p "$work" && cd "$work"
+          git init --quiet
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          # Keep the branch's history (one commit per deploy) so Hostinger can fast-forward.
+          if git fetch --quiet --depth 1 origin "$DEPLOY_BRANCH"; then
+            git checkout --quiet -B "$DEPLOY_BRANCH" FETCH_HEAD
+            git rm -r --quiet --cached . >/dev/null
+            find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          else
+            git checkout --quiet --orphan "$DEPLOY_BRANCH"
+          fi
+          cp -a "$out/." .
+          git add -A
+          git commit --quiet -m "deploy(web): ${GITHUB_SHA} (${GITHUB_REF_NAME})"
+          git push --quiet origin "HEAD:refs/heads/${DEPLOY_BRANCH}"
+
+      - name: Wait for Hostinger to serve this build
+        run: |
+          url="${{ vars.SITE_URL }}/_next/static/${BUILD_ID}/_buildManifest.js"
+          for attempt in $(seq 1 60); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$url" || true)
+            if [ "$code" = "200" ]; then
+              echo "Live: build ${BUILD_ID}"
+              exit 0
+            fi
+            echo "Not live yet ($code, $attempt/60)…"
+            sleep 10
+          done
+          echo "::error::${{ vars.SITE_URL }} is not serving build ${BUILD_ID} after 10 minutes. Check the Node.js app's deployments in hPanel."
+          exit 1
+
+      - name: Smoke test
+        run: |
+          base="${{ vars.SITE_URL }}"
+          for path in / /services /contact /sitemap.xml /robots.txt; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$base$path")
+            echo "$path → $code"
+            [ "$code" = "200" ] || { echo "::error::$path answered $code"; exit 1; }
+          done
+          robots=$(curl -s --max-time 30 "$base/robots.txt")
+          if [ "${{ vars.SITE_ENV }}" != "production" ] && ! printf '%s' "$robots" | tr -d '\r' | grep -qxi 'Disallow: /'; then
+            echo "::error::staging robots.txt does not disallow crawling"
+            exit 1
+          fi

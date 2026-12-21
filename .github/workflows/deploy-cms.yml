@@ -1,0 +1,182 @@
+name: deploy-cms
+
+# apps/cms on Hostinger (PRD Deployment, docs/deploy-hostinger.md): Composer (no dev) and Vite run here;
+# the result is pushed to a deploy branch, and over SSH the server checks it out, migrates and caches.
+# Staging on every push to main that touches the CMS; production on a v* tag.
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+    # Path filters only apply to branch pushes; a tag always deploys.
+    paths:
+      - apps/cms/**
+      - packages/contracts/fixtures/**
+      - packages/tokens/**
+      - pnpm-lock.yaml
+      - .github/workflows/deploy-cms.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: cms → ${{ startsWith(github.ref, 'refs/tags/v') && 'production' || 'staging' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Manual runs redeploy staging only; production comes from a tag.
+    environment:
+      name: ${{ startsWith(github.ref, 'refs/tags/v') && 'production' || 'staging' }}
+      url: ${{ vars.CMS_URL }}
+    concurrency:
+      group: deploy-cms-${{ startsWith(github.ref, 'refs/tags/v') && 'production' || 'staging' }}
+      cancel-in-progress: false
+    permissions:
+      contents: write   # push the deploy branch
+    env:
+      DEPLOY_BRANCH: ${{ startsWith(github.ref, 'refs/tags/v') && 'deploy/cms' || 'deploy/cms-staging' }}
+      IS_PRODUCTION: ${{ startsWith(github.ref, 'refs/tags/v') && 'true' || 'false' }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Refuse refs that are not on main
+        run: |
+          git fetch --quiet origin main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::$GITHUB_REF is not on main; only commits on main deploy."
+            exit 1
+          fi
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.4'
+          extensions: zip, gd, intl, exif, sockets, pdo_mysql, mbstring, fileinfo
+          tools: composer:v2
+          coverage: none
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Enable pnpm
+        # Node 22's bundled corepack cannot launch pnpm 12; use the current corepack.
+        run: |
+          npm install --global corepack@latest
+          corepack enable
+
+      - name: Install PHP dependencies (no dev)
+        working-directory: apps/cms
+        run: composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+
+      - name: Build assets
+        run: |
+          pnpm install --frozen-lockfile --filter @gigastack/cms...
+          pnpm --filter @gigastack/cms build
+
+      - name: Assemble the release
+        # Tracked files only (never a .env), without tests and tooling; plus vendor/ and the Vite build.
+        # packages/tokens is read at runtime (CMS_TOKENS_PATH default). The fixtures and the reference
+        # pages (the media library's images, as data URIs) are only read by db:seed on a new database.
+        run: |
+          out="$RUNNER_TEMP/cms"
+          rm -rf "$out" && mkdir -p "$out"
+          git ls-files -z apps/cms packages/tokens packages/contracts/fixtures 'reference/website/*.html' \
+            | grep -zvE '^apps/cms/(tests/|\.claude/|\.ai/|CLAUDE\.md$|boost\.json$|phpunit\.xml$|phpstan\.neon$)' \
+            | rsync -a --from0 --files-from=- ./ "$out/"
+          cp -a apps/cms/vendor "$out/apps/cms/vendor"
+          cp -a apps/cms/public/build "$out/apps/cms/public/build"
+          printf '%s\n' "$GITHUB_SHA" > "$out/DEPLOYED_COMMIT"
+
+      - name: Push to ${{ env.DEPLOY_BRANCH }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          out="$RUNNER_TEMP/cms"
+          work="$RUNNER_TEMP/cms-branch"
+          rm -rf "$work" && mkdir -p "$work" && cd "$work"
+          git init --quiet
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch --quiet --depth 1 origin "$DEPLOY_BRANCH"; then
+            git checkout --quiet -B "$DEPLOY_BRANCH" FETCH_HEAD
+            git rm -r --quiet --cached . >/dev/null
+            find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          else
+            git checkout --quiet --orphan "$DEPLOY_BRANCH"
+          fi
+          cp -a "$out/." .
+          git add -A
+          git commit --quiet -m "deploy(cms): ${GITHUB_SHA} (${GITHUB_REF_NAME})"
+          git push --quiet origin "HEAD:refs/heads/${DEPLOY_BRANCH}"
+          echo "RELEASE_COMMIT=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - name: Set up SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          # Pinned host keys: never trust on first use.
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Release on the server (migrate, caches, queue)
+        env:
+          SSH_TARGET: ${{ vars.SSH_USER }}@${{ vars.SSH_HOST }}
+          SSH_PORT: ${{ vars.SSH_PORT }}
+          CMS_PATH: ${{ vars.CMS_PATH }}
+          PHP_BIN: ${{ vars.PHP_BIN }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -p "${SSH_PORT:-65002}" -o BatchMode=yes -o StrictHostKeyChecking=yes "$SSH_TARGET" \
+            "DEPLOY_BRANCH='$DEPLOY_BRANCH' RELEASE_COMMIT='$RELEASE_COMMIT' CMS_PATH='$CMS_PATH' PHP_BIN='${PHP_BIN:-php}' IS_PRODUCTION='$IS_PRODUCTION' bash -s" <<'REMOTE'
+          set -euo pipefail
+          cd "$CMS_PATH"
+          git fetch --quiet --depth 1 origin "$DEPLOY_BRANCH"
+          artisan() { (cd "$CMS_PATH/apps/cms" && "$PHP_BIN" artisan "$@"); }
+
+          # The website keeps serving its cached pages; only the admin and the API pause.
+          artisan down --retry=15 || true
+
+          if [ "$IS_PRODUCTION" = "true" ]; then
+            # A fresh database dump in the bucket before any migration runs.
+            artisan backup:run --only-db --disable-notifications
+          fi
+
+          git reset --quiet --hard FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$RELEASE_COMMIT"
+
+          artisan migrate --force
+          artisan optimize
+          [ -L "$CMS_PATH/apps/cms/public/storage" ] || artisan storage:link
+          artisan queue:restart
+          artisan up
+          echo "Released $(cat DEPLOYED_COMMIT)"
+          REMOTE
+
+      - name: Smoke test
+        env:
+          CMS_API_READ_TOKEN: ${{ secrets.CMS_API_READ_TOKEN }}
+        run: |
+          base="${{ vars.CMS_URL }}"
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$base/up")
+          echo "/up → $code"; [ "$code" = "200" ] || exit 1
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$base/sign-in")
+          echo "/sign-in → $code"; [ "$code" = "200" ] || exit 1
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 -H "Accept: application/json" \
+            -H "Authorization: Bearer $CMS_API_READ_TOKEN" "$base/api/v1/settings")
+          echo "/api/v1/settings → $code"; [ "$code" = "200" ] || exit 1
+
+      - name: Remove the SSH key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
