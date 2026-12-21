@@ -8,11 +8,13 @@ use App\Domain\Content\Models\Insight;
 /**
  * The homepage's featured case studies and insights (FR-C03), stored as cards in the homepage payload.
  * A card the homepage already has stays as it is; a newly featured item gets one built from its published
- * payload (the contract: "resolved from the published case study"). Case-study cards show the first two
- * verified results only.
+ * payload (the contract: "resolved from the published case study"), by the same rules as the API's list
+ * cards (BuildContentLists).
  */
 final class ResolveFeaturedCards
 {
+    public function __construct(private readonly BuildContentLists $lists) {}
+
     /**
      * @param  list<string>  $slugs
      * @param  list<array<string, mixed>>  $current
@@ -62,29 +64,9 @@ final class ResolveFeaturedCards
      */
     private function caseStudyCard(string $slug): ?array
     {
-        /** @var array<string, mixed>|null $study */
-        $study = CaseStudy::query()->publishedOnly()->where('slug', $slug)->first()?->published;
-        if ($study === null) {
-            return null;
-        }
+        $study = CaseStudy::query()->publishedOnly()->where('slug', $slug)->first();
 
-        /** @var list<array{name: string}> $services */
-        $services = $study['services'] ?? [];
-        /** @var list<array{value: string, label: string, verified?: bool}> $results */
-        $results = $study['results'] ?? [];
-        $verified = array_values(array_filter($results, fn (array $result): bool => (bool) ($result['verified'] ?? false)));
-
-        return [
-            'slug' => $study['slug'],
-            'href' => $study['href'],
-            'sampleLabel' => ($study['sample'] ?? false) ? ($study['sampleLabel'] ?? null) : null,
-            'eyebrow' => trim($study['industry'].' · '.implode(' + ', array_column($services, 'name')), ' ·'),
-            'title' => $study['title'],
-            'summary' => $study['context'],
-            'image' => $study['featuredImage'],
-            'stats' => array_map(fn (array $result): array => ['value' => $result['value'], 'label' => $result['label']], array_slice($verified, 0, 2)),
-            'linkLabel' => 'Read the case study',
-        ];
+        return $study === null ? null : $this->lists->caseStudyCard($study);
     }
 
     /**
@@ -92,20 +74,8 @@ final class ResolveFeaturedCards
      */
     private function insightCard(string $slug): ?array
     {
-        /** @var array<string, mixed>|null $insight */
-        $insight = Insight::query()->publishedOnly()->where('slug', $slug)->first()?->published;
-        if ($insight === null) {
-            return null;
-        }
+        $insight = Insight::query()->publishedOnly()->where('slug', $slug)->first();
 
-        return [
-            'slug' => $insight['slug'],
-            'href' => $insight['href'],
-            'title' => $insight['title'],
-            'publishedOn' => $insight['publishedOn'],
-            'readTimeMinutes' => $insight['readTimeMinutes'],
-            'image' => $insight['featuredImage'],
-            'linkLabel' => 'Read article',
-        ];
+        return $insight === null ? null : $this->lists->insightCard($insight);
     }
 }

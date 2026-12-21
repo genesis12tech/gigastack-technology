@@ -1,5 +1,7 @@
 <?php
 
+use App\Domain\Content\Enums\ContentStatus;
+use App\Domain\Content\Models\LegalPage;
 use Database\Seeders\ContentSeeder;
 use Database\Seeders\RoleSeeder;
 use Database\Seeders\SettingsSeeder;
@@ -62,4 +64,14 @@ function liveSiteRowCounts(): array
     }
 
     return $counts;
+}
+
+/** Legal pages seed as Draft; the fixtures show them live, so publish them as a test state (D12). */
+function publishSeededLegalPages(): void
+{
+    LegalPage::query()->get()->each(fn (LegalPage $page) => $page->forceFill([
+        'status' => ContentStatus::Published,
+        'published' => $page->draft,
+        'published_at' => now(),
+    ])->save());
 }

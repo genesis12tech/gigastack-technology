@@ -5,7 +5,7 @@ import { DRAFT_PREFIX, VALID_SIGNATURE } from "../support/preview-items";
 
 // The CMS Preview button (FR-W13, W5 decision 8): the signed link opens the draft of that one item.
 
-const INSIGHT = "01J9ZQ3X8K4M2N5P7R9T1V3W5Y";
+const INSIGHT = "01j9zq3x8k4m2n5p7r9t1v3w5y";
 const link = (signature: string, id = INSIGHT, type = "insight") =>
   `/api/draft?type=${type}&id=${id}&expires=${Math.floor(Date.now() / 1000) + 600}&signature=${signature}`;
 
@@ -30,7 +30,7 @@ test("a valid link shows the draft of that item only, and only to this browser",
 });
 
 test("a page draft opens on its own route", async ({ page }) => {
-  await page.goto(link(VALID_SIGNATURE, "01J9ZQ3X8K4M2N5P7R9T1V3W5Z", "page"));
+  await page.goto(link(VALID_SIGNATURE, "01j9zq3x8k4m2n5p7r9t1v3w5z", "page"));
   await expect(page).toHaveURL("/about");
   await expect(page.locator("main h1")).toContainText(DRAFT_PREFIX.trim());
 });

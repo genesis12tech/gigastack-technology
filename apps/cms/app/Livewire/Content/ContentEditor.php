@@ -365,10 +365,10 @@ abstract class ContentEditor extends Component
     #[On('media-chosen')]
     public function useMedia(string $path, string $assetId, string $alt): void
     {
-        if (! preg_match('/^(featuredImage|hero\.image|seo\.socialImage|gallery\.([01]))$/', $path, $match)) {
+        if (! $this->mediaPath($path)) {
             return;
         }
-        if (isset($match[2]) && (int) $match[2] > count((array) data_get($this->form, 'gallery', []))) {
+        if (preg_match('/^gallery\.([01])$/', $path, $match) && (int) $match[1] > count((array) data_get($this->form, 'gallery', []))) {
             return;
         }
 
@@ -376,6 +376,14 @@ abstract class ContentEditor extends Component
         $this->authorize('view', $asset);
         data_set($this->form, $path, $asset->toMedia($alt));
         $this->resetErrorBag();
+    }
+
+    /**
+     * The image fields the Add media dialog may fill.
+     */
+    protected function mediaPath(string $path): bool
+    {
+        return preg_match('/^(featuredImage|hero\.image|seo\.socialImage|gallery\.[01])$/', $path) === 1;
     }
 
     /**

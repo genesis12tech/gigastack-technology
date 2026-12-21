@@ -2,7 +2,6 @@
 
 namespace App\Domain\Settings\Actions;
 
-use App\Domain\Content\Enums\ContentStatus;
 use App\Domain\Content\Models\LegalPage;
 use App\Domain\Settings\Data\Contract\NavigationData;
 use App\Domain\Settings\Data\Contract\SettingsData;
@@ -13,7 +12,7 @@ use App\Domain\Settings\Data\SiteSettingsData;
 /**
  * The draft as the website reads it (FR-C15): the contract's Settings and Navigation payloads, each
  * checked by its contract-generated Data class before anything is published. Hidden menu items, and
- * legal pages that are switched off or not Published, are left out. LegacySettings is the inverse.
+ * legal pages that are switched off, are left out (the API also skips unpublished legal pages). LegacySettings is the inverse.
  */
 final class BuildPublicSettings
 {
@@ -224,23 +223,20 @@ final class BuildPublicSettings
     }
 
     /**
-     * Legal links whose footer switch is on and whose page is Published, in footer order.
+     * Legal links whose footer switch is on, in footer order, labelled with the page's title when it has
+     * one. Whether the page is Published is decided when the API serves the link (PublicSettings), so a
+     * page published later appears without publishing the settings again.
      *
      * @return list<array{label: string, href: string}>
      */
     private function legal(SiteSettingsData $s): array
     {
         $wanted = array_filter(self::LEGAL, fn (string $switch): bool => (bool) $s->footer->{$switch}, ARRAY_FILTER_USE_KEY);
-        $pages = LegalPage::query()
-            ->whereIn('slug', array_column($wanted, 0))
-            ->where('status', ContentStatus::Published)
-            ->pluck('title', 'slug');
+        $titles = LegalPage::query()->whereIn('slug', array_column($wanted, 0))->pluck('title', 'slug');
 
         $links = [];
         foreach ($wanted as [$slug, $label]) {
-            if ($pages->has($slug)) {
-                $links[] = ['label' => (string) ($pages[$slug] ?: $label), 'href' => '/'.$slug];
-            }
+            $links[] = ['label' => (string) ($titles->get($slug) ?: $label), 'href' => '/'.$slug];
         }
 
         return $links;

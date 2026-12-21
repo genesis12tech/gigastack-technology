@@ -213,6 +213,23 @@ describe('homepage editor', function () {
     })->with(ThemePreference::cases());
 });
 
+describe('about editor', function () {
+    it('shows the Team, founder note and Who we work with cards, accessible in both themes (FR-C18)', function (ThemePreference $theme) {
+        browserFixedPage('about');
+
+        openAs($this->editor, $theme, '/pages/about')
+            ->assertSee('About Us')
+            ->assertValue('#f-team-head-heading', 'The team behind your project')
+            ->assertSee('Founder note')
+            ->assertSee('Founder photo')
+            ->assertValue('#f-audience-head-heading', 'Who we work with')
+            ->assertValue('#f-fitCheck-poorFit-heading', 'We’re probably not the right fit if')
+            ->assertNoJavaScriptErrors()
+            ->assertNoAccessibilityIssues()
+            ->screenshot(fullPage: true, filename: 'page-editor-about-'.$theme->value);
+    })->with(ThemePreference::cases());
+});
+
 describe('legal editor', function () {
     it('shows the Draft notice, the effective date and the numbered sections (reference legal-editor-privacy)', function (ThemePreference $theme) {
         browserLegalPage('privacy-policy');

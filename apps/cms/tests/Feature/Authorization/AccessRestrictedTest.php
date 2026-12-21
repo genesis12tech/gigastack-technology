@@ -73,7 +73,7 @@ it('shows S35 without an area sentence for any other refusal', function () {
 it('answers the API with JSON, not the screen', function () {
     $this->actingAs(signedInAs(Role::ContentEditor), 'sanctum')->getJson('/api/v1/_test/leads')
         ->assertForbidden()
-        ->assertJsonStructure(['message'])
+        ->assertJsonStructure(['type', 'title', 'status', 'errors'])
         ->assertDontSee('empty-state');
 });
 

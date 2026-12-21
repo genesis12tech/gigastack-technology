@@ -14,15 +14,19 @@ export const ENQUIRY_TIMEOUT_MS = 10_000;
 
 /**
  * POST /enquiries with the enquiries token (FR-A02, NFR-06). The Idempotency-Key is the form's, so a
- * retried send never makes a second lead. Never throws: anything off the contract is `failed`.
+ * retried send never makes a second lead. The visitor's IP goes as X-Forwarded-For, which the CMS rate-limits on. Never throws: anything off the contract is `failed`.
  */
-export async function postEnquiry(body: EnquiryRequest, idempotencyKey: string): Promise<PostEnquiryResult> {
+export async function postEnquiry(
+  body: EnquiryRequest,
+  idempotencyKey: string,
+  visitorIp: string | null = null,
+): Promise<PostEnquiryResult> {
   const abort = new AbortController();
   const timer = setTimeout(() => abort.abort(), ENQUIRY_TIMEOUT_MS);
   try {
     const result = await cmsEnquiryClient().sdk.createEnquiry({
       body,
-      headers: { "Idempotency-Key": idempotencyKey },
+      headers: { "Idempotency-Key": idempotencyKey, ...(visitorIp ? { "X-Forwarded-For": visitorIp } : {}) },
       signal: abort.signal,
     });
     const status = result.response?.status ?? 0;
