@@ -37,6 +37,7 @@ class UserSeeder extends Seeder
             $user = User::create(['name' => $seed['name'], 'email' => $seed['email'], 'password' => $password]);
             $user->forceFill(['email_verified_at' => now()])->save();
             $user->assignRole($seed['role']->value);
+            activity()->performedOn($user)->event('created')->log('Account created');
 
             $printed[] = [$seed['name'], $seed['email'], $seed['role']->label(), $password];
         }

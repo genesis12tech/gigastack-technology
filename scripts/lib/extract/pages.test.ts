@@ -72,6 +72,28 @@ test('about and contact validate; a page with the wrong key is rejected', () => 
   assert.equal(validateFixture(spec, 'getPage/about.json', { ...about, key: 'home' }).ok, false);
 });
 
+test('about: team and who we work with from the reference; the founder note stays null until written', () => {
+  assert.deepEqual(
+    about.team.items.map((c) => c.title),
+    ['Strategy and UX', 'Design and brand', 'Development', 'Digital marketing'],
+  );
+  assert.equal(about.team.head.heading, 'The team behind your project');
+  assert.equal(about.founderNote, null);
+  assert.deepEqual(
+    about.audience.items.map((c) => c.title),
+    ['Professional services', 'B2B and SaaS companies', 'E-commerce and D2C brands', 'Startups'],
+  );
+  assert.equal(about.fitCheck.goodFit.heading, 'We’re a great fit if');
+  assert.equal(about.fitCheck.poorFit.items.length, 3);
+  const spec = loadSpec(DIST);
+  const photo = { url: '/images/founder.webp', width: 640, height: 640, alt: 'The founder at the studio', srcset: [] };
+  const note = { quote: 'Why we started.', name: 'A. Founder', role: 'Founder, Gigastack Technology', photo };
+  assert.deepEqual(validateFixture(spec, 'getPage/about.json', { ...about, founderNote: note }).errors, []);
+  assert.equal(validateFixture(spec, 'getPage/about.json', { ...about, founderNote: { ...note, quote: '' } }).ok, false);
+  const { photo: _photo, ...noPhoto } = note;
+  assert.equal(validateFixture(spec, 'getPage/about.json', { ...about, founderNote: noPhoto }).ok, false);
+});
+
 test('CTA band: home keeps its straight apostrophe; about uses the Settings default; contact has none', () => {
   assert.equal(home.ctaBand?.heading, "Have a project in mind? Let's talk it through.");
   assert.equal(home.ctaBand?.highlight, "Let's talk it through.");

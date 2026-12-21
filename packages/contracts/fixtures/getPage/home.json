@@ -47,6 +47,12 @@
         "href": "/services"
       }
     },
+    "why": {
+      "eyebrow": "Why Gigastack",
+      "heading": "Built for results, not just a better-looking website",
+      "intro": "A new website is only worth it if more of the right people get in touch. Everything we do is aimed at that.",
+      "link": null
+    },
     "process": {
       "eyebrow": "How we work",
       "heading": "A process you can see from day one",
@@ -102,6 +108,24 @@
       "summary": "iOS and Android apps, native or cross-platform, built to fit your product, budget and team.",
       "href": "/services/mobile-app-development",
       "linkLabel": "Explore service"
+    }
+  ],
+  "whyPoints": [
+    {
+      "title": "Clarity first",
+      "line": "We structure and write your pages around the questions buyers actually ask, so visitors understand what you do before they scroll."
+    },
+    {
+      "title": "One accountable team",
+      "line": "Strategy, design, code and marketing in one place. One contact, one plan, no finger-pointing between vendors."
+    },
+    {
+      "title": "Fixed scope, no surprises",
+      "line": "You sign off the scope, sitemap and milestones before design starts, so costs and timelines don’t drift."
+    },
+    {
+      "title": "Yours to own",
+      "line": "An editable CMS, clean code and full handover notes. Change your site yourself, and never feel locked in."
     }
   ],
   "processSteps": [

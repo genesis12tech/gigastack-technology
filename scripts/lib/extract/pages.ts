@@ -29,6 +29,7 @@ export type SectionHero = {
 export type SectionHead = { eyebrow: string | null; heading: string; intro: string | null; link: Link | null };
 type ProcessStep = { number: string; title: string; text: string };
 type Cards = { head: SectionHead; items: { title: string; icon: string | null; text: string }[] };
+type FitCheckList = { heading: string; items: string[] };
 type CaseStudyCard = {
   slug: string;
   href: string;
@@ -46,8 +47,9 @@ export type HomePage = {
   key: 'home';
   title: string;
   hero: SectionHero;
-  sectionHeads: { services: SectionHead; process: SectionHead; work: SectionHead; insights: SectionHead };
+  sectionHeads: { services: SectionHead; why: SectionHead; process: SectionHead; work: SectionHead; insights: SectionHead };
   services: { name: string; summary: string; href: string; linkLabel: string }[];
+  whyPoints: { title: string; line: string }[];
   processSteps: ProcessStep[];
   featuredCaseStudies: CaseStudyCard[];
   insights: InsightCard[];
@@ -64,6 +66,10 @@ export type AboutPage = {
   values: Cards;
   process: { head: SectionHead; steps: ProcessStep[] };
   commitments: Cards;
+  team: Cards;
+  founderNote: { quote: string; name: string; role: string; photo: Media } | null;
+  audience: Cards;
+  fitCheck: { goodFit: FitCheckList; poorFit: FitCheckList };
   showCtaBand: boolean;
   ctaBand: CtaBand | null;
   seo: Seo;
@@ -167,9 +173,9 @@ const steps = (root: Element): ProcessStep[] =>
     text: txt(one(s, 'p')),
   }));
 
-const cards = (section: Element): Cards => ({
+const cards = (section: Element, sel = 'article'): Cards => ({
   head: sectionHead(section),
-  items: all(section, 'article').map((a) => ({ title: txt(one(a, 'h3')), icon: badgeIcon(a), text: txt(one(a, 'p')) })),
+  items: all(section, sel).map((a) => ({ title: txt(one(a, 'h3')), icon: badgeIcon(a), text: txt(one(a, 'p')) })),
 });
 
 /** Whether the reference page shows the "Before the footer" band. */
@@ -276,6 +282,7 @@ function home(): HomePage {
     hero: hero(one(doc, 'main section.hero')),
     sectionHeads: {
       services: sectionHead(section('services')),
+      why: sectionHead(section('why-gigastack')),
       process: sectionHead(section('how-we-work')),
       work: sectionHead(section('work')),
       insights: sectionHead(section('insights')),
@@ -284,6 +291,7 @@ function home(): HomePage {
       const l = one(a, 'a');
       return { name: txt(one(a, 'h3')), summary: txt(one(a, 'p')), href: hrefFor(l.getAttribute('href')!), linkLabel: txt(l) };
     }),
+    whyPoints: all(section('why-gigastack'), 'article').map((a) => ({ title: txt(one(a, 'h3')), line: txt(one(a, 'p')) })),
     processSteps: steps(section('how-we-work')),
     featuredCaseStudies: cases.map((i) => {
       const row = rows[i];
@@ -321,11 +329,24 @@ function home(): HomePage {
   };
 }
 
+/** About "Who we work with" fit check: the ticked column, then the crossed one. */
+function fitCheck(root: Element): AboutPage['fitCheck'] {
+  const [goodFit, poorFit] = all(root, 'article').map((a) => ({ heading: txt(one(a, 'h3')), items: all(a, 'li').map(txt) }));
+  if (!poorFit || !one(root, 'article:last-child .check-list').matches('.is-no')) throw new Error('About fit check is not two columns, ticks then crosses');
+  return { goodFit, poorFit };
+}
+
 function about(): AboutPage {
   const doc = loadPage(FILES.about);
   const sections = all(doc, 'main > section');
-  const [heroEl, storyEl, valuesEl, processEl, commitmentsEl] = sections;
-  if (!heroEl.matches('.hero') || !storyEl.querySelector('.split-2') || !processEl.querySelector('.process')) {
+  const [heroEl, storyEl, valuesEl, processEl, commitmentsEl, teamEl, audienceEl] = sections;
+  if (
+    !heroEl.matches('.hero') ||
+    !storyEl.querySelector('.split-2') ||
+    !processEl.querySelector('.process') ||
+    teamEl?.id !== 'team' ||
+    audienceEl?.id !== 'who-we-work-with'
+  ) {
     throw new Error('About page sections are not in the expected order');
   }
   return {
@@ -340,6 +361,11 @@ function about(): AboutPage {
     values: cards(valuesEl),
     process: { head: sectionHead(processEl), steps: steps(processEl) },
     commitments: cards(commitmentsEl),
+    team: cards(teamEl, '.grid-4 > article'),
+    // The reference keeps the founder note in an inert <template> until the founder has written it.
+    founderNote: null,
+    audience: cards(audienceEl, '.grid-4 > article'),
+    fitCheck: fitCheck(one(audienceEl, '.fit-check')),
     showCtaBand: showCtaBand(doc),
     ctaBand: ctaBand(doc),
     seo: seoFromHead(doc),
