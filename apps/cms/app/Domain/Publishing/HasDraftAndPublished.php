@@ -110,6 +110,18 @@ trait HasDraftAndPublished
     }
 
     /**
+     * What the API may serve: Published with a payload to serve. A Published row with no `published` payload
+     * (a data fault) is not live. publishedOnly() stays as C3-C7 use it.
+     *
+     * @param  Builder<static>  $query
+     */
+    #[Scope]
+    protected function servable(Builder $query): void
+    {
+        $query->where('status', ContentStatus::Published)->whereNotNull('published');
+    }
+
+    /**
      * @return BelongsTo<User, $this>
      */
     public function publishedBy(): BelongsTo

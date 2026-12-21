@@ -1,0 +1,4 @@
+description: How the response may be cached. The CMS sends private, max-age=0, so the website revalidates with If-None-Match.
+schema:
+  type: string
+  example: private, max-age=0

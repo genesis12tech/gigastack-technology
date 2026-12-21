@@ -13,6 +13,7 @@ final class HomePageSectionHeadsData extends Data
 {
     public function __construct(
         public SectionHeadData $services,
+        public SectionHeadData $why,
         public SectionHeadData $process,
         public SectionHeadData $work,
         public SectionHeadData $insights,

@@ -356,6 +356,12 @@
         "background": "default"
       },
       {
+        "key": "why",
+        "label": "Why Gigastack",
+        "visible": true,
+        "background": "default"
+      },
+      {
         "key": "process",
         "label": "How we work",
         "visible": true,
