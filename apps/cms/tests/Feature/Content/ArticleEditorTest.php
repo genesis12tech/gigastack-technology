@@ -233,3 +233,16 @@ it('names the editor tab after the article', function () {
     $this->get(route('insights.edit', ['insight' => 'enquiry-form-fixes']))
         ->assertOk()->assertSee('<title>Edit Why your enquiry form loses leads — and the five fixes that work · Gigastack Technology CMS</title>', false);
 });
+
+describe('SEO panel address', function () {
+    it('has its own id, apart from the editable slug, and no hint (reference: seo-slug)', function () {
+        $html = articleEditor()->html();
+
+        expect(substr_count($html, 'id="f-slug"'))->toBe(1)
+            ->and(substr_count($html, 'for="f-slug"'))->toBe(1)
+            ->and($html)->toContain('id="f-slug-address"')
+            ->and($html)->toContain('for="f-slug-address"')
+            ->and($html)->toContain('value="/insights/enquiry-form-fixes"')
+            ->and($html)->not->toContain('Fixed by the website');
+    });
+});

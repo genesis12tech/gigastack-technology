@@ -7,8 +7,8 @@ import { cms, CMS_URL, fetchPage, untilLive } from "./support";
 /** Publishes a new slug and waits for the CMS to answer the publish (Livewire's POST). */
 async function moveSlug(page: Page, from: string, to: string): Promise<void> {
   await page.goto(`${CMS_URL}/insights/${from}`);
-  // The editable Slug field; the SEO panel repeats the address read-only under the same id.
-  await page.locator('input#f-slug[wire\\:model="form.slug"]').fill(to);
+  // The editable Slug field in Basics (the SEO panel shows the address read-only as #f-slug-address).
+  await page.locator("#f-slug").fill(to);
   await page.locator("#publish").click();
   const published = page.waitForResponse((res) => res.url().includes("/livewire") && res.request().method() === "POST", { timeout: 60_000 });
   await page.locator('[aria-labelledby="publish-title"] .dialog-actions button:last-child').click();
