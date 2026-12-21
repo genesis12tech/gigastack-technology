@@ -43,7 +43,16 @@
     "height": 751,
     "width": 1200,
     "alt": "Laptop and phone showing a calm professional-services website on an office desk",
-    "srcset": []
+    "srcset": [
+      {
+        "url": "/images/a10e1287419a17a5-w480.webp",
+        "width": 480
+      },
+      {
+        "url": "/images/a10e1287419a17a5-w960.webp",
+        "width": 960
+      }
+    ]
   },
   "sections": [
     {
