@@ -39,6 +39,30 @@ jobs:
       DEPLOY_BRANCH: ${{ startsWith(github.ref, 'refs/tags/v') && 'deploy/cms' || 'deploy/cms-staging' }}
       IS_PRODUCTION: ${{ startsWith(github.ref, 'refs/tags/v') && 'true' || 'false' }}
     steps:
+      # Before anything is built or pushed: a run without its GitHub environment set up stops here,
+      # naming what is missing, instead of failing later inside ssh or the build (docs/deploy-hostinger.md 4.3).
+      - name: Check the environment is configured
+        env:
+          ENV_NAME: ${{ startsWith(github.ref, 'refs/tags/v') && 'production' || 'staging' }}
+          REQUIRED: SSH_PRIVATE_KEY SSH_KNOWN_HOSTS SSH_USER SSH_HOST CMS_PATH CMS_URL CMS_API_READ_TOKEN
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          CMS_API_READ_TOKEN: ${{ secrets.CMS_API_READ_TOKEN }}
+          SSH_USER: ${{ vars.SSH_USER }}
+          SSH_HOST: ${{ vars.SSH_HOST }}
+          CMS_PATH: ${{ vars.CMS_PATH }}
+          CMS_URL: ${{ vars.CMS_URL }}
+        run: |
+          missing=()
+          for name in $REQUIRED; do
+            [ -n "${!name}" ] || missing+=("$name")
+          done
+          if [ ${#missing[@]} -gt 0 ]; then
+            echo "::error::The '$ENV_NAME' environment is missing: ${missing[*]}. Set them under Settings → Environments → $ENV_NAME (docs/deploy-hostinger.md 4.3)."
+            exit 1
+          fi
+          echo "The '$ENV_NAME' environment has everything this deploy needs."
+
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

@@ -195,6 +195,8 @@ Staging uses Cloudflare's test keys so the integration suite can send enquiries.
 | `SSH_PRIVATE_KEY` | secret | cms | a key whose public half is in the server's `~/.ssh/authorized_keys` |
 | `SSH_KNOWN_HOSTS` | secret | cms | output of `ssh-keyscan -p <port> <host>`, checked against hPanel |
 
+Each deploy starts by checking its environment has these, and stops before building with the names of any that are missing. Only `SSH_PORT` (default `65002`) and `PHP_BIN` may be left unset. On production it also stops if `SITE_ENV` is not `production` or the Turnstile site key is a Cloudflare test key.
+
 Create a separate key pair for GitHub Actions (`ssh-keygen -t ed25519 -C "github actions deploy"`)
 and add its public half under **SSH Access → SSH keys**.
 

@@ -44,6 +44,36 @@ jobs:
     env:
       DEPLOY_BRANCH: ${{ startsWith(github.ref, 'refs/tags/v') && 'deploy/web' || 'deploy/web-staging' }}
     steps:
+      # Before anything is built or pushed: a run without its GitHub environment set up stops here,
+      # naming what is missing, instead of failing later inside ssh or the build (docs/deploy-hostinger.md 4.3).
+      - name: Check the environment is configured
+        env:
+          ENV_NAME: ${{ startsWith(github.ref, 'refs/tags/v') && 'production' || 'staging' }}
+          REQUIRED: CMS_API_URL CMS_API_READ_TOKEN SITE_URL SITE_ENV NEXT_PUBLIC_TURNSTILE_SITE_KEY
+          CMS_API_READ_TOKEN: ${{ secrets.CMS_API_READ_TOKEN }}
+          CMS_API_URL: ${{ vars.CMS_API_URL }}
+          SITE_URL: ${{ vars.SITE_URL }}
+          SITE_ENV: ${{ vars.SITE_ENV }}
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
+        run: |
+          missing=()
+          for name in $REQUIRED; do
+            [ -n "${!name}" ] || missing+=("$name")
+          done
+          if [ ${#missing[@]} -gt 0 ]; then
+            echo "::error::The '$ENV_NAME' environment is missing: ${missing[*]}. Set them under Settings → Environments → $ENV_NAME (docs/deploy-hostinger.md 4.3)."
+            exit 1
+          fi
+          # Launch checklist: production indexes and sends HSTS, and takes real Turnstile keys.
+          if [ "$ENV_NAME" = "production" ]; then
+            [ "$SITE_ENV" = "production" ] || { echo "::error::SITE_ENV is '$SITE_ENV' in production; it must be production."; exit 1; }
+            case "$NEXT_PUBLIC_TURNSTILE_SITE_KEY" in
+              1x00000000000000000000AA|2x00000000000000000000AB|3x00000000000000000000FF)
+                echo "::error::NEXT_PUBLIC_TURNSTILE_SITE_KEY is a Cloudflare test key in production."; exit 1 ;;
+            esac
+          fi
+          echo "The '$ENV_NAME' environment has everything this deploy needs."
+
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
