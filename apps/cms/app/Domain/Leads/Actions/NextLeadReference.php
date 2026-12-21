@@ -22,4 +22,12 @@ final class NextLeadReference
 
         return sprintf('LD-%04d', $value);
     }
+
+    /**
+     * The reference the next lead would get, without reserving it.
+     */
+    public function peek(): string
+    {
+        return sprintf('LD-%04d', (int) DB::table('sequences')->where('name', 'leads')->value('value') + 1);
+    }
 }

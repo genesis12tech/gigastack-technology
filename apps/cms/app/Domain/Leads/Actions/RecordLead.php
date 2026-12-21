@@ -5,6 +5,7 @@ namespace App\Domain\Leads\Actions;
 use App\Domain\Leads\Enums\LeadStatus;
 use App\Domain\Leads\Jobs\SendLeadNotification;
 use App\Domain\Leads\Models\Lead;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -26,21 +27,27 @@ final class RecordLead
             return $existing;
         }
 
-        $lead = DB::transaction(fn (): Lead => Lead::query()->create([
-            'reference' => $this->references->handle(),
-            'status' => LeadStatus::New,
-            'status_changed_at' => now(),
-            'name' => $enquiry['name'],
-            'email' => $enquiry['email'],
-            'company' => $enquiry['company'],
-            'phone' => $enquiry['phone'],
-            'city' => $enquiry['city'],
-            'budget' => $enquiry['budget'],
-            'service' => $enquiry['service'],
-            'message' => $enquiry['message'],
-            'source_page' => $enquiry['sourcePage'],
-            'idempotency_key' => $idempotencyKey,
-        ]));
+        try {
+            $lead = DB::transaction(fn (): Lead => Lead::query()->create([
+                'reference' => $this->references->handle(),
+                'status' => LeadStatus::New,
+                'status_changed_at' => now(),
+                'name' => $enquiry['name'],
+                'email' => $enquiry['email'],
+                'company' => $enquiry['company'],
+                'phone' => $enquiry['phone'],
+                'city' => $enquiry['city'],
+                'budget' => $enquiry['budget'],
+                'service' => $enquiry['service'],
+                'message' => $enquiry['message'],
+                'source_page' => $enquiry['sourcePage'],
+                'idempotency_key' => $idempotencyKey,
+            ]));
+        } catch (UniqueConstraintViolationException $e) {
+            // A concurrent request with the same key saved the lead between our check and our insert: it is
+            // the one that notifies the team, so return its lead and send nothing.
+            return Lead::query()->where('idempotency_key', $idempotencyKey)->first() ?? throw $e;
+        }
 
         SendLeadNotification::dispatch($lead)->afterCommit();
 

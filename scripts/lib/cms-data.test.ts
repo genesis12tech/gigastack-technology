@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { CMS_DATA_OPTIONS, generateCmsData, type Options } from './cms-data.ts';
+import { CMS_DATA_OPTIONS, CMS_DATA_SETS, SETTINGS_DATA_OPTIONS, generateCmsData, type Options } from './cms-data.ts';
 import { loadSpec, type Spec } from './contracts/spec.ts';
 
 const ref = (name: string) => ({ $ref: `#/components/schemas/${name}` });
@@ -211,7 +211,7 @@ test('a discriminator can be matched through a PHP enum', () => {
 });
 
 test('unsupported shapes fail loudly', () => {
-  assert.throws(() => thing({ map: { type: 'object', additionalProperties: { type: 'string' } } }), /Thing\.map/);
+  assert.throws(() => thing({ map: { type: 'object', additionalProperties: { type: 'object' } } }), /Thing\.map/);
   assert.throws(() => thing({ any: { oneOf: [{ type: 'string' }, { type: 'integer' }] } }), /Thing\.any/);
 });
 
@@ -243,6 +243,34 @@ test('the real contract generates the content payloads', () => {
   assert.match(files.get('ContentBlockData.php') ?? '', /BlockType::Heading => ContentBlockHeadingData::class,/);
   // Deterministic: the same spec gives the same files.
   assert.deepEqual(generateCmsData(loadSpec(), CMS_DATA_OPTIONS), files);
+});
+
+test('a map of scalars is a string-keyed array; a map of objects fails loudly', () => {
+  const files = generate({ required: ['tokens'], properties: { tokens: { type: 'object', additionalProperties: { type: 'string' } } } });
+  assert.match(files.get('ThingData.php') ?? '', /@param  array<string, string>  \$tokens/);
+  assert.match(files.get('ThingData.php') ?? '', /#\[RequiredKey\]\n\s+public array \$tokens,/);
+  assert.throws(() => generate({ properties: { m: { type: 'object', additionalProperties: { type: 'object' } } } }), /only maps of scalars/);
+});
+
+test('the settings set generates Settings and Navigation into their own namespace', () => {
+  const files = generateCmsData(loadSpec(), SETTINGS_DATA_OPTIONS);
+  for (const name of ['SettingsData.php', 'NavigationData.php', 'NavItemData.php', 'MediaData.php', 'NavLinkData.php']) {
+    assert.ok(files.has(name), name);
+  }
+  assert.ok(!files.has('PageData.php'));
+  assert.match(files.get('SettingsData.php') ?? '', /namespace App\\Domain\\Settings\\Data\\Contract;/);
+  assert.match(files.get('NavigationData.php') ?? '', /Mirrors #\/components\/schemas\/Navigation\./);
+});
+
+test('each set writes to its own folder', () => {
+  assert.deepEqual(
+    CMS_DATA_SETS.map((set) => [set.options.namespace, set.out]),
+    [
+      ['App\\Domain\\Content\\Data', 'apps/cms/app/Domain/Content/Data/'],
+      ['App\\Domain\\Settings\\Data\\Contract', 'apps/cms/app/Domain/Settings/Data/Contract/'],
+    ],
+  );
+  assert.equal(CMS_DATA_SETS[0].options, CMS_DATA_OPTIONS);
 });
 
 test('a $ref to a nullable object schema is nullable', () => {

@@ -19,6 +19,12 @@ post:
       schema:
         type: string
         maxLength: 255
+    - name: X-Forwarded-For
+      in: header
+      required: false
+      description: The visitor's IP address, forwarded by the website server; the CMS rate-limits per this address.
+      schema:
+        type: string
   requestBody:
     required: true
     content:

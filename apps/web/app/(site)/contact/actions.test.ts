@@ -64,6 +64,12 @@ describe("sendEnquiry", () => {
     expect(body).not.toHaveProperty("website");
   });
 
+  it("forwards the visitor's IP to the CMS so its rate limit is per visitor", async () => {
+    postEnquiry.mockResolvedValue({ kind: "failed" });
+    await sendEnquiry(input);
+    expect(postEnquiry).toHaveBeenCalledWith(expect.anything(), "key-1", "203.0.113.9");
+  });
+
   it("returns the CMS's field errors, a rate limit and a failure for the form to show", async () => {
     postEnquiry.mockResolvedValueOnce({ kind: "invalid", errors: { email: ["Some information needs another check."] } });
     expect(await sendEnquiry(input)).toEqual({ status: "invalid", errors: { email: ["Some information needs another check."] } });

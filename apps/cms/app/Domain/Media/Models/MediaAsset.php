@@ -2,6 +2,7 @@
 
 namespace App\Domain\Media\Models;
 
+use App\Domain\Media\MediaType;
 use Database\Factories\MediaAssetFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
@@ -53,11 +54,16 @@ class MediaAsset extends Model implements HasMedia
     {
         $this->addMediaCollection(self::COLLECTION)
             ->singleFile()
-            ->acceptsMimeTypes(['image/jpeg', 'image/png', 'image/webp']);
+            ->acceptsMimeTypes([...MediaType::RASTER, MediaType::SVG, MediaType::MP4]);
     }
 
     public function registerMediaConversions(?Media $media = null): void
     {
+        // An SVG logo or an MP4 video is served as uploaded; only JPG, PNG and WebP get WebP copies.
+        if ($media !== null && ! in_array($media->mime_type, MediaType::RASTER, true)) {
+            return;
+        }
+
         foreach (self::WIDTHS as $width) {
             // Max-fit never enlarges, so a small original gives copies at its own width.
             $this->addMediaConversion("w{$width}")
