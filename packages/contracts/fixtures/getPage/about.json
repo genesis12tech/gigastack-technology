@@ -1,0 +1,215 @@
+{
+  "key": "about",
+  "title": "About Us",
+  "hero": {
+    "eyebrow": "About Us",
+    "headline": "Every great business begins with an idea.",
+    "highlight": null,
+    "lead": "We help it become something extraordinary — with thoughtful web design, reliable development and results-driven digital marketing.",
+    "buttons": [],
+    "notes": [],
+    "image": {
+      "url": "/images/761a6c8b0780be6b.jpg",
+      "height": 751,
+      "width": 1200,
+      "alt": "Calm studio desk with a laptop showing a design system, printed wireframes, a notebook and plants",
+      "srcset": []
+    }
+  },
+  "story": {
+    "eyebrow": "Our story",
+    "heading": "Technology that creates opportunities",
+    "paragraphs": [
+      "Founded on the belief that technology should create opportunities, not complications, Gigastack Technology works with growing businesses in Kolkata and beyond to turn good ideas into websites that explain, prove and convert.",
+      "We bring design, development and digital marketing into one team, so strategy, build and growth stay connected — and every decision traces back to what your business needs next."
+    ]
+  },
+  "values": {
+    "head": {
+      "eyebrow": "What we stand for",
+      "heading": "Five principles behind every project",
+      "intro": null,
+      "link": null
+    },
+    "items": [
+      {
+        "title": "Innovation",
+        "icon": "lightbulb",
+        "text": "We choose tools and ideas that solve the problem in front of us."
+      },
+      {
+        "title": "Integrity",
+        "icon": "shield",
+        "text": "Clear scope, honest reporting and no hidden work."
+      },
+      {
+        "title": "Excellence",
+        "icon": "award",
+        "text": "Every page is checked for speed, accessibility and every form path."
+      },
+      {
+        "title": "Customer success",
+        "icon": "heart",
+        "text": "We judge our work by the enquiries and results it brings you."
+      },
+      {
+        "title": "Continuous growth",
+        "icon": "trendingup",
+        "text": "We measure, learn and improve after launch."
+      }
+    ]
+  },
+  "process": {
+    "head": {
+      "eyebrow": "How we work",
+      "heading": "A process you can see from day one",
+      "intro": null,
+      "link": null
+    },
+    "steps": [
+      {
+        "number": "01",
+        "title": "Discover",
+        "text": "A working session on goals, users and what success means."
+      },
+      {
+        "number": "02",
+        "title": "Plan",
+        "text": "Scope, sitemap and milestones you sign off before we design."
+      },
+      {
+        "number": "03",
+        "title": "Design",
+        "text": "Wireframes, then the visual system and real screens."
+      },
+      {
+        "number": "04",
+        "title": "Build",
+        "text": "Clean code, CMS and tracking, reviewed every two weeks."
+      },
+      {
+        "number": "05",
+        "title": "Test",
+        "text": "Accessibility, speed and every form path, before launch."
+      },
+      {
+        "number": "06",
+        "title": "Grow",
+        "text": "Measure, learn and improve — month by month."
+      }
+    ]
+  },
+  "commitments": {
+    "head": {
+      "eyebrow": "How we work with you",
+      "heading": "Three commitments",
+      "intro": null,
+      "link": null
+    },
+    "items": [
+      {
+        "title": "Listening before creating",
+        "icon": null,
+        "text": "We start with a working session on your goals and users."
+      },
+      {
+        "title": "Understanding before recommending",
+        "icon": null,
+        "text": "Scope and milestones are agreed before any design begins."
+      },
+      {
+        "title": "Relationships beyond launch",
+        "icon": null,
+        "text": "We stay to measure, support and improve what we built."
+      }
+    ]
+  },
+  "team": {
+    "head": {
+      "eyebrow": "Our team",
+      "heading": "The team behind your project",
+      "intro": "Strategists, designers, developers and marketers working as one team in Kolkata. You get one point of contact and the right specialist for every stage.",
+      "link": null
+    },
+    "items": [
+      {
+        "title": "Strategy and UX",
+        "icon": null,
+        "text": "Research, site maps and page plans built around how your buyers decide."
+      },
+      {
+        "title": "Design and brand",
+        "icon": null,
+        "text": "Visual systems, identities and logos that make you look as good as you are."
+      },
+      {
+        "title": "Development",
+        "icon": null,
+        "text": "Websites and apps built on Next.js, Laravel, WordPress, Flutter, React Native, Swift and Kotlin."
+      },
+      {
+        "title": "Digital marketing",
+        "icon": null,
+        "text": "SEO, paid search, social, email and content, measured in qualified enquiries."
+      }
+    ]
+  },
+  "founderNote": null,
+  "audience": {
+    "head": {
+      "eyebrow": "Who we work with",
+      "heading": "Who we work with",
+      "intro": "We do our best work with businesses that sell on trust, where a clear, credible website decides whether a buyer picks up the phone.",
+      "link": null
+    },
+    "items": [
+      {
+        "title": "Professional services",
+        "icon": null,
+        "text": "Accountants, consultants, architects and other firms whose clients need to understand the service before they enquire."
+      },
+      {
+        "title": "B2B and SaaS companies",
+        "icon": null,
+        "text": "Product sites, demo funnels and lead generation for teams with a sales cycle to support."
+      },
+      {
+        "title": "E-commerce and D2C brands",
+        "icon": null,
+        "text": "Faster product pages and smoother checkouts that turn browsers into buyers."
+      },
+      {
+        "title": "Startups",
+        "icon": null,
+        "text": "A first website, brand or app that looks established from day one."
+      }
+    ]
+  },
+  "fitCheck": {
+    "goodFit": {
+      "heading": "We’re a great fit if",
+      "items": [
+        "You want more qualified enquiries, not just a new look",
+        "You value a clear plan and fixed scope",
+        "You want to own and update your site after launch"
+      ]
+    },
+    "poorFit": {
+      "heading": "We’re probably not the right fit if",
+      "items": [
+        "You need the cheapest possible template site",
+        "You want a site live by the end of the week",
+        "You’re not ready to share goals or approve the plan"
+      ]
+    }
+  },
+  "showCtaBand": true,
+  "ctaBand": null,
+  "seo": {
+    "metaTitle": "About Us — technology that creates opportunities",
+    "metaDescription": "Gigastack Technology brings web design, development and digital marketing into one team for growing businesses in Kolkata and beyond.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

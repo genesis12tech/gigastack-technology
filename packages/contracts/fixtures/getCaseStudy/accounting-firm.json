@@ -1,0 +1,112 @@
+{
+  "name": "Accounting firm",
+  "breadcrumb": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Case Studies",
+      "href": "/case-studies"
+    }
+  ],
+  "slug": "accounting-firm",
+  "href": "/case-studies/accounting-firm",
+  "title": "A clearer website for a 40-person accounting firm",
+  "sample": true,
+  "sampleLabel": "Sample case study — replaced by approved work",
+  "industry": "Professional services",
+  "services": [
+    {
+      "name": "Web Design",
+      "slug": "web-design",
+      "href": "/services/web-design"
+    },
+    {
+      "name": "Web Development",
+      "slug": "web-development",
+      "href": "/services/web-development"
+    }
+  ],
+  "timeline": "10 weeks",
+  "labels": {
+    "industry": "Industry",
+    "services": "Services",
+    "timeline": "Timeline",
+    "context": "Context",
+    "challenge": "Challenge",
+    "solution": "Solution",
+    "results": "Results",
+    "servicesUsed": "Services used",
+    "nextCaseStudy": "Next case study",
+    "readNext": "Read next"
+  },
+  "featuredImage": {
+    "url": "/images/1b5a1dea918a328b.jpg",
+    "height": 992,
+    "width": 1586,
+    "alt": "Laptop and phone showing a calm professional-services website on an office desk",
+    "srcset": []
+  },
+  "context": "A Kolkata accounting practice serving SMEs, with a 2015 website its partners avoided sharing.",
+  "challenge": {
+    "heading": "Jargon, a failing form and locked edits",
+    "text": "Services were described in jargon, the contact form often failed, and every edit needed the original developer."
+  },
+  "solution": {
+    "heading": "Pages built around client questions",
+    "text": "We rewrote the service pages around client questions, rebuilt the site on an editable CMS and replaced the form with a three-field enquiry that saves every lead."
+  },
+  "resultsHeading": "What changed",
+  "results": [
+    {
+      "value": "2.1×",
+      "label": "enquiries per month, first quarter after launch",
+      "verified": true,
+      "source": "client"
+    },
+    {
+      "value": "1.4 s",
+      "label": "mobile load time, down from 5.8 s",
+      "verified": true,
+      "source": "client"
+    },
+    {
+      "value": "100%",
+      "label": "of test enquiries stored",
+      "verified": true,
+      "source": "client"
+    }
+  ],
+  "gallery": [
+    {
+      "url": "/images/64eeac81b865acd9.jpg",
+      "height": 750,
+      "width": 1000,
+      "alt": "Redesigned service page shown on a laptop screen",
+      "srcset": []
+    },
+    {
+      "url": "/images/bbcb3ca0cdacce6e.jpg",
+      "height": 750,
+      "width": 1000,
+      "alt": "Phone in hand showing the three-field enquiry form",
+      "srcset": []
+    }
+  ],
+  "blocks": [],
+  "next": {
+    "slug": "logistics-saas",
+    "href": "/case-studies/logistics-saas",
+    "title": "A launch site and demo funnel for a logistics SaaS"
+  },
+  "showCtaBand": true,
+  "ctaBand": null,
+  "seo": {
+    "metaTitle": null,
+    "metaDescription": "How we rebuilt a Kolkata accounting practice’s website around client questions — 2.1× enquiries and a 1.4 s mobile load time.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

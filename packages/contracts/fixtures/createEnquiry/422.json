@@ -1,0 +1,25 @@
+{
+  "type": "https://gigastacktechnology.in/problems/validation",
+  "title": "Some information needs another check.",
+  "status": 422,
+  "errors": {
+    "name": [
+      "Enter your full name"
+    ],
+    "email": [
+      "Enter your email address"
+    ],
+    "phone": [
+      "Use digits only, with the country code, e.g. +91 98300 00000"
+    ],
+    "city": [
+      "Keep the city name under 60 characters"
+    ],
+    "service": [
+      "Choose a service, or “Not sure yet”"
+    ],
+    "message": [
+      "Tell us a little about your project"
+    ]
+  }
+}

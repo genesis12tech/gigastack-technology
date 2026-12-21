@@ -1,0 +1,123 @@
+{
+  "name": "Service pages",
+  "breadcrumb": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Insights",
+      "href": "/insights"
+    }
+  ],
+  "slug": "service-pages",
+  "href": "/insights/service-pages",
+  "title": "Writing service pages that answer buyer questions before they ask",
+  "topic": "marketing",
+  "publishedOn": "2026-09-21",
+  "readTimeMinutes": 5,
+  "author": "Gigastack Technology team",
+  "featuredImage": {
+    "url": "/images/162b09d806f6f942.jpg",
+    "height": 900,
+    "width": 1600,
+    "alt": "Printed page layouts with highlighted headings and pen annotations",
+    "srcset": []
+  },
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Most service pages describe what a company does. The ones that bring enquiries answer what a buyer wants to know — in the order they want to know it. Here is how we write them."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "1. Start with the questions, not the features"
+    },
+    {
+      "type": "paragraph",
+      "text": "Before writing a word, list the questions a buyer asks before they get in touch: what is it, is it for me, does it work, what does it cost, what happens next."
+    },
+    {
+      "type": "paragraph",
+      "text": "Sales calls, enquiry emails and search terms are the best sources. Each question becomes a heading or a short section."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "2. Lead with the outcome"
+    },
+    {
+      "type": "paragraph",
+      "text": "The first lines should say what changes for the buyer, not how clever the method is. “Websites people understand in seconds” is clearer than a list of technologies."
+    },
+    {
+      "type": "paragraph",
+      "text": "Keep the detail — it matters to people who are comparing options — but put it after the outcome, not before."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "3. Show proof next to the claim"
+    },
+    {
+      "type": "paragraph",
+      "text": "A claim with nothing beside it is easy to skip. Put the evidence where the doubt appears: a result, a short case study or a named example right under the promise."
+    },
+    {
+      "type": "paragraph",
+      "text": "Only use numbers the client has approved. One real figure does more than three vague ones."
+    },
+    {
+      "type": "quote",
+      "text": "Every question a page answers is one less reason to leave.",
+      "attribution": null
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "4. Say what it costs and how long it takes"
+    },
+    {
+      "type": "paragraph",
+      "text": "Buyers want to know if you are in their range before they spend time on a call. A typical timeline and how pricing works — fixed scope, pilot or retainer — answer that without a full quote."
+    },
+    {
+      "type": "paragraph",
+      "text": "Pages that leave cost out entirely tend to get fewer, less qualified enquiries, not more."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "5. End with one clear next step"
+    },
+    {
+      "type": "paragraph",
+      "text": "Close every service page with a single action and say what happens after it. “Discuss Web Design — we reply with next steps” beats a choice of five buttons."
+    },
+    {
+      "type": "paragraph",
+      "text": "Repeat that action in the same words wherever it appears, so the page always points the same way."
+    }
+  ],
+  "relatedService": {
+    "slug": "digital-marketing",
+    "name": "Digital Marketing",
+    "summary": "Search, content and paid campaigns measured against qualified enquiries, not vanity clicks.",
+    "href": "/services/digital-marketing",
+    "linkLabel": "Explore service"
+  },
+  "labels": {
+    "onThisPage": "On this page",
+    "relatedService": "Related service"
+  },
+  "showCtaBand": true,
+  "ctaBand": null,
+  "seo": {
+    "metaTitle": null,
+    "metaDescription": "Service pages that convert answer the buyer’s questions in the order they ask them. Five ways to write them.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}

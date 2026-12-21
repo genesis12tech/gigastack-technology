@@ -1,0 +1,97 @@
+{
+  "name": "Logistics SaaS",
+  "breadcrumb": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Case Studies",
+      "href": "/case-studies"
+    }
+  ],
+  "slug": "logistics-saas",
+  "href": "/case-studies/logistics-saas",
+  "title": "A launch site and demo funnel for a logistics SaaS",
+  "sample": true,
+  "sampleLabel": "Sample case study — replaced by approved work",
+  "industry": "B2B SaaS",
+  "services": [
+    {
+      "name": "Web Development",
+      "slug": "web-development",
+      "href": "/services/web-development"
+    },
+    {
+      "name": "Digital Marketing",
+      "slug": "digital-marketing",
+      "href": "/services/digital-marketing"
+    }
+  ],
+  "timeline": "6 weeks + 90-day pilot",
+  "labels": {
+    "industry": "Industry",
+    "services": "Services",
+    "timeline": "Timeline",
+    "context": "Context",
+    "challenge": "Challenge",
+    "solution": "Solution",
+    "results": "Results",
+    "servicesUsed": "Services used",
+    "nextCaseStudy": "Next case study",
+    "readNext": "Read next"
+  },
+  "featuredImage": {
+    "url": "/images/42aa1a72c1740478.jpg",
+    "height": 992,
+    "width": 1586,
+    "alt": "Laptop showing a SaaS product site with a pricing layout, warehouse in the background",
+    "srcset": []
+  },
+  "context": "A Kolkata logistics-software start-up preparing its first public launch, with demo requests arriving in a shared inbox.",
+  "challenge": {
+    "heading": "A launch date and no funnel",
+    "text": "The team had a fixed launch date but no product site, demo requests had no tracking, and paid search had never been tested."
+  },
+  "solution": {
+    "heading": "A fast site wired to the CRM",
+    "text": "We shipped a Next.js product site in six weeks, sent every demo request to the CRM with its source, and ran a 90-day search pilot on high-intent keywords."
+  },
+  "resultsHeading": "What changed",
+  "results": [
+    {
+      "value": "38",
+      "label": "qualified demo requests in the first 90 days",
+      "verified": true,
+      "source": "client"
+    },
+    {
+      "value": "6 wks",
+      "label": "from kickoff to launch",
+      "verified": true,
+      "source": "client"
+    },
+    {
+      "value": "100%",
+      "label": "of demo requests tracked by source",
+      "verified": true,
+      "source": "client"
+    }
+  ],
+  "gallery": [],
+  "blocks": [],
+  "next": {
+    "slug": "d2c-skincare",
+    "href": "/case-studies/d2c-skincare",
+    "title": "Fewer drop-offs at checkout for a D2C skincare brand"
+  },
+  "showCtaBand": true,
+  "ctaBand": null,
+  "seo": {
+    "metaTitle": null,
+    "metaDescription": "How we shipped a logistics SaaS launch site in six weeks and turned demo requests into 38 qualified leads in 90 days.",
+    "canonicalUrl": null,
+    "socialImage": null,
+    "noindex": false
+  }
+}
