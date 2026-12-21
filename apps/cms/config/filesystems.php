@@ -59,6 +59,23 @@ return [
             'report' => false,
         ],
 
+        /*
+         * Nightly backups off the server (NFR-10, ADR 0006): a private S3-compatible bucket (Backblaze B2,
+         * Cloudflare R2 or AWS S3). B2 and R2 need the path-style endpoint.
+         */
+        'backups' => [
+            'driver' => 's3',
+            'key' => env('BACKUP_S3_KEY'),
+            'secret' => env('BACKUP_S3_SECRET'),
+            'region' => env('BACKUP_S3_REGION', 'auto'),
+            'bucket' => env('BACKUP_S3_BUCKET'),
+            'endpoint' => env('BACKUP_S3_ENDPOINT'),
+            'use_path_style_endpoint' => (bool) env('BACKUP_S3_PATH_STYLE', true),
+            'visibility' => 'private',
+            'throw' => true,
+            'report' => true,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),
