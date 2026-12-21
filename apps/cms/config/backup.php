@@ -234,7 +234,8 @@ return [
         'notifiable' => Notifiable::class,
 
         'mail' => [
-            'to' => env('BACKUP_NOTIFY_EMAIL', env('MAIL_FROM_ADDRESS', 'hello@gigastacktechnology.in')),
+            // ?: not a default: .env.example ships BACKUP_NOTIFY_EMAIL= empty, and env() returns '' for it.
+            'to' => env('BACKUP_NOTIFY_EMAIL') ?: env('MAIL_FROM_ADDRESS', 'hello@gigastacktechnology.in'),
 
             'from' => [
                 'address' => env('MAIL_FROM_ADDRESS', 'hello@gigastacktechnology.in'),
