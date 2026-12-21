@@ -1,4 +1,4 @@
-import type { CaseStudyCard, InsightCard, ServiceCard } from "@gigastack/api-client";
+import type { CaseStudyCard, InsightCard, ServiceCard, WhyPoint } from "@gigastack/api-client";
 import { Calendar } from "lucide-react";
 import { PILLAR_ICON_COMPONENTS } from "@/components/shell/icons";
 import { Card, ICON_STROKE, iconSize, Stat, Stats, Tag } from "@/components/ui";
@@ -63,6 +63,27 @@ export function ServicePillarGrid({ cards }: { cards: ServiceCard[] }) {
     >
       {cards.map((card) => (
         <ServicePillarCard key={card.href} card={card} />
+      ))}
+    </div>
+  );
+}
+
+/**
+ * Reference home #why-gigastack .grid-4: the "Why Gigastack" points as plain cards (no link), four columns,
+ * two below 1100px, one on phones.
+ */
+export function WhyPointGrid({ points }: { points: WhyPoint[] }) {
+  return (
+    <div className="grid gap-6 grid-cols-4 max-xl:grid-cols-[repeat(2,minmax(0,1fr))] max-md:grid-cols-[minmax(0,1fr)]">
+      {points.map((point, i) => (
+        <Card key={i} pad asChild>
+          <article>
+            <div className="flex flex-col gap-3">
+              <h3 className="type-h4">{point.title}</h3>
+              <p className="text-text-secondary">{point.line}</p>
+            </div>
+          </article>
+        </Card>
       ))}
     </div>
   );

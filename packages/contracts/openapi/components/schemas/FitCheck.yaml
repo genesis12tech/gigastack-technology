@@ -1,0 +1,11 @@
+type: object
+description: |
+  About "Who we work with" fit check: who the team is a great fit for (ticks) and who it is probably not
+  the right fit for (crosses), side by side.
+additionalProperties: false
+required: [goodFit, poorFit]
+properties:
+  goodFit:
+    $ref: ./FitCheckList.yaml
+  poorFit:
+    $ref: ./FitCheckList.yaml

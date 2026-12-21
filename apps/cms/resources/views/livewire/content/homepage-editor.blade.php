@@ -21,6 +21,18 @@
 <x-editor.text path="sectionHeads.work.heading" label="Selected work" />
 <x-editor.text path="sectionHeads.insights.heading" label="Insights" />
 </div></x-ui.card>
+<x-ui.repeater title="Why Gigastack" :count="count($form['whyPoints'] ?? [])" note="(4 points)" :max="4" add="addWhyPoint" sort="reorder('whyPoints')" id="why"><div class="form-grid">
+<x-editor.text path="sectionHeads.why.eyebrow" label="Eyebrow" />
+<x-editor.text path="sectionHeads.why.heading" label="Section heading" />
+<x-editor.text path="sectionHeads.why.intro" label="Intro" :rows="2" full />
+</div>
+@foreach ($form['whyPoints'] ?? [] as $index => $point)
+<x-ui.repeater-item :name="'Point '.($index + 1)" :index="$index" remove="removeItem('whyPoints', {{ $index }})" wire:key="why-{{ $index }}"><div class="form-grid">
+<x-editor.text :path="'whyPoints.'.$index.'.title'" label="Point" />
+<x-editor.text :path="'whyPoints.'.$index.'.line'" label="Line" />
+</div></x-ui.repeater-item>
+@endforeach
+</x-ui.repeater>
 <x-ui.card title="Featured content">
 <x-editor.chips path="featured.caseStudies" label="Featured case studies" note="(up to 2)" :max="2" :options="$this->caseStudyOptions()" />
 <x-editor.chips path="featured.insights" label="Featured insights" note="(pick 3)" :max="3" :options="$this->insightOptions()" />
