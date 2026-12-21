@@ -8,10 +8,10 @@ For the product owner and the CMS (C) and web (W) phase engineers. A gap is a fi
 | --- | --- |
 | 1. Decisions needed from the product owner | 5 |
 | 1. Recorded gaps from controller rulings | 8 |
-| 1. Notes for the C and W phases | 3 |
+| 1. Notes for the C and W phases | 2 |
 | 2. CMS screen fields not covered by the spec | 21 |
 | 3. Website content with no CMS field (`x-cms: none`) | 49 |
-| 3. Untagged website fields no CMS field sets | 64 |
+| 3. Untagged website fields no CMS field sets | 65 |
 | 4. Limit mismatches: ruled differences | 5 |
 | 4. Limit mismatches: defects | 3 |
 | 5. Website text not covered (texts / pages) | 35 / 5 |
@@ -30,6 +30,15 @@ Raised by this gap analysis:
 4. **New sub-service screen.** reference/cms `sub-service-new` shows pillar fields (pain points, results points, handover, what you get, unlimited FAQs) that none of the 27 sub-service editors, the website sub-service pages or `SubService` have; it also lacks the sub-service hero, sections and band. Decide which design the C-phase builds (section 2).
 5. **Generic pages.** reference/cms `page-new` offers "Standard page" and "Landing page" templates with a hero, call to action and sections, but the contract serves only home, about, contact and legal pages. Decide whether new standard pages are in scope (then the contract needs a page type) or the template select should offer only "Legal page".
 
+### Decided by the product owner
+
+| Phase | Topic | Decision |
+| --- | --- | --- |
+| C4 | Decision 4: new sub-service screen | The product owner chose the sub-service editor's own design: a new sub-service gets Basics, Hero and the empty sections of its chosen layout. reference/cms `sub-service-new` is not built. |
+| C4 | Read time | Always ceil(words / 200) of the body blocks, at least 1 minute, worked out on every save; nobody types it in. The seeded 6, 8 and 5 minutes (copied from the website) become 2 minutes the first time each article is saved, and the website shows the new figure once it is published. |
+| C4 | Case study "Services used" | It stays the reference's text field. Comma-separated names are matched to service names, ignoring case, and saved as `services[]`. An unknown name is refused with "No service called “X”." |
+| C4 | Insight related service | The editor picks a service or None (the contract allows null). The card's summary and link label come from the homepage's card for that service, so the article shows what the homepage shows. |
+
 ### Recorded gaps from controller rulings
 
 | Ruling | Topic | Gap and reason |
@@ -47,13 +56,12 @@ Raised by this gap analysis:
 
 | Phase | Topic | Note |
 | --- | --- | --- |
-| C, W | HTTP caching headers | The PRD says the CMS sends `ETag` and `Cache-Control: private, max-age=0` on reads, but no operation declares `ETag` or `Cache-Control` response headers or a `304 Not Modified` response. Declare them in the spec (and fixtures, if a 304 is tested) before the CMS implements conditional requests, or the contract tests cannot cover them. |
 | C | Duplicated schemas kept in step by hand | OpenAPI 3.0.3 cannot put `nullable` beside a `$ref`, so three pairs repeat a shape: `MediaNullable`/`Media`, `NavLinkNullable`/`NavLink` and `CtaBandOverride`/`Settings.footer.cta`. A change to one must be made to the other in the same PR; nothing checks it yet. |
 | W | Preview response union | `getPreview` returns a `oneOf` of 8 page schemas with no `discriminator`. The generated type is a plain union and the Zod schema tries each member, so the web preview route must pick the schema from the `{type}` path parameter it requested rather than infer it from the body. |
 
 ## 2. CMS screen fields not covered by the spec
 
-docs/audit-cms.md lists 2399 inputs (field rows, repeaters and repeater fields) on 79 screens. 55 screens hold content: 2290 of their 2327 inputs map to a schema field, 13 are CMS-only and 24 are not covered (below, 21 distinct). State variants that show the same fields as another screen are listed under it (`_sameAs` in field-map.json).
+docs/audit-cms.md lists 2429 inputs (field rows, repeaters and repeater fields) on 79 screens. 55 screens hold content: 2320 of their 2357 inputs map to a schema field, 13 are CMS-only and 24 are not covered (below, 21 distinct). State variants that show the same fields as another screen are listed under it (`_sameAs` in field-map.json).
 
 | Screen | Fields | Also on | Why they are not covered |
 | --- | --- | --- | --- |
@@ -121,12 +129,12 @@ The contract holds this content because the website renders it (reference wins).
 
 ### Untagged website fields no CMS field sets
 
-Fields of the editor-backed schemas that no field-map pointer reaches and that carry no `x-cms: none` tag (64). Each needs an editor field or an `x-cms: none` tag:
+Fields of the editor-backed schemas that no field-map pointer reaches and that carry no `x-cms: none` tag (65). Each needs an editor field or an `x-cms: none` tag:
 
 | Schema | Fields |
 | --- | --- |
 | Settings | `brand.taglineHighlight`, `theme.tokens.light`, `theme.tokens.dark`, `theme.tokens.scale`, `footer.cta.highlight`, `footer.cta.text` |
-| HomePage | `hero.notes[]`, `sectionHeads.services.eyebrow`, `sectionHeads.services.intro`, `sectionHeads.services.link.label`, `sectionHeads.process.eyebrow`, `sectionHeads.process.intro`, `sectionHeads.process.link.label`, `sectionHeads.work.eyebrow`, `sectionHeads.work.intro`, `sectionHeads.work.link.label`, `sectionHeads.insights.eyebrow`, `sectionHeads.insights.intro`, `sectionHeads.insights.link.label`, `processSteps[].title`, `processSteps[].text`, `showCtaBand` |
+| HomePage | `hero.notes[]`, `sectionHeads.services.eyebrow`, `sectionHeads.services.intro`, `sectionHeads.services.link.label`, `sectionHeads.why.link.label`, `sectionHeads.process.eyebrow`, `sectionHeads.process.intro`, `sectionHeads.process.link.label`, `sectionHeads.work.eyebrow`, `sectionHeads.work.intro`, `sectionHeads.work.link.label`, `sectionHeads.insights.eyebrow`, `sectionHeads.insights.intro`, `sectionHeads.insights.link.label`, `processSteps[].title`, `processSteps[].text`, `showCtaBand` |
 | LegalPage | `showCtaBand` |
 | Service | `showCtaBand`, `ctaBand` |
 | SubService | `showCtaBand` |
@@ -145,11 +153,11 @@ Fields of the editor-backed schemas that no field-map pointer reaches and that c
 | Insight | `showCtaBand`, `ctaBand` |
 | EnquiryRequest | `city`, `budget` |
 
-Not listed (94), because they are derived or set by a control the audit does not list:
+Not listed (95), because they are derived or set by a control the audit does not list:
 
 - article "Body" block editor (Heading / Paragraph / Quote buttons; not an audit input row): 1
 - derived from order: 1
-- derived: route or section kind: 40
+- derived: route or section kind: 41
 - editor toggle "Show “Sample case study” tag" (a switch; the audit lists inputs only): 1
 - homepage editor "Buttons" repeater (on screen, not an audit input row; Task 4): 1
 - honeypot, never stored: 1
@@ -311,3 +319,12 @@ Rendered by the web app, not stored in the API. The W phase hardcodes these; the
 | Mobile sticky button (= hero primary button) and outcomes button (= hero primary) | sub-service pages |
 | Legal "On this page" list (built from `sections`) and insight "On this page" list (from heading blocks) | legal and insight pages |
 | Heading anchor ids | insight pages |
+
+## 7. Site settings values the contract can't carry yet (C7)
+
+The CMS stores these in the settings draft. The public `Settings` and `Navigation` payloads leave them out until the contract adds a field.
+
+| Value | Where the CMS keeps it | What the website does meanwhile |
+| --- | --- | --- |
+| `favicon.ico` (48×48, made from the PNG favicon) | `files.ico` | Uses the favicon image only |
+| Mega menu column count (2–4) | `menu[].cols` | Uses its own layout |

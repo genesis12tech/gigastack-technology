@@ -68,6 +68,33 @@ trait HasDraftAndPublished
         return $this;
     }
 
+    public function previewType(): string
+    {
+        return $this->getMorphClass();
+    }
+
+    /**
+     * The list title follows the payload's title.
+     *
+     * @param  array<string, mixed>  $payload
+     * @return array<string, mixed>
+     */
+    public function draftColumns(array $payload): array
+    {
+        return is_string($payload['title'] ?? null) ? ['title' => $payload['title']] : [];
+    }
+
+    /**
+     * Nothing beyond the slug follows the payload on publish.
+     *
+     * @param  array<string, mixed>  $payload
+     * @return array<string, mixed>
+     */
+    public function publishColumns(array $payload): array
+    {
+        return [];
+    }
+
     public function isPublished(): bool
     {
         return $this->status === ContentStatus::Published && $this->published !== null;
@@ -80,6 +107,18 @@ trait HasDraftAndPublished
     protected function publishedOnly(Builder $query): void
     {
         $query->where('status', ContentStatus::Published);
+    }
+
+    /**
+     * What the API may serve: Published with a payload to serve. A Published row with no `published` payload
+     * (a data fault) is not live. publishedOnly() stays as C3-C7 use it.
+     *
+     * @param  Builder<static>  $query
+     */
+    #[Scope]
+    protected function servable(Builder $query): void
+    {
+        $query->where('status', ContentStatus::Published)->whereNotNull('published');
     }
 
     /**

@@ -1,0 +1,11 @@
+type: object
+description: One "Why Gigastack" point on the homepage (CMS card "Why Gigastack", Point and Line).
+additionalProperties: false
+required: [title, line]
+properties:
+  title:
+    type: string
+    minLength: 1
+  line:
+    type: string
+    minLength: 1

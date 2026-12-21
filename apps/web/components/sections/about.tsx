@@ -1,9 +1,9 @@
-import type { AboutPage, SectionCards, SectionStory } from "@gigastack/api-client";
+import type { AboutPage, FitCheck, FounderNote, SectionCards, SectionStory } from "@gigastack/api-client";
 import { Card, Container, Eyebrow, iconSize, Section } from "@/components/ui";
 import { cn } from "@/lib/utils";
 import { HOME_CRUMB } from "./legal";
 import { SectionIcon } from "./section-icon";
-import { Grid3, IconBadge, PageHero, ProcessSteps, SectionHead, StepDot } from "./primitives";
+import { CheckList, CmsImage, Grid3, IconBadge, PageHero, ProcessSteps, SectionHead, StepDot } from "./primitives";
 
 /** Reference .split-2: eyebrow and heading beside the muted paragraphs. */
 export function Story({ story }: { story: SectionStory }) {
@@ -96,7 +96,87 @@ export function Commitments({ commitments }: { commitments: SectionCards }) {
   );
 }
 
-/** reference/website about: hero, story, values, process and commitments (the CTA band is the page's). */
+/** Reference .grid-4: four columns, two below 1100px, one on phones. */
+const GRID_4 = "grid gap-6 grid-cols-4 max-xl:grid-cols-[repeat(2,minmax(0,1fr))] max-md:grid-cols-[minmax(0,1fr)]";
+
+function PlainCards({ items }: { items: SectionCards["items"] }) {
+  return (
+    <div className={GRID_4}>
+      {items.map((item, i) => (
+        <Card key={i} pad asChild>
+          <article>
+            <CardBody title={item.title} text={item.text} mark={null} />
+          </article>
+        </Card>
+      ))}
+    </div>
+  );
+}
+
+/** Reference about .founder-note: the photo beside the quote and who said it. */
+function FounderNoteCard({ note }: { note: NonNullable<FounderNote> }) {
+  return (
+    <Card pad asChild className="grid grid-cols-[auto_minmax(0,1fr)] gap-8 items-center mt-6 max-md:grid-cols-[minmax(0,1fr)] max-md:gap-4">
+      <figure>
+        <CmsImage media={note.photo} sizes="112px" className="size-28 rounded-pill" />
+        <div className="flex flex-col gap-3">
+          <blockquote className="m-0 text-body-lg text-text-primary">
+            <p>{note.quote}</p>
+          </blockquote>
+          <figcaption className="text-small text-text-secondary">
+            <strong>{note.name}</strong>, {note.role}
+          </figcaption>
+        </div>
+      </figure>
+    </Card>
+  );
+}
+
+/** Reference about #team: the disciplines, then the founder note once the founder has written it. */
+export function Team({ team, founderNote }: { team: SectionCards; founderNote: FounderNote }) {
+  return (
+    <Section id="team" aria-labelledby="team-h">
+      <Container>
+        <SectionHead head={team.head} id="team-h" />
+        <PlainCards items={team.items} />
+        {founderNote && <FounderNoteCard note={founderNote} />}
+      </Container>
+    </Section>
+  );
+}
+
+/** Reference about #who-we-work-with: the audiences, then the fit check (ticks beside crosses). */
+export function Audience({ audience, fitCheck }: { audience: SectionCards; fitCheck: FitCheck }) {
+  const columns = [
+    { list: fitCheck.goodFit, crossed: false },
+    { list: fitCheck.poorFit, crossed: true },
+  ];
+  return (
+    <Section id="who-we-work-with" aria-labelledby="audience-h">
+      <Container>
+        <SectionHead head={audience.head} id="audience-h" />
+        <PlainCards items={audience.items} />
+        <div className="grid grid-cols-2 gap-6 mt-6 max-md:grid-cols-[minmax(0,1fr)]">
+          {columns.map(({ list, crossed }) => (
+            <Card key={String(crossed)} pad asChild>
+              <article>
+                <div className="flex flex-col gap-3">
+                  <h3 className="type-h4">{list.heading}</h3>
+                  <CheckList items={list.items} crossed={crossed} className="[&_svg]:shrink-0" />
+                </div>
+              </article>
+            </Card>
+          ))}
+        </div>
+      </Container>
+    </Section>
+  );
+}
+
+/**
+ * reference/website about: hero, story, values, process, commitments, team and who we work with (the CTA
+ * band is the page's).
+ */
 export function About({ page }: { page: AboutPage }) {
   return (
     <>
@@ -110,6 +190,8 @@ export function About({ page }: { page: AboutPage }) {
         </Container>
       </Section>
       <Commitments commitments={page.commitments} />
+      <Team team={page.team} founderNote={page.founderNote} />
+      <Audience audience={page.audience} fitCheck={page.fitCheck} />
     </>
   );
 }

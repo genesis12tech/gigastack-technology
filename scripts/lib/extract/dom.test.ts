@@ -33,6 +33,17 @@ test('media of the first home <img> points at an extracted image with real dimen
   assert.ok(existsSync(new URL(m.url.slice('/images/'.length), IMAGES)), `${m.url} missing from apps/web/public/images`);
 });
 
+test('media lists the WebP copies kept beside an image, as the CMS srcset does, smallest first', () => {
+  const doc = loadPage('gigastack-technology-home.html');
+  const hero = [...doc.querySelectorAll('img')].map(media).find((m) => m.url === '/images/314eaf1d00099111.jpg');
+  assert.ok(hero, 'home hero image not found');
+  assert.deepEqual(hero.srcset, [
+    { url: '/images/314eaf1d00099111-w480.webp', width: 480 },
+    { url: '/images/314eaf1d00099111-w960.webp', width: 960 },
+  ]);
+  for (const s of hero.srcset) assert.ok(existsSync(new URL(s.url.slice('/images/'.length), IMAGES)), `${s.url} missing`);
+});
+
 test('loadPage strips nothing: data URIs stay in the DOM for media()', () => {
   const doc = loadPage('gigastack-technology-404.html');
   assert.match(doc.querySelector('img')!.getAttribute('src') ?? '', /^data:image\//);

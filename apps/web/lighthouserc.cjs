@@ -10,9 +10,11 @@ module.exports = {
     collect: {
       url: ["/", "/services/web-design", "/services/web-design/landing-page-design", "/contact"].map((p) => BASE + p),
       numberOfRuns: 3,
-      // Default settings: Lighthouse's mobile emulation and throttling.
+      // Lighthouse's mobile emulation and its Slow 4G + 4x CPU profile, applied for real ("devtools") rather
+      // than simulated: the simulation charges an image LCP with every script requested before it paints,
+      // which no Next.js page can avoid (docs/adr/0005-lighthouse-devtools-throttling.md).
       chromePath: process.env.CHROME_PATH,
-      settings: { chromeFlags: "--headless=new --no-sandbox" },
+      settings: { chromeFlags: "--headless=new --no-sandbox", throttlingMethod: "devtools" },
     },
     assert: {
       assertions: {

@@ -76,31 +76,39 @@ class ContentSeeder extends Seeder
             }
         }
 
-        foreach ($this->slugs('listCaseStudies/default.json') as $slug) {
+        // The list's own eyebrow, summary and image exist in no detail payload, so they are stored as the card.
+        foreach ($this->listItems('listCaseStudies/default.json') as $item) {
+            $slug = (string) $item['slug'];
             $payload = $this->fixture("getCaseStudy/{$slug}.json");
-            $this->seed(CaseStudy::firstOrNew(['slug' => $slug]), ['title' => $payload['title'], 'is_sample' => (bool) $payload['sample']], $payload, $publisher);
+            $this->seed(CaseStudy::firstOrNew(['slug' => $slug]), [
+                'title' => $payload['title'],
+                'is_sample' => (bool) $payload['sample'],
+                'card' => ['eyebrow' => $item['eyebrow'], 'summary' => $item['summary'], 'image' => $item['image']],
+            ], $payload, $publisher);
         }
 
-        foreach ($this->slugs('listInsights/default.json') as $slug) {
+        foreach ($this->listItems('listInsights/default.json') as $item) {
+            $slug = (string) $item['slug'];
             $payload = $this->fixture("getInsight/{$slug}.json");
             $this->seed(Insight::firstOrNew(['slug' => $slug]), [
                 'title' => $payload['title'],
                 'topic' => InsightTopic::from((string) $payload['topic']),
+                'card' => ['image' => $item['image']],
             ], $payload, $publisher);
         }
     }
 
     /**
-     * The slugs a list fixture holds, in its order.
+     * The items a list fixture holds, in its order.
      *
-     * @return list<string>
+     * @return list<array<string, mixed>>
      */
-    private function slugs(string $list): array
+    private function listItems(string $list): array
     {
-        /** @var list<array{slug: string}> $items */
+        /** @var list<array<string, mixed>> $items */
         $items = $this->fixture($list)['items'];
 
-        return array_column($items, 'slug');
+        return $items;
     }
 
     /**

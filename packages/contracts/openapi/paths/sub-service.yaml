@@ -22,13 +22,21 @@ get:
         type: string
         pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
         example: ux-research-site-map
+    - $ref: ../components/parameters/IfNoneMatch.yaml
   responses:
     '200':
       description: OK
+      headers:
+        ETag:
+          $ref: ../components/headers/ETag.yaml
+        Cache-Control:
+          $ref: ../components/headers/CacheControl.yaml
       content:
         application/json:
           schema:
             $ref: ../components/schemas/SubService.yaml
+    '304':
+      $ref: ../components/responses/NotModified.yaml
     '401':
       $ref: ../components/responses/Problem401.yaml
     '403':

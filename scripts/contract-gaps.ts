@@ -118,13 +118,32 @@ const RAISED: { topic: string; text: string }[] = [
   },
 ];
 
+/** Product-owner decisions taken during the C phases, on items above or raised while building. */
+const DECIDED: { phase: string; topic: string; text: string }[] = [
+  {
+    phase: 'C4',
+    topic: 'Decision 4: new sub-service screen',
+    text: 'The product owner chose the sub-service editor\'s own design: a new sub-service gets Basics, Hero and the empty sections of its chosen layout. reference/cms `sub-service-new` is not built.',
+  },
+  {
+    phase: 'C4',
+    topic: 'Read time',
+    text: 'Always ceil(words / 200) of the body blocks, at least 1 minute, worked out on every save; nobody types it in. The seeded 6, 8 and 5 minutes (copied from the website) become 2 minutes the first time each article is saved, and the website shows the new figure once it is published.',
+  },
+  {
+    phase: 'C4',
+    topic: 'Case study "Services used"',
+    text: 'It stays the reference\'s text field. Comma-separated names are matched to service names, ignoring case, and saved as `services[]`. An unknown name is refused with "No service called “X”."',
+  },
+  {
+    phase: 'C4',
+    topic: 'Insight related service',
+    text: 'The editor picks a service or None (the contract allows null). The card\'s summary and link label come from the homepage\'s card for that service, so the article shows what the homepage shows.',
+  },
+];
+
 /** Contract notes for the C and W phase engineers: no product decision needed, but act on them. */
 const PHASE_NOTES: { phase: string; topic: string; text: string }[] = [
-  {
-    phase: 'C, W',
-    topic: 'HTTP caching headers',
-    text: 'The PRD says the CMS sends `ETag` and `Cache-Control: private, max-age=0` on reads, but no operation declares `ETag` or `Cache-Control` response headers or a `304 Not Modified` response. Declare them in the spec (and fixtures, if a 304 is tested) before the CMS implements conditional requests, or the contract tests cannot cover them.',
-  },
   {
     phase: 'C',
     topic: 'Duplicated schemas kept in step by hand',
@@ -507,6 +526,10 @@ export function buildReport(): { md: string; counts: Record<string, number> } {
   L.push('');
   RAISED.forEach((r, i) => L.push(`${RULINGS.filter((x) => x.question).length + i + 1}. **${r.topic}.** ${r.text}`));
   L.push('');
+  L.push('### Decided by the product owner');
+  L.push('');
+  L.push(table(['Phase', 'Topic', 'Decision'], DECIDED.map((d) => [d.phase, d.topic, d.text])));
+  L.push('');
   L.push('### Recorded gaps from controller rulings');
   L.push('');
   L.push(table(['Ruling', 'Topic', 'Gap and reason'], RULINGS.filter((r) => !r.question).map((r) => [r.task, r.topic, r.text])));
@@ -652,6 +675,23 @@ export function buildReport(): { md: string; counts: Record<string, number> } {
   chromeRows.push(['Legal "On this page" list (built from `sections`) and insight "On this page" list (from heading blocks)', 'legal and insight pages']);
   chromeRows.push(['Heading anchor ids', 'insight pages']);
   L.push(table(['Chrome', 'Seen on'], chromeRows));
+  L.push('');
+
+  L.push('## 7. Site settings values the contract can\'t carry yet (C7)');
+  L.push('');
+  L.push(
+    'The CMS stores these in the settings draft. The public `Settings` and `Navigation` payloads leave them out until the contract adds a field.',
+  );
+  L.push('');
+  L.push(
+    table(
+      ['Value', 'Where the CMS keeps it', 'What the website does meanwhile'],
+      [
+        ['`favicon.ico` (48×48, made from the PNG favicon)', '`files.ico`', 'Uses the favicon image only'],
+        ['Mega menu column count (2–4)', '`menu[].cols`', 'Uses its own layout'],
+      ],
+    ),
+  );
   L.push('');
 
   return { md: L.join('\n').replace(/\n{3,}/g, '\n\n'), counts };

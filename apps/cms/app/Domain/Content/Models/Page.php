@@ -53,4 +53,28 @@ class Page extends Model implements Publishable
             default => throw new DomainException("No payload for the page key {$this->key}."),
         };
     }
+
+    public function websitePath(): string
+    {
+        return match ($this->key) {
+            'home' => '/',
+            'services-hub' => '/services',
+            'case-studies-hub' => '/case-studies',
+            'insights-hub' => '/insights',
+            default => '/'.$this->key,
+        };
+    }
+
+    public function cacheTags(): array
+    {
+        return ['page:'.$this->key, 'sitemap'];
+    }
+
+    /**
+     * Pages have no list title column.
+     */
+    public function draftColumns(array $payload): array
+    {
+        return [];
+    }
 }

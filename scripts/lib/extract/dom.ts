@@ -1,6 +1,6 @@
 // Shared DOM helpers for the fixture extractors. Reads reference/website (never writes it).
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 
 export const WEBSITE_DIR = new URL('../../../reference/website/', import.meta.url);
@@ -72,6 +72,20 @@ function dimensions(b: Buffer, ext: string): { width: number; height: number } {
   throw new Error(`Cannot read dimensions of a ${ext} image`);
 }
 
+const IMAGES_DIR = new URL('../../../apps/web/public/images/', import.meta.url);
+/** The CMS's WebP widths (apps/cms MediaAsset::WIDTHS); it makes copies only narrower than the original. */
+const SRCSET_WIDTHS = [480, 960, 1600, 2400];
+
+/**
+ * The WebP copies kept beside an extracted image as <hash>-w<width>.webp, listed as the CMS lists the
+ * copies it makes, so the mock serves the same responsive sizes the live site gets (NFR-01).
+ */
+function srcset(hash: string, width: number): Media['srcset'] {
+  return SRCSET_WIDTHS.filter((w) => w < width)
+    .map((w) => ({ url: `/images/${hash}-w${w}.webp`, width: w }))
+    .filter((s) => existsSync(new URL(s.url.slice('/images/'.length), IMAGES_DIR)));
+}
+
 /**
  * Media object for an <img> whose src is a base64 data URI. The file name uses the same
  * sha256/16 hash as scripts/lib/website-audit.ts extractImages, so it exists in apps/web/public/images.
@@ -83,5 +97,6 @@ export function media(img: Element): Media {
   const bytes = Buffer.from(m[2], 'base64');
   const ext = EXT[m[1]];
   const hash = createHash('sha256').update(new Uint8Array(bytes)).digest('hex').slice(0, 16);
-  return { url: `/images/${hash}.${ext}`, ...dimensions(bytes, ext), alt: img.getAttribute('alt') ?? '', srcset: [] };
+  const size = dimensions(bytes, ext);
+  return { url: `/images/${hash}.${ext}`, ...size, alt: img.getAttribute('alt') ?? '', srcset: srcset(hash, size.width) };
 }

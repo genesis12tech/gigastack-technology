@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Domain\Identity\Enums\Permission as CmsPermission;
 use App\Domain\Identity\Enums\Role;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Permission;
@@ -14,8 +15,6 @@ use Spatie\Permission\PermissionRegistrar;
  */
 class RoleSeeder extends Seeder
 {
-    public const string MANAGE_CODE = 'manage code';
-
     public function run(): void
     {
         app(PermissionRegistrar::class)->forgetCachedPermissions();
@@ -24,7 +23,7 @@ class RoleSeeder extends Seeder
             RoleModel::findOrCreate($role->value, 'web');
         }
 
-        Permission::findOrCreate(self::MANAGE_CODE, 'web');
-        RoleModel::findByName(Role::Administrator->value, 'web')->givePermissionTo(self::MANAGE_CODE);
+        Permission::findOrCreate(CmsPermission::ManageCode->value, 'web');
+        RoleModel::findByName(Role::Administrator->value, 'web')->givePermissionTo(CmsPermission::ManageCode->value);
     }
 }
