@@ -15,7 +15,9 @@
     "tokens:css": "node scripts/generate-tokens-css.ts",
     "test:e2e:prod": "playwright test -c playwright.prod.config.ts",
     "lighthouse": "node scripts/lighthouse.ts",
-    "analyze": "next build --analyze"
+    "analyze": "next build --analyze",
+    "test:e2e:staging": "playwright test -c playwright.staging.config.ts",
+    "test:e2e:integration": "playwright test -c playwright.integration.config.ts"
   },
   "dependencies": {
     "@gigastack/api-client": "workspace:*",

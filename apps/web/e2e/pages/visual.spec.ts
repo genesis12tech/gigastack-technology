@@ -25,4 +25,5 @@ for (const target of TARGETS) {
 }
 
 // W4 states against the reference's simulated answers (e2e/pages/states.ts).
-appStateShots(STATES.filter((s) => !s.emptyRun));
+// They post to the CMS stub, so not against a deployed site (playwright.staging.config.ts).
+if (!process.env.E2E_REMOTE) appStateShots(STATES.filter((s) => !s.emptyRun));
