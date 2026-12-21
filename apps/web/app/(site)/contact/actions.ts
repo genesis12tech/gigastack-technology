@@ -39,7 +39,7 @@ export async function sendEnquiry(input: EnquirySubmission): Promise<EnquiryActi
 
   const sourcePage = typeof input.sourcePage === "string" && input.sourcePage.startsWith("/") ? input.sourcePage : null;
   const body = { ...normaliseEnquiry(input.values, sourcePage ?? ""), sourcePage };
-  const result = await postEnquiry(body, String(input.idempotencyKey).slice(0, 255));
+  const result = await postEnquiry(body, String(input.idempotencyKey).slice(0, 255), ip);
   switch (result.kind) {
     case "created":
       redirect(`${THANK_YOU}?ref=${encodeURIComponent(result.reference)}`);

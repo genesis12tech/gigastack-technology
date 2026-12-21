@@ -31,4 +31,14 @@ class LegalPage extends Model implements Publishable
     {
         return LegalPageData::class;
     }
+
+    public function websitePath(): string
+    {
+        return '/'.$this->slug;
+    }
+
+    public function cacheTags(): array
+    {
+        return ['legal:'.$this->slug, 'sitemap'];
+    }
 }

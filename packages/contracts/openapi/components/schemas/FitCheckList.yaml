@@ -1,0 +1,14 @@
+type: object
+description: One column of the About "Who we work with" fit check, a heading and its points.
+additionalProperties: false
+required: [heading, items]
+properties:
+  heading:
+    type: string
+    minLength: 1
+  items:
+    type: array
+    minItems: 1
+    items:
+      type: string
+      minLength: 1

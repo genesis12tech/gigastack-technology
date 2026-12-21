@@ -8,7 +8,8 @@ class DatabaseSeeder extends Seeder
 {
     /**
      * Roles, the three users (passwords printed once) and the live content from
-     * packages/contracts/fixtures. Safe to run again: nothing that exists is changed.
+     * packages/contracts/fixtures, with its images in the media library. Safe to run again: nothing that
+     * exists is changed.
      */
     public function run(): void
     {
@@ -16,6 +17,7 @@ class DatabaseSeeder extends Seeder
             RoleSeeder::class,
             UserSeeder::class,
             ContentSeeder::class,
+            MediaLibrarySeeder::class,
             RedirectSeeder::class,
             SettingsSeeder::class,
         ]);

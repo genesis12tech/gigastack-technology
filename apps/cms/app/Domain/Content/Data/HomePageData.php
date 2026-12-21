@@ -15,6 +15,7 @@ final class HomePageData extends PageData
 {
     /**
      * @param  array<int, ServiceCardData>  $services
+     * @param  array<int, WhyPointData>  $whyPoints
      * @param  array<int, ProcessStepData>  $processSteps
      * @param  array<int, CaseStudyCardData>  $featuredCaseStudies
      * @param  array<int, InsightCardData>  $insights
@@ -27,6 +28,8 @@ final class HomePageData extends PageData
         public HomePageSectionHeadsData $sectionHeads,
         #[RequiredKey, DataCollectionOf(ServiceCardData::class)]
         public array $services,
+        #[RequiredKey, DataCollectionOf(WhyPointData::class), V\Max(4)]
+        public array $whyPoints,
         #[RequiredKey, DataCollectionOf(ProcessStepData::class)]
         public array $processSteps,
         #[RequiredKey, DataCollectionOf(CaseStudyCardData::class), V\Max(2)]

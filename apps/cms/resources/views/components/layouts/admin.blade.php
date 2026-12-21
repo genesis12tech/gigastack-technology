@@ -1,4 +1,5 @@
-@props(['title' => 'Gigastack Technology CMS'])
+{{-- `bare`: the page brings its own <main class="cms-body"> (editors put their sticky head above it). --}}
+@props(['title' => 'Gigastack Technology CMS', 'bare' => false])
 @php($theme = auth()->user()?->theme?->value)
 <!doctype html>
 <html lang="en"@if ($theme) data-theme="{{ $theme }}"@endif>
@@ -36,9 +37,13 @@
       </span>
     </header>
 
+@if ($bare)
+    {{ $slot }}
+@else
     <main class="cms-body">
       {{ $slot }}
     </main>
+@endif
   </div>
 </div>
 <x-ui.toast />

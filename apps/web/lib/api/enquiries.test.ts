@@ -48,6 +48,18 @@ describe("postEnquiry", () => {
     });
   });
 
+  it("forwards the visitor's IP as X-Forwarded-For so the CMS limits per visitor, and omits it when unknown", async () => {
+    sdk.createEnquiry.mockResolvedValue(answer(201, created));
+    await postEnquiry(body, "key-1", "203.0.113.9");
+    expect(sdk.createEnquiry).toHaveBeenLastCalledWith({
+      body,
+      headers: { "Idempotency-Key": "key-1", "X-Forwarded-For": "203.0.113.9" },
+      signal: expect.any(AbortSignal),
+    });
+    await postEnquiry(body, "key-1", null);
+    expect(sdk.createEnquiry.mock.calls.at(-1)![0].headers).toEqual({ "Idempotency-Key": "key-1" });
+  });
+
   it("returns the field errors of a 422", async () => {
     sdk.createEnquiry.mockResolvedValue(answer(422, invalid));
     expect(await postEnquiry(body, "k")).toEqual({ kind: "invalid", errors: invalid.errors });

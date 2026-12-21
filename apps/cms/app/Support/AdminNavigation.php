@@ -10,6 +10,7 @@ use App\Domain\Leads\Enums\LeadStatus;
 use App\Domain\Leads\Models\Lead;
 use App\Domain\Media\Models\MediaAsset;
 use App\Domain\Settings\Models\SiteSettingsVersion;
+use App\Domain\Settings\SettingsTab;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
@@ -26,26 +27,6 @@ use Illuminate\Support\Facades\Route;
  */
 final class AdminNavigation
 {
-    /**
-     * Site Settings tabs, in reference order: [tab id, label, needs `manage code`].
-     *
-     * @var list<array{0: string, 1: string, 2: bool}>
-     */
-    public const array SETTINGS_TABS = [
-        ['theme', 'Theme & colours', false],
-        ['brand', 'Branding & type', false],
-        ['header', 'Header & menu', false],
-        ['footer', 'Footer', false],
-        ['home', 'Homepage & layout', false],
-        ['comp', 'Buttons & forms', false],
-        ['contact', 'Contact & social', false],
-        ['seo', 'SEO & metadata', false],
-        ['integr', 'Integrations', true],
-        ['status', 'Status & privacy', false],
-        ['adv', 'Advanced', true],
-        ['history', 'History & backups', false],
-    ];
-
     /**
      * @return list<Section>
      */
@@ -110,12 +91,12 @@ final class AdminNavigation
     {
         $settings = $this->href('settings.edit');
 
-        return array_map(fn (array $tab): array => [
-            'label' => $tab[1],
-            'href' => $settings === '#' ? '#' : $settings.'#'.$tab[0],
+        return array_map(fn (SettingsTab $tab): array => [
+            'label' => $tab->label(),
+            'href' => $settings === '#' ? '#' : $settings.'#'.$tab->value,
             'active' => false,
-            'locked' => $tab[2],
-        ], self::SETTINGS_TABS);
+            'locked' => $tab->needsCode(),
+        ], SettingsTab::cases());
     }
 
     /**

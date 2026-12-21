@@ -6,7 +6,8 @@ use Illuminate\Support\HtmlString;
 
 /**
  * Renders HTML attributes the way reference/cms writes them: boolean attributes bare (`required`,
- * `checked`, `disabled`), false and null left out, values escaped. Laravel's attribute bag writes
+ * `checked`, `disabled`), false and null left out, values escaped once (Blade has already escaped values
+ * passed down to a component, so they are not escaped again). Laravel's attribute bag writes
  * `required="required"` instead.
  */
 final class Attributes
@@ -23,7 +24,7 @@ final class Attributes
                 continue;
             }
 
-            $parts[] = $value === true ? e($key) : e($key).'="'.e(is_scalar($value) ? (string) $value : '').'"';
+            $parts[] = $value === true ? e($key) : e($key).'="'.e(is_scalar($value) ? (string) $value : '', false).'"';
         }
 
         return new HtmlString(implode(' ', $parts));
