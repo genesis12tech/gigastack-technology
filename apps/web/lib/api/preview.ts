@@ -17,7 +17,7 @@ import { cmsReadClient } from "./client";
 export type PreviewType = GetPreviewData["path"]["type"];
 export const PREVIEW_TYPES: readonly PreviewType[] = ["page", "legal", "service", "sub-service", "case-study", "insight"];
 export const PREVIEW_ITEM_COOKIE = "gs_preview";
-export const ULID = /^[0-9A-HJKMNP-TV-Z]{26}$/;
+export const ULID = /^[0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{26}$/;
 
 export type PreviewCookie = { type: PreviewType; key: string; id: string; expires: number; signature: string };
 export type Previewed = { key: string; path: string; data: unknown };

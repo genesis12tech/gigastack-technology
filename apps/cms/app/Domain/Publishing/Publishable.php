@@ -50,4 +50,13 @@ interface Publishable
      * @return array<string, mixed>
      */
     public function draftColumns(array $payload): array;
+
+    /**
+     * Columns that follow the payload only once it is published, because they change the live address
+     * or page (a sub-service's parent and layout).
+     *
+     * @param  array<string, mixed>  $payload
+     * @return array<string, mixed>
+     */
+    public function publishColumns(array $payload): array;
 }

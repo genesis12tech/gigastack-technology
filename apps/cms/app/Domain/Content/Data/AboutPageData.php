@@ -21,6 +21,11 @@ final class AboutPageData extends PageData
         public SectionCardsData $values,
         public SectionProcessData $process,
         public SectionCardsData $commitments,
+        public SectionCardsData $team,
+        #[RequiredKey]
+        public ?FounderNoteData $founderNote,
+        public SectionCardsData $audience,
+        public FitCheckData $fitCheck,
         public bool $showCtaBand,
         #[RequiredKey]
         public ?CtaBandOverrideData $ctaBand,

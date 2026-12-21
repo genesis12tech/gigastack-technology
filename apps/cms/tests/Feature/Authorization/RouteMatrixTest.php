@@ -1,8 +1,13 @@
 <?php
 
+use App\Domain\Content\Models\CaseStudy;
+use App\Domain\Content\Models\Insight;
 use App\Domain\Content\Models\LegalPage;
 use App\Domain\Content\Models\Page;
+use App\Domain\Content\Models\Service;
+use App\Domain\Content\Models\SubService;
 use App\Domain\Identity\Enums\Role;
+use App\Domain\Leads\Models\Lead;
 use App\Models\User;
 use Database\Seeders\RoleSeeder;
 use Illuminate\Routing\Route as RouteDefinition;
@@ -19,6 +24,9 @@ const ACTORS = ['guest', 'administrator', 'content_editor', 'lead_manager', 'dis
 /** The homepage's id, so the Preview route has a fixed address. */
 const MATRIX_HOME_ID = '01JF8Z5Q9W0000000000000001';
 
+/** A user to edit, so the user form has a fixed address. */
+const MATRIX_USER_ID = 4242;
+
 /**
  * @return array<string, array{0: string, 1: string, 2: array<string, mixed>, 3: array<string, array{0: int, 1: string|null}>}>
  */
@@ -32,6 +40,8 @@ function routeMatrix(): array
         'disabled' => [302, '/sign-in'],
     ];
     $content = fn (int $status): array => [...$signedIn($status), 'lead_manager' => [403, null]];
+    $leads = fn (int $status): array => [...$signedIn($status), 'content_editor' => [403, null]];
+    $admin = fn (int $status): array => [...$signedIn($status), 'content_editor' => [403, null], 'lead_manager' => [403, null]];
 
     return [
         'GET sign-in' => ['GET', '/sign-in', [], [
@@ -53,6 +63,33 @@ function routeMatrix(): array
         'GET pages/legal/{legal}' => ['GET', '/pages/legal/privacy-policy', [], $content(200)],
         // Preview redirects to the website's draft mode with a fresh signed link.
         'GET content/{type}/{id}/preview' => ['GET', '/content/page/'.MATRIX_HOME_ID.'/preview', [], $content(302)],
+        // C4: services are content work too.
+        'GET services' => ['GET', '/services', [], $content(200)],
+        'GET services/new' => ['GET', '/services/new', [], $content(200)],
+        'GET services/{service}' => ['GET', '/services/web-design', [], $content(200)],
+        'GET services/{service}/new' => ['GET', '/services/web-design/new', [], $content(200)],
+        'GET services/{service}/{subService}' => ['GET', '/services/web-design/landing-page-design', [], $content(200)],
+        'GET case-studies' => ['GET', '/case-studies', [], $content(200)],
+        'GET case-studies/new' => ['GET', '/case-studies/new', [], $content(200)],
+        'GET case-studies/{caseStudy}' => ['GET', '/case-studies/accounting-firm', [], $content(200)],
+        'GET insights' => ['GET', '/insights', [], $content(200)],
+        'GET insights/new' => ['GET', '/insights/new', [], $content(200)],
+        'GET insights/{insight}' => ['GET', '/insights/enquiry-form-fixes', [], $content(200)],
+        // C5: the media library.
+        'GET media' => ['GET', '/media', [], $content(200)],
+
+        'GET leads' => ['GET', '/leads', [], $leads(200)],
+        'GET users' => ['GET', '/users', [], $admin(200)],
+        'GET users/new' => ['GET', '/users/new', [], $admin(200)],
+        // Open to everyone: without a valid signature it shows the expired message.
+        'GET invite/{user}' => ['GET', '/invite/'.MATRIX_USER_ID, [], array_fill_keys(ACTORS, [200, null])],
+        'GET users/{user}' => ['GET', '/users/'.MATRIX_USER_ID, [], $admin(200)],
+        // C7: Site Settings.
+        'GET settings' => ['GET', '/settings', [], $admin(200)],
+        // Unsigned, so refused for everyone; FR-C14 tests follow a signed link.
+        'GET email/verify/{id}/{hash}' => ['GET', '/email/verify/'.MATRIX_USER_ID.'/'.sha1('x'), [], array_fill_keys(ACTORS, [403, null])],
+        'GET leads/export' => ['GET', '/leads/export', [], $leads(200)],
+        'GET leads/{lead}' => ['GET', '/leads/LD-0148', [], $leads(200)],
     ];
 }
 
@@ -75,6 +112,12 @@ beforeEach(function () {
         ]);
     }
     LegalPage::factory()->create(['slug' => 'privacy-policy', 'draft' => contractFixture('getLegalPage/privacy-policy.json')]);
+    $service = Service::factory()->create(['slug' => 'web-design', 'title' => 'Web Design', 'draft' => contractFixture('getService/web-design.json')]);
+    SubService::factory()->for($service)->create(['slug' => 'landing-page-design', 'title' => 'Landing page design', 'draft' => contractFixture('getSubService/landing-page-design.json')]);
+    CaseStudy::factory()->create(['slug' => 'accounting-firm', 'title' => 'Accounting firm', 'draft' => contractFixture('getCaseStudy/accounting-firm.json')]);
+    Lead::factory()->create(['reference' => 'LD-0148']);
+    User::factory()->create(['id' => MATRIX_USER_ID])->assignRole(Role::ContentEditor->value);
+    Insight::factory()->create(['slug' => 'enquiry-form-fixes', 'title' => 'Enquiry forms', 'draft' => contractFixture('getInsight/enquiry-form-fixes.json')]);
 });
 
 function actor(string $name): ?User

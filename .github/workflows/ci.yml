@@ -139,6 +139,8 @@ jobs:
   cms:
     name: cms (${{ matrix.db.name }})
     runs-on: ubuntu-latest
+    # A browser test that stops answering would otherwise hold the runner for GitHub's 6-hour default.
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
@@ -187,6 +189,8 @@ jobs:
         with:
           php-version: '8.4'
           extensions: zip, gd, intl, exif, sockets, pdo_mysql, mbstring, fileinfo
+          # The media library accepts images up to 5 MB (FR-C08).
+          ini-values: upload_max_filesize=6M, post_max_size=8M
           tools: composer:v2
           coverage: none
 
@@ -223,8 +227,13 @@ jobs:
       - name: Static analysis
         run: composer types:check
 
-      - name: Tests (unit, feature, database, contract)
-        run: php artisan test
+      # The Browser suite drives Chromium through Playwright (apps/cms devDependency); the runner needs the
+      # browser binary and its system libraries.
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Tests (unit, feature, database, contract, browser)
+        run: php artisan test --parallel
 
       - name: Seed from the contract fixtures (migrate:fresh --seed)
         run: php artisan migrate:fresh --seed --force

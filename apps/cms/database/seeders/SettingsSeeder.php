@@ -2,27 +2,33 @@
 
 namespace Database\Seeders;
 
+use App\Domain\Settings\Actions\BuildPublicSettings;
+use App\Domain\Settings\Enums\SettingsStatus;
 use App\Domain\Settings\Models\SiteSettingsVersion;
+use App\Domain\Settings\SettingsDefaults;
 use App\Models\User;
-use Database\Seeders\Concerns\ReadsFixtures;
 use Illuminate\Database\Seeder;
 
 /**
- * The live site settings (getSettings fixture) as version 1, when no version exists yet.
+ * The live site settings (the defaults: tokens and the getSettings/getNavigation fixtures) as
+ * published version 1, when no version exists yet.
  */
 class SettingsSeeder extends Seeder
 {
-    use ReadsFixtures;
-
     public function run(): void
     {
         if (SiteSettingsVersion::query()->exists()) {
             return;
         }
 
+        $settings = SettingsDefaults::draft();
+        $public = app(BuildPublicSettings::class)->handle($settings);
+
         SiteSettingsVersion::create([
             'version' => 1,
-            'data' => $this->fixture('getSettings/default.json'),
+            'status' => SettingsStatus::Published,
+            'data' => $settings->toArray(),
+            'public' => $public,
             'published_at' => now(),
             'created_by' => User::where('email', UserSeeder::ADMINISTRATOR)->value('id'),
         ]);

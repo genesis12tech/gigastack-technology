@@ -1,0 +1,6 @@
+description: The body is unchanged since the ETag in If-None-Match
+headers:
+  ETag:
+    $ref: ../headers/ETag.yaml
+  Cache-Control:
+    $ref: ../headers/CacheControl.yaml

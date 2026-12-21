@@ -20,8 +20,9 @@ use Illuminate\Database\Eloquent\Model;
  * @property ContentStatus $status
  * @property array<string, mixed> $draft
  * @property array<string, mixed>|null $published
+ * @property array<string, mixed>|null $card The list card's own copy; the detail payload fills what it lacks.
  */
-#[Fillable(['slug', 'title', 'topic', 'status', 'draft', 'published', 'published_at', 'published_by'])]
+#[Fillable(['slug', 'title', 'topic', 'status', 'draft', 'published', 'published_at', 'published_by', 'card'])]
 #[UseFactory(InsightFactory::class)]
 class Insight extends Model implements Publishable
 {
@@ -34,6 +35,7 @@ class Insight extends Model implements Publishable
     protected function casts(): array
     {
         return [
+            'card' => 'array',
             'topic' => InsightTopic::class,
         ];
     }
@@ -54,5 +56,23 @@ class Insight extends Model implements Publishable
     public function cacheTags(): array
     {
         return ['insight:'.$this->slug, 'insights', 'page:home', 'sitemap'];
+    }
+
+    /**
+     * The list title follows the payload's title.
+     */
+    public function draftColumns(array $payload): array
+    {
+        return is_string($payload['title'] ?? null) ? ['title' => $payload['title']] : [];
+    }
+
+    /**
+     * The topic files the live article, so it moves with publishing, not saving.
+     */
+    public function publishColumns(array $payload): array
+    {
+        $topic = is_string($payload['topic'] ?? null) ? InsightTopic::tryFrom($payload['topic']) : null;
+
+        return $topic !== null ? ['topic' => $topic] : [];
     }
 }

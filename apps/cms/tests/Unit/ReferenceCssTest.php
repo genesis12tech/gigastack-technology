@@ -68,7 +68,7 @@ it('copies every component rule verbatim from a reference CMS screen', function 
     [$copied] = explode('/* ---- CMS additions, not in the reference ---- */', cmsCss('components.css'));
     $rules = array_filter(explode("\n", (string) preg_replace('#/\*.*?\*/#s', '', $copied)), fn (string $line): bool => trim($line) !== '');
 
-    expect($rules)->toHaveCount(163);
+    expect($rules)->toHaveCount(165);
 
     foreach ($rules as $rule) {
         // An @media or @supports line holds one rule; the reference writes the at-rule around it.
@@ -107,4 +107,10 @@ it('styles every class the component library puts in its markup', function () {
     expect($classes)->not->toBeEmpty();
     $classes->each(fn (string $class) => expect(preg_match('/\.'.preg_quote($class, '/').'(?![\w-])/', $css))
         ->toBe(1, "No rule styles .{$class}"));
+});
+
+it('copies the site settings and preview styles verbatim from the settings reference', function () {
+    expect(cmsCss('settings.css'))->toContain(
+        referenceCss('site-settings', '/* ===== site settings ===== */', '/* side-sub */')
+    );
 });

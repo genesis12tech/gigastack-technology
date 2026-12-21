@@ -47,6 +47,18 @@ return [
             'report' => false,
         ],
 
+        /*
+         * The media library (FR-C08): originals and WebP sizes, served from /storage/media.
+         */
+        'media' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/media'),
+            'url' => rtrim((string) env('APP_URL', 'http://localhost'), '/').'/storage/media',
+            'visibility' => 'public',
+            'throw' => false,
+            'report' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

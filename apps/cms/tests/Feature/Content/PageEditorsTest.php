@@ -1,10 +1,12 @@
 <?php
 
+use App\Domain\Content\Data\AboutPageData;
 use App\Domain\Content\Enums\ContentStatus;
 use App\Domain\Content\Models\CaseStudy;
 use App\Domain\Content\Models\LegalPage;
 use App\Domain\Content\Models\Page;
 use App\Domain\Identity\Enums\Role;
+use App\Domain\Media\Models\MediaAsset;
 use App\Domain\Publishing\PreviewUrl;
 use App\Domain\Settings\Models\SiteSettingsVersion;
 use App\Livewire\Content\AboutEditor;
@@ -270,11 +272,54 @@ describe('homepage editor', function () {
         expect(array_column($this->page->fresh()->draft['hero']['buttons'], 'label'))->toBe(['See how we work', 'Discuss a Project']);
     });
 
-    it('keeps the image and offers Change image once the media library arrives', function () {
+    it('edits the Why Gigastack band: heading, intro and up to 4 points, added, removed and reordered', function () {
+        $editor = Livewire::test(HomepageEditor::class)
+            ->assertSeeInOrder(['Section headings', 'Why Gigastack', '(4 points)', 'Eyebrow', 'Section heading', 'Intro', 'Point 1', 'Point', 'Line', 'Point 4', 'Featured content'])
+            ->assertSet('form.sectionHeads.why.heading', 'Built for results, not just a better-looking website')
+            ->assertSet('form.whyPoints.0.title', 'Clarity first')
+            ->call('addWhyPoint')
+            ->assertCount('form.whyPoints', 4)
+            ->call('reorder', 'whyPoints', 3, 0)
+            ->call('removeItem', 'whyPoints', 3)
+            ->call('addWhyPoint')
+            ->assertSet('form.whyPoints.3', ['title' => '', 'line' => ''])
+            ->set('form.whyPoints.3', ['title' => 'Fixed scope', 'line' => 'Signed off before design starts.'])
+            ->set('form.sectionHeads.why.intro', '')
+            ->call('save')
+            ->assertHasNoErrors();
+
+        $draft = $this->page->fresh()->draft;
+        expect(array_column($draft['whyPoints'], 'title'))->toBe(['Yours to own', 'Clarity first', 'One accountable team', 'Fixed scope'])
+            ->and($draft['sectionHeads']['why']['intro'])->toBeNull()
+            ->and($this->page->fresh()->published['whyPoints'][0]['title'])->toBe('Clarity first');
+
+        $editor->set('form.sectionHeads.why.heading', '')->call('save')
+            ->assertHasErrors('form.sectionHeads.why.heading')
+            ->assertSee('Why Gigastack heading — add a heading');
+    });
+
+    it('needs all 4 Why Gigastack points, each with its line, to publish', function () {
+        Livewire::test(HomepageEditor::class)
+            ->call('removeItem', 'whyPoints', 3)
+            ->set('form.whyPoints.1.line', '')
+            ->call('save')
+            ->assertHasNoErrors()
+            ->call('requestPublish')
+            ->assertHasErrors(['form.whyPoints', 'form.whyPoints.1.line'])
+            ->assertSee('Why Gigastack — add all 4 points')
+            ->assertSee('Point 2 line — add the line')
+            ->assertNotDispatched('open-confirm');
+
+        expect($this->page->fresh()->published['whyPoints'])->toHaveCount(4);
+    });
+
+    it('keeps the image and offers Change image, which opens the Add media dialog', function () {
         Livewire::test(HomepageEditor::class)
             ->assertSee('Featured image')
-            ->assertSeeHtml('src="https://gigastacktechnology.in/images/314eaf1d00099111.jpg"')
-            ->assertSee('The media library arrives in a later update.')
+            ->assertSeeHtml('src="'.rtrim((string) config('cms.website_url'), '/').'/images/314eaf1d00099111.jpg"')
+            ->assertSee('Change image')
+            ->assertSeeHtml('x-on:click="'.e("\$dispatch('media-dialog-open', { path: 'hero.image' })").'"')
+            ->assertDontSee('The media library arrives in a later update.')
             ->set('form.hero.image.alt', '')
             ->call('save')
             ->assertSee('Featured image alt text — add alt text');
@@ -322,6 +367,64 @@ describe('about and contact editors', function () {
             ->assertSee('Paragraph 3 — add text')
             ->call('removeItem', 'story.paragraphs', 2)
             ->call('save')->assertHasNoErrors();
+    });
+
+    it('edits the Team and Who we work with sections, and saves no founder note while it is empty (FR-C18)', function () {
+        $page = fixedPage('about');
+        $about = contractFixture('getPage/about.json');
+
+        Livewire::test(AboutEditor::class)
+            ->assertSeeInOrder(['Commitment cards', 'Team', 'Discipline cards', 'Founder note', 'Who we work with', 'Audience cards', 'Fit check', 'Great fit points', 'Not the right fit points', 'CTA band'])
+            ->assertDontSee('Remove founder note')
+            ->set('form.team.items.1.text', 'Identities and logos.')
+            ->call('addTo', 'fitCheck.poorFit.items', 'paragraph')
+            ->set('form.fitCheck.poorFit.items.3', 'You want us to copy a competitor')
+            ->call('save')->assertHasNoErrors();
+
+        $draft = $page->fresh()->draft;
+        expect($draft['team']['items'][1]['text'])->toBe('Identities and logos.')
+            ->and($draft['fitCheck']['poorFit']['items'])->toHaveCount(4)
+            ->and($draft['founderNote'])->toBeNull()
+            ->and($draft['audience'])->toEqual($about['audience'])
+            ->and(fn () => AboutPageData::validate($draft))->not->toThrow(Throwable::class);
+    });
+
+    it('needs the whole founder note once any of it is filled, and can remove it again', function () {
+        $page = fixedPage('about');
+
+        Livewire::test(AboutEditor::class)
+            ->set('form.founderNote.quote', 'Why we started.')
+            ->call('save')
+            ->assertSee('Founder name — add the name')
+            ->assertSee('Founder role — add the role')
+            ->assertSee('Founder photo — choose a photo')
+            ->assertDontSee('Founder quote — add the quote')
+            ->assertSee('Remove founder note')
+            ->call('removeFounderNote')
+            ->call('save')->assertHasNoErrors();
+
+        expect($page->fresh()->draft['founderNote'])->toBeNull();
+    });
+
+    it('publishes a complete founder note with its photo', function () {
+        $page = fixedPage('about');
+        $asset = MediaAsset::factory()->withFile(width: 800, height: 800)->create();
+
+        $editor = Livewire::test(AboutEditor::class)
+            ->set('form.founderNote.quote', 'We kept seeing good businesses lose buyers to unclear websites.')
+            ->set('form.founderNote.name', 'A. Founder')
+            ->set('form.founderNote.role', 'Founder, Gigastack Technology')
+            ->dispatch('media-chosen', path: 'founderNote.photo', assetId: $asset->id, alt: '')
+            ->call('save')
+            ->assertSee('Founder photo alt text — add alt text')
+            ->set('form.founderNote.photo.alt', 'The founder at the studio')
+            ->call('publish')->assertHasNoErrors();
+
+        $note = $page->fresh()->published['founderNote'];
+        expect($note['name'])->toBe('A. Founder')
+            ->and($note['photo']['url'])->toBe($asset->url())
+            ->and($note['photo']['alt'])->toBe('The founder at the studio');
+        $editor->assertSee('Remove founder note');
     });
 
     it('edits the enquiry form wording and the thank-you page, but not the contact channels', function () {

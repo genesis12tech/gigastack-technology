@@ -19,8 +19,9 @@ use Illuminate\Database\Eloquent\Model;
  * @property ContentStatus $status
  * @property array<string, mixed> $draft
  * @property array<string, mixed>|null $published
+ * @property array<string, mixed>|null $card The list card's own copy; the detail payload fills what it lacks.
  */
-#[Fillable(['slug', 'title', 'is_sample', 'status', 'draft', 'published', 'published_at', 'published_by'])]
+#[Fillable(['slug', 'title', 'is_sample', 'status', 'draft', 'published', 'published_at', 'published_by', 'card'])]
 #[UseFactory(CaseStudyFactory::class)]
 class CaseStudy extends Model implements Publishable
 {
@@ -33,6 +34,7 @@ class CaseStudy extends Model implements Publishable
     protected function casts(): array
     {
         return [
+            'card' => 'array',
             'is_sample' => 'boolean',
         ];
     }
@@ -45,6 +47,17 @@ class CaseStudy extends Model implements Publishable
     public function websitePath(): string
     {
         return '/case-studies/'.$this->slug;
+    }
+
+    /**
+     * The list title and sample flag follow the payload.
+     */
+    public function draftColumns(array $payload): array
+    {
+        return [
+            ...(is_string($payload['title'] ?? null) ? ['title' => $payload['title']] : []),
+            ...(is_bool($payload['sample'] ?? null) ? ['is_sample' => $payload['sample']] : []),
+        ];
     }
 
     /**
